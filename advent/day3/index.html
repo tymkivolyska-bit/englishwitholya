@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Not to Overspend for Christmas · Day 3</title>
+<meta name="theme-color" content="#f1eeea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f1eeea; --card: #fbf9f6; --ink: #3d3a38; --soft: #6d6764;
+  --red: #8e1b2c; --line: #9b3446; --green: #2f6b3f; --ok: #2f6b3f; --bad: #b3261e;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--red); }
+.wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 60px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.back { color: var(--red); text-decoration: none; letter-spacing: .04em; }
+.back:hover { text-decoration: underline; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--soft); cursor: pointer; user-select: none; }
+.toggle input { accent-color: var(--red); width: 18px; height: 18px; }
+
+header.hero { text-align: center; margin: 28px 0 20px; }
+.daynum { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 88px; line-height: 1;
+  background: linear-gradient(170deg, #e47784 0%, #b42238 28%, #7c0f22 55%, #a8213a 78%, #d45263 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px #6a0c1c;
+  filter: drop-shadow(0 4px 4px rgba(80,10,20,.28)); }
+.hero h1 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--red); font-size: clamp(40px, 9vw, 60px); line-height: 1.05; margin: 8px 0 8px; letter-spacing: -.01em; }
+.hero .meta { color: var(--soft); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+.stages-nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 18px 0 30px; }
+.stages-nav a { font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--red); background: var(--card); }
+.stages-nav a.done { background: var(--red); color: #fff; }
+
+section.stage { background: var(--card); border: 1.5px solid var(--line); padding: 22px 22px 26px; margin-bottom: 22px; scroll-margin-top: 12px; }
+.stage-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #e3d5d3; padding-bottom: 10px; margin-bottom: 14px; }
+.stage-head h2 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--red); font-size: 32px; margin: 0; line-height: 1.1; }
+.stage-head .kicker { display: block; font-style: normal; font-family: "Inter", sans-serif; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); font-weight: 700; margin-bottom: 2px; }
+.tmeta { font-size: 14px; color: var(--soft); white-space: nowrap; }
+h3 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; margin: 22px 0 8px; color: var(--ink); }
+h3:first-of-type { margin-top: 4px; }
+.instr { color: var(--soft); margin: 0 0 12px; }
+
+.tnote { background: #f6ece9; border-left: 3px solid var(--red); padding: 10px 14px; margin: 12px 0; font-size: 16px; }
+.tnote b { color: var(--red); font-weight: 700; }
+body:not(.teacher) .tnote, body:not(.teacher) .tmeta { display: none; }
+
+ol.q { padding-left: 24px; margin: 0; }
+ol.q > li { margin: 0 0 14px; padding-left: 4px; }
+
+/* lead-in pictures */
+.pics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 6px 0 16px; }
+.pics figure { margin: 0; }
+.pics img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 60%; display: block; border-radius: 4px; }
+.pics figcaption { font-size: 13px; color: var(--soft); text-align: center; margin-top: 4px; }
+
+/* inputs */
+select, input[type=text], textarea {
+  font: inherit; font-size: 17px; color: var(--ink); background: #fff;
+  border: 1px solid #cdbfbd; border-radius: 6px; padding: 8px 10px; max-width: 100%;
+}
+textarea { width: 100%; min-height: 70px; resize: vertical; line-height: 1.45; }
+input[type=text] { width: 100%; }
+select:focus, input:focus, textarea:focus { outline: 2px solid rgba(142,27,44,.35); border-color: var(--red); }
+.ok { border-color: var(--ok) !important; background: #eef6ef !important; }
+.bad { border-color: var(--bad) !important; background: #fbeeed !important; }
+
+.match { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.match-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; }
+.match-row select { width: 100%; }
+.defs { list-style: none; padding: 0; margin: 0 0 14px; font-size: 16px; }
+.defs li { padding: 3px 0; }
+.defs b { color: var(--red); }
+
+.choices { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.choice { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #ddd0ce; border-radius: 6px; padding: 9px 12px; cursor: pointer; background: #fff; }
+.choice input { margin-top: 5px; accent-color: var(--red); }
+.choice.ok { border-color: var(--ok); background: #eef6ef; }
+.choice.bad { border-color: var(--bad); background: #fbeeed; }
+
+.tfng { display: inline-flex; gap: 6px; margin: 6px 0; }
+.tfng button { font: inherit; font-size: 15px; min-width: 52px; padding: 4px 10px; border: 1px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; cursor: pointer; }
+.tfng button.sel { background: var(--red); color: #fff; }
+.tfng button.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.tfng button.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+.fix { margin-top: 4px; }
+
+.btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.btn { font: inherit; font-size: 16px; letter-spacing: .04em; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--red); background: var(--red); color: #fff; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--red); }
+.btn:hover { filter: brightness(1.08); }
+.score { align-self: center; font-size: 16px; color: var(--soft); }
+.answer { margin-top: 6px; font-size: 16px; color: var(--green); background: #eef6ef; border-radius: 6px; padding: 6px 10px; }
+
+.article-card { border: 1.5px solid var(--line); background: #fff; padding: 18px 20px; text-align: center; margin: 4px 0 18px; }
+.article-card .pub { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.article-card .atitle { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; font-weight: 400; color: var(--ink); line-height: 1.2; margin: 6px 0 4px; }
+.article-card .asub { font-style: italic; color: var(--soft); margin-bottom: 4px; }
+.article-card .by { font-size: 15px; color: var(--soft); margin-bottom: 14px; }
+.article-card .btn { text-decoration: none; display: inline-block; }
+
+.preds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.preds label { display: flex; gap: 8px; align-items: center; font-size: 15px; color: var(--soft); }
+.headings { padding-left: 22px; margin: 8px 0 0; }
+.headings li { margin: 4px 0; }
+
+.timer { display: inline-flex; gap: 8px; align-items: center; font-family: "Fredoka", sans-serif; font-size: 20px; color: var(--red); margin-left: 6px; }
+.timer button { font: inherit; font-family: "Inter", sans-serif; font-size: 14px; border: 1px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+
+.sayings { margin: 0 0 10px; padding-left: 0; list-style: none; }
+.sayings li { font-family: "Instrument Serif", Georgia, serif; font-size: 24px; font-style: italic; color: var(--red); margin: 4px 0; }
+
+.guide-tip { border: 1px dashed #cdbfbd; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; background: #fffdfb; }
+.guide-tip input { margin-bottom: 6px; font-weight: 700; }
+.vocab-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.chip { font-size: 14px; border: 1px solid #ddd0ce; border-radius: 999px; padding: 2px 10px; background: #fff; color: var(--soft); }
+.chip.used { background: var(--green); border-color: var(--green); color: #fff; }
+.count { font-size: 15px; color: var(--soft); margin-top: 6px; }
+
+details.key { background: var(--card); border: 1.5px solid var(--line); padding: 14px 22px; margin-bottom: 22px; }
+details.key summary { cursor: pointer; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; font-weight: 400; color: var(--red); }
+details.key dl { margin: 12px 0 0; font-size: 16px; }
+details.key dt { font-weight: 700; margin-top: 10px; }
+details.key dd { margin: 2px 0 0 0; }
+
+.finish { text-align: center; margin-top: 30px; }
+.embed-wrap { display: flex; justify-content: center; margin: 0 0 18px; }
+.embed-wrap .substack-post-embed { display: none; }
+.embed-wrap iframe { max-width: 100% !important; }
+.small { font-size: 14px; color: var(--soft); }
+.linkbtn { background: none; border: 0; font: inherit; font-size: 14px; color: var(--soft); text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  section.stage { padding: 18px 14px 22px; }
+  .match-row { grid-template-columns: 1fr; gap: 4px; }
+  .pics { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .preds { grid-template-columns: 1fr; }
+}
+/* day 3 extras */
+.video-card { border: 1.5px solid var(--line); background: #fff; padding: 18px 20px; text-align: center; margin: 4px 0 18px; }
+.video-card .pub { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.video-card .atitle { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; color: var(--ink); line-height: 1.2; margin: 6px 0 12px; }
+.video-card .btn { text-decoration: none; display: inline-block; }
+.video-card .soon { font-size: 15px; color: var(--soft); font-style: italic; }
+.order-row { display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center; margin-bottom: 8px; }
+.mfp { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 4px; }
+.mfp th, .mfp td { border-bottom: 1px solid #e3d5d3; padding: 7px 6px; text-align: left; vertical-align: top; }
+.mfp th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.mfp td:first-child { font-weight: 700; color: var(--red); }
+.mfp .ua { color: var(--soft); font-style: italic; }
+.table-scroll { overflow-x: auto; }
+.spell input { width: 220px; display: inline-block; padding: 4px 8px; margin-left: 6px; }
+.spell .wrong { text-decoration: line-through; text-decoration-color: var(--bad); color: var(--soft); }
+.gap input { width: 210px; display: inline-block; padding: 4px 8px; }
+.budget { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .budget { grid-template-columns: 1fr; } .order-row { grid-template-columns: 80px 1fr; } .mfp thead { display: none; } .mfp tr { display: block; border-bottom: 1px solid #e3d5d3; padding: 8px 0; } .mfp td { display: block; border: 0; padding: 1px 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../">&larr; Advent calendar</a>
+    <label class="toggle"><input type="checkbox" id="teacherMode"> Teacher notes</label>
+  </div>
+
+  <header class="hero">
+    <div class="daynum">3</div>
+    <h1>How Not to Overspend for Christmas</h1>
+    <div class="meta">Listening, vocabulary + spelling · B2/C1 · about 60 minutes</div>
+  </header>
+
+  <div class="tnote">
+    <b>Aims.</b> Main: listening for gist and specific information in an authentic short TikTok with three tips on not overspending at Christmas. Subsidiary: money vocabulary from the video (meaning, form, pronunciation), accurate spelling of the target words, and fluency practice planning a realistic Christmas budget.<br><br>
+    <b>Personal aim:</b> keep teacher talking time low in the listening stages and let Ss compare before feedback.<br><br>
+    <b>Anticipated problems.</b> Fast native speech and slang: easy gist task first, second listen, pause at key lines. Idiomatic items (<i>get out of hand, roll around</i>): teach from context with CCQs, not translation first. Spelling of <i>consumption, yield, account, guilty</i>: dedicated spelling stage. Money talk may feel private: Ss can talk about “people in general” or an imaginary budget.<br><br>
+    <b>Before class:</b> watch the video and finish the Task 3 key with her exact words. If it has captions, turn them off for the gist listen and on for the detail listen if Ss struggle. Ask Ss to note one item they’d actually put on their wishlist, to link to Day 4.
+  </div>
+
+  <nav class="stages-nav" id="stagesNav"></nav>
+
+  <!-- Stage 1 -->
+  <section class="stage" id="s1" data-title="Lead-in">
+    <div class="stage-head"><h2><span class="kicker">Stage 1</span>Lead-in</h2><span class="tmeta">5 min · T–S, S–S</span></div>
+    <div class="tnote"><b>Aim:</b> to engage Ss and set the topic. Show the two pictures; Ss discuss in pairs, then quick class feedback. Keep it light: the meme is a joke about temptation, the room is “the morning after”.</div>
+    <div class="pics">
+      <figure><a href="img/spending-money-meme.jpg" target="_blank"><img src="img/spending-money-meme.jpg" alt="Meme: a woman presses her hands and lips against a designer shop window. The mannequin is labelled 'spending money' and the woman is labelled 'me'." loading="lazy" style="object-position:center 70%"></a><figcaption>“spending money” vs me</figcaption></figure>
+      <figure><a href="img/after-christmas-mess.jpg" target="_blank"><img src="img/after-christmas-mess.jpg" alt="A living room after Christmas: torn wrapping paper, empty boxes and ribbons everywhere, with two tired dogs." loading="lazy"></a><figcaption>the morning after</figcaption></figure>
+    </div>
+    <h3>Talk about it</h3>
+    <ol class="q">
+      <li>Look at the first picture. Can you relate? What’s the shop window <i>you</i> can’t walk past?</li>
+      <li>Look at the second picture. What happened here? How much do you think this family spent?</li>
+      <li>How much do people in your country spend at Christmas or New Year? Have you ever spent more than you planned?</li>
+    </ol>
+  </section>
+
+  <!-- Stage 2 -->
+  <section class="stage" id="s2" data-title="Prediction">
+    <div class="stage-head"><h2><span class="kicker">Stage 2</span>Prediction</h2><span class="tmeta">4 min · S–S</span></div>
+    <div class="tnote"><b>Aim:</b> to create interest and a reason to listen. Ss predict in pairs; board their ideas so they can check them in Stage 3.</div>
+    <h3>Today’s video</h3>
+    <div class="video-card" id="videoCard">
+      <div class="pub">TikTok</div>
+      <div class="atitle">How not to overspend for Christmas</div>
+      <div id="videoLink"></div>
+    </div>
+    <p class="instr">The video gives <b>three tips</b> on not overspending at Christmas. What do you think they are?</p>
+    <div class="guide-tip"><b style="color:var(--red)">Tip 1</b><input type="text" data-save="p1" placeholder="My guess…" style="margin-top:6px"></div>
+    <div class="guide-tip"><b style="color:var(--red)">Tip 2</b><input type="text" data-save="p2" placeholder="My guess…" style="margin-top:6px"></div>
+    <div class="guide-tip"><b style="color:var(--red)">Tip 3</b><input type="text" data-save="p3" placeholder="My guess…" style="margin-top:6px"></div>
+  </section>
+
+  <!-- Stage 3 -->
+  <section class="stage" id="s3" data-title="Gist">
+    <div class="stage-head"><h2><span class="kicker">Stage 3</span>Listening for gist</h2><span class="tmeta">5 min · S, S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to practise listening for gist. Play the video once. ICQs: <i>How many tips? Do you write or just listen the first time?</i> Ss compare in pairs, then brief feedback.</div>
+    <h3>Task 1 · Put the tips in order</h3>
+    <p class="instr">Watch once. Were any of your predictions right? Number the tips 1–3 in the order you hear them.</p>
+    <div id="t1"></div>
+    <div class="btns"><button class="btn" data-check="t1">Check</button><span class="score" id="t1score"></span></div>
+  </section>
+
+  <!-- Stage 4 -->
+  <section class="stage" id="s4" data-title="Detail">
+    <div class="stage-head"><h2><span class="kicker">Stage 4</span>Listening for detail</h2><span class="tmeta">8 min · S, S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to practise listening for specific information. Ss read the questions first. Play again and pause after each tip if needed. Ss compare, then check with the teacher. The answers depend on her exact words, so fill in your own key before class.</div>
+    <h3>Task 2 · Answer the questions</h3>
+    <ol class="q" id="t2"></ol>
+  </section>
+
+  <!-- Stage 5 -->
+  <section class="stage" id="s5" data-title="Vocabulary">
+    <div class="stage-head"><h2><span class="kicker">Stage 5</span>Vocabulary from context</h2><span class="tmeta">7 min · S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to help Ss infer the meaning of the target items from the video. Ss match in pairs, then check.</div>
+    <h3>Task 3 · Match the words to the meanings</h3>
+    <ul class="defs" id="t3defs"></ul>
+    <div class="match" id="t3"></div>
+    <div class="btns"><button class="btn" data-check="t3">Check</button><span class="score" id="t3score"></span></div>
+  </section>
+
+  <!-- Stage 6 -->
+  <section class="stage" id="s6" data-title="Clarification">
+    <div class="stage-head"><h2><span class="kicker">Stage 6</span>Meaning, form, pronunciation</h2><span class="tmeta">6 min · T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to clarify form and pronunciation. Use the CCQs below. Drill chorally and individually: stress in overcon<b>SUMP</b>tion, fi<b>NAN</b>cial; /jiːld/ in yield. Highlight the form: hyphen in <i>high-yield</i>, <i>spend on</i>, <i>get out of hand</i> as a verb phrase.<br><br>
+      <b>CCQs:</b> be your best financial self: earning more or managing money well? (managing) · roughly spend: the exact amount? (no) · savings pot: money for anything or for one goal? (one goal) · high-yield account: does the bank pay you a lot or a little? (a lot) · rolls around: once or regularly? (regularly) · overconsumption: buying what you need or more? (more) · get out of hand: under control? (no) · hot take: a popular or a bold opinion? (bold)</div>
+    <div class="table-scroll">
+      <table class="mfp">
+        <thead><tr><th>Item</th><th>Example</th><th>Say it / spell it</th><th class="teach-ua">Українською</th></tr></thead>
+        <tbody id="mfp"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Stage 7 -->
+  <section class="stage" id="s7" data-title="Spelling">
+    <div class="stage-head"><h2><span class="kicker">Stage 7</span>Spelling focus</h2><span class="tmeta">8 min · S, S–S</span></div>
+    <div class="tnote"><b>Aim:</b> to practise accurate spelling of the target words. (a) Ss correct the six words alone. (b) Dictation race: read six words aloud (e.g. account, yield, financial, guilty, consumption, savings); Ss write them and their partner checks against the board. If short on time, cut the race.</div>
+    <h3>Task 4 · Spot the spelling mistake</h3>
+    <p class="instr">Each word is spelt wrong. Write it correctly.</p>
+    <ol class="q spell" id="t4"></ol>
+    <div class="btns"><button class="btn" data-check="t4">Check</button><span class="score" id="t4score"></span></div>
+    <h3>Dictation race</h3>
+    <p class="instr">Your teacher reads six words. Write them as fast as you can, then swap and check with your partner.</p>
+    <textarea data-save="dict" placeholder="1. …  2. …  3. …" style="min-height:58px"></textarea>
+  </section>
+
+  <!-- Stage 8 -->
+  <section class="stage" id="s8" data-title="Practice">
+    <div class="stage-head"><h2><span class="kicker">Stage 8</span>Controlled practice</h2><span class="tmeta">5 min · S, S–S</span></div>
+    <div class="tnote"><b>Aim:</b> to practise using the items in context. Ss do it alone, check in pairs, then whole-class check.</div>
+    <h3>Task 5 · Complete the sentences</h3>
+    <p class="instr">Use words from Task 3. Change the form if you need to.</p>
+    <ol class="q gap" id="t5"></ol>
+    <div class="btns"><button class="btn" data-check="t5">Check</button><span class="score" id="t5score"></span></div>
+  </section>
+
+  <!-- Stage 9 -->
+  <section class="stage" id="s9" data-title="Speaking">
+    <div class="stage-head"><h2><span class="kicker">Stage 9</span>Your best financial self</h2><span class="tmeta">10 min · S–S, S–T</span></div>
+    <div class="tnote"><b>Aim:</b> fluency practice using the target lexis. Pairs plan for 5 minutes, then share their “hot take” with the class. Monitor and note errors and good language for Stage 10. If money feels too personal, Ss can plan for an imaginary person. <b>1:1 variant:</b> T and S both make a plan and compare.</div>
+    <h3>Task 6 · Make a Christmas plan <span class="timer" data-secs="300"><span>5:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">With a partner, plan a “best financial self” Christmas.</p>
+    <div class="budget">
+      <div class="guide-tip"><b style="color:var(--red)">Our budget</b><textarea data-save="b1" placeholder="We’ll roughly spend… on…" style="min-height:58px;margin-top:6px"></textarea></div>
+      <div class="guide-tip"><b style="color:var(--red)">What goes in our savings pot</b><textarea data-save="b2" placeholder="Every month we’ll put…" style="min-height:58px;margin-top:6px"></textarea></div>
+      <div class="guide-tip"><b style="color:var(--red)">Costs beyond the gifts</b><textarea data-save="b3" placeholder="Food, travel, wrapping…" style="min-height:58px;margin-top:6px"></textarea></div>
+      <div class="guide-tip"><b style="color:var(--red)">One thing we won’t buy</b><textarea data-save="b4" placeholder="We won’t buy… because…" style="min-height:58px;margin-top:6px"></textarea></div>
+    </div>
+    <div class="vocab-chips" id="chips"></div>
+    <div class="count" id="vocabCount"></div>
+    <h3>Task 7 · Your hot take</h3>
+    <p class="instr">Finish the sentence and share it with the class. Does anyone disagree?</p>
+    <input type="text" data-save="hot" placeholder="My hot take on Christmas spending is…">
+  </section>
+
+  <!-- Stage 10 -->
+  <section class="stage" id="s10" data-title="Feedback">
+    <div class="stage-head"><h2><span class="kicker">Stage 10</span>Feedback</h2><span class="tmeta">2 min · T–S, S–S</span></div>
+    <div class="tnote"><b>Aim:</b> delayed feedback on language. Board 3–4 errors and 2 good examples from Stage 9; Ss correct in pairs. Set homework.</div>
+    <h3>Great language and corrections from today</h3>
+    <textarea data-save="fb" placeholder="Write the sentences from the board here…" style="min-height:110px"></textarea>
+    <h3>Homework (optional)</h3>
+    <p class="instr">Write a short Christmas <b>“wishlist and budget”</b> post (120–150 words) in the style of a TikTok caption or voice-over. Use at least five words from today and give your own hot take on Christmas spending.</p>
+    <textarea data-save="hw" id="hw" placeholder="POV: it’s December and I’m trying to be my best financial self…" style="min-height:180px"></textarea>
+    <div class="count" id="hwCount"></div>
+  </section>
+
+  <details class="key" id="key">
+    <summary>Answer key</summary>
+    <dl>
+      <dt>Task 1</dt><dd>1 Calculate last year’s spend · 2 Think before you buy · 3 Budget beyond the gifts</dd>
+      <dt>Task 2</dt><dd>Check after watching: the answers depend on her exact words.</dd>
+      <dt>Task 3</dt><dd id="keyT3"></dd>
+      <dt>Task 4</dt><dd id="keyT4"></dd>
+      <dt>Task 5</dt><dd id="keyT5"></dd>
+    </dl>
+  </details>
+
+  <div class="finish">
+    <a class="btn" href="../#day-3">Finish and mark day 3 as done</a>
+    <p class="small">Your answers are saved on this device. <button class="linkbtn" id="clearAll" type="button">Clear my answers</button></p>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Paste the TikTok link between the quotes to show the "Watch" button.
+  const VIDEO_URL = "";
+
+  const KEY = "advent-day3-v1";
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { st = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const norm = s => (s || "").toLowerCase().replace(/[’']/g, "'").replace(/[‐‑–—]/g, "-").replace(/[^a-z'\- ]/g, " ").replace(/\s+/g, " ").trim();
+
+  // ---------- video ----------
+  $("videoLink").innerHTML = VIDEO_URL
+    ? `<a class="btn" href="${esc(VIDEO_URL)}" target="_blank" rel="noopener">Watch on TikTok &rarr;</a>`
+    : `<div class="soon">Your teacher will share the video in class.</div>`;
+
+  // ---------- teacher mode ----------
+  const tm = $("teacherMode");
+  tm.checked = !!st.teacher;
+  document.body.classList.toggle("teacher", tm.checked);
+  tm.addEventListener("change", () => { st.teacher = tm.checked; document.body.classList.toggle("teacher", tm.checked); save(); });
+
+  // ---------- stage nav ----------
+  const nav = $("stagesNav");
+  document.querySelectorAll("section.stage").forEach((s, i) => {
+    const a = document.createElement("a");
+    a.href = "#" + s.id; a.textContent = `${i + 1} · ${s.dataset.title}`; a.id = "nav-" + s.id;
+    nav.appendChild(a);
+  });
+  const markStage = (sid) => { st.stages = st.stages || {}; st.stages[sid] = true; save(); paintNav(); };
+  const paintNav = () => document.querySelectorAll(".stages-nav a").forEach(a => a.classList.toggle("done", !!(st.stages || {})[a.id.slice(4)]));
+
+  // ---------- Task 1: order the tips ----------
+  const T1 = [["Budget beyond the gifts", "3"], ["Calculate last year’s spend", "1"], ["Think before you buy", "2"]];
+  $("t1").innerHTML = T1.map(([s], i) => `
+    <div class="order-row"><select id="t1-${i}" data-save="t1-${i}"><option value="">#</option>${[1, 2, 3].map(n => `<option value="${n}">${n}</option>`).join("")}</select><label for="t1-${i}">${esc(s)}</label></div>`).join("");
+
+  // ---------- Task 2: detail questions ----------
+  const T2 = [
+    "Why does she recommend calculating last year’s spend? What should you do with that number?",
+    "Where does she suggest keeping your Christmas money?",
+    "What should you ask yourself before you buy something?",
+    "What does she say about overconsumption?",
+    "Which costs besides gifts should go in your budget?",
+    "What is her “hot take”? Do you agree?",
+  ];
+  $("t2").innerHTML = T2.map((q, i) => `<li>${esc(q)}<textarea data-save="t2-${i}" placeholder="Your answer…" style="min-height:48px"></textarea></li>`).join("");
+
+  // ---------- Task 3: matching ----------
+  const T3 = {
+    words: ["roughly spend on", "savings pot", "high-yield savings account", "rolls around", "overconsumption", "get out of hand", "my hot take", "be your best financial self"],
+    defs: {
+      a: "become impossible to control",
+      b: "a bold, honest opinion",
+      c: "arrives again, as every year",
+      d: "spend about this much on",
+      e: "money set aside for one goal",
+      f: "buying more than you need",
+      g: "an account that pays high interest",
+      h: "manage money as well as you can",
+    },
+    key: ["d", "e", "g", "c", "f", "a", "b", "h"],
+  };
+  $("t3defs").innerHTML = Object.entries(T3.defs).map(([k, v]) => `<li><b>${k}.</b> ${esc(v)}</li>`).join("");
+  $("t3").innerHTML = T3.words.map((w, i) => `
+    <div class="match-row"><label for="t3-${i}"><b>${i + 1}.</b> ${w}</label>
+      <select id="t3-${i}" data-save="t3-${i}"><option value="">choose…</option>${Object.entries(T3.defs).map(([k, v]) => `<option value="${k}">${k}. ${esc(v)}</option>`).join("")}</select>
+    </div>`).join("");
+  $("keyT3").textContent = T3.key.map((k, i) => `${i + 1}${k}`).join(" · ");
+
+  // ---------- Stage 6: MFP table ----------
+  const MFP = [
+    ["be your best financial self", "This year I want to be my best financial self.", "fi<b>NAN</b>cial, not <i>finansial</i>", "бути найкращою версією себе у фінансах"],
+    ["roughly spend (on)", "I roughly spend £300 on gifts.", "rough /rʌf/, silent <i>gh</i>", "приблизно витрачати (на)"],
+    ["savings pot", "a Christmas savings pot", "<b>SAV</b>ings pot, savings with <i>-s</i>", "окремий «горщик» для заощаджень"],
+    ["high-yield savings account", "open a high-yield savings account", "yield /jiːld/: <i>ie</i> not <i>ei</i>; a<b>cc</b>ount", "ощадний рахунок з високими відсотками"],
+    ["(when Christmas) rolls around", "When December rolls around, I panic.", "rolls /rəʊlz/", "настає (знову)"],
+    ["overconsumption", "Black Friday encourages overconsumption.", "overcon<b>SUMP</b>tion: consume → consum<b>p</b>tion", "надмірне споживання"],
+    ["get out of hand", "My spending got out of hand.", "linking: get_out_of_hand", "вийти з-під контролю"],
+    ["my hot take", "My hot take: you don’t need to buy gifts for everyone.", "informal", "моя смілива думка"],
+  ];
+  $("mfp").innerHTML = MFP.map(([w, ex, p, ua]) => `<tr><td>${w}</td><td><i>${esc(ex)}</i></td><td>${p}</td><td class="ua teach-ua">${ua}</td></tr>`).join("");
+
+  // ---------- Task 4: spelling ----------
+  const T4 = [["overconsumtion", "overconsumption"], ["high-yeild", "high-yield"], ["acount", "account"], ["finansial", "financial"], ["giltly", "guilty"], ["savins pot", "savings pot"]];
+  $("t4").innerHTML = T4.map(([w], i) => `<li><span class="wrong">${w}</span> <input type="text" id="t4-${i}" data-save="t4-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="correct spelling"></li>`).join("");
+  $("keyT4").textContent = T4.map((x, i) => `${i + 1} ${x[1]}`).join(" · ");
+
+  // ---------- Task 5: gap-fill ----------
+  const T5 = [
+    ["Every year, when December", "", "I start panicking about gifts.", ["rolls around"]],
+    ["I", "", "about €200 on presents for my family.", ["roughly spend", "spend roughly"]],
+    ["Last year my spending completely", "", "and I was broke by January.", ["got out of hand"]],
+    ["She puts €20 a month into a Christmas", "", ".", ["savings pot"]],
+    ["If you open a", "", ", your money grows faster.", ["high-yield savings account", "high yield savings account"]],
+    ["Black Friday is a perfect example of", "", ".", ["overconsumption"]],
+  ];
+  $("t5").innerHTML = T5.map(([pre, , post, ans], i) => `<li>${esc(pre)} <input type="text" id="t5-${i}" data-save="t5-${i}" data-ans="${esc(ans.join("|"))}" autocomplete="off" autocapitalize="off"> ${esc(post)}</li>`).join("");
+  $("keyT5").textContent = T5.map((q, i) => `${i + 1} ${q[3][0]}`).join(" · ");
+
+  // ---------- Task 6: vocab chips ----------
+  const LESSON_VOCAB = ["roughly spend", "savings pot", "high-yield", "rolls around", "overconsumption", "out of hand", "hot take", "best financial self"];
+  $("chips").innerHTML = LESSON_VOCAB.map(w => `<span class="chip" data-w="${w}">${w}</span>`).join("");
+  const countVocab = () => {
+    const txt = norm(Array.from(document.querySelectorAll(".budget textarea, [data-save=hot]")).map(x => x.value).join(" "));
+    let n = 0;
+    document.querySelectorAll("#chips .chip").forEach(c => { const used = txt.includes(norm(c.dataset.w)); c.classList.toggle("used", used); n += used; });
+    $("vocabCount").textContent = `${n} of today’s words used${n >= 4 ? " ✓" : " (aim for 4+)"}`;
+  };
+  const countHw = () => {
+    const words = ($("hw").value.match(/\S+/g) || []).length;
+    $("hwCount").textContent = `${words} words${words >= 120 && words <= 150 ? " ✓" : " (120–150)"}`;
+  };
+
+  // ---------- save / restore all inputs ----------
+  st.f = st.f || {};
+  document.querySelectorAll("[data-save]").forEach(el => {
+    const k = el.dataset.save, v = st.f[k];
+    if (v != null) el.value = v;
+    el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+      st.f[k] = el.value; save();
+      el.classList.remove("ok", "bad");
+      if (el.closest(".budget") || k === "hot") countVocab();
+      if (el.id === "hw") countHw();
+    });
+  });
+  paintNav(); countVocab(); countHw();
+
+  // ---------- checking ----------
+  const setScore = (id, n, of) => { $(id + "score").textContent = `${n} / ${of} correct`; };
+  const checkSelects = (prefix, keys) => {
+    let n = 0;
+    keys.forEach((k, i) => { const s = $(prefix + "-" + i); const ok = s.value === k; n += ok; s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok && s.value !== ""); });
+    return n;
+  };
+  const checkInputs = (prefix, answers) => {
+    let n = 0;
+    answers.forEach((ans, i) => {
+      const inp = $(prefix + "-" + i), v = norm(inp.value);
+      const ok = ans.some(a => norm(a) === v);
+      n += ok; inp.classList.toggle("ok", ok); inp.classList.toggle("bad", !ok && inp.value.trim() !== "");
+      inp.title = ok ? "" : "Answer: " + ans[0];
+    });
+    return n;
+  };
+  const checks = {
+    t1() { setScore("t1", checkSelects("t1", T1.map(x => x[1])), T1.length); markStage("s2"); markStage("s3"); },
+    t3() { setScore("t3", checkSelects("t3", T3.key), T3.key.length); markStage("s5"); },
+    t4() { setScore("t4", checkInputs("t4", T4.map(x => [x[1]])), T4.length); markStage("s7"); },
+    t5() { setScore("t5", checkInputs("t5", T5.map(x => x[3])), T5.length); markStage("s8"); },
+  };
+  document.querySelectorAll("[data-check]").forEach(b => b.addEventListener("click", () => checks[b.dataset.check]()));
+
+  // stages without a checker count as done once you scroll past them
+  const auto = ["s1", "s4", "s6", "s9", "s10"];
+  const io = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const s = e.target.closest("section.stage"); if (auto.includes(s.id)) markStage(s.id);
+  }), { threshold: 1 });
+  if (io) auto.forEach(id => io.observe($(id).querySelector(".stage-head")));
+
+  // ---------- timers ----------
+  document.querySelectorAll(".timer").forEach(t => {
+    const total = +t.dataset.secs, out = t.querySelector("span"), btn = t.querySelector("button");
+    let left = total, h = null;
+    const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    btn.addEventListener("click", () => {
+      if (h) { clearInterval(h); h = null; left = total; out.textContent = fmt(left); btn.textContent = "Start"; return; }
+      btn.textContent = "Reset";
+      h = setInterval(() => { left--; out.textContent = fmt(Math.max(left, 0)); if (left <= 0) { clearInterval(h); h = null; out.textContent = "Time!"; btn.textContent = "Again"; left = total; } }, 1000);
+    });
+  });
+
+  // ---------- clear ----------
+  $("clearAll").addEventListener("click", () => {
+    if (!confirm("Clear all your answers for this lesson on this device?")) return;
+    const teacher = st.teacher; st = { teacher }; save(); location.reload();
+  });
+})();
+</script>
+</body>
+</html>
