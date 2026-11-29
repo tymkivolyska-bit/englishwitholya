@@ -1,7 +1,7 @@
 // Advent calendar A2-B1: settings and the 24 daily tasks.
 //
 // Item types:
-//   choice: { type:"choice", q:"...", options:["right", "wrong", ...], answer:0 }  (answer = index of the right option)
+//   choice: { type:"choice", q:"...", options:["right", "wrong", ...], answer:0 }  (answer = index of the right option; leave answer out for an unmarked opinion question)
 //   gap:    { type:"gap", q:"Text with ___ gap.", answer:["word", "other accepted word"] }
 //   match:  { type:"match", q:"Instruction", pairs:[["left","right"], ...] }
 //   order:  { type:"order", q:"Instruction", answer:"The sentence in the right order" }
@@ -457,15 +457,78 @@ window.ADVENT = {
           ] }
       ] },
 
-    { day: 5, title: "When is it?", skill: "Grammar · in, on, at",
-      intro: "Write in, on or at.",
+    { day: 5, title: "Home Alone: Kevin's traps", skill: "Film workbook · Vocabulary, video, reading and writing",
+      intro: "Kevin is home alone, and two burglars want to get into his house. Learn the words, watch two short clips, read Kevin's letter and invent your own trap! Your answers are saved as you go.",
+      glossary: [
+        { title: "Vocabulary", rows: [
+          ["burglar", "грабіжник (який вламується в будинок)"], ["alarm", "сигналізація, тривога"], ["defend", "захищати"], ["trap", "пастка"], ["neighbour (US neighbor)", "сусід"],
+          ["thief", "злодій"], ["sneaky", "підступний, хитрий (діє потай)"], ["clumsy", "незграбний"], ["cunning", "хитрий, підступний"], ["smart", "розумний, кмітливий"], ["greedy", "жадібний"]
+        ] }
+      ],
       items: [
-        { type: "gap", q: "Christmas Day is ___ 25 December.", answer: ["on"] },
-        { type: "gap", q: "We have a big dinner ___ Christmas Eve.", answer: ["on"] },
-        { type: "gap", q: "Many people open presents ___ the morning.", answer: ["in"] },
-        { type: "gap", q: "The fireworks start ___ midnight.", answer: ["at"] },
-        { type: "gap", q: "It often snows ___ January.", answer: ["in"] },
-        { type: "gap", q: "What do you do ___ the weekend?", answer: ["at", "on"] }
+        { type: "heading", text: "Task 1. Vocabulary", sub: "Match the words with their meanings." },
+        { type: "match", q: "People and things", pairs: [["burglar", "a person who breaks into houses to steal"], ["alarm", "a loud sound for warning"], ["defend", "to protect from danger"], ["trap", "a device or method to catch someone"], ["neighbour", "a person living next to you"]] },
+        { type: "match", q: "What are they like?", pairs: [["thief", "a person who steals things"], ["sneaky", "doing things in a secret and dishonest way"], ["clumsy", "moving or acting awkwardly and carelessly"], ["cunning", "clever in planning to do something wrong"], ["smart", "intelligent, especially in tricky situations"], ["greedy", "wanting more money or things than needed"]] },
+
+        { type: "heading", text: "Task 2. Fill in the blanks", sub: "Complete the sentences with words from the list.", bank: ["trap", "burglar", "alarm", "clumsy", "smart", "neighbour", "greedy", "cunning"] },
+        { type: "gap", q: "Kevin set a clever ___ to stop the burglars.", answer: ["trap"] },
+        { type: "gap", q: "The ___ broke the window to get inside the house.", answer: ["burglar", "thief"] },
+        { type: "gap", q: "A loud ___ scared the thieves away.", answer: ["alarm"] },
+        { type: "gap", q: "The burglars were ___ and fell into Kevin's traps.", answer: ["clumsy"] },
+        { type: "gap", q: "Kevin had a ___ plan to protect his home.", answer: ["smart", "cunning"] },
+        { type: "gap", q: "The ___ next door heard strange noises and called the police.", answer: ["neighbour", "neighbor"] },
+        { type: "gap", q: "A ___ person might steal because they want more than they need.", answer: ["greedy"] },
+        { type: "gap", q: "Marv is very ___ and often trips over things.", answer: ["clumsy"] },
+        { type: "gap", q: "Harry is ___ and always comes up with tricky plans.", answer: ["cunning", "sneaky"] },
+
+        { type: "heading", text: "Task 3. Odd one out", sub: "Find the word that doesn't fit in each group." },
+        { type: "choice", q: "burglar, thief, robber, alarm", options: ["alarm", "burglar", "thief", "robber"], answer: 0 },
+        { type: "choice", q: "sneaky, clumsy, cunning, smart", options: ["clumsy", "sneaky", "cunning", "smart"], answer: 0 },
+        { type: "choice", q: "neighbour, defend, trap, thief", options: ["defend", "neighbour", "trap", "thief"], answer: 0 },
+        { type: "choice", q: "greedy, clumsy, sneaky, smart", options: ["smart", "greedy", "clumsy", "sneaky"], answer: 0 },
+
+        { type: "heading", text: "Task 4. Synonyms and antonyms", sub: "A synonym has the same meaning. An antonym has the opposite meaning." },
+        { type: "choice", q: "A synonym for sneaky:", options: ["sly", "honest", "slow"], answer: 0 },
+        { type: "choice", q: "A synonym for clumsy:", options: ["awkward", "careful", "quick"], answer: 0 },
+        { type: "choice", q: "A synonym for smart:", options: ["clever", "silly", "tired"], answer: 0 },
+        { type: "choice", q: "A synonym for greedy:", options: ["selfish", "generous", "kind"], answer: 0 },
+        { type: "choice", q: "An antonym for sneaky:", options: ["honest", "secret", "cunning"], answer: 0 },
+        { type: "choice", q: "An antonym for cunning:", options: ["naive", "clever", "sneaky"], answer: 0 },
+        { type: "choice", q: "An antonym for clumsy:", options: ["graceful", "awkward", "careless"], answer: 0 },
+        { type: "choice", q: "An antonym for greedy:", options: ["generous", "selfish", "hungry"], answer: 0 },
+
+        { type: "heading", text: "Task 5. Watch and answer", sub: "Watch the short clip. Choose your answers, then talk about them with your teacher. These three questions are not marked." },
+        { type: "video", youtube: "4bQ0JP6Vs_o", title: "Home Alone short clip" },
+        { type: "choice", q: "What is the most likely reason the speaker mentions their age of 8 years old?", options: ["To explain why they are alone at a hotel", "To emphasize their small stature", "To highlight their maturity for their age", "To provide context for their ability to make a hotel reservation"] },
+        { type: "choice", q: "Which detail suggests the speaker is exaggerating or being sarcastic?", options: ["Saying they can barely look over the camera", "Stating they have hardly touched the ground", "Referring to themselves as “Fam”", "Questioning whether a child could make a hotel reservation"] },
+        { type: "choice", q: "What does the speaker's tone imply about their relationship with the person they are addressing?", options: ["They are strangers", "They are close friends", "They are family members"] },
+
+        { type: "heading", text: "Task 6. Reading: Kevin's letter", sub: "Read Kevin's thank-you letter to Mr. Duncan, the owner of a toy store." },
+        { type: "reading", text: "Dear Mr. Duncan,\n\nMy name is Kevin McCallister. I visited your toy store a few days ago and had a wonderful time there. I want to thank you for your kindness and for giving me the turtle doves. It meant a lot to me, especially since I was away from my family during Christmas.\n\nYour store is magical, and I admire how you use it to help children in need. It's inspiring to see someone so generous. You've reminded me that Christmas is not just about presents; it's about sharing and caring for others.\n\nI hope you had a wonderful Christmas, and I promise to take good care of my turtle dove. Maybe one day, I will share it with someone very special.\n\nThank you again for everything.\n\nWarm regards,\nKevin McCallister" },
+        { type: "heading", text: "True or false?" },
+        { type: "choice", q: "Kevin visited Mr. Duncan's toy store.", options: ["True", "False"], answer: 0 },
+        { type: "choice", q: "Mr. Duncan gave Kevin a Christmas card.", options: ["True", "False"], answer: 1 },
+        { type: "choice", q: "Kevin thought the toy store was magical.", options: ["True", "False"], answer: 0 },
+        { type: "choice", q: "Kevin didn't like the turtle doves.", options: ["True", "False"], answer: 1 },
+        { type: "choice", q: "Kevin learned that Christmas is about sharing and caring.", options: ["True", "False"], answer: 0 },
+        { type: "heading", text: "Answer the questions" },
+        { type: "choice", q: "Who is Kevin writing the letter to?", options: ["Mr. Duncan, the toy store owner", "his mum", "Santa Claus"], answer: 0 },
+        { type: "choice", q: "What gift did Kevin receive from Mr. Duncan?", options: ["turtle doves", "a toy car", "a Christmas card"], answer: 0 },
+        { type: "choice", q: "What does Kevin admire about Mr. Duncan?", options: ["He uses his store to help children in need.", "He sells very cheap toys.", "He has a very big store."], answer: 0 },
+        { type: "choice", q: "What promise does Kevin make in the letter?", options: ["To take good care of his turtle dove", "To visit the store every day", "To buy a present for Mr. Duncan"], answer: 0 },
+        { type: "write", q: "Why was Kevin away from his family during Christmas? Write what you know from the film." },
+
+        { type: "heading", text: "Task 7. Kevin's traps", sub: "Watch the video of Kevin's traps." },
+        { type: "video", youtube: "yv2V4lF6ZHI", title: "Kevin's traps" },
+        { type: "match", q: "Match each trap with its effect on the burglars.", pairs: [["hot doorknob", "burns Harry's hand"], ["icy stairs", "the burglar falls backward onto the icy steps"], ["swinging paint cans", "knock both burglars over"], ["tar-covered stair", "Marv loses his shoes and steps on a nail"]] },
+        { type: "match", q: "Put the traps in the order they happen in the video.", pairs: [["The burglars slip on icy stairs.", "1st"], ["Kevin heats the doorknob.", "2nd"], ["Marv steps on a nail.", "3rd"], ["Paint cans swing down the stairs.", "4th"]] },
+
+        { type: "heading", text: "Task 8. Create your own trap", sub: "Kevin used everyday household things to make clever traps. Now it's your turn! Imagine you are protecting your house. Use the equipment below to invent your own trap.", bank: ["buckets", "ropes", "glue", "marbles", "chairs", "paint", "flour"] },
+        { type: "reading", text: "Example trap: Sticky Surprise\n\nItems used: glue, flour and a bucket.\n\nHow it works: Put a bucket of glue on top of a door. When the burglar opens the door, the bucket tips over and pours glue all over them. Put flour on the floor, so they stick to the ground when they try to walk.\n\nResult: The burglar gets covered in glue and stuck to the floor. It's impossible to move!" },
+        { type: "write", q: "What is the name of your trap?" },
+        { type: "write", q: "What items do you need for it?" },
+        { type: "write", q: "Describe step by step how the trap works. Use First, Then, After that, Finally." },
+        { type: "write", q: "What will happen to the burglar?" }
       ] },
 
     { day: 6, title: "A letter to Santa", skill: "Reading",

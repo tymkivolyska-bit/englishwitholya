@@ -290,7 +290,7 @@
   // [points got, points possible]; info and free-writing items are worth nothing
   function points(it, i) {
     const w = work[i];
-    if (it.type === "choice") return [w === it.answer ? 1 : 0, 1];
+    if (it.type === "choice") return it.answer == null ? [0, 0] : [w === it.answer ? 1 : 0, 1];
     if (it.type === "gap") return [w != null && it.answer.some((a) => norm(a) === norm(w)) ? 1 : 0, 1];
     if (it.type === "match") return [it.pairs.filter((p, k) => w[k] === p[1]).length, it.pairs.length];
     if (it.type === "order") return [norm(w.map((k) => it.answer.split(" ")[k]).join(" ")) === norm(it.answer) ? 1 : 0, 1];
@@ -319,7 +319,7 @@
 
   function check() {
     const d = cur();
-    const missing = d.items.findIndex((it, i) => (it.type === "choice" && work[i] == null) || (it.type === "gap" && !(work[i] || "").trim()) || (it.type === "order" && !work[i].length) || (it.type === "match" && Object.values(work[i]).filter(Boolean).length < it.pairs.length));
+    const missing = d.items.findIndex((it, i) => (it.type === "choice" && it.answer != null && work[i] == null) || (it.type === "gap" && !(work[i] || "").trim()) || (it.type === "order" && !work[i].length) || (it.type === "match" && Object.values(work[i]).filter(Boolean).length < it.pairs.length));
     if (missing > -1) {
       const li = document.querySelector(`.item[data-i="${missing}"]`);
       if (li) { li.scrollIntoView({ behavior: "smooth", block: "center" }); li.animate?.([{ background: "color-mix(in srgb, var(--gold) 25%, transparent)" }, { background: "transparent" }], 1200); }
