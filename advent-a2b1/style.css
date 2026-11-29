@@ -286,3 +286,11 @@ button, input, select { font: inherit; color: inherit; }
 .checklist p { margin: 0 0 8px; font-weight: 700; }
 .checklist label { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; cursor: pointer; }
 .checklist input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); flex: none; }
+
+/* labelled picture gallery (Day 5 vocabulary and equipment) */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 12px; margin-top: 12px; }
+.gallery.small { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+.gallery figure { margin: 0; padding: 10px 8px 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px; text-align: center; }
+.gallery img { width: 100%; height: 104px; object-fit: contain; }
+.gallery.small img { height: 72px; }
+.gallery figcaption { margin-top: 6px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; color: #a3302f; }

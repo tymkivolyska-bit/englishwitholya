@@ -15,6 +15,7 @@
 //   script: { type:"script", title:"...", legend:[["/","short pause"],...], lines:[{ who:"Ron", text:"...", guide:"sound guide" }, ...] }
 //   match with images:true uses picture paths on the left.
 //   notebook: { type:"notebook", title:"...", by:"...", numbered:true, paras:["...", ...] }  (story on the green notebook, with page turning)
+//   gallery: { type:"gallery", small:true, pics:[{ src, caption }, ...] }  (labelled pictures, not marked)
 //   checklist: { type:"checklist", title:"...", items:["...", ...] }  (tick boxes for self-check, not marked)
 //   script may have roles:["Della","Jim"] for the "Practise as" buttons.
 // A day may have "cover": { src, alt } (a book cover next to the intro) and "levels": [{ id, label, tag, intro, glossary, items }]
@@ -458,6 +459,8 @@ window.ADVENT = {
       ] },
 
     { day: 5, title: "Home Alone: Kevin's traps", skill: "Film workbook · Vocabulary, video, reading and writing",
+      cover: { src: "img/homealone/cover.png", alt: "Kevin sitting on a giant mousetrap" },
+      bonus: ["img/homealone/kevin.png", "img/homealone/buzz.png", "img/homealone/van.png", "img/homealone/paint-cans.png", "img/homealone/doorknob.png", "img/homealone/burglars.png"],
       intro: "Kevin is home alone, and two burglars want to get into his house. Learn the words, watch two short clips, read Kevin's letter and invent your own trap! Your answers are saved as you go.",
       glossary: [
         { title: "Vocabulary", rows: [
@@ -466,11 +469,12 @@ window.ADVENT = {
         ] }
       ],
       items: [
-        { type: "heading", text: "Task 1. Vocabulary", sub: "Match the words with their meanings." },
+        { type: "heading", deco: "img/homealone/van.png", text: "Task 1. Vocabulary", sub: "Look at the pictures and say the words. Then match the words with their meanings." },
+        { type: "gallery", pics: [{ src: "img/homealone/v1.jpg", caption: "burglar" }, { src: "img/homealone/v2.jpg", caption: "trap" }, { src: "img/homealone/v3.jpg", caption: "defend" }, { src: "img/homealone/v4.jpg", caption: "thief" }, { src: "img/homealone/v5.png", caption: "sneaky" }, { src: "img/homealone/v6.jpg", caption: "clumsy" }, { src: "img/homealone/v7.jpg", caption: "greedy" }, { src: "img/homealone/v8.jpg", caption: "smart" }, { src: "img/homealone/v9.jpg", caption: "cunning" }] },
         { type: "match", q: "People and things", pairs: [["burglar", "a person who breaks into houses to steal"], ["alarm", "a loud sound for warning"], ["defend", "to protect from danger"], ["trap", "a device or method to catch someone"], ["neighbour", "a person living next to you"]] },
         { type: "match", q: "What are they like?", pairs: [["thief", "a person who steals things"], ["sneaky", "doing things in a secret and dishonest way"], ["clumsy", "moving or acting awkwardly and carelessly"], ["cunning", "clever in planning to do something wrong"], ["smart", "intelligent, especially in tricky situations"], ["greedy", "wanting more money or things than needed"]] },
 
-        { type: "heading", text: "Task 2. Fill in the blanks", sub: "Complete the sentences with words from the list.", bank: ["trap", "burglar", "alarm", "clumsy", "smart", "neighbour", "greedy", "cunning"] },
+        { type: "heading", deco: "img/homealone/harry.png", text: "Task 2. Fill in the blanks", sub: "Complete the sentences with words from the list.", bank: ["trap", "burglar", "alarm", "clumsy", "smart", "neighbour", "greedy", "cunning"] },
         { type: "gap", q: "Kevin set a clever ___ to stop the burglars.", answer: ["trap"] },
         { type: "gap", q: "The ___ broke the window to get inside the house.", answer: ["burglar", "thief"] },
         { type: "gap", q: "A loud ___ scared the thieves away.", answer: ["alarm"] },
@@ -481,13 +485,13 @@ window.ADVENT = {
         { type: "gap", q: "Marv is very ___ and often trips over things.", answer: ["clumsy"] },
         { type: "gap", q: "Harry is ___ and always comes up with tricky plans.", answer: ["cunning", "sneaky"] },
 
-        { type: "heading", text: "Task 3. Odd one out", sub: "Find the word that doesn't fit in each group." },
+        { type: "heading", deco: "img/homealone/marv.png", text: "Task 3. Odd one out", sub: "Find the word that doesn't fit in each group." },
         { type: "choice", q: "burglar, thief, robber, alarm", options: ["alarm", "burglar", "thief", "robber"], answer: 0 },
         { type: "choice", q: "sneaky, clumsy, cunning, smart", options: ["clumsy", "sneaky", "cunning", "smart"], answer: 0 },
         { type: "choice", q: "neighbour, defend, trap, thief", options: ["defend", "neighbour", "trap", "thief"], answer: 0 },
         { type: "choice", q: "greedy, clumsy, sneaky, smart", options: ["smart", "greedy", "clumsy", "sneaky"], answer: 0 },
 
-        { type: "heading", text: "Task 4. Synonyms and antonyms", sub: "A synonym has the same meaning. An antonym has the opposite meaning." },
+        { type: "heading", deco: "img/homealone/kevin-face.png", text: "Task 4. Synonyms and antonyms", sub: "A synonym has the same meaning. An antonym has the opposite meaning." },
         { type: "choice", q: "A synonym for sneaky:", options: ["sly", "honest", "slow"], answer: 0 },
         { type: "choice", q: "A synonym for clumsy:", options: ["awkward", "careful", "quick"], answer: 0 },
         { type: "choice", q: "A synonym for smart:", options: ["clever", "silly", "tired"], answer: 0 },
@@ -497,13 +501,13 @@ window.ADVENT = {
         { type: "choice", q: "An antonym for clumsy:", options: ["graceful", "awkward", "careless"], answer: 0 },
         { type: "choice", q: "An antonym for greedy:", options: ["generous", "selfish", "hungry"], answer: 0 },
 
-        { type: "heading", text: "Task 5. Watch and answer", sub: "Watch the short clip. Choose your answers, then talk about them with your teacher. These three questions are not marked." },
+        { type: "heading", deco: "img/homealone/pizza.png", text: "Task 5. Watch and answer", sub: "Watch the short clip. Choose your answers, then talk about them with your teacher. These three questions are not marked." },
         { type: "video", youtube: "4bQ0JP6Vs_o", title: "Home Alone short clip" },
         { type: "choice", q: "What is the most likely reason the speaker mentions their age of 8 years old?", options: ["To explain why they are alone at a hotel", "To emphasize their small stature", "To highlight their maturity for their age", "To provide context for their ability to make a hotel reservation"] },
         { type: "choice", q: "Which detail suggests the speaker is exaggerating or being sarcastic?", options: ["Saying they can barely look over the camera", "Stating they have hardly touched the ground", "Referring to themselves as “Fam”", "Questioning whether a child could make a hotel reservation"] },
         { type: "choice", q: "What does the speaker's tone imply about their relationship with the person they are addressing?", options: ["They are strangers", "They are close friends", "They are family members"] },
 
-        { type: "heading", text: "Task 6. Reading: Kevin's letter", sub: "Read Kevin's thank-you letter to Mr. Duncan, the owner of a toy store." },
+        { type: "heading", deco: "img/homealone/envelope.png", text: "Task 6. Reading: Kevin's letter", sub: "Read Kevin's thank-you letter to Mr. Duncan, the owner of a toy store." },
         { type: "reading", text: "Dear Mr. Duncan,\n\nMy name is Kevin McCallister. I visited your toy store a few days ago and had a wonderful time there. I want to thank you for your kindness and for giving me the turtle doves. It meant a lot to me, especially since I was away from my family during Christmas.\n\nYour store is magical, and I admire how you use it to help children in need. It's inspiring to see someone so generous. You've reminded me that Christmas is not just about presents; it's about sharing and caring for others.\n\nI hope you had a wonderful Christmas, and I promise to take good care of my turtle dove. Maybe one day, I will share it with someone very special.\n\nThank you again for everything.\n\nWarm regards,\nKevin McCallister" },
         { type: "heading", text: "True or false?" },
         { type: "choice", q: "Kevin visited Mr. Duncan's toy store.", options: ["True", "False"], answer: 0 },
@@ -511,20 +515,24 @@ window.ADVENT = {
         { type: "choice", q: "Kevin thought the toy store was magical.", options: ["True", "False"], answer: 0 },
         { type: "choice", q: "Kevin didn't like the turtle doves.", options: ["True", "False"], answer: 1 },
         { type: "choice", q: "Kevin learned that Christmas is about sharing and caring.", options: ["True", "False"], answer: 0 },
-        { type: "heading", text: "Answer the questions" },
+        { type: "heading", deco: "img/homealone/letter.png", text: "Answer the questions" },
         { type: "choice", q: "Who is Kevin writing the letter to?", options: ["Mr. Duncan, the toy store owner", "his mum", "Santa Claus"], answer: 0 },
         { type: "choice", q: "What gift did Kevin receive from Mr. Duncan?", options: ["turtle doves", "a toy car", "a Christmas card"], answer: 0 },
         { type: "choice", q: "What does Kevin admire about Mr. Duncan?", options: ["He uses his store to help children in need.", "He sells very cheap toys.", "He has a very big store."], answer: 0 },
         { type: "choice", q: "What promise does Kevin make in the letter?", options: ["To take good care of his turtle dove", "To visit the store every day", "To buy a present for Mr. Duncan"], answer: 0 },
         { type: "write", q: "Why was Kevin away from his family during Christmas? Write what you know from the film." },
 
-        { type: "heading", text: "Task 7. Kevin's traps", sub: "Watch the video of Kevin's traps." },
+        { type: "heading", deco: "img/homealone/paint-cans.png", text: "Task 7. Kevin's traps", sub: "Watch the video of Kevin's traps." },
         { type: "video", youtube: "yv2V4lF6ZHI", title: "Kevin's traps" },
+        { type: "picture", src: "img/homealone/traps-poster.jpg", alt: "Poster: Happy New Year, ya filthy animal! Drawings of Kevin's traps: hot iron, fan feathers, BB gun, blow torch, tarantula, hot door knob, fire crackers, paint cans, big nail", caption: "Kevin's traps. Which ones can you see in the video?" },
         { type: "match", q: "Match each trap with its effect on the burglars.", pairs: [["hot doorknob", "burns Harry's hand"], ["icy stairs", "the burglar falls backward onto the icy steps"], ["swinging paint cans", "knock both burglars over"], ["tar-covered stair", "Marv loses his shoes and steps on a nail"]] },
         { type: "match", q: "Put the traps in the order they happen in the video.", pairs: [["The burglars slip on icy stairs.", "1st"], ["Kevin heats the doorknob.", "2nd"], ["Marv steps on a nail.", "3rd"], ["Paint cans swing down the stairs.", "4th"]] },
 
-        { type: "heading", text: "Task 8. Create your own trap", sub: "Kevin used everyday household things to make clever traps. Now it's your turn! Imagine you are protecting your house. Use the equipment below to invent your own trap.", bank: ["buckets", "ropes", "glue", "marbles", "chairs", "paint", "flour"] },
+        { type: "heading", deco: "img/homealone/fireworks.png", text: "Task 8. Create your own trap", sub: "Kevin used everyday household things to make clever traps. Now it's your turn! Imagine you are protecting your house. Use the equipment below to invent your own trap.", bank: ["buckets", "ropes", "glue", "marbles", "chairs", "paint", "flour"] },
+        { type: "gallery", small: true, pics: [{ src: "img/homealone/eq-bucket.png", caption: "buckets" }, { src: "img/homealone/eq-rope.png", caption: "ropes" }, { src: "img/homealone/eq-glue.png", caption: "glue" }, { src: "img/homealone/eq-marbles.png", caption: "marbles" }, { src: "img/homealone/eq-chairs.png", caption: "chairs" }, { src: "img/homealone/eq-paint.png", caption: "paint" }, { src: "img/homealone/eq-flour.png", caption: "flour" }] },
         { type: "reading", text: "Example trap: Sticky Surprise\n\nItems used: glue, flour and a bucket.\n\nHow it works: Put a bucket of glue on top of a door. When the burglar opens the door, the bucket tips over and pours glue all over them. Put flour on the floor, so they stick to the ground when they try to walk.\n\nResult: The burglar gets covered in glue and stuck to the floor. It's impossible to move!" },
+        { type: "picture", src: "img/homealone/burglars.png", alt: "Cartoon of the two burglars and Kevin", caption: "The burglars are coming! Is your trap ready?" },
+        { type: "picture", src: "img/homealone/battle-plan.png", alt: "Kevin's battle plan: a drawing of the house with heavy cans, tar, ice, fire, glue, toy cars, feathers and a fan", caption: "Kevin's battle plan. Draw your own on paper!" },
         { type: "write", q: "What is the name of your trap?" },
         { type: "write", q: "What items do you need for it?" },
         { type: "write", q: "Describe step by step how the trap works. Use First, Then, After that, Finally." },
