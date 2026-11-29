@@ -124,6 +124,20 @@ input.gap.wrong{border-color:var(--red);background:#fdeceb}
 .can{display:flex;gap:10px;align-items:flex-start;margin:6px 0;cursor:pointer}
 .can input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
 #fbt{width:100%;font:16px/1.4 Nunito,sans-serif;padding:10px;border:2px solid var(--green);border-radius:6px;background:#fff}
+.wheel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.wwrap{position:relative;max-width:340px;width:100%;margin:0 auto}
+.wsvg{display:block;width:100%;height:auto;border-radius:50%;box-shadow:0 0 0 6px #1b4f2c,0 0 0 9px var(--gold),0 6px 18px #0004}
+.seg path{fill:var(--c);stroke:#2a2118;stroke-width:.8;cursor:pointer}
+.seg text{font:400 13px "Alfa Slab One",serif;fill:#fff;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.seg:nth-child(4n+3) text{fill:#1f5a32}
+.seg.got path{fill:#d8cfb8}
+.seg.got text{fill:#9a8b6c}
+.pin{position:absolute;left:50%;top:-14px;width:0;height:0;transform:translateX(-50%);border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid var(--red);filter:drop-shadow(0 2px 0 #0005)}
+.wcard{background:#fffaf0;border:3px solid var(--gold);border-radius:10px;padding:14px 16px;margin:12px 0}
+.wcard h5{margin:0 0 4px;font:400 20px Lobster,cursive;color:var(--red)}
+.wtxt{font-size:19px;font-weight:700;margin:0 0 10px}
+.follow{background:#eaf3e3;border-radius:6px;padding:10px 12px;margin-top:8px}
+@media(max-width:600px){.wheel{grid-template-columns:1fr}}
 ul.talk{margin:4px 0 8px;padding-left:22px}
 ul.talk li{margin:6px 0}
 .soon{text-align:center;padding:30px 10px;color:var(--muted)}
@@ -289,6 +303,30 @@ const L={
      ["offside","behind the last defender when the ball comes, so you can't score","He hates being offside."],
      ["clumsy","moving in a way that is not careful or smooth","He sometimes looks a bit clumsy."]]},
    {type:"feedback",title:"My feedback",can:["use football words: striker, winger, referee, offside…","say what is happening now: He's running. They're celebrating.","ask questions: What is he doing? Is he scoring?","understand a text about Haaland","choose present simple or present continuous"],ask:"What was the best part of today? Which new word do you remember?"}
+  ]},
+ 2:{title:"Have you ever…?",grammar:"Present Perfect",card:2,
+  intro:`<p>Today you will spin the <b>question wheel</b> and talk about your football experiences with the <b>present perfect</b>.</p><p><b>Have you ever scored a goal? Yes, I have! / No, I haven't.</b></p><p>Answer all 20 questions to win the <b>Ronaldo card</b>!</p>`,
+  tasks:[
+   {type:"read",title:"Remember: present perfect",html:`<p><b>Have you ever</b> + <b>past participle</b>…? → <b>Yes, I have.</b> / <b>No, I haven't.</b></p><p><b>Regular verbs</b> add <b>-ed</b>: play → play<b>ed</b> · score → scor<b>ed</b> · stay → stay<b>ed</b> · cry → cr<b>ied</b></p><p><b>Irregular verbs</b> you must learn: be → <b>been</b> · meet → <b>met</b> · break → <b>broken</b> · get → <b>got</b> · buy → <b>bought</b> · take → <b>taken</b> · win → <b>won</b> · hurt → <b>hurt</b> · see → <b>seen</b></p><p><b>Careful:</b> the follow-up question asks about one time in the past, so it uses the <b>past simple</b>: <i>Have you ever taken a penalty? Yes, I have. → Did you score or miss?</i></p>`},
+   {type:"wheel",title:"Spin the question wheel!",note:"Spin the wheel. Write the past participle and press Check. Then answer the question (or ask your partner) and ask the follow-up question.",items:[{"q": "Have you ever ___ (play) in a football match at school?", "a": "played", "f": "What position did you play?"}, {"q": "Have you ever ___ (score) a goal with your head?", "a": "scored", "f": "Who passed you the ball?"}, {"q": "Have you ever ___ (be) to a football stadium?", "a": "been", "f": "Which stadium was it? Who did you go with?"}, {"q": "Have you ever ___ (watch) a Champions League final?", "a": "watched", "f": "Who won?"}, {"q": "Have you ever ___ (meet) a famous footballer?", "a": "met", "f": "Who was it? What did you say?"}, {"q": "Have you ever ___ (play) as a goalkeeper?", "a": "played", "f": "Did you save any shots?"}, {"q": "Have you ever ___ (break) a window with a football?", "a": "broken", "f": "What did your parents say?"}, {"q": "Have you ever ___ (get) a yellow card?", "a": "got|gotten", "f": "What did you do?"}, {"q": "Have you ever ___ (be) offside?", "a": "been", "f": "Was the referee right?"}, {"q": "Have you ever ___ (buy) a football shirt?", "a": "bought", "f": "Whose name is on it?"}, {"q": "Have you ever ___ (take) a penalty?", "a": "taken", "f": "Did you score or miss?"}, {"q": "Have you ever ___ (miss) a very easy chance?", "a": "missed", "f": "How did you feel?"}, {"q": "Have you ever ___ (play) football in the rain or snow?", "a": "played", "f": "Was it fun or terrible?"}, {"q": "Have you ever ___ (win) a trophy or a medal?", "a": "won", "f": "What was the competition?"}, {"q": "Have you ever ___ (stay) up late to watch a match?", "a": "stayed", "f": "What time did it finish?"}, {"q": "Have you ever ___ (cry) after your team lost?", "a": "cried", "f": "Which match was it?"}, {"q": "Have you ever ___ (hurt) yourself playing football?", "a": "hurt", "f": "What happened?"}, {"q": "Have you ever ___ (ask) a player for an autograph?", "a": "asked", "f": "Did he say yes?"}, {"q": "Have you ever ___ (be) the captain of a team?", "a": "been", "f": "Did you like it? Why?"}, {"q": "Have you ever ___ (see) Erling Haaland play live or on TV?", "a": "seen", "f": "Did he score?"}]},
+   {type:"flash",title:"Flashcards: words from today",cards:[
+     ["be → been","to be in a place","Have you ever been to a stadium?"],
+     ["meet → met","to see and talk to someone","I have met a famous footballer!"],
+     ["break → broken","to make something go into pieces","I have broken a window."],
+     ["get → got","to receive","He has got a yellow card."],
+     ["buy → bought","to pay money for something","I have bought a City shirt."],
+     ["take → taken","to do (a penalty, a shot)","Have you ever taken a penalty?"],
+     ["win → won","to be the best in a game","We have won a medal."],
+     ["see → seen","to watch with your eyes","I have seen Haaland on TV."],
+     ["hurt → hurt","to make part of your body feel pain","I have hurt my knee."],
+     ["yellow card","a warning from the referee","He got a yellow card for a bad tackle."],
+     ["penalty","a free shot at goal from the spot","He scored the penalty."],
+     ["autograph","a famous person's name, written by them","Can I have your autograph?"],
+     ["captain","the leader of a team on the pitch","Van Dijk is the captain."],
+     ["medal","a round piece of metal you get for winning","I have won a gold medal."],
+     ["stadium","a big building where teams play","The stadium is full of fans."],
+     ["save a shot","stop the ball going into the goal","The keeper saved three shots."]]},
+   {type:"feedback",title:"My feedback",can:["ask “Have you ever…?” questions","use past participles: played, been, met, broken, won…","answer: Yes, I have. / No, I haven't.","ask a follow-up question in the past simple","talk about my football experiences"],ask:"What was the most interesting answer you heard today? Which new word do you remember?"}
   ]}
 };
 
@@ -389,6 +427,9 @@ function taskBody(t,i){
  if(t.type==="choice")return t.items.map((q,k)=>`<div class="q" data-k="${k}">${t.items.length>1?(k+1)+". ":""}${q.q.replace("___","<b>____</b>")}<div class="opts">${q.options.map(o=>`<button class="b" type="button">${o}</button>`).join("")}</div><div class="ex" hidden>${q.explain||""}</div></div>`).join("");
  if(t.type==="flash")return `<p class="q">Click a card to turn it over.</p><div class="fcs">${t.cards.map(c=>`<button type="button" class="fc"><span class="f">${c[0]}</span><span class="bk"><b>${c[1]}</b><i>${c[2]}</i></span></button>`).join("")}</div>`;
  if(t.type==="feedback"){const f=((S.fb||{})[curDay])||{};return `<p class="q"><b>How was today's lesson?</b></p><div class="stars">${[1,2,3,4,5].map(n=>`<button type="button" class="star${f.r>=n?" on":""}" data-r="${n}" aria-label="${n} of 5">⚽</button>`).join("")}</div><p class="q"><b>Now I can…</b> (tick what is true)</p>${t.can.map((c,k)=>`<label class="can"><input type="checkbox" data-c="${k}"${(f.c||[]).includes(k)?" checked":""}> ${c}</label>`).join("")}<p class="q"><label for="fbt"><b>${t.ask}</b></label></p><textarea id="fbt" rows="3">${(f.t||"").replace(/</g,"&lt;")}</textarea><p class="q"><button class="b main fbs" type="button">Save my feedback</button></p>`}
+ if(t.type==="wheel"){const n=t.items.length,a=360/n,R=100,pt=(r,g)=>[(r*Math.sin(g*Math.PI/180)).toFixed(2),(-r*Math.cos(g*Math.PI/180)).toFixed(2)];
+  const seg=t.items.map((q,k)=>{const c=k*a,[x1,y1]=pt(R,c-a/2),[x2,y2]=pt(R,c+a/2),[tx,ty]=pt(78,c);return `<g class="seg${S.done[curDay+"-"+i+"-w"+k]?" got":""}" data-k="${k}" style="--c:${["#1f5a32","#b8262b","#f5ecd6","#c99a2e"][k%4]}"><path d="M0 0L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z"/><text x="${tx}" y="${ty}" transform="rotate(${c} ${tx} ${ty})">${k+1}</text></g>`}).join("");
+  return `<div class="wheel"><div class="wwrap"><svg class="wsvg" viewBox="-104 -104 208 208" aria-label="Question wheel">${seg}<circle r="16" fill="#2a2118"/><circle r="9" fill="#fff"/></svg><div class="pin"></div></div><div class="wside"><button class="b main spin" type="button">Spin the wheel!</button><div class="wcard" hidden></div><p class="q">Answered: <b class="wc">0</b> / ${n}</p></div></div>`}
  if(t.type==="talk")return (t.pics?`<div class="pics">${t.pics.map((u,k)=>`<figure><img src="${u}" alt="Picture ${k+1}" loading="lazy"><figcaption>Picture ${k+1}</figcaption></figure>`).join("")}</div>`:"")+(t.items?`<ul class="talk">${t.items.map(x=>`<li>${x}</li>`).join("")}</ul>`:"")+(t.html||"");
  if(t.type==="hunt")return `<div class="intro hunt">${t.text.replace(/\[\[(.+?)\]\]|([^\s<>]+)(?![^<]*>)/g,(m,tg,w)=>tg?`<span class="hw" data-hit="1">${tg}</span>`:`<span class="hw">${w}</span>`)}</div><p class="q">Found: <b class="hc">0</b> / ${(t.text.match(/\[\[/g)||[]).length}</p>`;
  if(t.type==="gap")return t.items.map((s,k)=>{const[txt]=s.split("|");return `<p class="q">${k+1}. ${txt.split("___").map((x,j,a)=>x+(j<a.length-1?`<input class="gap" id="g${i}-${k}-${j}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${k+1}">`:"")).join("")}</p>`}).join("")+`<button class="b main chk" type="button">Check</button>`;
@@ -420,6 +461,18 @@ function wire(d,t,i){
   const get=()=>{S.fb=S.fb||{};return S.fb[d]=S.fb[d]||{}};
   box.querySelectorAll(".star").forEach(s=>s.onclick=()=>{get().r=+s.dataset.r;box.querySelectorAll(".star").forEach(x=>x.classList.toggle("on",+x.dataset.r<=+s.dataset.r));save()});
   box.querySelector(".fbs").onclick=()=>{const f=get();f.c=[...box.querySelectorAll("[data-c]:checked")].map(x=>+x.dataset.c);f.t=box.querySelector("#fbt").value;save();good("Thank you! Your feedback is saved.")};
+ }
+ if(t.type==="wheel"){
+  const n=t.items.length,a=360/n,svg=box.querySelector(".wsvg"),wc=box.querySelector(".wc"),card=box.querySelector(".wcard"),key=k=>d+"-"+i+"-w"+k;let rot=0,busy=false;
+  const cnt=()=>{const c=t.items.filter((q,k)=>S.done[key(k)]).length;wc.textContent=c;return c};cnt();
+  const ask=k=>{const q=t.items[k],[x,y]=q.q.split("___"),got=S.done[key(k)];
+   card.hidden=false;card.innerHTML=`<h5>Question ${k+1}</h5><p class="wtxt">${x}<input class="gap" id="wg${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="past participle"${got?` value="${q.a.split("|")[0]}"`:""}>${y}</p><button class="b main wchk" type="button">Check</button><div class="fb"></div><div class="follow"${got?"":" hidden"}><b>Answer: Yes, I have. / No, I haven't.</b><br>Follow-up: <i>${q.f}</i></div>`;
+   const inp=card.querySelector("input"),f=card.querySelector(".fb");if(!got)inp.focus();
+   const chk=()=>{const v=inp.value.trim().toLowerCase();if(q.a.split("|").includes(v)){inp.className="gap right";f.className="fb good";f.textContent="Correct!";card.querySelector(".follow").hidden=false;if(!S.done[key(k)]){S.done[key(k)]=true;save();box.querySelector(`.seg[data-k="${k}"]`).classList.add("got");if(cnt()===n){good("You have answered every question! 🏆");taskDone(d,i)}}}else{inp.className="gap wrong";f.className="fb bad";f.textContent="Not quite. Look at the Remember box!"}};
+   card.querySelector(".wchk").onclick=chk;inp.onkeydown=e=>{if(e.key==="Enter")chk()}};
+  const spinTo=k=>{busy=true;const target=((-k*a)%360+360)%360,cur=((rot%360)+360)%360;rot+=1440+((target-cur+360)%360);const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;svg.style.transition=rm?"none":"transform 2.6s cubic-bezier(.17,.67,.2,1)";svg.style.transform=`rotate(${rot}deg)`;setTimeout(()=>{busy=false;ask(k)},rm?0:2700)};
+  box.querySelector(".spin").onclick=()=>{if(busy)return;const left=t.items.map((q,k)=>k).filter(k=>!S.done[key(k)]),pool=left.length?left:t.items.map((q,k)=>k);card.hidden=true;spinTo(pool[Math.floor(Math.random()*pool.length)])};
+  box.querySelectorAll(".seg").forEach(g=>g.onclick=()=>{if(!busy)spinTo(+g.dataset.k)});
  }
  if(t.type==="hunt"){
   const tot=box.querySelectorAll("[data-hit]").length,hc=box.querySelector(".hc");
