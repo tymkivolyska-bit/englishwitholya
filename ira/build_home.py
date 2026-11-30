@@ -92,7 +92,9 @@ for k, h in enumerate(hws):
     title = f'Homework for {esc(h["dueLabel"])}' if k == 0 else f'Still to finish: homework for {esc(h["dueLabel"])}'
     hw_html += (f'<section id="{"homework" if k == 0 else "homework-" + str(k + 1)}"><h2>{title}</h2>'
                 f'<p class="sub">{esc(h["lesson"])}. {esc(h.get("note", "Tick each task when it is done. Your drafts stay on this device; copy them and send them to your teacher."))}</p>'
-                f'<ol class="hwlist">{items}</ol></section>')
+                + (f'<p class="hwlink"><a class="btn" href="{esc(h["link"]["url"])}" target="_blank" rel="noopener">▶ {esc(h["link"]["label"])}</a></p>'
+                   if h.get("link") else "")
+                + f'<ol class="hwlist">{items}</ol></section>')
 
 sheet_btn = (f'<a class="btn line" href="{esc(r["sheet"])}" target="_blank" rel="noopener">Progress sheet</a>'
              if r.get("sheet") else "")
@@ -178,6 +180,7 @@ label.done input:focus-visible+.n{{outline:3px solid var(--accent);outline-offse
 .pane .brief{{background:var(--wash);border-radius:10px;padding:10px 12px}}
 .pane .check{{font-size:14px;color:var(--ink-soft)}}
 .draft{{margin-top:10px;display:grid;gap:6px}}
+.hwlink{{margin:4px 0 14px}}.hwlink .btn{{white-space:normal;text-align:left}}
 .draft textarea{{width:100%;border:1.5px dashed var(--ribbon);border-radius:10px;padding:10px;font:15px/1.5 var(--font-body);color:var(--ink);background:var(--paper);resize:vertical}}
 .drow{{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}}
 .wc{{font-size:13px;color:var(--ink-soft);font-weight:700;font-variant-numeric:tabular-nums}}
