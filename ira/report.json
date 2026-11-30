@@ -385,6 +385,84 @@
   ],
   "homework": [
     {
+      "due": "2026-12-03",
+      "dueLabel": "Thursday, 3 December",
+      "lesson": "Lesson 6 · Backstage: Talking to the Press",
+      "note": "Do these before the next lesson and send your voice messages to your teacher. The lesson starts with a 3-minute check: share your phrase hunt and play your shadowing recording. Tick each task when it is done. Your notes stay on this device.",
+      "link": {
+        "url": "https://www.youtube.com/watch?v=sx2iv76vEz4",
+        "label": "Watch the interview: celebrity hairdresser Richard Ward (YouTube)"
+      },
+      "phrasesTitle": "Interview tools from the lesson",
+      "phrases": [
+        "A + R + E: Answer + Reason + Example",
+        "Use at least 2 lesson 5 words in each answer (award-winning, grateful, recognition, signature style …)",
+        "Buy time first: My plans? Well …",
+        "Disagree politely: I see what you mean ↘↗, but …",
+        "List intonation: A ↗, B ↗ and C ↘",
+        "Mark it up: / for pauses · CAPITALS for stress · ↗ ↘ arrows"
+      ],
+      "tasks": [
+        {
+          "id": "l6hw1",
+          "title": "Homework 1 · Before watching",
+          "detail": "Write 3 questions you think a journalist would ask a celebrity hairdresser.",
+          "words": null,
+          "draft": true
+        },
+        {
+          "id": "l6hw2",
+          "title": "First viewing · the main ideas",
+          "detail": "Watch the interview. Tick the questions from your list that the interviewer asks and write down the other questions you hear. How does he sound: nervous, confident, proud or relaxed? Write down one moment that shows it.",
+          "words": null,
+          "draft": true
+        },
+        {
+          "id": "l6hw3",
+          "title": "Second viewing · phrase hunt",
+          "detail": "Write down 5 useful phrases he uses about his work, his clients or his career. Star the ones you could use backstage. Then choose one of his answers: what is his Answer, Reason and Example?",
+          "words": null,
+          "draft": true
+        },
+        {
+          "id": "l6hw4",
+          "title": "Shadowing",
+          "detail": "Choose a 20 to 30 second clip. Turn on subtitles and copy it into your notes. Mark / for pauses, CAPITALS for stress and ↗ ↘ for intonation. Play, pause and repeat after him 3 times. Record your best version and send it.",
+          "words": null,
+          "draft": true
+        },
+        {
+          "id": "l6hw5",
+          "title": "After watching",
+          "detail": "Answer 2 of the interviewer's questions as yourself. Use A + R + E and at least 2 lesson 5 words in each, and send them as voice messages. Then write one thing he does in his answers that you want to do in yours.",
+          "words": null,
+          "draft": true,
+          "phrases": true
+        },
+        {
+          "id": "l6hw6",
+          "title": "Homework 2 · Polish your answers",
+          "detail": "Polish 2 of your answers from today's Writing studio. Mark the stress (CAPITALS) and the arrows ↗ ↘.",
+          "words": null,
+          "draft": true,
+          "phrases": true,
+          "check": "Answer + Reason + Example · 2 lesson 5 words · / pauses · CAPITALS · ↗ ↘"
+        },
+        {
+          "id": "l6hw7",
+          "title": "Record them and send them",
+          "detail": "Record your 2 answers as voice messages and send them to your teacher. Smile while you speak! No time for the last interview in class? Re-record one interview at home.",
+          "words": null
+        },
+        {
+          "id": "l6hw8",
+          "title": "Feeling brave? (optional)",
+          "detail": "Make a 60-second Instagram-style video: “Thank you all, here's what happened tonight …”",
+          "words": null
+        }
+      ]
+    },
+    {
       "due": "2026-11-30",
       "dueLabel": "Monday, 30 November",
       "lesson": "Lesson 5 · And the Award Goes To",
