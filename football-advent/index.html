@@ -138,6 +138,15 @@ input.gap.wrong{border-color:var(--red);background:#fdeceb}
 .wtxt{font-size:19px;font-weight:700;margin:0 0 10px}
 .follow{background:#eaf3e3;border-radius:6px;padding:10px 12px;margin-top:8px}
 @media(max-width:600px){.wheel{grid-template-columns:1fr}}
+.sboard{position:sticky;top:-2px;z-index:3;background:#173f25;color:#fff6df;border-radius:8px;padding:8px 10px;margin:0 0 12px;box-shadow:0 4px 10px #0003}
+.sboard>b{font:400 16px Lobster,cursive;color:#f1c75a}
+.sboard>div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:4px}
+.sboard img,.sboard span{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;display:grid;place-items:center}
+.sboard img{background:#fff;border:2px solid #f1c75a}
+.sboard span{border:2px dashed #5f8a69;color:#7fa587;font:400 14px "Alfa Slab One",serif}
+.sboard img.pop{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.25)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.sboard img.pop{animation:none}}
 ul.talk{margin:4px 0 8px;padding-left:22px}
 ul.talk li{margin:6px 0}
 .soon{text-align:center;padding:30px 10px;color:var(--muted)}
@@ -327,6 +336,87 @@ const L={
      ["stadium","a big building where teams play","The stadium is full of fans."],
      ["save a shot","stop the ball going into the goal","The keeper saved three shots."]]},
    {type:"feedback",title:"My feedback",can:["ask “Have you ever…?” questions","use past participles: played, been, met, broken, won…","answer: Yes, I have. / No, I haven't.","ask a follow-up question in the past simple","talk about my football experiences"],ask:"What was the most interesting answer you heard today? Which new word do you remember?"}
+  ]},
+ 3:{title:"Lamine Yamal makes history",grammar:"Past Simple",card:13,stickers:[1,2,3,4,5,6,7,8,9].map(n=>`img/lamine-sticker-${n}.jpg`),
+  intro:`<p>Today you will read about <b>Lamine Yamal</b>, practise <b>past simple</b> verbs (V2) and make <b>past simple questions</b>.</p><p><b>He won the award. → What did he win? Where did he win it?</b></p><p>Every task you finish gives you a <b>Lamine sticker</b>. Finish all the tasks to win the <b>Lamine Yamal card</b>!</p>`,
+  tasks:[
+   {type:"talk",title:"Warm-up: look at the photos and talk with your partner",pics:["img/lamine-spain.jpg","img/lamine-barca.jpg"],items:["Who is Lamine Yamal? Where is he from?","What did he win? Where did it happen?","Do you know any other young football stars?"]},
+   {type:"match",title:"New words: match the word and the meaning",pairs:[["award","a prize for doing something very well"],["in a row","one after another, with no break"],["jury","the people who choose the winner"],["season","the football year, usually August to May"],["assist","a pass that helps another player score"],["dribbling","running with the ball close to your feet"]]},
+   {type:"choice",title:"Say it right! Where is the stress?",note:"Say each word out loud. Which part is strong?",items:[
+     {q:"award",options:["A-ward","a-WARD"],answer:"a-WARD"},
+     {q:"trophy",options:["TRO-phy","tro-PHY"],answer:"TRO-phy",explain:"ph = /f/: TRO-fee"},
+     {q:"record (noun)",options:["RE-cord","re-CORD"],answer:"RE-cord",explain:"The noun is RE-cord. The verb is re-CORD."},
+     {q:"consecutive",options:["CON-sec-u-tive","con-SEC-u-tive"],answer:"con-SEC-u-tive"},
+     {q:"assist",options:["AS-sist","as-SIST"],answer:"as-SIST"},
+     {q:"competition",options:["COM-pe-ti-tion","com-pe-TI-tion"],answer:"com-pe-TI-tion"},
+     {q:"Barcelona",options:["BAR-ce-lo-na","Bar-ce-LO-na"],answer:"Bar-ce-LO-na"},
+     {q:"Lamine Yamal",options:["YA-mal","ya-MAL"],answer:"ya-MAL",explain:"la-MI-ne ya-MAL"},
+     {q:"won rhymes with…",options:["one","on"],answer:"one"}]},
+   {type:"read",title:"Read the text: Lamine Yamal makes football history!",html:`<p>In October 2026, Lamine Yamal won the Men's Young Talent of the Year award at a big gala in London. This award is for the best footballer in the world under 21. Lamine is only 19, and he won it for the third time in a row. No other player in history did this before!</p><p>The jury chose him again because he had an amazing season. He beat other young stars, like his Barcelona team-mate Pau Cubarsí.</p><p><b>A season to remember</b></p><p>In the 2025–26 season, Lamine played 57 matches. He scored 25 goals and made 20 assists. He got 6 yellow cards but no red cards. With FC Barcelona, he won LaLiga and the Spanish Super Cup. Then, with the Spanish national team, he became a World Cup champion in 2026. People love him because of his fast dribbling and his clever attacking play.</p><p>In the Ballon d'Or ranking for the best player, he finished third, behind Harry Kane and Kylian Mbappé. So the biggest prize had to wait – for now!</p><p><b>Spain on top</b></p><p>Lamine was born in Mataró, near Barcelona. He first won this award in 2024. Before him, other young stars like Kylian Mbappé, Pedri and Jude Bellingham also won it. Spanish players won it five times in the last six years.</p><p>He plays like an experienced player, but he is still a teenager. His golden years are only beginning!</p><p><small>Adapted from the Ballon d'Or website, 16 October 2026.</small></p>`},
+   {type:"choice",title:"Choose the best headline",items:[
+     {q:"The best headline is…",options:["Lamine Yamal leaves Barcelona","A teenager wins the same award three years in a row","Spain loses the World Cup"],answer:"A teenager wins the same award three years in a row"}]},
+   {type:"choice",title:"True, False or Not given?",items:[
+     {q:"The gala was in Paris.",options:["True","False","Not given"],answer:"False",explain:"It was in London."},
+     {q:"Lamine won the award for the third time in a row.",options:["True","False","Not given"],answer:"True"},
+     {q:"He scored 20 goals last season.",options:["True","False","Not given"],answer:"False",explain:"He scored 25 goals (and made 20 assists)."},
+     {q:"He got a red card in the 2025–26 season.",options:["True","False","Not given"],answer:"False",explain:"He got no red cards."},
+     {q:"He became a World Cup champion in 2026.",options:["True","False","Not given"],answer:"True"},
+     {q:"He finished second in the Ballon d'Or ranking.",options:["True","False","Not given"],answer:"False",explain:"He finished third."},
+     {q:"His family came to the gala with him.",options:["True","False","Not given"],answer:"Not given",explain:"The text doesn't say."},
+     {q:"He first won the Young Talent award in 2024.",options:["True","False","Not given"],answer:"True"}]},
+   {type:"hunt",title:"Find the verbs: click every past simple verb in the text",text:`<p>In October 2026, Lamine Yamal [[won]] the Men's Young Talent of the Year award at a big gala in London. This award is for the best footballer in the world under 21. Lamine is only 19, and he [[won]] it for the third time in a row. No other player in history [[did]] this before!</p><p>The jury [[chose]] him again because he [[had]] an amazing season. He [[beat]] other young stars, like his Barcelona team-mate Pau Cubarsí.</p><p>In the 2025–26 season, Lamine [[played]] 57 matches. He [[scored]] 25 goals and [[made]] 20 assists. He [[got]] 6 yellow cards but no red cards. With FC Barcelona, he [[won]] LaLiga and the Spanish Super Cup. Then, with the Spanish national team, he [[became]] a World Cup champion in 2026. People love him because of his fast dribbling and his clever attacking play.</p><p>In the Ballon d'Or ranking for the best player, he [[finished]] third, behind Harry Kane and Kylian Mbappé. So the biggest prize [[had]] to wait – for now!</p><p>Lamine [[was]] born in Mataró, near Barcelona. He first [[won]] this award in 2024. Before him, other young stars like Kylian Mbappé, Pedri and Jude Bellingham also [[won]] it. Spanish players [[won]] it five times in the last six years.</p>`},
+   {type:"gap",title:"Verb grid: write the past simple (V2)",items:["win → ___|won","do → ___|did","choose → ___|chose","have → ___|had","beat → ___|beat","play → ___|played","score → ___|scored","make → ___|made","get → ___|got","become → ___|became","finish → ___|finished","be (born) → ___ born|was","start → ___|started"]},
+   {type:"choice",title:"Regular or irregular?",items:[
+     {q:"win → won",options:["regular","irregular"],answer:"irregular"},
+     {q:"play → played",options:["regular","irregular"],answer:"regular"},
+     {q:"choose → chose",options:["regular","irregular"],answer:"irregular"},
+     {q:"score → scored",options:["regular","irregular"],answer:"regular"},
+     {q:"become → became",options:["regular","irregular"],answer:"irregular"},
+     {q:"finish → finished",options:["regular","irregular"],answer:"regular"},
+     {q:"beat → beat",options:["regular","irregular"],answer:"irregular"},
+     {q:"make → made",options:["regular","irregular"],answer:"irregular"}]},
+   {type:"choice",title:"The -ed sound: /t/, /d/ or /ɪd/?",note:"Say each verb. Rule: we say /ɪd/ (an extra syllable) only after a /t/ or /d/ sound. Put your hand under your chin: if it drops twice (STAR-ted), it's /ɪd/.",items:["played:/d/","scored:/d/","finished:/t/","started:/ɪd/","watched:/t/","named:/d/","lifted:/ɪd/","celebrated:/ɪd/","called:/d/","helped:/t/","crowned:/d/","wanted:/ɪd/","liked:/t/","achieved:/d/"].map(x=>{const[q,a]=x.split(":");return{q,options:["/t/","/d/","/ɪd/"],answer:a}})},
+   {type:"read",title:"Remember: past simple questions",html:`<p><b>(Wh-) + did + subject + base verb?</b></p><p><b>Where did he win</b> the award? · <b>Did he get</b> a red card? – Yes, he did. / No, he didn't.</p><p><b>Careful!</b> After <b>did</b> we use the <b>base verb</b>: When did he <b>win</b>? (not <s>When did he won?</s>)</p><p><b>With "be":</b> Where <b>was</b> he born? (no "did")</p><p><b>Say it:</b> Did you = /dɪdʒə/ · Wh- questions go <b>down ↘</b> · Yes/No questions go <b>up ↗</b></p>`},
+   {type:"order",title:"Make questions: put the words in order",items:[
+     {words:["win","did","Where","he","the award","?"],answer:"Where did he win the award ?"},
+     {words:["How many","score","goals","he","did","?"],answer:"How many goals did he score ?"},
+     {words:["he","the World Cup","Did","win","?"],answer:"Did he win the World Cup ?"},
+     {words:["born","Where","he","was","?"],answer:"Where was he born ?"},
+     {words:["first","When","he","did","win","the award","?"],answer:"When did he first win the award ?"},
+     {words:["a red card","Did","get","he","?"],answer:"Did he get a red card ?"}]},
+   {type:"choice",title:"Spot the mistake and listen to the tune",items:[
+     {q:"Which question is correct?",options:["When did he won the award?","When did he win the award?","When he won the award?"],answer:"When did he win the award?",explain:"After did we use the base form: win."},
+     {q:"Which question is correct?",options:["Did he got a yellow card?","Did he get a yellow card?","Does he got a yellow card?"],answer:"Did he get a yellow card?"},
+     {q:"WHERE did he WIN the award? Does your voice go…",options:["up ↗","down ↘"],answer:"down ↘",explain:"Wh- questions go down."},
+     {q:"Did he get a RED card? Does your voice go…",options:["up ↗","down ↘"],answer:"up ↗",explain:"Yes/No questions go up."}]},
+   {type:"gap",title:"Football quiz: ask the question, then find the answer in the text",note:"First ask the question out loud. Then write the answer.",items:[
+     "How many matches did Lamine play? He played ___ matches.|57",
+     "How many goals did he score? He scored ___ goals.|25",
+     "Where did he win the award? He won it in ___.|london",
+     "Who did he beat? He beat Pau ___.|cubarsí|cubarsi",
+     "When did he become World Cup champion? In ___.|2026",
+     "When did he first win the award? In ___.|2024",
+     "How many yellow cards did he get? He got ___ yellow cards.|6|six"]},
+   {type:"talk",title:"Press conference!",html:`<p><b>Student A:</b> you are Lamine Yamal. It's the morning after the gala. Answer the journalists. You can invent details!</p><p><b>Students B (journalists):</b> ask at least 5 questions. Then swap roles.</p>`,items:["How / feel / last night? → How did you feel last night?","Who / call / first after the gala?","What / do / after the ceremony?","What / be / your best match last season?","When / start / playing football?","Who / help / you most?"]},
+   {type:"talk",title:"Find someone who…",html:`<p>Ask <b>Did you…?</b> Then ask one more question: <i>When? Where? Who with? How did you feel?</i></p><p><b>Homework:</b> write 6 past simple questions for an interview with your favourite sportsperson or celebrity. Then answer them as that person.</p>`,items:["…won a prize or medal at school","…played a team sport last year","…watched a football match last weekend","…went to a big concert or event this year","…learned a new skill in 2026"]},
+   {type:"flash",title:"Flashcards: words from today",cards:[
+     ["award","a prize for doing something very well","He won the award in London."],
+     ["in a row","one after another, with no break","He won it three times in a row."],
+     ["jury","the people who choose the winner","The jury chose Lamine."],
+     ["season","the football year, usually August to May","He had an amazing season."],
+     ["assist","a pass that helps another player score","He made 20 assists."],
+     ["dribbling","running with the ball close to your feet","People love his fast dribbling."],
+     ["trophy (TRO-phy)","a cup you get when you win","He lifted the trophy."],
+     ["record (RE-cord)","the best result ever","He broke a record."],
+     ["consecutive","one after another","three consecutive awards"],
+     ["win → won","rhymes with one","He won LaLiga."],
+     ["choose → chose","pick one","The jury chose him."],
+     ["beat → beat","win against someone","He beat Pau Cubarsí."],
+     ["become → became","start to be","He became a world champion."],
+     ["make → made","do or create","He made 20 assists."],
+     ["get → got","receive","He got 6 yellow cards."],
+     ["be born → was born","start your life","He was born in Mataró."]]},
+   {type:"feedback",title:"My feedback",can:["use past simple verbs: won, chose, beat, became, played…","say -ed endings: /t/, /d/, /ɪd/","ask questions with did: Where did he win…?","remember: did + base verb (not did + won)","talk about my own best moments in the past"],ask:"What was the most interesting fact about Lamine Yamal? Which new word do you remember?"}
   ]}
 };
 
@@ -403,11 +493,16 @@ function nextReveal(){
  r.querySelector("button").onclick=()=>{r.remove();queue.shift();lessonHTML=null;renderAlbum();nextReveal()};
 }
 
+function drawStickers(d,pop){
+ const l=L[d],sb=ov.querySelector("#sb");if(!l||!l.stickers||!sb)return;
+ const ch=l.tasks.map((t,i)=>i).filter(i=>!free(l.tasks[i]));
+ sb.innerHTML=`<b>My stickers</b><div>${l.stickers.map((u,k)=>{const i=ch[k],got=i!==undefined&&S.done[d+"-"+i];return got?`<img src="${u}" alt="Sticker ${k+1}"${pop===i?' class="pop"':""}>`:`<span>${k+1}</span>`}).join("")}</div>`;
+}
 function taskDone(d,i){
  if(S.done[d+"-"+i])return;
  S.done[d+"-"+i]=true;save();
  const box=ov.querySelector(`[data-t="${i}"]`);if(box)box.classList.add("ok");
- const L1=L[d];award(L1.tasks[i].card);
+ const L1=L[d];drawStickers(d,i);award(L1.tasks[i].card);
  if(lessonDone(d))award(L1.card);
 }
 
@@ -419,8 +514,9 @@ function openDay(d){
  if(!l){show(`<div class="sheet"><button class="x" aria-label="Close">×</button><div class="day">Day ${d}</div><div class="soon"><h3>Lesson coming soon</h3><p>Your teacher is getting this day ready. Check back later!</p></div></div>`);return}
  let num=0;
  const t=l.tasks.map((t,i)=>t.type==="read"?`<div class="task read" data-t="${i}"><h4>${t.title}</h4><div class="intro">${t.html}</div></div>`:`<div class="task${S.done[d+"-"+i]?" ok":""}${free(t)?" free":""}" data-t="${i}"><h4><em>${t.type==="flash"?"Words":t.type==="feedback"?"Feedback":free(t)?"Speak":"Task "+(++num)}</em>${t.title}${t.card?` <small>· wins card ${t.card}</small>`:""}</h4>${t.note?`<p class="q">${t.note}</p>`:""}${taskBody(t,i)}<div class="fb"></div></div>`).join("");
- show(`<div class="sheet"><button class="x" aria-label="Close">×</button><div class="day">Day ${d} · ${l.grammar}</div><h3>${l.title}</h3><div class="intro">${l.intro}</div>${t}<p class="fb good">${l.card?`Finish all tasks to win card ${l.card}!`:""}</p></div>`);
+ show(`<div class="sheet"><button class="x" aria-label="Close">×</button><div class="day">Day ${d} · ${l.grammar}</div><h3>${l.title}</h3><div class="intro">${l.intro}</div>${l.stickers?`<div class="sboard" id="sb" aria-label="My stickers"></div>`:""}${t}<p class="fb good">${l.card?`Finish all tasks to win card ${l.card}!`:""}</p></div>`);
  l.tasks.forEach((t,i)=>wire(d,t,i));
+ drawStickers(d);
 }
 const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 function taskBody(t,i){
