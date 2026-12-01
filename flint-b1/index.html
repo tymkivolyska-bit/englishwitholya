@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>Flint B1 test revision</title>
+<meta name="description" content="B1+ Business English test revision: update meetings, follow-up phrases and reporting problems diplomatically.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Flint B1 test revision page, in the colours of the group's Miro frames:
+   cream frame #f7f4ed, Flint blue #426bc2, student column colours (blue, pink, green).
+   DATA tasks come from data.js. Answers live in localStorage ("flint-b1-revision-v1") and each
+   "Send to my teacher" goes to the Google Sheet through the Apps Script link in config.js. */
+:root{color-scheme:light;
+  --bg:#f7f4ed;--card:#fff;--ink:#1f2430;--mute:#5d6270;--line:#e4dfd3;
+  --blue:#426bc2;--blue2:#2f55a5;--sky:#c6dcff;--pink:#ffc6c6;--mint:#adf0c7;
+  --ok:#1d7a46;--okbg:#e3f6ea;--bad:#b3261e;--badbg:#fde8e6;--warn:#8a5a00;--warnbg:#fff3d6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.top{background:var(--blue);color:#fff;padding:28px 0 22px}
+header.top .lvl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header.top h1{font-family:"Noto Serif",Georgia,serif;font-size:clamp(26px,5vw,38px);line-height:1.15;margin:6px 0 8px}
+header.top p{margin:0;max-width:640px;opacity:.92}
+.bar{position:sticky;top:0;z-index:5;background:rgba(247,244,237,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
+.bar label{font-weight:600;font-size:14px}
+.bar input{width:170px;padding:7px 10px;border:1px solid #cfc8b8;border-radius:8px;background:#fff}
+.score{margin-left:auto;font-size:14px;color:var(--mute)}
+.score b{color:var(--ink)}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:860px;margin:0 auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--blue2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600}
+.nav a.done{background:var(--okbg);border-color:#b9e3c9;color:var(--ok)}
+main{padding:22px 0 60px}
+section.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 18px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.th{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.th h2{font-family:"Noto Serif",Georgia,serif;font-size:21px;line-height:1.25;margin:6px 0 2px}
+.intro{color:var(--mute);margin:4px 0 14px}
+ol.items{margin:0;padding:0;list-style:none;counter-reset:i}
+ol.items>li{counter-increment:i;padding:12px 0;border-top:1px solid var(--line)}
+ol.items>li:first-child{border-top:0}
+.q{font-weight:600}
+.q::before{content:counter(i) ". ";color:var(--blue)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt span{display:inline-block;padding:6px 13px;border:1.5px solid #d3ccbc;border-radius:9px;background:#fff;cursor:pointer;user-select:none}
+.opt input:checked+span{border-color:var(--blue);background:var(--sky);font-weight:600}
+.opt input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.opt.right span{border-color:var(--ok)!important;background:var(--okbg)!important}
+.opt.wrong span{border-color:var(--bad)!important;background:var(--badbg)!important;text-decoration:line-through}
+select,textarea,input.t{width:100%;padding:8px 10px;border:1.5px solid #d3ccbc;border-radius:9px;background:#fff}
+textarea{min-height:64px;resize:vertical;margin-top:8px}
+input.t{margin-top:8px}
+select:focus,textarea:focus,input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(66,107,194,.18)}
+.sortrow{display:grid;grid-template-columns:1fr minmax(0,240px);gap:10px;align-items:center}
+.sortrow .q::before{content:none}
+.dialogue p{margin:0 0 10px;line-height:2.1}
+.dialogue b{color:var(--blue2)}
+input.gap{display:inline-block;width:auto;min-width:120px;padding:2px 8px;border:0;border-bottom:2px solid #b9b19e;border-radius:6px 6px 0 0;background:#fbf9f4}
+input.gap.right,input.t.right,select.right{border-color:var(--ok);background:var(--okbg)}
+input.gap.wrong,input.t.wrong,select.wrong{border-color:var(--bad);background:var(--badbg)}
+.key{display:none;margin-top:6px;font-size:14px;color:var(--ok);font-weight:600}
+.checked .key{display:block}
+.checked .key.hide{display:none}
+.model{display:none;margin-top:8px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--okbg);border-radius:0 8px 8px 0;font-size:15px}
+.showmodel .model{display:block}
+.frame{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.frame div{background:#f3efe5;border-radius:10px;padding:10px;font-size:14px}
+.frame div b{display:block;color:var(--blue2);margin-bottom:4px}
+.prompts{margin:0 0 10px;padding-left:20px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}
+.btn:hover{background:var(--blue2)}
+.btn.ghost{background:#fff;color:var(--blue2);border:1.5px solid var(--blue)}
+.btn.ghost:hover{background:#eef3ff}
+.res{font-weight:700}
+.res.good{color:var(--ok)}.res.mid{color:var(--warn)}.res.low{color:var(--bad)}
+.roles{display:grid;gap:8px;margin-bottom:10px}
+.role{display:block;border:1.5px solid #d3ccbc;border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff}
+.role input{margin-right:6px}
+.role:has(input:checked){border-color:var(--blue);background:#eef3ff}
+.role small{display:block;color:var(--mute);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:13px;background:#f3efe5;border-radius:999px;padding:3px 10px}
+.rate{display:flex;gap:6px;margin-top:6px}
+.rate .opt span{min-width:38px;text-align:center}
+.tips{background:#eef3ff;border-radius:10px;padding:12px 14px 12px 30px;margin:14px 0 0}
+.send{background:var(--blue);color:#fff;border-radius:14px;padding:20px;margin-top:22px}
+.send h2{font-family:"Noto Serif",Georgia,serif;margin:0 0 6px;font-size:22px}
+.send p{margin:0 0 12px;opacity:.95}
+.send .btn{background:#fff;color:var(--blue2)}
+.send .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+#sendMsg{margin-top:10px;font-weight:600}
+.saved{font-size:13px;color:var(--mute)}
+@media (max-width:620px){
+  .sortrow{grid-template-columns:1fr}
+  .frame{grid-template-columns:1fr}
+  .score{margin-left:0;width:100%;font-size:13px}
+  .saved{display:none}
+  header.top{padding:20px 0 16px}
+  .bar input{width:150px}
+  section.task{padding:16px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="lvl" id="lvl"></div>
+  <h1 id="ttl"></h1>
+  <p>Revise for the test: update meetings, follow-up phrases and reporting problems diplomatically. Your answers save on this device as you type. When you finish, press <b>Send to my teacher</b> at the bottom.</p>
+</div></header>
+<div class="bar">
+  <div class="wrap">
+    <label for="name">Your name</label>
+    <input id="name" list="names" autocomplete="name" placeholder="Type or choose">
+    <datalist id="names"></datalist>
+    <span class="saved" id="saved">Saved on this device</span>
+    <span class="score" id="score"></span>
+  </div>
+  <nav class="nav" id="nav" aria-label="Tasks"></nav>
+</div>
+<main class="wrap" id="main"></main>
+<div class="wrap" style="padding-bottom:40px">
+  <div class="send" id="send">
+    <h2>Finished?</h2>
+    <p>Send your answers and scores to your teacher. You can keep working and send again later.</p>
+    <div class="actions" style="margin-top:0">
+      <button class="btn" id="sendBtn">Send to my teacher</button>
+      <button class="btn ghost" id="copyBtn">Copy my answers</button>
+      <button class="btn ghost" id="resetBtn">Start again</button>
+    </div>
+    <div id="sendMsg" role="status"></div>
+  </div>
+</div>
+<script src="config.js?v=2"></script>
+<script src="data.js?v=1"></script>
+<script>
+(function(){
+const R=window.REVISION, KEY='flint-b1-revision-v1';
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let st;try{st=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){st={};}
+st.ans=st.ans||{};st.checked=st.checked||{};st.outbox=st.outbox||[];st.name=st.name||'';
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st));$('#saved').textContent='Saved on this device';}catch(e){$('#saved').textContent='Could not save on this device';}},250);}
+function A(t){return st.ans[t]=st.ans[t]||{};}
+// compare answers: lower case, same apostrophes, contractions written out, no punctuation
+function norm(s){s=String(s||'').toLowerCase().replace(/[‘’ʼ`´]/g,"'");
+  s=s.replace(/\b(do|does|did|have|has|is|are|was|were|could|should|would)nt\b/g,"$1n't").replace(/\b(we|i|you|they)ve\b/g,"$1've").replace(/\bim\b/g,"i'm").replace(/\b(how|there|that|what|it|let)s\b/g,"$1's").replace(/\bwont\b/g,"won't").replace(/\bcant\b/g,"can't");
+  s=s.replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not')
+   .replace(/n't\b/g,' not').replace(/'ve\b/g,' have').replace(/'re\b/g,' are').replace(/'ll\b/g,' will')
+   .replace(/'d\b/g,' would').replace(/'m\b/g,' am').replace(/'s\b/g,' is');
+  return s.replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();}
+const same=(a,list)=>list.some(k=>norm(a)===norm(k));
+const gapIds=t=>[...t.text.matchAll(/\[\[([^|\]]+)\|/g)].map(m=>m[1]);
+
+$('#lvl').textContent=R.level;$('#ttl').textContent=R.title;
+$('#names').innerHTML=R.students.map(n=>`<option value="${esc(n)}">`).join('');
+const nm=$('#name');nm.value=st.name;nm.oninput=()=>{st.name=nm.value.trim();save();};
+
+// ---------- render ----------
+function head(t){return `<div class="th"><div class="num">${esc(t.n)}</div><div><h2>${esc(t.title)}</h2></div></div><p class="intro">${esc(t.intro)}</p>`;}
+function checkBtns(t,extra){return `<div class="actions">${t.score?`<button class="btn" data-check="${t.id}">Check answers</button><span class="res" id="res-${t.id}"></span>`:''}${extra||''}</div>`;}
+function render(){
+  const html=R.tasks.map(t=>{
+    const a=A(t.id);let b='';
+    if(t.type==='open'){
+      b=`<ol class="prompts">${t.prompts.map(p=>`<li>${esc(p)}</li>`).join('')}</ol><textarea data-t="${t.id}" data-i="text" rows="5" placeholder="My answers...">${esc(a.text||'')}</textarea>`;
+    }else if(t.type==='mcq'){
+      b=`<ol class="items">${t.items.map((it,i)=>`<li data-row="${i}"><div class="q">${esc(it.q)}</div><div class="opts">${it.options.map((o,j)=>`<label class="opt" data-o="${j}"><input type="radio" name="${t.id}-${i}" value="${j}" data-t="${t.id}" data-i="${i}" ${String(a[i])===String(j)?'checked':''}><span>${'abc'[j]}) ${esc(o)}</span></label>`).join('')}</div><div class="key">Answer: ${'abc'[it.a]}) ${esc(it.options[it.a])}</div></li>`).join('')}</ol>`+checkBtns(t);
+    }else if(t.type==='sort'){
+      b=`<ol class="items">${t.items.map((it,i)=>`<li><div class="sortrow"><div class="q">${esc(it.q)}</div><select data-t="${t.id}" data-i="${i}" aria-label="${esc(it.q)}"><option value="">Choose...</option>${t.cats.map((c,j)=>`<option value="${j}" ${String(a[i])===String(j)?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="key">${esc(t.cats[it.a])}</div></li>`).join('')}</ol>`+checkBtns(t);
+    }else if(t.type==='gaps'){
+      const lines=t.text.split('\n').map(line=>{
+        let l=esc(line).replace(/^([A-Z][a-z]+):/,'<b>$1:</b>');
+        l=l.replace(/\[\[([^|\]]+)\|([^\]]*)\]\]/g,(m,id,hint)=>`<input class="gap" data-t="${t.id}" data-i="${id}" placeholder="${hint}" value="${esc(a[id]||'')}" aria-label="Gap ${id}" size="${Math.max(8,hint.length+2)}" autocapitalize="off" spellcheck="false">`);
+        return `<p>${l}</p>`;}).join('');
+      b=`<div class="dialogue">${lines}</div><div class="key">Key: ${gapIds(t).map(k=>`${esc(k)}) ${esc(t.keys[k][0])}`).join(' · ')}</div>`+checkBtns(t);
+    }else if(t.type==='fix'){
+      b=`<ol class="items">${t.items.map((it,i)=>`<li><div class="q">${esc(it.q)}</div><input class="t" data-t="${t.id}" data-i="${i}" value="${esc(a[i]!=null?a[i]:it.q)}" aria-label="Corrected sentence ${i+1}" autocapitalize="off" spellcheck="false"><div class="key">${esc(it.a[0])}</div></li>`).join('')}</ol>`+checkBtns(t);
+    }else if(t.type==='judge'){
+      b=`<ol class="items">${t.items.map((it,i)=>{const v=a[i]||{};return `<li><div class="q">${esc(it.q)}</div><div class="opts">${['Correct','Wrong'].map((o,j)=>`<label class="opt" data-o="${j}"><input type="radio" name="${t.id}-${i}" value="${j}" data-t="${t.id}" data-i="${i}" data-k="v" ${String(v.v)===String(j)?'checked':''}><span>${o}</span></label>`).join('')}</div><input class="t" data-t="${t.id}" data-i="${i}" data-k="fix" placeholder="If it's wrong: the correct sentence" value="${esc(v.fix||'')}" aria-label="Correction ${i+1}"><div class="key">${it.ok?'Correct.':'Wrong. '+esc(it.fix)}</div></li>`;}).join('')}</ol>`+checkBtns(t);
+    }else if(t.type==='model'){
+      const fr=t.frame?`<div class="frame">${t.frame.map(c=>`<div><b>${esc(c[0])}</b>${c.slice(1).map(esc).join('<br>')}</div>`).join('')}</div>`:'';
+      b=fr+`<ol class="items">${t.items.map((it,i)=>`<li><div class="q">${esc(it.q)}</div><textarea data-t="${t.id}" data-i="${i}" rows="${t.frame?3:2}" aria-label="Answer ${i+1}">${esc(a[i]||'')}</textarea><div class="model">Model: ${esc(it.model)}</div></li>`).join('')}</ol>`+
+        `<div class="actions"><button class="btn ghost" data-model="${t.id}">${st.checked[t.id]?'Hide':'Show'} model answers</button></div>`;
+    }else if(t.type==='role'){
+      b=`<div class="roles">${t.roles.map((r,j)=>`<label class="role"><input type="radio" name="${t.id}-role" value="${j}" data-t="${t.id}" data-i="role" ${String(a.role)===String(j)?'checked':''}><b>${esc(r.name)}</b><small>${esc(r.text)}</small></label>`).join('')}</div>
+        <div class="q" style="margin-top:6px">My plan: what I'll say</div><textarea data-t="${t.id}" data-i="plan" rows="5" placeholder="My update, my problem, my suggestion...">${esc(a.plan||'')}</textarea>
+        <div class="intro" style="margin:10px 0 0">Try to use these phrases in the meeting:</div><div class="chips">${t.phrases.map(p=>`<span class="chip">${esc(p)}</span>`).join('')}</div>`;
+    }else if(t.type==='rate'){
+      b=`<ol class="items">${t.items.map((it,i)=>`<li><div class="q">${esc(it)}</div><div class="opts rate">${[1,2,3,4,5].map(n=>`<label class="opt"><input type="radio" name="${t.id}-${i}" value="${n}" data-t="${t.id}" data-i="${i}" ${String(a[i])===String(n)?'checked':''}><span>${n}</span></label>`).join('')}</div></li>`).join('')}</ol>
+        <div class="q" style="margin-top:10px">${esc(t.line)}</div><input class="t" data-t="${t.id}" data-i="line" value="${esc(a.line||'')}">
+        <div class="tips"><b>Test tips</b><ol style="margin:6px 0 0;padding-left:18px">${t.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;
+    }
+    return `<section class="task${t.type==='model'&&st.checked[t.id]?' showmodel':''}" id="${t.id}">${head(t)}${b}</section>`;
+  }).join('');
+  $('#main').innerHTML=html;
+  $('#nav').innerHTML=R.tasks.map(t=>`<a href="#${t.id}" id="nav-${t.id}">${esc(t.n)}</a>`).join('');
+  R.tasks.forEach(t=>{if(t.score&&st.checked[t.id])check(t.id,true);});
+  totals();
+}
+
+// ---------- input ----------
+document.addEventListener('input',e=>{const el=e.target,t=el.dataset.t;if(!t)return;const i=el.dataset.i,k=el.dataset.k,a=A(t);
+  if(k){a[i]=a[i]||{};a[i][k]=el.value;}else a[i]=el.value;save();});
+document.addEventListener('change',e=>{const el=e.target,t=el.dataset.t;if(!t)return;const i=el.dataset.i,k=el.dataset.k,a=A(t);
+  if(k){a[i]=a[i]||{};a[i][k]=el.value;}else a[i]=el.value;save();});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-check]');if(c){check(c.dataset.check);return;}
+  const m=e.target.closest('[data-model]');if(m){const id=m.dataset.model,s=$('#'+id);st.checked[id]=!st.checked[id];s.classList.toggle('showmodel',!!st.checked[id]);m.textContent=(st.checked[id]?'Hide':'Show')+' model answers';save();}
+});
+
+// ---------- scoring ----------
+function grade(t){const a=A(t.id);let rows=[];
+  if(t.type==='mcq')rows=t.items.map((it,i)=>({i,ok:a[i]!=null&&a[i]!==''&&+a[i]===it.a}));
+  if(t.type==='sort')rows=t.items.map((it,i)=>({i,ok:a[i]!=null&&a[i]!==''&&+a[i]===it.a}));
+  if(t.type==='gaps')rows=gapIds(t).map(id=>({i:id,ok:same(a[id],t.keys[id])}));
+  if(t.type==='fix')rows=t.items.map((it,i)=>({i,ok:same(a[i]!=null?a[i]:it.q,it.a)}));
+  if(t.type==='judge')rows=t.items.map((it,i)=>({i,ok:a[i]&&a[i].v!=null&&(+a[i].v===0)===it.ok}));
+  return rows;}
+function check(id,quiet){const t=R.tasks.find(x=>x.id===id),s=$('#'+id),rows=grade(t),ok=rows.filter(r=>r.ok).length;
+  st.checked[id]=true;s.classList.add('checked');
+  rows.forEach(r=>{
+    if(t.type==='mcq'||t.type==='judge'){const li=s.querySelectorAll('ol.items>li')[r.i],it=t.items[r.i];
+      li.querySelectorAll('.opt').forEach(o=>{o.classList.remove('right','wrong');const j=+o.dataset.o,picked=o.querySelector('input').checked;
+        const isRight=t.type==='mcq'?j===it.a:(j===0)===it.ok;if(isRight)o.classList.add('right');else if(picked)o.classList.add('wrong');});}
+    else{const el=s.querySelector(`[data-t="${id}"][data-i="${r.i}"]`);if(el){el.classList.toggle('right',r.ok);el.classList.toggle('wrong',!r.ok);}}
+    if(t.type!=='gaps'){const li=s.querySelectorAll('ol.items>li')[r.i];if(li){const k=li.querySelector('.key');if(k)k.classList.toggle('hide',!!r.ok&&t.type!=='judge');}}
+  });
+  const res=$('#res-'+id),p=ok/rows.length;res.textContent=`${ok} / ${rows.length}`+(p===1?'  Perfect!':p>=.7?'  Well done!':'  Check the answers in green.');
+  res.className='res '+(p>=.85?'good':p>=.6?'mid':'low');
+  if(!quiet)save();totals();}
+function scores(){const o={};let s=0,n=0;R.tasks.filter(t=>t.score).forEach(t=>{const r=grade(t),k=r.filter(x=>x.ok).length;o[t.id]=[k,r.length];s+=k;n+=r.length;});return{o,total:[s,n]};}
+function totals(){const {total}=scores();const checked=R.tasks.filter(t=>t.score&&st.checked[t.id]).length,all=R.tasks.filter(t=>t.score).length;
+  $('#score').innerHTML=checked?`Checked ${checked} of ${all} tasks · Score <b>${total[0]} / ${total[1]}</b>`:`${all} tasks have a score: press Check answers`;
+  R.tasks.forEach(t=>{const n=$('#nav-'+t.id);if(!n)return;const a=st.ans[t.id];const has=t.score?st.checked[t.id]:a&&Object.values(a).some(v=>v&&(typeof v!=='object'||Object.values(v).some(Boolean)));n.classList.toggle('done',!!has);});}
+
+// ---------- answers for the sheet ----------
+function collect(){const out=[],{o}=scores();
+  R.tasks.forEach(t=>{const a=st.ans[t.id]||{},g={};grade(t).forEach(r=>g[r.i]=r.ok);const T=`${t.n}. ${t.title}`;
+    const push=(item,q,ans,ok,key)=>{if(ans==null||ans==='')return;out.push({task:T,item:String(item),question:q,answer:String(ans),correct:ok,key:key||''});};
+    if(t.type==='open')push('',t.prompts.join(' / '),a.text,null,'');
+    if(t.type==='mcq')t.items.forEach((it,i)=>push(i+1,it.q,a[i]!=null&&a[i]!==''?it.options[+a[i]]:'',g[i],it.options[it.a]));
+    if(t.type==='sort')t.items.forEach((it,i)=>push(i+1,it.q,a[i]!=null&&a[i]!==''?t.cats[+a[i]]:'',g[i],t.cats[it.a]));
+    if(t.type==='gaps')gapIds(t).forEach(id=>push(id,'Gap '+id,a[id],g[id],t.keys[id][0]));
+    if(t.type==='fix')t.items.forEach((it,i)=>{if(a[i]!=null&&a[i]!==it.q)push(i+1,it.q,a[i],g[i],it.a[0]);});
+    if(t.type==='judge')t.items.forEach((it,i)=>{const v=a[i]||{};if(v.v==null&&!v.fix)return;push(i+1,it.q,(v.v==null?'':(+v.v===0?'Correct':'Wrong'))+(v.fix?': '+v.fix:''),g[i],it.ok?'Correct':'Wrong: '+it.fix);});
+    if(t.type==='model')t.items.forEach((it,i)=>push(i+1,it.q,a[i],null,it.model));
+    if(t.type==='role'){if(a.role!=null)push('role','Role',t.roles[+a.role].name,null,'');push('plan','My plan',a.plan,null,'');}
+    if(t.type==='rate'){t.items.forEach((it,i)=>push(i+1,it,a[i],null,''));push('line',t.line,a.line,null,'');}
+  });return out;}
+function post(p){const body=JSON.stringify(p);let ok=false;
+  try{ok=navigator.sendBeacon(window.SHEET_URL,new Blob([body],{type:'text/plain'}));}catch(e){}
+  if(!ok)fetch(window.SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body}).catch(()=>{});}
+function flush(){if(!window.SHEET_URL||!st.outbox.length)return 0;const n=st.outbox.length;st.outbox.forEach(post);st.outbox=[];save();return n;}
+$('#sendBtn').onclick=()=>{const msg=$('#sendMsg');
+  if(!st.name){msg.textContent='Please write your name at the top first.';nm.focus();nm.scrollIntoView({block:'center'});return;}
+  const {o,total}=scores(),answers=collect();
+  if(!answers.length){msg.textContent='You haven\'t answered anything yet.';return;}
+  st.outbox.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:new Date().toISOString(),student:st.name,scores:o,total,answers});
+  save();
+  if(window.SHEET_URL){flush();msg.textContent=`Sent! ${answers.length} answers, score ${total[0]} / ${total[1]}. Good luck in the test!`;}
+  else msg.textContent=`Saved on this device (score ${total[0]} / ${total[1]}). It will go to your teacher automatically. You can also press "Copy my answers" and paste them in Miro or a message.`;
+};
+$('#copyBtn').onclick=async()=>{const {total}=scores(),txt=`${st.name||'Student'}: ${R.title}\nScore: ${total[0]} / ${total[1]}\n\n`+collect().map(a=>`${a.task} ${a.item}: ${a.answer}${a.correct===true?' ✓':a.correct===false?' ✗':''}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('#sendMsg').textContent='Copied. Paste it in Miro or a message to your teacher.';}
+  catch(e){const w=window.open('','_blank');if(w){w.document.write('<pre style="white-space:pre-wrap;font:15px/1.5 sans-serif">'+esc(txt)+'</pre>');}}};
+$('#resetBtn').onclick=()=>{if(!window.confirm('Delete all your answers on this device and start again?'))return;const name=st.name,outbox=st.outbox;st={ans:{},checked:{},outbox,name};save();render();window.scrollTo(0,0);};
+
+render();
+const sent=flush();if(sent)$('#sendMsg').textContent=`${sent} earlier answer set${sent>1?'s were':' was'} sent to your teacher.`;
+})();
+</script>
+</body>
+</html>

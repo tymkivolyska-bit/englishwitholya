@@ -200,6 +200,15 @@ textarea:focus{outline:2px solid var(--pink);border-color:transparent}
 .foot button{border:0;background:none;color:var(--mute);text-decoration:underline;font-size:13px}
 @media print{.tools,.top,.sync,.noprint{display:none!important}body{background:#fff}main{padding:0}.view[hidden]{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.hwl{margin-top:8px;gap:8px;flex-wrap:wrap}
+.map li.rd{display:block}
+.map li.rd summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}
+.map li.rd summary::-webkit-details-marker{display:none}
+.map li.rd summary .tt{flex:1}
+.map li.rd details[open] summary .btn{background:var(--ink);color:#fff}
+.reading{background:#fff;border:1px dashed var(--pink2,#fbd3e1);padding:14px 16px;margin-top:12px;font-size:16px;line-height:1.6}
+.reading p{margin:0 0 10px}
+.reading mark{background:#fbd3e1;color:inherit;padding:0 2px}
 </style>
 </head>
 <body>
@@ -233,7 +242,7 @@ textarea:focus{outline:2px solid var(--pink);border-color:transparent}
 </main>
 
 <script src="config.js?v=1"></script>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=9"></script>
 <script>
 (function(){
 "use strict";
@@ -383,6 +392,7 @@ render.home = function(){
     + (doneN ? '<p class="small muted" style="margin:12px 0 0">Done so far: <b>' + doneN + '</b> tasks ✓ · <a href="#homework" data-nav="homework">see all homework</a></p>' : ""), "homeHw");
   var mats = D.materials || [];
   if (mats.length) h += frame("<b>Materials</b> · " + mats.length, '<ul class="map">' + mats.map(function(m){
+      if (m.text) return '<li class="rd"><details><summary><span class="n">TEXT</span><span class="tt"><b>' + esc(m.title) + '</b>' + (m.lesson || m.note ? '<br><span class="small muted">' + esc([lessonNo(m.lesson), m.note].filter(Boolean).join(" · ")) + '</span>' : "") + '</span><span class="btn sm">Read</span></summary><div class="reading">' + (m.task ? '<p class="small"><b>' + esc(m.task) + '</b></p>' : "") + m.text.map(function(p){ return '<p>' + esc(p).replace(/==(.+?)==/g, "<mark>$1</mark>") + '</p>'; }).join("") + '</div></details></li>';
       return '<li><span class="n">PDF</span><span class="tt"><b>' + esc(m.title) + '</b>' + (m.lesson || m.note ? '<br><span class="small muted">' + esc([lessonNo(m.lesson), m.note].filter(Boolean).join(" · ")) + '</span>' : "") + '</span><a class="btn sm" href="' + esc(m.file) + '" target="_blank" rel="noopener">Open</a></li>';
     }).join("") + '</ul>');
   h += frame("<b>This week</b>", '<div class="stickies">'
@@ -404,12 +414,17 @@ render.home = function(){
 
 /* ---------- HOMEWORK ---------- */
 var hwFilter = null;
+function hwLinks(t){
+  var ls = (t.links || []).slice(); if (t.link) ls.unshift({ url: t.link, label: t.linkLabel });
+  if (!ls.length) return "";
+  return '<div class="row hwl">' + ls.map(function(l, i){ var u = l.url || ""; return '<a class="btn sm' + (i ? " ghost" : "") + '" href="' + esc(u) + '"' + (u.charAt(0) === "#" ? ' data-nav="' + esc(u.slice(1)) + '"' : ' target="_blank" rel="noopener"') + '>' + esc(l.label || "Open the task") + '</a>'; }).join("") + '</div>';
+}
 function hwItems(list){
   return '<ol class="hw">' + list.map(function(t){
     var s = S.hw[t.id] || {}, done = hwDone(t);
     return '<li class="' + (done ? "done" : "") + '" data-id="' + t.id + '">'
       + '<input type="checkbox" class="box" aria-label="Done" ' + (done ? "checked" : "") + '>'
-      + '<div class="tx">' + esc(t.text) + (t.link ? '<br><a class="btn sm" style="margin-top:8px" href="' + esc(t.link) + '"' + (t.link.charAt(0) === "#" ? ' data-nav="' + esc(t.link.slice(1)) + '"' : ' target="_blank" rel="noopener"') + '>' + esc(t.linkLabel || "Open the task") + '</a>' : "") + '</div>'
+      + '<div class="tx">' + esc(t.text) + hwLinks(t) + '</div>'
       + '<div class="meta">' + (t.lesson ? '<span class="pill">' + esc(lessonNo(t.lesson)) + '</span>' : "") + (t.due && !done ? '<span class="chip">Due ' + esc(fmtDate(t.due)) + '</span>' : "") + (done ? '<span class="chip ok">Done' + (s.doneAt ? " " + esc(fmtTime(s.doneAt)) : "") + '</span>' : "") + '</div>'
       + (t.answer && !(t.done && !s.answer) ? '<div class="ans"><textarea placeholder="Write your answer here. It is saved as you type.">' + esc(s.answer || "") + '</textarea><div class="wc">' + wc(s.answer) + '</div></div>' : "")
       + '</li>';

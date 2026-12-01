@@ -294,3 +294,9 @@ button, input, select { font: inherit; color: inherit; }
 .gallery img { width: 100%; height: 104px; object-fit: contain; }
 .gallery.small img { height: 72px; }
 .gallery figcaption { margin-top: 6px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; color: #a3302f; }
+
+/* "Check this task" row after each task section */
+.sec-check { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 4px 0 18px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.sec-score { font-weight: 800; color: var(--bad); }
+.sec-score.full { color: var(--ok); }
+.reading b { color: var(--red); }
