@@ -440,5 +440,112 @@ window.LESSONS = [
         ]
       }
     ]
+  },
+  {
+    id: "wintervocab",
+    title: "Warm winter clothes",
+    ua: "Зима: одяг і зимові забави ⛄🧣",
+    words: [["snowflake", "сніжинка"], ["snowman", "сніговик"], ["snowball", "сніжка"], ["snowboard", "сноуборд"], ["snow globe", "сніжна куля"], ["sledge", "санки"], ["hot chocolate", "гарячий шоколад"],
+            ["scarf", "шарф"], ["gloves", "рукавички"], ["coat", "пальто"], ["boots", "чоботи"], ["earmuffs", "навушники від холоду"], ["is wearing", "вдягнений, носить"]],
+    ruleTitle: "What is this? What are these?",
+    rule: [
+      ["What is this? — It is a scarf.", "одна річ"],
+      ["What are these? — They are gloves.", "багато / пара"],
+      ["The moose is wearing a scarf.", "лось у шарфі (одягнений)"],
+      ["The children are wearing coats.", "діти в пальтах"]
+    ],
+    tasks: [
+      {
+        type: "spy", title: "Warm-up: What can you see in the picture?", ua: "Розминка: прочитай слово і знайди це на картинці",
+        intro: '<p class="speech">Snow day! Everybody is playing in the park. Can you find these things? ❄️🔎</p>',
+        img: "img/wv/park.webp", alt: "Children playing in a snowy park: a snowman, a sledge, snowballs, birds and the sun.",
+        items: [
+          { w: "snowman", box: [7, 22, 18, 54] },
+          { w: "sledge", box: [73, 37, 93, 56] },
+          { w: "snowball", box: [[44, 50, 51, 59], [18, 46, 24, 53]] },
+          { w: "sun", box: [57, 0, 67, 11] },
+          { w: "bird", box: [[32, 6, 38, 13], [47, 5, 54, 13], [61, 22, 69, 30], [69, 3, 74, 10]] },
+          { w: "scarf", box: [[9, 32, 16, 47], [22, 54, 33, 71]] },
+          { w: "boots", box: [[24, 76, 31, 95], [32, 75, 38, 87], [58, 80, 66, 93], [76, 68, 83, 77]] },
+          { w: "coat", box: [[26, 54, 39, 73], [61, 54, 78, 78], [17, 36, 24, 49], [78, 34, 87, 47]] }
+        ]
+      },
+      {
+        type: "match", title: "Snow fun", ua: "З'єднай картинку зі словом",
+        pairs: [["img/wv/snowflake.webp", "snowflake"], ["img/wv/snowman.webp", "snowman"], ["img/wv/snowboard.webp", "snowboard"], ["img/wv/snowglobe.webp", "snow globe"], ["img/wv/sledge.webp", "sledge"], ["img/wv/hotchocolate.webp", "hot chocolate"]]
+      },
+      {
+        type: "match", title: "Warm clothes", ua: "Теплий одяг: з'єднай картинку зі словом",
+        pairs: [["img/wv/scarf.webp", "scarf"], ["img/wv/gloves.webp", "gloves"], ["img/wv/coat.webp", "coat"], ["img/wv/boots.webp", "boots"], ["img/wv/earmuffs.webp", "earmuffs"]]
+      },
+      {
+        type: "choose", title: "What is this? What are these?", ua: "Одна річ — It is a… Пара або багато — They are…",
+        items: [
+          { img: "img/wv/snowflake.webp", q: "What is this?", options: ["It is a snowflake.", "They are snowflakes."], answer: "It is a snowflake." },
+          { img: "img/wv/gloves.webp", q: "What are these?", options: ["It is a glove.", "They are gloves."], answer: "They are gloves." },
+          { img: "img/wv/coat.webp", q: "What is this?", options: ["It is a coat.", "They are coats."], answer: "It is a coat." },
+          { img: "img/wv/boots.webp", q: "What are these?", options: ["They are boots.", "It is a boot."], answer: "They are boots." },
+          { img: "img/wv/earmuffs.webp", q: "What are these?", options: ["It is a scarf.", "They are earmuffs."], answer: "They are earmuffs." },
+          { img: "img/wv/snowglobe.webp", q: "What is this?", options: ["It is a snow globe.", "It is a snowball."], answer: "It is a snow globe." },
+          { img: "img/wv/sledge.webp", q: "What is this?", options: ["It is a snowboard.", "It is a sledge."], answer: "It is a sledge." }
+        ]
+      },
+      {
+        type: "choose", title: "Let's play! What am I?", ua: "Загадки: прочитай підказки і вгадай",
+        items: [
+          { q: "I am made from snow. People like to put a scarf on me. What am I?", options: ["a snowman", "a snowflake"], answer: "a snowman" },
+          { q: "I help people go down a mountain. You can stand on me. What am I?", options: ["a snowboard", "a coat"], answer: "a snowboard" },
+          { q: "You drink me when it is cold outside. I am sweet and warm. What am I?", options: ["a snow globe", "a hot chocolate"], answer: "a hot chocolate" },
+          { q: "I am tiny, white and cold. I fall from the sky. What am I?", options: ["a snowflake", "a sledge"], answer: "a snowflake" },
+          { q: "We keep your hands warm. What are we?", options: ["boots", "gloves"], answer: "gloves" },
+          { q: "We keep your ears warm. We look like fluffy balls! What are we?", options: ["earmuffs", "boots"], answer: "earmuffs" }
+        ]
+      },
+      {
+        type: "fill", title: "What are they wearing?", ua: "Що вони вдягнули? Впиши слово",
+        bank: ["scarf", "earmuffs", "coats", "sledge"],
+        items: [
+          { img: "img/wv/moose.webp", q: "The moose is wearing a ___. 🫎", answer: "scarf" },
+          { img: "img/wv/moose.webp", q: "The moose is wearing blue ___ on his ears.", answer: "earmuffs" },
+          { img: "img/wv/children.webp", q: "The children are wearing ___.", answer: ["coats", "scarves", "boots", "hats", "gloves"] },
+          { img: "img/wv/children.webp", q: "They are on a ___. Wheee!", answer: "sledge" }
+        ]
+      },
+      {
+        type: "order", letters: true, title: "Writing: build the word", ua: "Склади слово з літер",
+        items: [{ s: "coat", img: "img/wv/coat.webp" }, { s: "boots", img: "img/wv/boots.webp" }, { s: "scarf", img: "img/wv/scarf.webp" }, { s: "gloves", img: "img/wv/gloves.webp" }, { s: "snowman", img: "img/wv/snowman.webp" }]
+      },
+      {
+        type: "fill", title: "Writing: write the word", ua: "Напиши слово сама 🖊",
+        items: [
+          { img: "img/wv/coat.webp", q: "It is a ___.", answer: "coat" },
+          { img: "img/wv/scarf.webp", q: "It is a ___.", answer: "scarf" },
+          { img: "img/wv/boots.webp", q: "They are ___.", answer: "boots" },
+          { img: "img/wv/sledge.webp", q: "It is a ___.", answer: ["sledge", "sled"] },
+          { img: "img/wv/snowman.webp", q: "It is a ___.", answer: "snowman" },
+          { img: "img/wv/snowflake.webp", q: "It is a ___.", answer: "snowflake" }
+        ]
+      },
+      {
+        type: "order", title: "Make the sentences", ua: "Склади речення",
+        items: [
+          { s: "It is a snowman.", img: "img/wv/snowman.webp" },
+          { s: "They are warm gloves.", img: "img/wv/gloves.webp" },
+          { s: "The moose is wearing a scarf.", img: "img/wv/moose.webp" },
+          { s: "The children are on a sledge.", img: "img/wv/children.webp" }
+        ]
+      },
+      {
+        type: "speak", title: "Speaking: talk about winter", ua: "Говоріння: скажи вголос",
+        intro: '<p class="speech">Your turn, Luna! Say it out loud! 🎤❄️</p>',
+        items: [
+          { img: "img/wv/scarf.webp", q: "What is this?", need: ["it is|it's", "scarf"], hint: "It is a …", example: "It is a scarf." },
+          { img: "img/wv/boots.webp", q: "What are these?", need: ["they are|they're", "boots"], hint: "They are …", example: "They are boots." },
+          { img: "img/wv/moose.webp", q: "What is the moose wearing?", need: ["wearing"], hint: "The moose is wearing …", example: "The moose is wearing a scarf and earmuffs." },
+          { img: "img/wv/park.webp", q: "What can you see in the picture?", need: ["i can see|there is|there are"], hint: "I can see …", example: "I can see a snowman and a sledge." },
+          { q: "What are YOU wearing today?", need: ["wearing"], hint: "I am wearing …", example: "I am wearing a pink coat and boots." }
+        ]
+      }
+    ]
   }
 ];

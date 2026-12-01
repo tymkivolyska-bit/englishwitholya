@@ -318,8 +318,8 @@ section.task{margin-top:34px;padding-top:24px;border-top:2px dashed var(--line)}
   </main>
 </div>
 
-<script src="lessons.js?v=20261127e"></script>
-<script src="audio/index.js?v=20261127d"></script>
+<script src="lessons.js?v=20261201a"></script>
+<script src="audio/index.js?v=20261201a"></script>
 <script>
 (function(){
 "use strict";
@@ -837,6 +837,7 @@ function Spy(t, st, body, seed){
   var wrap = el('<div class="spy"><div class="spywords"></div><div class="spypic"><img src="'+esc(t.img)+'" alt="'+esc(t.alt||"A picture to search")+'"></div><p class="spymsg" aria-live="polite"></p></div>');
   var words = wrap.querySelector(".spywords"), pic = wrap.querySelector(".spypic"), msg = wrap.querySelector(".spymsg");
   var cur = null, locked = false;
+  function boxesOf(it){ return typeof it.box[0]==="number" ? [it.box] : it.box; }
   function firstLeft(){ for (var i=0;i<t.items.length;i++) if (!st.a[i]) return i; return null; }
   function draw(){
     words.innerHTML = ""; pic.querySelectorAll(".found").forEach(function(x){ x.remove(); });
@@ -844,16 +845,16 @@ function Spy(t, st, body, seed){
       var b = el('<button class="chip spyword'+(st.a[i]?' ok':'')+(cur===i?' sel':'')+'" type="button">'+(st.a[i]?'✓ ':'')+esc(it.w)+'</button>');
       b.onclick = function(){ if (locked) return; cur = i; msg.innerHTML = 'Find: <b>'+esc(it.w)+'</b> 🔎 <span class="ua">— tap it in the picture</span>'; draw(); };
       words.appendChild(b);
-      if (st.a[i]){ var bx = it.box; pic.appendChild(el('<span class="found" style="left:'+((bx[0]+bx[2])/2)+'%;top:'+((bx[1]+bx[3])/2)+'%">✓</span>')); }
+      if (st.a[i]){ var bx = boxesOf(it)[typeof st.a[i]==="number" ? st.a[i]-1 : 0] || boxesOf(it)[0]; pic.appendChild(el('<span class="found" style="left:'+((bx[0]+bx[2])/2)+'%;top:'+((bx[1]+bx[3])/2)+'%">✓</span>')); }
     });
   }
   pic.onclick = function(e){
     if (locked) return;
     if (cur==null || st.a[cur]){ cur = firstLeft(); if (cur==null) return; }
     var r = pic.getBoundingClientRect(), x = (e.clientX-r.left)/r.width*100, y = (e.clientY-r.top)/r.height*100;
-    var bx = t.items[cur].box;
-    if (x>=bx[0] && x<=bx[2] && y>=bx[1] && y<=bx[3]){
-      st.a[cur] = true; save(); speak(t.items[cur].w);
+    var hit = -1; boxesOf(t.items[cur]).forEach(function(bx,j){ if (hit<0 && x>=bx[0] && x<=bx[2] && y>=bx[1] && y<=bx[3]) hit = j; });
+    if (hit>=0){
+      st.a[cur] = hit+1; save(); speak(t.items[cur].w);
       msg.innerHTML = '<span class="good">Yes! I spy a '+esc(t.items[cur].w)+'! ⭐</span>';
       cur = firstLeft(); draw();
       if (cur==null) msg.innerHTML = '<span class="good">You found them all! 🎉 Press Check.</span>';
