@@ -37,13 +37,15 @@ window.DIANA = {
     { id: "l8", title: "At the cafe", topic: "Ordering food and drinks" },
     { id: "l9", title: "My perfect breakfast", topic: "Breakfast words and Present Simple" },
     { id: "l10", title: "Natural beauty routine", topic: "Make-up words and expressions" },
-    { id: "l11", title: "A trip to the salon", topic: "Hair and salon words" }
+    { id: "l11", title: "A trip to the salon", topic: "Hair and salon words" },
+    { id: "l12", title: "Self-care and wellbeing", topic: "Lesson 30.11 · vocabulary test 18/18 · new words" }
   ],
 
   // Homework. Put new tasks at the TOP. done: true = already done (shown as done on her page).
   // Example of a new task:
   // { id: "h10", lesson: "l9", due: "2026-12-02", text: "…", answer: true },
   homework: [
+    { id: "h12", lesson: "l12", due: "2026-12-07", text: "Learn the new words from our lesson on 30.11 (calm, pamper, indulge, commute, in the long run…). Practise them here in Flashcards: Cards, then Learn, then Test.", link: "#cards", linkLabel: "Open the flashcards" },
     { id: "h11q", lesson: "l11", due: "2026-11-30", text: "Study the salon words in Quizlet. You can also play the games or test yourself in the Quizlet app.", link: "https://quizlet.com/ua/953796255/a1-a2-level-snip-style-a-trip-to-the-salon-flash-cards/", linkLabel: "Open the Quizlet set" },
     { id: "h11e", lesson: "l11", due: "2026-11-30", text: "Exercise «let's Practise» (A trip to the salon): 1) unscramble the words, 2) choose the correct word. Do it here on the page: it checks your answers.", link: "#check", linkLabel: "Do the exercise" },
     { id: "h11", lesson: "l10", due: "2026-11-30", text: "Study the new make-up words in Quizlet. You can also play the games or test yourself in the Quizlet app.", link: "https://quizlet.com/_d48vwb?x=1jqt&i=4vrgxy", linkLabel: "Open the Quizlet set" },
@@ -323,6 +325,19 @@ window.DIANA = {
       { w: "voluminous", t: "об'ємне", ex: "A blow-dry makes my hair look voluminous." },
       { w: "frizzy", t: "пухнасте, неслухняне (волосся)", ex: "If you don't get rid of split ends, your hair will look frizzy." },
       { w: "I think you should get a…", t: "я думаю, тобі варто зробити…", ex: "I think you should get a hair treatment." }
+    ]},
+    { id: "l12", title: "Lesson 12 · 30.11 Self-care and wellbeing", cards: [
+      { w: "calm", t: "спокійний", ex: "A warm bath helps me feel calm." },
+      { w: "sustained love", t: "тривала, постійна любов", ex: "Good friendships need sustained love and care." },
+      { w: "in the long run", t: "з часом, у довгостроковій перспективі", ex: "Healthy sleep is good for your skin in the long run." },
+      { w: "pamper", t: "балувати, пестити (себе)", ex: "On Sundays I pamper myself with a face mask." },
+      { w: "indulge (in)", t: "дозволити собі (насолоду)", ex: "Sometimes I indulge in a big piece of chocolate cake." },
+      { w: "commute", t: "дорога на роботу чи навчання; їздити туди щодня", ex: "My commute to school takes 30 minutes by bus." },
+      { w: "sense of accomplishment", t: "відчуття досягнення", ex: "After a good photoshoot I feel a real sense of accomplishment." },
+      { w: "engage in", t: "займатися, брати участь у", ex: "I like to engage in creative hobbies like make-up." },
+      { w: "get thrown out of whack", t: "збитися, розладнатися", ex: "My sleep gets thrown out of whack when I stay up late." },
+      { w: "reduce stress", t: "зменшувати стрес", ex: "Walking outside helps me reduce stress." },
+      { w: "get rid of", t: "позбутися", ex: "I want to get rid of my bad habits." }
     ]}
   ],
 
@@ -480,5 +495,6 @@ window.DIANA = {
 
   feedback: [
     // { date: "2026-12-02", lesson: "l3", good: "…", work: "…", next: "…" }
+    { date: "2026-11-30", lesson: "l12", good: "Vocabulary test: 18 out of 18. Excellent!", next: "Learn the new words from this lesson." }
   ]
 };
