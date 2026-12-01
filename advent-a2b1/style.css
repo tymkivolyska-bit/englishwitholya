@@ -286,3 +286,9 @@ button, input, select { font: inherit; color: inherit; }
 .checklist p { margin: 0 0 8px; font-weight: 700; }
 .checklist label { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; cursor: pointer; }
 .checklist input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); flex: none; }
+
+/* "Check this task" row after each task section */
+.sec-check { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 4px 0 18px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.sec-score { font-weight: 800; color: var(--bad); }
+.sec-score.full { color: var(--ok); }
+.reading b { color: var(--red); }
