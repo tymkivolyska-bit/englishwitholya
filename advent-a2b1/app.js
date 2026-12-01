@@ -129,6 +129,25 @@
   const draftKey = (d) => (d.level ? `${d.day}-${d.level.id}` : d.day);
   const saveDraft = () => { if (current) { state.drafts = state.drafts || {}; state.drafts[draftKey(cur())] = work; save(); } };
   const nbPage = {}; // notebook spread shown, per item
+  let secState = {}; // task sections checked on their own: heading index -> "checked" | "shown"
+  const secOf = (d, i) => { for (let k = i; k >= 0; k--) if (d.items[k].type === "heading") return k; return -1; };
+  const isMissing = (it, i) => (it.type === "choice" && it.answer != null && work[i] == null) || (it.type === "gap" && !(work[i] || "").trim()) || (it.type === "order" && !work[i].length) || (it.type === "match" && Object.values(work[i]).filter(Boolean).length < it.pairs.length);
+  function flashMissing(k) {
+    const li = document.querySelector(`.item[data-i="${k}"]`);
+    if (li) { li.scrollIntoView({ behavior: "smooth", block: "center" }); li.animate?.([{ background: "color-mix(in srgb, var(--gold) 25%, transparent)" }, { background: "transparent" }], 1200); }
+  }
+  // the "Check this task" row shown after the last item of each task section that has marked questions
+  function secCheckHTML(d, i) {
+    const s = secOf(d, i);
+    const next = d.items[i + 1];
+    if (next && next.type !== "heading") return "";
+    let got = 0, max = 0;
+    for (let k = s + 1; k <= i; k++) { const [g, m] = points(d.items[k], k); got += g; max += m; }
+    if (!max) return "";
+    const st = secState[s];
+    if (!st) return `<li class="sec-check"><button type="button" class="btn small green sec-btn" data-s="${s}" data-do="check">Check this task</button></li>`;
+    return `<li class="sec-check"><span class="sec-score${got === max ? " full" : ""}">${got === max ? "All correct! " : ""}${got} of ${max}</span><button type="button" class="btn small ghost sec-btn" data-s="${s}" data-do="retry">Try this task again</button>${st === "shown" || got === max ? "" : `<button type="button" class="btn small ghost sec-btn" data-s="${s}" data-do="show">Show answers</button>`}</li>`;
+  }
 
   function openDay(n) {
     current = n;
@@ -146,6 +165,7 @@
     } else {
       const dr = state.drafts && state.drafts[draftKey(d)];
       work = dr && dr.length === d.items.length ? dr : blank(d);
+      secState = {};
       renderTask(d, false);
     }
     $("dayView").hidden = false;
@@ -184,10 +204,13 @@
 
   function itemHTML(it, i, day, checked, showAns) {
     const seed = day * 100 + i + 7;
+    const sc = secState[secOf(cur(), i)];
+    checked = checked || !!sc;
+    showAns = showAns || sc === "shown";
     if (it.type === "heading") {
       return `<li class="sec${it.deco ? " has-deco" : ""}">${it.deco ? `<img class="deco" src="${esc(it.deco)}" alt="" loading="lazy">` : ""}<h3>${esc(it.text)}</h3>${it.sub ? `<p class="hint">${esc(it.sub)}</p>` : ""}${it.bank ? `<p class="bank">${it.bank.map((w) => `<span>${esc(w)}</span>`).join("")}</p>` : ""}</li>`;
     }
-    if (it.type === "reading") return `<li class="sec"><div class="reading">${esc(it.text)}</div></li>`;
+    if (it.type === "reading") return `<li class="sec"><div class="reading">${esc(it.text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</div></li>`;
     if (it.type === "picture") return `<li class="sec"><figure class="pic"><img src="${esc(it.src)}" alt="${esc(it.alt || "")}" loading="lazy">${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure></li>`;
     if (it.type === "script") {
       const who = [...new Set(it.lines.map((l) => l.who))].filter((w) => (it.roles || ["Harry", "Ron", "Hermione"]).includes(w));
@@ -310,7 +333,7 @@
     }
     $("dayBody").innerHTML = `${prior}<div class="top${cover ? " has-cover" : ""}">${cover}<div>${lv}<p class="intro">${esc(d.intro)}</p></div></div>${gloss}
       ${d.text ? `<div class="reading">${esc(d.text)}</div>` : ""}
-      <ol class="items">${d.items.map((it, i) => itemHTML(it, i, d.day, checked, showAns)).join("")}</ol>
+      <ol class="items">${d.items.map((it, i) => itemHTML(it, i, d.day, checked, showAns) + (checked ? "" : secCheckHTML(d, i))).join("")}</ol>
       ${result || ""}
       <div class="actions">${checked
         ? `<button type="button" class="btn" id="retry">Try again</button>${showAns ? "" : '<button type="button" class="btn ghost" id="showAns">Show answers</button>'}${d.day < 24 ? '<button type="button" class="btn green" id="goNext">Next day →</button>' : ""}`
@@ -319,7 +342,7 @@
 
   function check() {
     const d = cur();
-    const missing = d.items.findIndex((it, i) => (it.type === "choice" && it.answer != null && work[i] == null) || (it.type === "gap" && !(work[i] || "").trim()) || (it.type === "order" && !work[i].length) || (it.type === "match" && Object.values(work[i]).filter(Boolean).length < it.pairs.length));
+    const missing = d.items.findIndex(isMissing);
     if (missing > -1) {
       const li = document.querySelector(`.item[data-i="${missing}"]`);
       if (li) { li.scrollIntoView({ behavior: "smooth", block: "center" }); li.animate?.([{ background: "color-mix(in srgb, var(--gold) 25%, transparent)" }, { background: "transparent" }], 1200); }
@@ -420,7 +443,25 @@
       return;
     }
     if (b.id === "check") return check();
-    if (b.id === "retry") { work = blank(d); saveDraft(); renderTask(d, false); $("dayView").scrollTop = 0; return; }
+    if (b.id === "retry") { work = blank(d); secState = {}; saveDraft(); renderTask(d, false); $("dayView").scrollTop = 0; return; }
+    if (b.classList.contains("sec-btn")) {
+      const s = +b.dataset.s, end = d.items.findIndex((it, k) => k > s && it.type === "heading");
+      const last = end === -1 ? d.items.length - 1 : end - 1;
+      if (b.dataset.do === "check") {
+        for (let k = s + 1; k <= last; k++) if (isMissing(d.items[k], k)) return flashMissing(k);
+        secState[s] = "checked";
+      } else if (b.dataset.do === "show") secState[s] = "shown";
+      else {
+        delete secState[s];
+        const fresh = blank(d);
+        for (let k = s + 1; k <= last; k++) work[k] = fresh[k];
+        saveDraft();
+      }
+      const top = $("dayView").scrollTop;
+      renderTask(d, false);
+      $("dayView").scrollTop = top;
+      return;
+    }
     if (b.id === "showAns") { const res = document.querySelector(".result"); renderTask(d, true, true, res ? res.outerHTML.replace("<img", '<img style="animation:none"') : ""); return; }
     if (b.id === "goNext") return openDay(current + 1);
     if (b.classList.contains("role")) {

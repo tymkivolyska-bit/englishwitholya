@@ -158,7 +158,52 @@ window.ADVENT = {
         { type: "write", q: "What does the Grinch use as an instrument?" },
         { type: "write", q: "Why does the Grinch steal Christmas?" },
         { type: "write", q: "What present did the Grinch give Max?" },
-        { type: "write", q: "Who scared all of the reindeer away?" }
+        { type: "write", q: "Who scared all of the reindeer away?" },
+
+        { type: "heading", deco: "img/grinch/g-grumpy.png", text: "Grammar. The Grinch: state vs action verbs", sub: "Who is this? What do you know about him? Why do you think he's so grumpy at Christmas? Talk about it, then write your answer." },
+        { type: "write", q: "Why do you think the Grinch is so grumpy at Christmas?" },
+
+        { type: "heading", deco: "img/grinch/g-plotting.png", text: "G1. Read the story", sub: "Read quickly. Does the Grinch change by the end?" },
+        { type: "reading", text: "It's Christmas Eve in Whoville. Everyone **is decorating** their houses and the children **are singing**. But up on Mount Crumpit, the Grinch **hates** all of it. He **doesn't understand** why the Whos **love** Christmas so much. He **has** a little dog, Max, who **is sitting** next to him and looks worried.\n\n“I think they're too noisy,” the Grinch says. “And right now I'm thinking about how to stop Christmas forever!” He **wants** to steal every present. The plan **seems** perfect…\n\nBut tonight something strange **is happening**. The Grinch is looking down at Whoville, and his small heart **is growing**. Maybe he doesn't hate Christmas after all." },
+        { type: "choice", q: "Does the Grinch change by the end?", options: ["Yes, maybe: his heart is growing and he doesn't hate Christmas after all.", "No, he still hates Christmas.", "Yes, he steals every present."], answer: 0 },
+
+        { type: "heading", deco: "img/grinch/g-sulky.png", text: "G2. Notice the verbs", sub: "Look at the verbs in red in the story. Does each one describe an action (something we do, something happening) or a state (a feeling, a thought, owning something)?" },
+        { type: "match", q: "Action or state?", pairs: [["is decorating", "action"], ["are singing", "action"], ["is sitting", "action"], ["is happening", "action"], ["is growing", "action"], ["hates", "state"], ["doesn't understand", "state"], ["love", "state"], ["has (a dog)", "state"], ["wants", "state"], ["seems", "state"]] },
+
+        { type: "heading", deco: "img/grinch/heart.png", text: "G3. The rule" },
+        { type: "reading", text: "**Action (dynamic) verbs** describe things we do: actions and processes. We can use them in the continuous (be + -ing).\nExamples: decorate, sing, sit, happen, grow → Max **is sitting** by the fire.\n\n**State (stative) verbs** describe feelings, thoughts, possession and senses. We usually do NOT use them in the continuous.\nExamples: hate, love, understand, want, seem, have (= own) → The Grinch **hates** Christmas. (NOT is hating)\n\n⚠ Some verbs have two meanings:\nI think they're noisy. (opinion = state) → I'm thinking about a plan. (a process in my head = action)\nHe has a dog. (owns = state) → He's having a bad day / dinner. (experience / eat = action)\nMax looks worried. (appearance = state) → The Grinch is looking at Whoville. (using his eyes = action)\nThe cake tastes sweet. (state) → The Grinch is tasting the roast beast. (action)\n\nPronunciation: say the short forms: He's thinking /hiːz ˈθɪŋkɪŋ/ · doesn't /ˈdʌznt/" },
+        { type: "choice", q: "“The Grinch hates Christmas.” Is this a feeling or an action?", options: ["a feeling", "an action"], answer: 0 },
+        { type: "choice", q: "Can we say “He is hating Christmas”?", options: ["No, not usually.", "Yes, always."], answer: 0 },
+        { type: "choice", q: "“Max is sitting.” Can we see it happening?", options: ["Yes, it's an action.", "No, it's a feeling."], answer: 0 },
+        { type: "match", q: "Two meanings: what does the verb mean here?", pairs: [["I think they're noisy.", "an opinion"], ["I'm thinking about a plan.", "a process in my head"], ["He has a dog.", "he owns it"], ["He's having a bad day.", "he's experiencing it"], ["Max looks worried.", "how he seems"], ["The Grinch is looking at Whoville.", "using his eyes"]] },
+
+        { type: "heading", deco: "img/grinch/g-cheeky.png", text: "G4. Fix the Grinch's diary", sub: "Choose the correct form." },
+        { type: "choice", q: "I ___ the sound of Christmas bells.", options: ["hate", "am hating"], answer: 0 },
+        { type: "choice", q: "Right now, Max ___ by the fire.", options: ["is sleeping", "sleeps"], answer: 0 },
+        { type: "choice", q: "I ___ why the Whos are so happy.", options: ["don't understand", "am not understanding"], answer: 0 },
+        { type: "choice", q: "Look! The Whos ___ a giant tree.", options: ["are building", "build"], answer: 0 },
+        { type: "choice", q: "This roast beast ___ horrible.", options: ["smells", "is smelling"], answer: 0 },
+        { type: "choice", q: "I ___ a brilliant idea right now!", options: ["am having", "have"], answer: 0 },
+        { type: "choice", q: "I ___ Christmas is silly.", options: ["think", "am thinking"], answer: 0 },
+        { type: "choice", q: "Cindy Lou ___ at me strangely. Does she know?", options: ["is looking", "looks"], answer: 0 },
+        { type: "choice", q: "I ___ all the presents!", options: ["want", "am wanting"], answer: 0 },
+        { type: "choice", q: "Something ___ to my heart…", options: ["is happening", "happens"], answer: 0 },
+
+        { type: "heading", deco: "img/grinch/g-arms.png", text: "G5. Grinch or Who?", sub: "Part A: hot seat. Imagine you are the Grinch and Whoville reporters are asking you questions. Answer them. Part B: answer about yourself. Use state verbs and action verbs!", bank: ["I think…", "I hate…", "I love…", "Right now I'm…", "I have…", "These days I'm…"] },
+        { type: "write", q: "You are the Grinch. What do you think about Christmas?" },
+        { type: "write", q: "You are the Grinch. What are you doing these days?" },
+        { type: "write", q: "You are the Grinch. What are you thinking about right now? Do you still hate the Whos?" },
+        { type: "write", q: "Are you more of a Grinch or a Who at Christmas? Why?" },
+        { type: "write", q: "What do you love and hate about the holidays?" },
+        { type: "write", q: "What are you planning for this Christmas or New Year?" },
+        { type: "write", q: "What smells and tastes remind you of winter?" },
+
+        { type: "heading", deco: "img/grinch/g-grumpy.png", text: "G6. Find the mistakes", sub: "Is the sentence correct? Fun fact: “I'm loving it” is informal modern English (think of McDonald's), but in normal English we say “I love it”." },
+        { type: "choice", q: "I am not knowing the answer.", options: ["Wrong: I don't know the answer.", "Correct"], answer: 0 },
+        { type: "choice", q: "Max is sleeping by the fire.", options: ["Correct", "Wrong: Max sleeps by the fire."], answer: 0 },
+        { type: "choice", q: "I am wanting a new phone for Christmas.", options: ["Wrong: I want a new phone for Christmas.", "Correct"], answer: 0 },
+        { type: "choice", q: "This hot chocolate tastes great.", options: ["Correct", "Wrong: This hot chocolate is tasting great."], answer: 0 },
+        { type: "choice", q: "She is having a party on Saturday.", options: ["Correct", "Wrong: She has a party on Saturday."], answer: 0 }
       ] },
 
     { day: 2, title: "Harry meets Ron and Hermione", skill: "Film scene · Listening, vocabulary and shadowing",
