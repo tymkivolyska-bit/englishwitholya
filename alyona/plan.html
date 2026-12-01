@@ -73,7 +73,8 @@ const COURSE={
 /* Three columns. Each lesson: n, title, aims[], listen[{label,url,note}], activities (optional), rev (revision lesson). */
 const PLAN=[
   {id:"part1",tag:"Part 1",title:"Understanding the customer",meta:"Lessons 1–6",lessons:[
-    {n:1,title:"Meeting the customer: introductions and small talk",aims:["understand the main points when people introduce themselves and their roles","introduce yourself and your job clearly","start a call or meeting with confidence"],
+    {n:1,date:"1 Dec 2026",kind:"B1 Listening Skills Lesson Plan",title:"Following a Team Meeting",
+      desc:"This is a 60-minute receptive skills lesson. The student follows a short team meeting for gist and detail, then answers questions about it in a short speaking stage.",aims:[],
       listen:[{label:"A team meeting about diversity",src:"British Council",url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/team-meeting-about-diversity"}]},
     {n:2,title:"“Could you say that again?” Asking for repetition and clarification",aims:["follow a customer’s request on the phone","ask the customer to repeat, slow down or explain","check that you understood correctly"],
       listen:[{label:"A phone call from a customer",src:"British Council",url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/phone-call-customer"}]},
@@ -102,10 +103,7 @@ const PLAN=[
       listen:[{label:"Short recordings, speakers from many countries",src:"elllo.org",url:"https://elllo.org/"}]},
     {n:13,rev:true,title:"Final review: a full customer call simulation",aims:["handle a realistic call with a new problem and a slightly difficult customer","show your progress in listening and answering","get final feedback and a plan for further practice"],listen:[]}
   ]},
-  {id:"next",tag:"Lesson plans",title:"Detailed lesson plans",meta:"One plan per lesson",lessons:[
-    {n:1,id:"plan-1",date:"1 Dec 2026",kind:"B1 Listening Skills Lesson Plan",title:"Following a Team Meeting",
-      desc:"This is a 60-minute receptive skills lesson. The student follows a short team meeting for gist and detail, then answers questions about it in a short speaking stage.",aims:[],listen:[]}
-  ]}
+  {id:"next",tag:"Coming next",title:"Next course",meta:"",lessons:[]}
 ];
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
