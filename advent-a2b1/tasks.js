@@ -75,6 +75,15 @@ window.ADVENT = {
         ] }
       ],
       items: [
+        { type: "heading", deco: "img/grinch/heart.png", text: "Start here: watch the trailer", sub: "Watch the film trailer, then answer the questions." },
+        { type: "video", youtube: "vjnqABgxfO0", title: "The Grinch trailer" },
+        { type: "choice", q: "How does the Grinch feel about Christmas?", options: ["He hates it.", "He loves it.", "He doesn't know about it."], answer: 0 },
+        { type: "choice", q: "What does the Grinch want to do?", options: ["steal Christmas", "buy presents for everyone", "go on holiday"], answer: 0 },
+        { type: "choice", q: "Where does the Grinch live?", options: ["in a cave on a mountain above Whoville", "in a big house in the centre of Whoville", "at the North Pole with Santa"], answer: 0 },
+        { type: "choice", q: "Who is Max?", options: ["the Grinch's dog", "the Grinch's brother", "a little girl from Whoville"], answer: 0 },
+        { type: "choice", q: "Did the trailer make you want to watch the film?", options: ["Yes, a lot!", "A little.", "Not really."] },
+        { type: "write", q: "Which moment in the trailer was the funniest? Describe it in one or two sentences." },
+        { type: "write", q: "Describe the Grinch in three words." },
         { type: "heading", deco: "img/grinch/g-cheeky.png", text: "Task 1. Match the synonyms" },
         { type: "match", q: "Choose a word with the same meaning.", pairs: [["cave", "pothole"], ["icebox", "fridge"], ["beast", "creature"], ["present", "gift"], ["wreath", "garland"], ["snarl", "growl"]] },
 
