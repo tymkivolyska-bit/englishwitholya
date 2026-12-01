@@ -38,14 +38,16 @@ window.DIANA = {
     { id: "l9", title: "My perfect breakfast", topic: "Breakfast words and Present Simple" },
     { id: "l10", title: "Natural beauty routine", topic: "Make-up words and expressions" },
     { id: "l11", title: "A trip to the salon", topic: "Hair and salon words" },
-    { id: "l12", title: "Self-care and wellbeing", topic: "Lesson 30.11 · vocabulary test 18/18 · new words" }
+    { id: "l12", title: "Self-care", topic: "30.11 · self-care words, reading «What Counts as Self-Care»" }
   ],
 
   // Homework. Put new tasks at the TOP. done: true = already done (shown as done on her page).
   // Example of a new task:
   // { id: "h10", lesson: "l9", due: "2026-12-02", text: "…", answer: true },
   homework: [
-    { id: "h12", lesson: "l12", due: "2026-12-07", text: "Learn the new words from our lesson on 30.11 (calm, pamper, indulge, commute, in the long run…). Practise them here in Flashcards: Cards, then Learn, then Test.", link: "#cards", linkLabel: "Open the flashcards" },
+    { id: "h12", lesson: "l12", due: "2026-12-07", text: "1. Learn the self-care words in Quizlet: Ukrainian version or English version. You can also practise them here in Flashcards (set «Lesson 12 · Self-care»).", links: [{ url: "https://quizlet.com/867451240/self-care-flash-cards/?i=26hz5p&x=1qqt", label: "Quizlet · Ukrainian" }, { url: "https://quizlet.com/867451567/self-care-flash-cards/?new", label: "Quizlet · English" }, { url: "#cards", label: "Flashcards here" }, { url: "https://miro.com/app/board/uXjVEYONBlw=/?moveToWidget=3458764691970278704", label: "Open in Miro" }] },
+    { id: "h12b", lesson: "l12", due: "2026-12-07", text: "2. Make up 7 statements with the words from the Quizlet set about you and self-care in your life. Make some of the statements false.", answer: true, links: [{ url: "https://miro.com/app/board/uXjVEYONBlw=/?moveToWidget=3458764691970278704", label: "Open in Miro" }] },
+    { id: "h12c", lesson: "l12", due: "2026-12-07", text: "3. Look through your plan made in task 5A. Take the first baby steps and track your feelings. Write here what you did and how you felt.", answer: true, links: [{ url: "https://miro.com/app/board/uXjVEYONBlw=/?moveToWidget=3458764691970278704", label: "Open task 5A in Miro" }] },
     { id: "h11q", lesson: "l11", due: "2026-11-30", text: "Study the salon words in Quizlet. You can also play the games or test yourself in the Quizlet app.", link: "https://quizlet.com/ua/953796255/a1-a2-level-snip-style-a-trip-to-the-salon-flash-cards/", linkLabel: "Open the Quizlet set", done: true },
     { id: "h11e", lesson: "l11", due: "2026-11-30", text: "Exercise «let's Practise» (A trip to the salon): 1) unscramble the words, 2) choose the correct word. Do it here on the page: it checks your answers.", link: "#check", linkLabel: "Do the exercise" },
     { id: "h11", lesson: "l10", due: "2026-11-30", text: "Study the new make-up words in Quizlet. You can also play the games or test yourself in the Quizlet app.", link: "https://quizlet.com/_d48vwb?x=1jqt&i=4vrgxy", linkLabel: "Open the Quizlet set", done: true },
@@ -64,6 +66,18 @@ window.DIANA = {
   // Files for Diana (PDFs etc.). Put the file in diana/files/ and add a line here, newest first:
   // { title: "Lesson 9 worksheet", file: "files/lesson9.pdf", lesson: "l9", note: "" }
   materials: [
+    { title: "What Counts as Self-Care, and What Doesn't", lesson: "l12", note: "Reading text, task 2E", task: "2E. Read the text and check if any of your ideas from task 1 are in it.", text: [
+      "There's no way to say exactly what counts as self-care because everyone's ==definition== is their own and ==unique==.",
+      "The basic ==rule== is that it's something that brings you ==sustained joy== ==in the long run==. However, self-care doesn't have to be about planning luxurious experiences or activities that cost money (though it certainly can).",
+      "Consider a manicure or a massage or any other pampering activity. It might seem indulgent, but if the activity helps you de-stress and carve out time for yourself, it counts as self-care.",
+      "If weekly manicures or monthly spa days are beyond your means, they will likely add stress to your life in the long run, so there are plenty of other self-care practices you can adopt.",
+      "Self-care does not have to cost anything — it's just doing things you enjoy. And a lot of the things we enjoy or feel fulfilled from cost nothing. Stepping outside and taking a deep breath, for example, might be the greatest act of self-care.",
+      "Even if you can't spend lots of time and money, you can still practice self-care several times a week by turning things you do every day into self-care practices.",
+      "Maybe you try being more ==mindful== of your ==thoughts== on your ==commute==, or maybe you find ways to make daily tasks, like showering, more enjoyable. Pick a soap with a ==scent== that you love, and focus on the physical sensations of the shower. What does your shower smell like? What does it sound like? How does the warm water feel on your skin?",
+      "Daily chores like making your bed in the morning are also examples of self-care — or can be. For some people there is no way making a bed feels like self-care — it may just feel like a chore. But if it helps you claim your day and gives you a ==sense of accomplishment== early on, you'll have that till the rest of the day.",
+      "If there are some days when you feel out of control, on those days, starting the day off doing what you wanted to do for yourself might be one of the biggest forms of self-care you engage in that day.",
+      "And sometimes when all of our other self-care plans get thrown out of whack (you worked through your yoga class, your friend canceled your coffee date — we've all been there), it's those small practices of self-care that provide just enough calm to help us get through the day and wake up in a better mood tomorrow."
+    ] }
   ],
 
   // Mistakes from our lessons (shown in the Report as "Remember").
@@ -326,9 +340,9 @@ window.DIANA = {
       { w: "frizzy", t: "пухнасте, неслухняне (волосся)", ex: "If you don't get rid of split ends, your hair will look frizzy." },
       { w: "I think you should get a…", t: "я думаю, тобі варто зробити…", ex: "I think you should get a hair treatment." }
     ]},
-    { id: "l12", title: "Lesson 12 · 30.11 Self-care and wellbeing", cards: [
+    { id: "l12", title: "Lesson 12 · Self-care", cards: [
       { w: "calm", t: "спокійний", ex: "A warm bath helps me feel calm." },
-      { w: "sustained love", t: "тривала, постійна любов", ex: "Good friendships need sustained love and care." },
+      { w: "sustained joy", t: "тривала радість", ex: "Self-care brings you sustained joy in the long run." },
       { w: "in the long run", t: "з часом, у довгостроковій перспективі", ex: "Healthy sleep is good for your skin in the long run." },
       { w: "pamper", t: "балувати, пестити (себе)", ex: "On Sundays I pamper myself with a face mask." },
       { w: "indulge (in)", t: "дозволити собі (насолоду)", ex: "Sometimes I indulge in a big piece of chocolate cake." },
@@ -337,7 +351,15 @@ window.DIANA = {
       { w: "engage in", t: "займатися, брати участь у", ex: "I like to engage in creative hobbies like make-up." },
       { w: "get thrown out of whack", t: "збитися, розладнатися", ex: "My sleep gets thrown out of whack when I stay up late." },
       { w: "reduce stress", t: "зменшувати стрес", ex: "Walking outside helps me reduce stress." },
-      { w: "get rid of", t: "позбутися", ex: "I want to get rid of my bad habits." }
+      { w: "get rid of", t: "позбутися", ex: "I want to get rid of my bad habits." },
+      { w: "carve out time", t: "викроїти час", ex: "I need to carve out time for self-care." },
+      { w: "chores", t: "хатні справи, рутинні обов'язки", ex: "Making my bed is one of my daily chores." },
+      { w: "be beyond your means", t: "бути не по кишені", ex: "A spa day every week is beyond my means." },
+      { w: "take a deep breath", t: "зробити глибокий вдих", ex: "I need to take a deep breath and think a little bit." },
+      { w: "provide calm", t: "дарувати спокій", ex: "Meditating provides me with calm." },
+      { w: "practise self-care", t: "дбати про себе", ex: "I practise self-care several times a week." },
+      { w: "mindful", t: "уважний, усвідомлений", ex: "Try to be more mindful of your thoughts." },
+      { w: "scent", t: "аромат", ex: "Pick a soap with a scent that you love." }
     ]}
   ],
 
