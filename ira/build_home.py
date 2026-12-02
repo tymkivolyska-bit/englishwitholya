@@ -87,6 +87,8 @@ for k, h in enumerate(hws):
                 body += f'<details class="phr"><summary>{esc(h.get("phrasesTitle", "Useful phrases"))}</summary><ul>{phr}</ul></details>'
             if t.get("words") or t.get("draft"):
                 body += draft(t["id"], t.get("words"))
+        if t.get("doneOn"):
+            body += f'<p class="donebadge">✓ Done on {esc(t["doneOn"])}. See <a href="#work">Your work</a>.</p>'
         items += (f'<li class="hw"><label class="done"><input type="checkbox" data-done="{t["id"]}"><span class="n">{i}</span></label>'
                   f'<div><h3>{esc(t["title"])}{" <small>" + str(t["words"][0]) + "–" + str(t["words"][1]) + " words</small>" if t.get("words") else ""}</h3>{body}</div></li>')
     title = f'Homework for {esc(h["dueLabel"])}' if k == 0 else f'Still to finish: homework for {esc(h["dueLabel"])}'
@@ -95,6 +97,28 @@ for k, h in enumerate(hws):
                 + (f'<p class="hwlink"><a class="btn" href="{esc(h["link"]["url"])}" target="_blank" rel="noopener">▶ {esc(h["link"]["label"])}</a></p>'
                    if h.get("link") else "")
                 + f'<ol class="hwlist">{items}</ol></section>')
+
+work_html = ""
+for w in r.get("work") or []:   # newest first
+    cards = ""
+    for it in w["items"]:
+        c = f'<h3>{esc(it["title"])}</h3>'
+        if it.get("note"):
+            c += f'<p class="wnote">{esc(it["note"])}</p>'
+        if it.get("text"):
+            paras = "".join(f"<p>{esc(pp).replace(chr(10), '<br>')}</p>" for pp in it["text"].split("\n\n"))
+            c += f'<div class="speech">{paras}</div>'
+        if it.get("link"):
+            c += f'<p class="hwlink"><a class="btn" href="{esc(it["link"]["url"])}" target="_blank" rel="noopener">▶ {esc(it["link"]["label"])}</a></p>'
+        if it.get("phrases"):
+            c += (f'<p class="wnote"><b>{esc(it.get("phrasesTitle", "Phrases"))}</b></p>'
+                  f'<ul class="wphr">{"".join(f"<li>{esc(x)}</li>" for x in it["phrases"])}</ul>')
+        cards += f'<article class="wcard">{c}</article>'
+    work_html += (f'<details class="day" open><summary>{esc(w["label"])} <span class="count">{esc(w["lesson"])}</span></summary>'
+                  f'<div class="wbody">{cards}</div></details>')
+if work_html:
+    work_html = ('<section id="work"><h2>Your work</h2><p class="sub">What you wrote and found for our lessons. Well done!</p>'
+                 + work_html + '</section>')
 
 sheet_btn = (f'<a class="btn line" href="{esc(r["sheet"])}" target="_blank" rel="noopener">Progress sheet</a>'
              if r.get("sheet") else "")
@@ -180,6 +204,14 @@ label.done input:focus-visible+.n{{outline:3px solid var(--accent);outline-offse
 .pane .brief{{background:var(--wash);border-radius:10px;padding:10px 12px}}
 .pane .check{{font-size:14px;color:var(--ink-soft)}}
 .draft{{margin-top:10px;display:grid;gap:6px}}
+.donebadge{{color:var(--good);font-weight:800;font-size:14px}}
+.wbody{{padding:14px 16px;display:grid;gap:14px}}
+.wcard h3{{margin:0;font-family:var(--font-display);font-size:20px;font-weight:600}}
+.wnote{{margin:6px 0 0;font-size:14px;color:var(--ink-soft)}}
+.speech{{margin-top:10px;background:var(--wash);border-left:3px solid var(--ribbon);border-radius:10px;padding:12px 16px;font-family:var(--font-display);font-size:17px;line-height:1.6}}
+.speech p{{margin:0 0 10px}}.speech p:last-child{{margin:0}}
+ul.wphr{{margin:8px 0 0;padding-left:20px;columns:2;column-gap:24px;font-size:15px}}
+@media (max-width:560px){{ul.wphr{{columns:1}}}}
 .hwlink{{margin:4px 0 14px}}.hwlink .btn{{white-space:normal;text-align:left}}
 .draft textarea{{width:100%;border:1.5px dashed var(--ribbon);border-radius:10px;padding:10px;font:15px/1.5 var(--font-body);color:var(--ink);background:var(--paper);resize:vertical}}
 .drow{{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}}
@@ -212,6 +244,7 @@ details.phr ul{{margin:8px 0 0;padding-left:20px;columns:2;column-gap:24px;font-
       <p class="big">{esc(r["aim"])}</p>
       <div class="actions">
         {'<a class="btn" href="#homework">Homework for ' + esc(hw["dueLabel"].split(",")[0]) + '</a>' if hw else ''}
+        {'<a class="btn line" href="#work">Your work</a>' if work_html else ''}
         <a class="btn" href="practice.html">Practise your words</a>
         <a class="btn line" href="{esc(r["miro"])}" target="_blank" rel="noopener">Our Miro board</a>
         {sheet_btn}
@@ -225,6 +258,8 @@ details.phr ul{{margin:8px 0 0;padding-left:20px;columns:2;column-gap:24px;font-
     </div>
 
     {hw_html}
+
+    {work_html}
 
     <section id="studied">
       <h2>What we've studied</h2>
