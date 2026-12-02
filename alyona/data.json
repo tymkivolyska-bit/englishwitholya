@@ -63,6 +63,54 @@
  ],
  "Homework": [
   {
+   "Set on": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Task": "Listen to the meeting again with the transcript and do Task 2 on the British Council page.",
+   "Link": "https://learnenglish.britishcouncil.org/free-resources/listening/b1/team-meeting-about-diversity",
+   "Due": "2026-12-03",
+   "Checked": false
+  },
+  {
+   "Set on": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Task": "Practise the Team meeting flashcards until every deck is learned.",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/alyona/meeting.html",
+   "Due": "2026-12-03",
+   "Checked": false
+  },
+  {
+   "Set on": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Task": "Write 5 sentences about a real meeting at your work. Use the new phrases: We could..., I'm worried that..., Can you...?, I'll be happy to...",
+   "Link": "",
+   "Due": "2026-12-03",
+   "Checked": false
+  },
+  {
+   "Set on": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Task": "Write a short summary of the British Council meeting (5–6 sentences): The meeting was about... Nina suggested... but Brenda was worried that... In the end, they agreed that... Stefano is going to... Brenda will...",
+   "Link": "",
+   "Due": "2026-12-03",
+   "Checked": false
+  },
+  {
+   "Set on": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Task": "Go to Errors from our lessons, press \"Test myself\" and say each correct sentence out loud.",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/alyona/#errors",
+   "Due": "2026-12-03",
+   "Checked": false
+  },
+  {
+   "Set on": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Task": "Optional: record a 1-minute voice message summarising a real work meeting and send it to your teacher.",
+   "Link": "",
+   "Due": "2026-12-03",
+   "Checked": false
+  },
+  {
    "Set on": "2026-11-26",
    "Lesson": "Lesson 7 · Discipline",
    "Task": "Learn the words (English version).",
@@ -104,6 +152,118 @@
   }
  ],
  "Errors": [
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "Grammar",
+   "You said / word": "a discipline person",
+   "Better / meaning": "a disciplined person",
+   "Why / tip": "Use the -ed adjective: a disciplined, motivated person."
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "Grammar",
+   "You said / word": "What is motivates you?",
+   "Better / meaning": "What motivates you?",
+   "Why / tip": "When \"what\" is the subject, don't add is / do: What motivates you?"
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "Grammar",
+   "You said / word": "My boyfriend and me bought",
+   "Better / meaning": "My boyfriend and I bought",
+   "Why / tip": "Before the verb, say \"I\": My friend and I went to the cinema."
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "Grammar",
+   "You said / word": "I had the biorevitalisation",
+   "Better / meaning": "I had the biorevitalisation done",
+   "Why / tip": "have something done = someone does it for you: I had my hair cut yesterday."
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "Word choice",
+   "You said / word": "postpone things to future",
+   "Better / meaning": "postpone things for the future",
+   "Why / tip": "Or simply: Why do we put off important things?"
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "Word form",
+   "You said / word": "an education video",
+   "Better / meaning": "an educational video",
+   "Why / tip": "The adjective ends in -al: an educational video."
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "Grammar",
+   "You said / word": "to preparing to ISTQB",
+   "Better / meaning": "to prepare for ISTQB",
+   "Why / tip": "to + verb, no -ing. We prepare for an exam."
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "Spelling",
+   "You said / word": "trening",
+   "Better / meaning": "training",
+   "Why / tip": ""
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "Spelling",
+   "You said / word": "teembilding",
+   "Better / meaning": "team-building",
+   "Why / tip": ""
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "Pronunciation",
+   "You said / word": "diversity",
+   "Better / meaning": "/daɪˈvɜːsəti/",
+   "Why / tip": "di-VER-si-ty"
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "Pronunciation",
+   "You said / word": "charter",
+   "Better / meaning": "/ˈtʃɑːtə/",
+   "Why / tip": "CHAR-ter, British English: no \"r\" sound"
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "Pronunciation",
+   "You said / word": "nationalities",
+   "Better / meaning": "/ˌnæʃəˈnælətiz/",
+   "Why / tip": "na-tio-NAL-i-ties"
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "New word",
+   "You said / word": "to differentiate",
+   "Better / meaning": "розрізняти",
+   "Why / tip": ""
+  },
+  {
+   "Date": "2026-12-01",
+   "Lesson": "Lesson 1 · Team meeting",
+   "Type": "New word",
+   "You said / word": "the voice is breaking up",
+   "Better / meaning": "голос переривається",
+   "Why / tip": "Online meetings: Sorry, your voice is breaking up."
+  },
   {
    "Date": "2026-11-26",
    "Lesson": "Lesson 7 · Discipline",
@@ -327,6 +487,13 @@
   }
  ],
  "Flashcards": [
+  {
+   "Topic": "Following a team meeting",
+   "Lesson": "Lesson 1",
+   "Date": "2026-12-01",
+   "What's inside": "7 meeting phrases, useful meeting language, key words, sentences, word stress",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/alyona/meeting.html"
+  },
   {
    "Topic": "Discipline – your way to freedom",
    "Lesson": "Lesson 7",
