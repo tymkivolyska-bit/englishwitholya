@@ -417,7 +417,6 @@
   $("back").addEventListener("click", closeDay);
   $("prev").addEventListener("click", () => current > 1 && openDay(current - 1));
   $("next").addEventListener("click", () => current < 24 && openDay(current + 1));
-  $("dayView").addEventListener("click", (e) => { if (e.target === $("dayView")) closeDay(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("dayView").hidden) closeDay(); });
 
   $("dayBody").addEventListener("click", (e) => {
