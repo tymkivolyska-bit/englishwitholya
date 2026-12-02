@@ -97,6 +97,12 @@ h1{font-size:clamp(34px,5vw,50px);color:var(--pink)}
 .ord{display:flex;align-items:center;gap:12px;text-align:left}
 .ord .num{flex:none;width:30px;height:30px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-family:Fredoka}
 .ord.ok .num{border:0;background:var(--ok);color:#fff}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mc{height:84px;border:2px solid var(--line);border-radius:14px;background:repeating-linear-gradient(45deg,var(--pink),var(--pink) 10px,color-mix(in srgb,var(--pink) 80%,#fff) 10px,color-mix(in srgb,var(--pink) 80%,#fff) 20px);font-weight:800;font-size:16px;padding:4px}
+.mc span{visibility:hidden}.mc.up,.mc.ok{background:var(--bg)}.mc.up span,.mc.ok span{visibility:visible}.mc .big{font-size:36px}
+.two3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.snowpick{border:2px solid var(--line);border-radius:16px;background:var(--bg);padding:4px}.snowpick svg{display:block;width:100%;height:auto}
+@media(max-width:600px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ghost{border:0;background:none;color:var(--soft);text-decoration:underline;padding:8px 0;font-weight:700}
 .story .en p{margin:0 0 8px;font-size:19px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -204,7 +210,7 @@ const spk=t=>`<button class="spk" data-say="${esc(t)}" aria-label="Listen">${SPK
 let uid=0;const nid=()=>'w'+(++uid);let Q=[];
 /* ---------- saved progress (this device) ---------- */
 let CUR=0,TRACK=[],P={};try{P=JSON.parse(localStorage.getItem('advent-progress')||'{}')||{}}catch(e){P={}}
-const pk=i=>CUR+':'+i;const pget=i=>P[pk(i)];
+const pk=i=>(CUR===3||CUR===4?CUR+'b':CUR)+':'+i;const pget=i=>P[pk(i)];
 const psave=()=>{try{localStorage.setItem('advent-progress',JSON.stringify(P))}catch(e){}};
 const pset=(i,v)=>{P[pk(i)]=v;psave()};
 const isDone=i=>!!P[pk(i)+'!'];const pdone=i=>{P[pk(i)+'!']=1;psave();updCount()};
@@ -324,6 +330,52 @@ function spotGame(){const i=track(nid());const A={hat:'#e2577d',scarf:'#e0405e',
     else{shake(c);fb(el,false,`Both snowmen have ${k==='carrot'?'a carrot nose':k==='scarf'?'a red scarf':'no '+k}. Look again!`)}})});
   return `<div id="${i}"><div class="two"><figure><div class="stage"><svg viewBox="0 0 200 270">${snowman(A)}</svg></div>Snowman A</figure><figure><div class="stage"><svg viewBox="0 0 200 270">${snowman(B)}</svg></div>Snowman B</figure></div><p class="hint" style="margin-top:14px">Find 3 differences. Tap the word, then say: "He's wearing…"</p><div class="chips">${CLOTHES.map(([k,p])=>`<button class="chip" data-k="${k}">${p.replace(/^an? /,'')}</button>`).join('')}</div><div class="out" aria-live="polite"></div><p class="fb" aria-live="polite"></p></div>`}
 
+
+/* ---------- extra games (days 3 and 4) ---------- */
+function memory(list){const i=track(nid());const six=list.slice(0,6);Q.push(()=>{const el=$('#'+i);const g=el.querySelector('.mem');let open=[],got=0,lock=false;
+  const deal=()=>{const cards=shuffle(six.flatMap((w,k)=>[{k,h:`<span class="big">${w[2]}</span>`},{k,h:esc(w[0])}]));g.innerHTML=cards.map(c=>`<button class="mc" data-k="${c.k}" aria-label="card"><span>${c.h}</span></button>`).join('');open=[];got=0;lock=false;el.querySelector('.fb').textContent=''};
+  g.addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b||lock||b.classList.contains('up'))return;b.classList.add('up');open.push(b);if(open.length<2)return;const[a,c]=open;open=[];
+    if(a.dataset.k===c.dataset.k){a.classList.add('ok');c.classList.add('ok');say(six[+a.dataset.k][0]);if(++got===six.length){fb(el,true,'You found all the pairs!');pdone(i)}}
+    else{lock=true;setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');lock=false},900)}});
+  el.querySelector('.again').onclick=deal;deal()});
+  return `<div id="${i}"><p class="hint">Tap two cards. Find a picture and its word.</p><div class="mem"></div><p class="fb" aria-live="polite"></p><button class="ghost again">New game</button></div>`}
+function chant(lines){const i=nid();Q.push(()=>{$('#'+i+' .all').onclick=()=>{try{speechSynthesis.cancel();lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l);u.lang='en-GB';if(VOICE)u.voice=VOICE;u.rate=.85;u.pitch=1.1;speechSynthesis.speak(u)})}catch(e){}}});
+  return `<div id="${i}"><div class="out">${lines.map(l=>`<p>${spk(l)}<span>${esc(l)}</span></p>`).join('')}</div><div class="btns"><button class="btn main all">${SPK}<span>Play the chant</span></button></div></div>`}
+function scramble(sents){const i=track(nid());Q.push(()=>{const el=$('#'+i);let n=0,built=[];const pool=el.querySelector('.pool'),line=el.querySelector('.built'),cnt=el.querySelector('.cnt');
+  const start=()=>{if(n===sents.length){pool.innerHTML='';cnt.textContent='';fb(el,true,'All sentences done! Well done!');pdone(i);return}const w=sents[n].split(' ');built=[];let sh=shuffle(w);if(sh.join(' ')===sents[n])sh=sh.reverse();
+    pool.innerHTML=sh.map(x=>`<button class="chip" data-w="${esc(x)}">${esc(x)}</button>`).join('');line.textContent='…';cnt.textContent=`Sentence ${n+1} of ${sents.length}`};
+  pool.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;const w=sents[n].split(' ');
+    if(b.dataset.w===w[built.length]){built.push(b.dataset.w);b.disabled=true;b.classList.add('ok');line.textContent=built.join(' ');if(built.length===w.length){say(sents[n]);n++;setTimeout(start,1200)}}else{shake(b)}});
+  el.querySelector('.again').onclick=()=>{n=0;el.querySelector('.fb').textContent='';start()};start()});
+  return `<div id="${i}"><p class="hint">Tap the words in the right order. <span class="cnt"></span></p><p class="say-line built"></p><div class="chips pool"></div><p class="fb" aria-live="polite"></p><button class="ghost again">Start again</button></div>`}
+function countGame(){const i=track(nid());const C=[['red','#e0405e'],['blue','#4a7fd6'],['gold','#e2b13c']];const N=['one','two','three','four'];
+  const spots=[[150,72],[128,108],[172,110],[112,150],[150,145],[188,155],[98,200],[136,196],[170,206],[206,214],[116,238],[190,240],[152,232],[80,240],[224,240]];
+  Q.push(()=>{const el=$('#'+i);let right=0,cur=0,lock=false;const sc=el.querySelector('.scene'),qq=el.querySelector('.qq'),cnt=el.querySelector('.cnt');
+  const round=()=>{lock=false;el.querySelector('.fb').textContent='';const sh=shuffle(spots);let k=0,items='';const counts=C.map(()=>1+Math.floor(Math.random()*4));
+    C.forEach((c,ci)=>{for(let n=0;n<counts[ci];n++){const[x,y]=sh[k++];items+=bauble(x,y,c[1])}});const ask=Math.floor(Math.random()*3);cur=counts[ask];
+    sc.innerHTML=`<svg viewBox="0 0 300 310" role="img" aria-label="Tree with baubles">${treeBase()}${items}</svg>`;const q=`How many ${C[ask][0]} baubles?`;qq.textContent=q;qq.dataset.c=C[ask][0];say(q);cnt.textContent=`Correct: ${right} of 5`};
+  el.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||lock)return;const n=+b.dataset.n;
+    if(n===cur){lock=true;right++;const s=n===1?`There is one ${qq.dataset.c} bauble.`:`There are ${N[n-1]} ${qq.dataset.c} baubles.`;fb(el,true,s);say(s);cnt.textContent=`Correct: ${right} of 5`;
+      if(right>=5){pdone(i);fb(el,true,s+' You did five! Super counting!');el.querySelector('.again').hidden=false}else setTimeout(round,1600)}else{shake(b);fb(el,false,'Count again!')}});
+  el.querySelector('.again').onclick=()=>{right=0;el.querySelector('.again').hidden=true;round()};round()});
+  return `<div id="${i}" class="play"><div class="stage scene"></div><div><p class="qq"></p><div class="opts">${N.map((w,k)=>`<button class="opt" data-n="${k+1}">${k+1} ${w}</button>`).join('')}</div><p class="fb" aria-live="polite"></p><p class="hint cnt"></p><button class="btn main again" hidden>Play again</button></div></div>`}
+function instr(){const i=nid();const R={n:['one','two','three','four'],c:['red','blue','gold','pink','green'],t:['bauble','bell','star','present','candy cane'],p:['on','under','next to']};
+  Q.push(()=>{const el=$('#'+i);const st=Object.assign({n:'three',c:'red',t:'bauble',p:'on'},pget(i)||{});
+  const upd=quiet=>{el.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',st[c.dataset.g]===c.dataset.v));const s=`Put ${st.n} ${st.c} ${st.t}${st.n==='one'?'':'s'} ${st.p} the tree.`;el.querySelector('.say-line').textContent=s;if(!quiet)say(s)};
+  el.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){st[c.dataset.g]=c.dataset.v;pset(i,st);upd()}if(e.target.closest('.rd'))upd()});upd(true)});
+  const row=(g,l)=>`<b>${l}</b><div class="chips" style="margin:4px 0 10px">${R[g].map(v=>`<button class="chip" data-g="${g}" data-v="${v}">${v}</button>`).join('')}</div>`;
+  return `<div id="${i}">${row('n','How many?')}${row('c','Colour')}${row('t','What?')}${row('p','Where?')}<p class="say-line" aria-live="polite"></p><button class="btn rd">${SPK}<span>Listen</span></button></div>`}
+function listenSnow(){const i=track(nid());const COL=[['red','#e0405e'],['blue','#4a7fd6'],['green','#46b277'],['pink','#f08aa8'],['yellow','#f2c94c'],['purple','#8e6fd8']];const IT=['hat','scarf','gloves','boots','coat'];
+  const ph=(it,c)=>/s$/.test(it)?`${c} ${it}`:`a ${c} ${it}`;
+  Q.push(()=>{const el=$('#'+i);let right=0,ans=0,line='',lock=false;const box=el.querySelector('.two3'),cnt=el.querySelector('.cnt');
+  const round=()=>{lock=false;el.querySelector('.fb').textContent='';const [a,b,c]=shuffle(IT);const [ca,cb,cx]=shuffle(COL);
+    const tgt={carrot:1,[a]:ca[1],[b]:cb[1]};const d1={carrot:1,[a]:cx[1],[b]:cb[1]};const d2={carrot:1,[a]:ca[1],[c]:cb[1]};
+    line=`He's wearing ${ph(a,ca[0])} and ${ph(b,cb[0])}.`;const all=shuffle([[tgt,1],[d1,0],[d2,0]]);ans=all.findIndex(x=>x[1]);
+    box.innerHTML=all.map((x,k)=>`<button class="snowpick" data-k="${k}" aria-label="Snowman ${k+1}"><svg viewBox="0 0 200 270">${snowman(x[0])}</svg></button>`).join('');say(line);cnt.textContent=`Correct: ${right} of 5`};
+  box.addEventListener('click',e=>{const b=e.target.closest('.snowpick');if(!b||lock)return;if(+b.dataset.k===ans){lock=true;b.classList.add('ok');right++;fb(el,true,line);say('Yes! '+line);cnt.textContent=`Correct: ${right} of 5`;
+      if(right>=5){pdone(i);fb(el,true,line+' Five right! Great listening!');el.querySelector('.again').hidden=false}else setTimeout(round,1900)}else{shake(b);fb(el,false,'Listen again!')}});
+  el.querySelector('.rd').onclick=()=>say(line);el.querySelector('.again').onclick=()=>{right=0;el.querySelector('.again').hidden=true;round()};round()});
+  return `<div id="${i}"><p class="hint">Listen. Which snowman is it? Tap him. <span class="cnt"></span></p><div class="btns"><button class="btn main rd">${SPK}<span>Listen again</span></button></div><div class="two3"></div><p class="fb" aria-live="polite"></p><button class="btn main again" hidden>Play again</button></div>`}
 /* ---------- cookies (day 5) ---------- */
 const SHAPES={star:()=>{let p=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?40:82;p.push((100+r*Math.cos(a)).toFixed(1)+','+(106+r*Math.sin(a)).toFixed(1))}return `<polygon points="${p.join(' ')}"/>`},
   heart:()=>'<path d="M100 172C30 122 22 64 62 52C84 46 100 62 100 78C100 62 116 46 138 52C178 64 170 122 100 172Z"/>',
@@ -383,21 +435,35 @@ const DAYS=[
  +sec('s3','Story in order','Порядок подій',order(['🤒 Mama is ill. The children are sad.','🛋️ Christmas Day. Mama lies on the sofa.','🧦 The children open their stockings.','👑 Miss Marcelle says: "Let\'s dress up!"','😊 Mama smiles. "This is my happiest Christmas!"'],'Tap the pictures in the right order: 1, 2, 3, 4, 5.')+mcq('Who is Agnes?',['The teacher','A little girl','Mama'],1)+mcq('What do the children do in the evening?',['They bake cookies','They dress up','They sleep'],1))
  +sec('s4','Dress up!','Перевдягаємося!',picker(['Sleeping Beauty','Little Red Riding Hood','the Fairy Queen','a ship captain','a princess','a snowman','a cat','an angel'],1,a=>[`I want to dress up as ${a[0]}.`],'Who do you want to dress up as?')+`<div class="q"><p class="qq">Role-play: you are Agnes, your teacher is Mama</p><div class="out"><p>${spk('I am so happy! Because you are well, Mama!')}<span><b>Agnes:</b> I am so happy! Because you are well, Mama!</span></p><p>${spk('This is my happiest Christmas!')}<span><b>Mama:</b> This is my happiest Christmas!</span></p></div></div>`),
  notes:['Lead-in (3 min): emoji faces. "How do you feel today?"','Words (5 min): mime and match. CCQ: "Is Mama ill at the start, or at the end?"','Gist reading (4 min): happy or sad at the end?','Detail reading (8 min): story in order, then "Who is Agnes?" "What do the children do in the evening?"','Speaking (6 min): "Who do you want to dress up as?" Role-play: she is Agnes, you are Mama.','Feedback (3 min).']},
-{n:3,t:'Decorate the Tree',uk:'Прикрашаємо ялинку',aims:'Colours, numbers, and on / under / next to',
- words:[['bauble','ялинкова кулька','🔴'],['tinsel','мішура','✨'],['lights','гірлянда','💡'],['angel','ангел','👼'],['bell','дзвіночок','🔔'],['candy cane','льодяник-палиця','🍭']],
+{n:3,t:'Decorate the Tree',uk:'Прикрашаємо ялинку',aims:'Colours, numbers, and on / under / next to · 60-minute lesson',
+ words:[['bauble','ялинкова кулька','🔴'],['tinsel','мішура','✨'],['lights','гірлянда','💡'],['angel','ангел','👼'],['bell','дзвіночок','🔔'],['candy cane','льодяник-палиця','🍭'],['star','зірка','⭐'],['present','подарунок','🎁']],
  body:d=>sec('s0','Your tree','Твоя ялинка',picker(['green','white','pink','gold','silver','blue'],1,a=>[`My tree is ${a[0]}.`],'What colour is your tree at home?'))
- +sec('s1','Words','Слова',words(d.words))
- +sec('s2','Listen and decorate','Слухай і прикрашай',treeGame()+`<p class="hint" style="margin-top:12px">Then swap: she tells you what to draw, and you draw her tree.</p>`)
- +sec('s3','Where is it?','Де це?',mcq(scene('bell',178,200)+'Where is the bell?',['on the tree','under the tree','next to the tree'],0)+mcq(scene('present',150,272)+'Where is the present?',['on the tree','under the tree','next to the tree'],1)+mcq(scene('cane',272,240)+'Where is the candy cane?',['on the tree','under the tree','next to the tree'],2)+mcq(scene('angel',150,30)+'Where is the angel?',['on the top of the tree','under the tree','next to the tree'],0)),
- notes:['Lead-in (3 min): "What colour is your tree at home?"','Words (6 min): picture cards and flashcard slap.','Listen and draw (8 min): "Put three red baubles on the tree. Put a star on the top. Put a present under the tree." ICQ: "Do you draw or write?"','Controlled practice (6 min): "Where is the bell?" "It\'s on / under / next to…"','Freer practice (7 min): she gives the instructions, you draw her tree.']},
-{n:4,t:'Snowman and Winter Clothes',uk:'Сніговик і зимовий одяг',aims:'Clothes words and "He\'s wearing…"',
+ +sec('s1','Words','Слова',words(d.words)+`<div class="q"><p class="qq">Game: find the pairs</p>${memory(d.words)}</div><div class="q"><p class="qq">Game: What's missing?</p>${missing(d.words)}</div>`)
+ +sec('s1b','Spell it','Напиши правильно',mcq('🔔 b _ ll',['e','a','o'],0)+mcq('⭐ st _ r',['o','a','e'],1)+mcq('👼 ang _ l',['i','a','e'],2)+mcq('✨ t _ nsel',['i','e','a'],0))
+ +sec('s1c','Chant: Where\'s the bell?','Віршик',`<p class="hint">Say it together. Point to the place on the tree.</p>`+chant(["Where's the bell? On the tree!","Where's the star? On the top!","Where's the present? Under the tree!","Where's the cat? Next to the tree!","Ding, dong, ding! Merry Christmas!"]))
+ +sec('s2','Listen and decorate','Слухай і прикрашай',treeGame())
+ +sec('s2b','Count the baubles','Порахуй кульки',countGame())
+ +sec('s3','Where is it?','Де це?',mcq(scene('bell',178,200)+'Where is the bell?',['on the tree','under the tree','next to the tree'],0)+mcq(scene('present',150,272)+'Where is the present?',['on the tree','under the tree','next to the tree'],1)+mcq(scene('cane',272,240)+'Where is the candy cane?',['on the tree','under the tree','next to the tree'],2)+mcq(scene('angel',150,30)+'Where is the angel?',['on the top of the tree','under the tree','next to the tree'],0))
+ +sec('s4','Read: Our Christmas tree','Читаємо: Наша ялинка',story(['This is our Christmas tree. It is big and green.','There is a gold star on the top.','There are five red baubles on the tree.','There are blue lights and silver tinsel.','A pink angel is next to the tree.','Under the tree there are three presents.','And my cat is under the tree too!'],['Це наша ялинка. Вона велика і зелена.','На верхівці золота зірка.','На ялинці п\'ять червоних кульок.','Є сині вогники і срібна мішура.','Рожевий ангел стоїть поруч з ялинкою.','Під ялинкою три подарунки.','І мій кіт теж під ялинкою!'])+mcq('Where is the star?',['On the top','Under the tree','Next to the tree'],0)+mcq('How many red baubles are there?',['Three','Five','Seven'],1)+mcq('What colour are the lights?',['Red','Gold','Blue'],2)+mcq('Where is the cat?',['On the tree','Under the tree','Next to the tree'],1)+tf('The tinsel is gold.',false)+tf('There are three presents.',true))
+ +sec('s5','Make a sentence','Склади речення',scramble(['The star is on the top.','The present is under the tree.','There are three red baubles.','The angel is next to the tree.']))
+ +sec('s6','Your turn: tell me what to draw','Твоя черга',`<p class="hint">Make an instruction and say it. Your teacher draws it. Make three or four!</p>`+instr()),
+ notes:['Lead-in (3 min): "What colour is your tree at home?"','Words (6 min): picture cards and flashcard slap.','Find the pairs + What\'s missing? (7 min).','Spell it (4 min).','Chant (4 min): say it together and point. Then she asks you "Where\'s the…?"','Listen and decorate (10 min): "Put three red baubles on the tree. Put a star on the top. Put a present under the tree." ICQ: "Do you draw or write?"','Count the baubles (5 min): colours and numbers. Ask for full answers: "There are three red baubles."','Where is it? (4 min): "Where is the bell?" "It\'s on / under / next to…"','Reading (8 min): read, listen, Ukrainian only if needed, then the questions.','Make a sentence (4 min).','Freer practice (5 min): she gives the instructions, you draw her tree. Swap once.']},
+{n:4,t:'Snowman and Winter Clothes',uk:'Сніговик і зимовий одяг',aims:'Clothes words, colours and "He\'s / She\'s wearing…" · 60-minute lesson',
  words:[['hat','шапка','🧢'],['scarf','шарф','🧣'],['gloves','рукавички','🧤'],['boots','чоботи','🥾'],['coat','пальто','🧥'],['snowman','сніговик','⛄'],['carrot','морква','🥕'],['cold','холодно','🥶']],
- body:d=>sec('s1','Words','Слова',words(d.words))
+ body:d=>sec('s0','The weather','Погода',picker(['cold','snowy','sunny','windy','rainy','cloudy'],1,a=>[`It's ${a[0]} today.`],'What\'s the weather like today?')+mcq('Is it cold or hot in winter?',['Cold 🥶','Hot 🥵'],0)+mcq('What do you wear in winter?',['A swimsuit 👙','A coat 🧥','Sunglasses 🕶️'],1))
+ +sec('s1','Words','Слова',words(d.words)+`<div class="q"><p class="qq">Game: find the pairs</p>${memory(d.words)}</div><div class="q"><p class="qq">Game: What's missing?</p>${missing(d.words)}</div>`)
+ +sec('s1b','Spell it','Напиши правильно',mcq('🧣 sc _ rf',['o','a','e'],1)+mcq('🧤 gl _ ves',['o','a','u'],0)+mcq('🥾 b _ _ ts',['ee','oa','oo'],2)+mcq('🧥 c _ at',['o','a','e'],0)+mcq('🥕 carr _ t',['a','e','o'],2))
+ +sec('s1c','Action chant: Put on your hat!','Віршик з рухами',`<p class="hint">Stand up! Say it and do the actions.</p>`+chant(['Hat, hat, put on your hat!','Scarf, scarf, put on your scarf!','Gloves, gloves, put on your gloves!','Boots, boots, put on your boots!','Brrr! It\'s cold! Let\'s play in the snow!']))
  +sec('s2','Dress the snowman','Одягни сніговика',dressGame())
- +sec('s3','Read','Читаємо',story(['It is cold. Lily makes a snowman.','He has a carrot nose and a red scarf.','Lily gives him her hat.','"Now you are warm!" she says.'],['Холодно. Лілі ліпить сніговика.','У нього ніс-морквина і червоний шарф.','Лілі дає йому свою шапку.','«Тепер тобі тепло!» — каже вона.'])+mcq('What colour is the scarf?',['Blue','Red','Green'],1)+mcq('Who gives the hat?',['Mum','The snowman','Lily'],2))
+ +sec('s2b','Listen and choose','Слухай і вибери',listenSnow())
+ +sec('s3','Read: Lily\'s snowman','Читаємо: сніговик Лілі',story(['It is cold. Lily makes a snowman.','He has a carrot nose and a red scarf.','Lily gives him her hat.','"Now you are warm!" she says.'],['Холодно. Лілі ліпить сніговика.','У нього ніс-морквина і червоний шарф.','Лілі дає йому свою шапку.','«Тепер тобі тепло!» — каже вона.'])+mcq('What colour is the scarf?',['Blue','Red','Green'],1)+mcq('Who gives the hat?',['Mum','The snowman','Lily'],2)
+   +`<div class="q"><p class="qq">Part 2: The next day</p></div>`+story(['The next day, Lily\'s brother Tom comes to see the snowman.','"Your hands are cold!" says Tom. He gives the snowman his blue gloves.','Lily gives him her old boots.','Now the snowman is wearing a hat, a scarf, gloves and boots.','"Thank you!" says the snowman. Lily and Tom laugh.'],['Наступного дня брат Лілі, Том, приходить подивитися на сніговика.','«У тебе холодні руки!» — каже Том. Він дає сніговику свої сині рукавички.','Лілі дає йому свої старі чоботи.','Тепер на сніговику шапка, шарф, рукавички і чоботи.','«Дякую!» — каже сніговик. Лілі і Том сміються.'])+mcq('Who is Tom?',['Lily\'s dad','Lily\'s brother','A snowman'],1)+mcq('What colour are the gloves?',['Blue','Pink','Red'],0)+mcq('What does Lily give the snowman?',['Her coat','A carrot','Her old boots'],2)
+   +`<div class="q"><p class="qq">Story in order</p>${order(['⛄ Lily makes a snowman.','🧢 Lily gives him her hat.','👦 Tom comes the next day.','🧤 Tom gives him blue gloves.','🥾 Lily gives him her old boots.'],'Tap the pictures in the right order.')}</div>`)
  +sec('s4','Spot the difference','Знайди відмінності',spotGame())
- +sec('s5','What are you wearing?','Що ти сьогодні носиш?',picker(['a dress','a T-shirt','a jumper','jeans','a skirt','trousers','socks','slippers','a hat','a scarf'],5,a=>[`I'm wearing ${listJoin(a)}.`],'Tap what you are wearing today.')),
- notes:['Lead-in (3 min): "What do you wear in winter?"','Words (6 min): "Dress the snowman". She points and names each item.','Reading (6 min): mini-text, then "What colour is the scarf?" "Who gives the hat?"','Practice (7 min): spot the difference with "He\'s wearing…"','Speaking (6 min): she describes what she is wearing today.']},
+ +sec('s4b',"He's or She's?",'Він чи вона?',mcq("👧 ___ wearing a pink dress.",["He's","She's"],1)+mcq("👦 ___ wearing big boots.",["He's","She's"],0)+mcq("⛄ ___ wearing a red scarf.",["He's","She's"],0)+mcq("👩 Mum ___ wearing gloves.",["is","are"],0)+mcq("👦👧 They ___ wearing hats.",["is","are"],1))
+ +sec('s5','Make a sentence','Склади речення',scramble(["He's wearing a red scarf.",'Lily makes a snowman.','It is cold today.',"I'm wearing blue gloves."]))
+ +sec('s6','What are you wearing?','Що ти сьогодні носиш?',picker(['a dress','a T-shirt','a jumper','jeans','a skirt','trousers','socks','slippers','a hat','a scarf'],5,a=>[`I'm wearing ${listJoin(a)}.`],'Tap what you are wearing today. Then say what your teacher is wearing: "She\'s wearing…"')),
+ notes:['Weather warm-up (4 min): "What\'s the weather like today?" "What do you wear in winter?"','Words (6 min): cards, she points and names each item.','Find the pairs + What\'s missing? (7 min).','Spell it (4 min).','Action chant (4 min): stand up and mime putting on each item.','Dress the snowman (5 min): she names each item as she taps it.','Listen and choose (6 min): colours + clothes. Ask her to repeat the sentence.','Reading parts 1 and 2 (10 min): read, answer, put the story in order.','Spot the difference (5 min) with "He\'s wearing…"','He\'s or She\'s? + Make a sentence (5 min).','Speaking (4 min): she describes what she and you are wearing today.']},
 {n:5,t:'Christmas Cookies',uk:'Різдвяне печиво',aims:'Food words and instructions: mix, add, bake',
  words:[['flour','борошно','🌾'],['sugar','цукор','🍬'],['butter','масло','🧈'],['egg','яйце','🥚'],['mix','змішувати','🥣'],['bake','випікати','♨️'],['oven','духовка','🔥'],['cookie','печиво','🍪']],
  body:d=>sec('s0','Do you like cookies?','Ти любиш печиво?',picker(['star','heart','tree','circle','snowman','bell'],1,a=>[`Yes! I like ${a[0]} cookies.`],'What shape do you like?'))
