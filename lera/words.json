@@ -268,5 +268,73 @@
   "order": 0,
   "def": "not well known; or (verb) to hide something from view",
   "focus": true
+ },
+ {
+  "id": "l05-chic",
+  "lesson": 5,
+  "lessonTitle": "Lesson Review: 3 December",
+  "word": "chic",
+  "pos": "adj",
+  "ipa": "/ʃiːk/",
+  "example": "She always looks so chic.",
+  "order": 0,
+  "def": "stylish and elegant (French word: 'ch' sounds like 'sh', rhymes with 'week')",
+  "focus": true
+ },
+ {
+  "id": "l05-give-attention-to",
+  "lesson": 5,
+  "lessonTitle": "Lesson Review: 3 December",
+  "word": "give (all) your attention to sth",
+  "pos": "v phr",
+  "ipa": "/əˈtenʃn/",
+  "example": "I gave all my attention to the project.",
+  "order": 1,
+  "def": "to focus completely on something (not 'take attention')",
+  "focus": true
+ },
+ {
+  "id": "l05-desperate-for-sleep",
+  "lesson": 5,
+  "lessonTitle": "Lesson Review: 3 December",
+  "word": "be desperate for some sleep",
+  "pos": "phrase",
+  "ipa": "/ˈdespərət/",
+  "example": "After the deadline week I'm desperate for some sleep.",
+  "order": 2,
+  "def": "to want to sleep very badly"
+ },
+ {
+  "id": "l05-barely-keep-eyes-open",
+  "lesson": 5,
+  "lessonTitle": "Lesson Review: 3 December",
+  "word": "can barely keep your eyes open",
+  "pos": "phrase",
+  "ipa": "/ˈbeəli/",
+  "example": "I can barely keep my eyes open after that site visit.",
+  "order": 3,
+  "def": "to be so tired you are almost falling asleep"
+ },
+ {
+  "id": "l05-running-on-empty",
+  "lesson": 5,
+  "lessonTitle": "Lesson Review: 3 December",
+  "word": "be running on empty",
+  "pos": "idiom",
+  "ipa": "/ˈempti/",
+  "example": "I've been running on empty since Monday.",
+  "order": 4,
+  "def": "to have no energy left but keep going"
+ },
+ {
+  "id": "l05-shattered",
+  "lesson": 5,
+  "lessonTitle": "Lesson Review: 3 December",
+  "word": "shattered",
+  "pos": "adj (informal, BrE)",
+  "ipa": "/ˈʃætəd/",
+  "example": "I'm absolutely shattered after today's meetings.",
+  "order": 5,
+  "def": "extremely tired; absolutely exhausted"
  }
 ]
