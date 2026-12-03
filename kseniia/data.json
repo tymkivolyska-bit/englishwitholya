@@ -1,7 +1,7 @@
 {
   "student": "Kseniia",
   "level": "B1",
-  "updated": "2026-11-28T10:15:00.000Z",
+  "updated": "2026-12-03T11:40:00.000Z",
   "todo": [
     {
       "id": "t3",
@@ -221,6 +221,13 @@
   ],
   "feedback": [
     {
+      "id": "fb2",
+      "date": "2026-12-03",
+      "lesson": "Lesson review: past simple questions",
+      "text": "✏️ Corrections:\n1. I've geted → I've got\nIrregular verb: get – got – got (UK) / gotten (US). Never \"geted\".\n2. Did you looked…? → Did you watch…?\nAfter did we use the base verb: Did you watch? Did you see? We watch films and TV (not look).\n\n⭐ Remember:\nDid + base verb\nDid you go? Did you watch? Did she like it? No -ed after did!\nDid you watch the new episode?",
+      "next": "Practise past simple questions with Did + base verb, and the irregular verb get – got – got."
+    },
+    {
       "id": "f1",
       "date": "2026-11-28",
       "lesson": "Writing homework: My last manicure",
@@ -286,6 +293,20 @@
       "comment": "Good use of nails vocabulary. Main errors: present perfect instead of past simple (has started/has toked/has puted → started/took/put), spelling (sais, Ander, The), capitals and punctuation.",
       "next": "Practise past simple irregular verbs (took, put, cut, said)",
       "sheetTab": "Writing",
+      "sheetRow": 5,
+      "sent": "import"
+    },
+    {
+      "id": "g5",
+      "date": "2026-12-03",
+      "skill": "Grammar",
+      "topic": "Past simple: irregular verbs and Did questions",
+      "task": "Lesson: speaking, corrections from conversation",
+      "score": "",
+      "outOf": "",
+      "comment": "I've geted → I've got (get – got – got). Did you looked…? → Did you watch…? (Did + base verb; we watch films and TV, not look).",
+      "next": "Practise past simple questions with Did + base verb, and irregular verbs (get – got – got).",
+      "sheetTab": "Grammar",
       "sheetRow": 5,
       "sent": "import"
     }
