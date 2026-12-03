@@ -38,7 +38,8 @@ window.DIANA = {
     { id: "l9", title: "My perfect breakfast", topic: "Breakfast words and Present Simple" },
     { id: "l10", title: "Natural beauty routine", topic: "Make-up words and expressions" },
     { id: "l11", title: "A trip to the salon", topic: "Hair and salon words" },
-    { id: "l12", title: "Self-care", topic: "30.11 · self-care words, reading «What Counts as Self-Care»" }
+    { id: "l12", title: "Self-care", topic: "30.11 · self-care words, reading «What Counts as Self-Care»" },
+    { id: "l13", title: "Lesson review 3 December", topic: "Pronunciation and new words" }
   ],
 
   // Homework. Put new tasks at the TOP. done: true = already done (shown as done on her page).
@@ -82,6 +83,10 @@ window.DIANA = {
 
   // Mistakes from our lessons (shown in the Report as "Remember").
   mistakes: [
+    { wrong: "KA-ra-te", right: "karate /kəˈrɑːti/", note: "kuh-RAH-tee. Stress on the 2nd syllable. (3 Dec)" },
+    { wrong: "mar-ti-al arts", right: "martial arts /ˌmɑːʃl ˈɑːts/", note: "MAH-shul ahts. \"ti\" sounds like \"sh\". (3 Dec)" },
+    { wrong: "clo-thes", right: "clothes /kləʊðz/", note: "KLOHTHZ: one syllable! (3 Dec)" },
+    { wrong: "sings / tings", right: "things /θɪŋz/", note: "Tongue between your teeth for \"th\". (3 Dec)" },
     { wrong: "I went to the Paris.", right: "I went to Paris.", note: "No 'the' before cities and most countries (but the UK, the USA)." },
     { wrong: "the girl on the picture", right: "the girl in the picture" },
     { wrong: "I'm afraid of walk alone.", right: "I'm afraid of walking alone at night.", note: "be afraid of + -ing" },
@@ -360,6 +365,17 @@ window.DIANA = {
       { w: "practise self-care", t: "дбати про себе", ex: "I practise self-care several times a week." },
       { w: "mindful", t: "уважний, усвідомлений", ex: "Try to be more mindful of your thoughts." },
       { w: "scent", t: "аромат", ex: "Pick a soap with a scent that you love." }
+    ]},
+    { id: "l13", title: "Lesson 13 · 3 December review", cards: [
+      { w: "karate", t: "карате", ex: "My brother does karate. 🔊 kuh-RAH-tee, stress on the 2nd syllable." },
+      { w: "martial arts", t: "бойові мистецтва", ex: "Karate and judo are martial arts. 🔊 MAH-shul ahts." },
+      { w: "clothes", t: "одяг", ex: "I bought new clothes. 🔊 One syllable: KLOHTHZ." },
+      { w: "bring pleasure", t: "приносити задоволення", ex: "Dancing brings me pleasure." },
+      { w: "feel inspired", t: "відчувати натхнення", ex: "I feel inspired when I listen to music." },
+      { w: "light them", t: "запалювати їх", ex: "We bought candles and lit them." },
+      { w: "embroidered", t: "вишитий", ex: "She wears an embroidered shirt — a vyshyvanka." },
+      { w: "jewels", t: "коштовності, прикраси", ex: "The crown is covered in jewels." },
+      { w: "things", t: "речі", ex: "I have a lot of things in my bag. 🔊 Tongue between your teeth for \"th\"." }
     ]}
   ],
 
@@ -517,6 +533,7 @@ window.DIANA = {
 
   feedback: [
     // { date: "2026-12-02", lesson: "l3", good: "…", work: "…", next: "…" }
+    { date: "2026-12-03", lesson: "l13", work: "Pronunciation: karate /kəˈrɑːti/ (kuh-RAH-tee), martial arts /ˌmɑːʃl ˈɑːts/ (\"ti\" sounds like \"sh\"), clothes /kləʊðz/ (one syllable!), things /θɪŋz/ (tongue between your teeth).", next: "Learn the new words: bring pleasure, feel inspired, light them, embroidered, jewels. They are in Flashcards, set «Lesson 13 · 3 December review»." },
     { date: "2026-11-30", lesson: "l12", good: "Vocabulary test: 18 out of 18. Excellent!", next: "Learn the new words from this lesson." }
   ]
 };
