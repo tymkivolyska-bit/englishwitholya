@@ -116,7 +116,7 @@
   // ---------- day view ----------
   let current = 0;
   let work = null; // answers in progress for the open day
-  const INFO = ["heading", "reading", "video", "script", "picture", "notebook", "checklist", "gallery", "comic"];
+  const INFO = ["heading", "reading", "video", "script", "picture", "notebook", "checklist", "gallery", "comic", "links"];
   const blank = (d) => d.items.map((it) => (it.type === "order" || it.type === "wordsearch" ? [] : it.type === "match" ? {} : null));
   // a day with levels shows the chosen level's intro, word lists and tasks; null until a level is chosen
   function view(n) {
@@ -223,6 +223,7 @@
       </div></li>`;
     }
     if (it.type === "notebook") return `<li class="sec">${notebookHTML(it, i)}</li>`;
+    if (it.type === "links") return `<li class="sec"><p class="links">${it.links.map((l) => `<a class="btn small ghost" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.text)} ↗</a>`).join("")}</p></li>`;
     if (it.type === "comic") return `<li class="sec">${comicHTML(it, i)}</li>`;
     if (it.type === "gallery") return `<li class="sec"><div class="gallery${it.small ? " small" : ""}">${it.pics.map((g) => `<figure><img src="${esc(g.src)}" alt="${esc(g.alt || g.caption || "")}" loading="lazy"><figcaption>${esc(g.caption || "")}</figcaption></figure>`).join("")}</div></li>`;
     if (it.type === "checklist") return `<li class="sec"><div class="checklist"><p>${esc(it.title)}</p>${it.items.map((t) => `<label><input type="checkbox"> ${esc(t)}</label>`).join("")}</div></li>`;
