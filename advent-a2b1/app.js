@@ -116,7 +116,7 @@
   // ---------- day view ----------
   let current = 0;
   let work = null; // answers in progress for the open day
-  const INFO = ["heading", "reading", "video", "script", "picture", "notebook", "checklist", "gallery"];
+  const INFO = ["heading", "reading", "video", "script", "picture", "notebook", "checklist", "gallery", "comic"];
   const blank = (d) => d.items.map((it) => (it.type === "order" || it.type === "wordsearch" ? [] : it.type === "match" ? {} : null));
   // a day with levels shows the chosen level's intro, word lists and tasks; null until a level is chosen
   function view(n) {
@@ -223,6 +223,7 @@
       </div></li>`;
     }
     if (it.type === "notebook") return `<li class="sec">${notebookHTML(it, i)}</li>`;
+    if (it.type === "comic") return `<li class="sec">${comicHTML(it, i)}</li>`;
     if (it.type === "gallery") return `<li class="sec"><div class="gallery${it.small ? " small" : ""}">${it.pics.map((g) => `<figure><img src="${esc(g.src)}" alt="${esc(g.alt || g.caption || "")}" loading="lazy"><figcaption>${esc(g.caption || "")}</figcaption></figure>`).join("")}</div></li>`;
     if (it.type === "checklist") return `<li class="sec"><div class="checklist"><p>${esc(it.title)}</p>${it.items.map((t) => `<label><input type="checkbox"> ${esc(t)}</label>`).join("")}</div></li>`;
     if (it.type === "video") {
@@ -302,6 +303,22 @@
       <span>${per === 2 ? `Pages ${shown[0] + 1}–${Math.min(shown[1] + 1, pages.length)}` : `Page ${s + 1}`} of ${pages.length}</span>
       <button type="button" class="btn small ghost nb-turn" data-i="${i}" data-step="1" ${s >= spreads - 1 ? "disabled" : ""} aria-label="Next page">Next ›</button></div>
     </div>`;
+  }
+
+  // original comic: panels drawn by comic.js, four to a page
+  function comicHTML(it, i) {
+    const per = 4, pages = Math.ceil(it.panels.length / per);
+    const s = Math.min(nbPage[`${current}-${i}`] || 0, pages - 1);
+    const draw = (name) => (window.COMIC_SCENES && window.COMIC_SCENES[name] ? window.COMIC_SCENES[name]() : "");
+    const panels = it.panels.slice(s * per, s * per + per).map((p, k) => `<figure class="cp">
+        <svg viewBox="0 0 400 300" role="img" aria-label="${esc(p.alt || p.caption || "")}">${draw(p.scene)}</svg>
+        ${p.caption ? `<figcaption class="cp-cap">${esc(p.caption)}</figcaption>` : ""}
+        ${(p.say || []).map((b, j) => `<p class="cp-bub${j ? " r" : ""}">${b.who ? `<b>${esc(b.who)}:</b> ` : ""}${esc(b.text)}</p>`).join("")}
+        <span class="cp-n">${s * per + k + 1}</span></figure>`).join("");
+    return `<div class="comic" data-i="${i}">${s === 0 && it.title ? `<h4 class="comic-title">${esc(it.title)}</h4>` : ""}<div class="cp-grid">${panels}</div>
+      <div class="nb-nav"><button type="button" class="btn small ghost nb-turn" data-i="${i}" data-step="-1" ${s === 0 ? "disabled" : ""}>‹ Back</button>
+      <span>Page ${s + 1} of ${pages}</span>
+      <button type="button" class="btn small ghost nb-turn" data-i="${i}" data-step="1" ${s >= pages - 1 ? "disabled" : ""}>Next ›</button></div></div>`;
   }
 
   // question number inside its task section
@@ -432,11 +449,12 @@
     if (b.classList.contains("nb-turn")) {
       const k = `${current}-${b.dataset.i}`;
       nbPage[k] = Math.max(0, (nbPage[k] || 0) + +b.dataset.step);
-      const nb = b.closest(".notebook");
+      const nb = b.closest(".notebook, .comic");
+      const it = d.items[+b.dataset.i];
       const tmp = document.createElement("div");
-      tmp.innerHTML = notebookHTML(d.items[+b.dataset.i], +b.dataset.i);
+      tmp.innerHTML = it.type === "comic" ? comicHTML(it, +b.dataset.i) : notebookHTML(it, +b.dataset.i);
       nb.replaceWith(tmp.firstElementChild);
-      const nn = document.querySelector(`.notebook[data-i="${b.dataset.i}"]`);
+      const nn = document.querySelector(`.notebook[data-i="${b.dataset.i}"], .comic[data-i="${b.dataset.i}"]`);
       nn.scrollIntoView({ behavior: "smooth", block: "start" });
       const nbtn = nn.querySelector(`.nb-turn[data-step="${b.dataset.step}"]`);
       (nbtn && !nbtn.disabled ? nbtn : nn.querySelector(".nb-turn:not([disabled])"))?.focus({ preventScroll: true });

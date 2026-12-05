@@ -15,6 +15,7 @@
 //   script: { type:"script", title:"...", legend:[["/","short pause"],...], lines:[{ who:"Ron", text:"...", guide:"sound guide" }, ...] }
 //   match with images:true uses picture paths on the left.
 //   notebook: { type:"notebook", title:"...", by:"...", numbered:true, paras:["...", ...] }  (story on the green notebook, with page turning)
+//   comic: { type:"comic", title:"...", panels:[{ scene:"name from comic.js", caption:"...", say:[{ who, text }] }, ...] }  (original drawn comic, 4 panels a page)
 //   gallery: { type:"gallery", small:true, pics:[{ src, caption }, ...] }  (labelled pictures, not marked)
 //   checklist: { type:"checklist", title:"...", items:["...", ...] }  (tick boxes for self-check, not marked)
 //   script may have roles:["Della","Jim"] for the "Practise as" buttons.
@@ -523,12 +524,27 @@ window.ADVENT = {
         ] }
       ],
       items: [
-            { type: "heading", deco: "img/homealone/kevin.png", text: "The story", sub: "Read the short story of the film." },
-            { type: "reading", text: "Kevin is eight years old. His big family is going to Paris for Christmas. The night before the trip, Kevin is angry with his family. He goes to bed in the attic.\n\nIn the morning, the family wakes up late. They run to the airport, and they forget Kevin! Kevin is home alone.\n\nAt first Kevin is very happy. He eats ice cream and watches films. But two burglars, Harry and Marv, want to rob his house. Kevin is smart. He makes a plan and puts traps all over the house.\n\nOn Christmas Eve the burglars come. They fall on the icy stairs, burn their hands and step on a nail. The police catch them. On Christmas morning Kevin's mum comes home, and the family is together again." },
+            { type: "heading", deco: "img/homealone/kevin.png", text: "The story: a comic", sub: "Read the comic. Turn the pages with Next. Then answer the questions." },
+            { type: "comic", title: "Alone for Christmas", panels: [
+              { scene: "packing", caption: "It's December. Kevin's big family is going to Paris for Christmas.", say: [{ who: "Mum", text: "Pack your bag, Kevin!" }, { who: "Kevin", text: "Nobody helps me!" }] },
+              { scene: "attic", caption: "At dinner Kevin is angry with everyone. He sleeps in the attic.", say: [{ who: "Kevin", text: "I don't need my family. I want to be alone!" }] },
+              { scene: "airport", caption: "In the morning there is no electricity. The alarm clocks don't ring! Everyone runs to the airport…", say: [{ who: "Dad", text: "Quick! We're late!" }] },
+              { scene: "alone", caption: "…but they forget Kevin! He wakes up in an empty house.", say: [{ who: "Kevin", text: "Mum? Dad? Nobody is here. Hooray! The house is mine!" }] },
+              { scene: "icecream", caption: "Kevin eats ice cream for dinner and watches TV all night.", say: [{ who: "Kevin", text: "No rules today!" }] },
+              { scene: "burglars", caption: "But two burglars, Harry and Marv, are watching the house.", say: [{ who: "Harry", text: "This family is on holiday." }, { who: "Marv", text: "Let's go in on Christmas Eve!" }] },
+              { scene: "plan", caption: "Kevin hears them. He is scared, but he is smart. He draws a plan.", say: [{ who: "Kevin", text: "This is my house. I'm going to defend it!" }] },
+              { scene: "ice", caption: "On Christmas Eve the burglars come. Kevin put water on the steps, and now they are ice.", say: [{ who: "Harry", text: "Whoa! Help!" }] },
+              { scene: "paint", caption: "Inside the house there are more traps. Two paint cans swing down the stairs.", say: [{ who: "Marv", text: "Ouch! My head!" }] },
+              { scene: "police", caption: "Kevin calls the police. They catch Harry and Marv.", say: [{ who: "Police officer", text: "You're going to prison, boys." }] },
+              { scene: "hug", caption: "On Christmas morning, Kevin's mum comes home. The family is together again.", say: [{ who: "Mum", text: "Merry Christmas, Kevin. I missed you!" }, { who: "Kevin", text: "I missed you too!" }] }
+            ] },
             { type: "order", q: "Put the words in order.", answer: "The family forgot Kevin at home" },
             { type: "choice", q: "Where is Kevin's family going?", options: ["to Paris", "to London", "to the mountains"], answer: 0 },
             { type: "choice", q: "Who wants to rob Kevin's house?", options: ["two burglars, Harry and Marv", "his neighbour", "his brother"], answer: 0 },
             { type: "choice", q: "Who comes home on Christmas morning?", options: ["Kevin's mum", "the burglars", "Santa"], answer: 0 },
+            { type: "choice", q: "Why doesn't the family wake up on time?", options: ["There is no electricity, so the alarm clocks don't ring.", "Kevin hides the clocks.", "They go to bed very late."], answer: 0 },
+            { type: "choice", q: "How does Kevin feel when he finds the empty house?", options: ["happy", "angry", "tired"], answer: 0 },
+            { type: "choice", q: "What does Kevin put on the steps outside?", options: ["water, and it becomes ice", "paint", "toy cars"], answer: 0 },
 
         { type: "heading", deco: "img/homealone/van.png", text: "Task 1. Vocabulary", sub: "Look at the pictures and say the words. Then match the words with their meanings." },
         { type: "gallery", pics: [{ src: "img/homealone/v1.jpg", caption: "burglar" }, { src: "img/homealone/v2.jpg", caption: "trap" }, { src: "img/homealone/v3.jpg", caption: "defend" }, { src: "img/homealone/v4.jpg", caption: "thief" }, { src: "img/homealone/v5.png", caption: "sneaky" }, { src: "img/homealone/v6.jpg", caption: "clumsy" }, { src: "img/homealone/v7.jpg", caption: "greedy" }, { src: "img/homealone/v8.jpg", caption: "smart" }, { src: "img/homealone/v9.jpg", caption: "cunning" }] },
