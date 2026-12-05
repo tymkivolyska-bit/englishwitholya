@@ -127,12 +127,16 @@ footer .small{display:block;font-weight:400;font-style:normal;margin-top:4px}
 </head>
 <body>
 <div class="wrap" id="app"><p class="empty">Loading…</p></div>
-<script src="audio/hub.js?v=1"></script>
+<script src="audio/hub.js?v=2"></script>
 <script>
 const SHEET_ID="1f6GQaFDXwfi6hnsccZ9r-I8jV4xLSGebWluVxOzdovY";
 const TABS={Overview:"A4:C",Timetable:"A4:D",Homework:"A4:F",Errors:"A4:F",Focus:"A4:C",Materials:"A4:D",Flashcards:"A4:E"};
-/* The flashcard decks on cards.html (card ids are prefix + number). Progress is read from the same browser storage. */
-const DECKS=[{id:"ph",title:"Discipline phrases",n:9},{id:"w",title:"Key words",n:18},{id:"g",title:"Collocations",n:17},{id:"st",title:"Word stress",n:8}];
+/* The flashcard decks on each flashcards page (card ids are prefix + number). Progress is read from the same browser storage. */
+const DECKSETS={
+ "cards.html":[{id:"ph",title:"Discipline phrases",n:9},{id:"w",title:"Key words",n:18},{id:"g",title:"Collocations",n:17},{id:"st",title:"Word stress",n:8}],
+ "meeting.html":[{id:"mp",title:"Meeting vocabulary",n:7},{id:"mf",title:"Useful meeting phrases",n:8},{id:"mw",title:"Key words",n:15},{id:"mg",title:"Complete the sentences",n:12},{id:"ms",title:"Word stress",n:8}]
+};
+const decksFor=link=>{const m=String(link||"").match(/([\w-]+\.html)/);return DECKSETS[m?m[1]:"cards.html"]||[]};
 
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -220,19 +224,18 @@ function render(){
   /* flashcards */
   const prog=LS.get("dc_prog",{}),sessions=LS.get("dc_sessions",[]);
   const learnedIn=pre=>Object.entries(prog).filter(([id,p])=>new RegExp("^"+pre+"\\d+$").test(id)&&(p.box||0)>=3).length;
-  const total=DECKS.reduce((a,d)=>a+d.n,0),lt=DECKS.reduce((a,d)=>a+Math.min(d.n,learnedIn(d.id)),0);
   const dk=d=>{const n=new Date(d);return n.getFullYear()+"-"+n.getMonth()+"-"+n.getDate()};
   const days=new Set(sessions.map(s=>dk(s.at)));let streak=0;{const d=new Date();if(!days.has(dk(d)))d.setDate(d.getDate()-1);while(days.has(dk(d))){streak++;d.setDate(d.getDate()-1)}}
   const topics=D.Flashcards||[];
-  const fcHtml=topics.length?topics.map((t,i)=>`<div class="box">
+  const fcHtml=topics.length?topics.map((t,i)=>{const DECKS=decksFor(t.Link),ids=DECKS.map(d=>d.id),total=DECKS.reduce((a,d)=>a+d.n,0),lt=DECKS.reduce((a,d)=>a+Math.min(d.n,learnedIn(d.id)),0),ns=sessions.filter(s=>ids.includes(s.deck)).length;return `<div class="box">
       <span class="lbl">${esc(t.Lesson||"")}${t.Date?" · "+niceDate(t.Date):""}</span>
       <h3>${esc(t.Topic)}</h3>
       <div class="small">${esc(t["What's inside"]||"")}</div>
-      ${i===0?`<div class="stats"><div class="stat"><b>${lt}/${total}</b><span>learned</span></div><div class="stat"><b>${streak}</b><span>day streak</span></div><div class="stat"><b>${sessions.length}</b><span>sessions</span></div></div>
+      ${DECKS.length?`<div class="stats"><div class="stat"><b>${lt}/${total}</b><span>learned</span></div><div class="stat"><b>${streak}</b><span>day streak</span></div><div class="stat"><b>${ns}</b><span>sessions</span></div></div>
       ${DECKS.map(d=>{const k=Math.min(d.n,learnedIn(d.id));return `<div class="dk"><span>${esc(d.title)}</span><span class="small">${k}/${d.n}</span><div class="bar"><i style="width:${Math.round(k/d.n*100)}%"></i></div></div>`}).join("")}`:""}
       <div class="ways"><div class="way">${I.sound}Pronunciation</div><div class="way">${I.brain}Memorising</div><div class="way">${I.chart}Progress</div></div>
       <div class="row"><a class="btn grow" href="${esc(isUrl(t.Link)?t.Link:"cards.html")}">Practise this topic</a></div>
-    </div>`).join(""):`<p class="empty">New topics will appear here after our lessons.</p>`;
+    </div>`}).join(""):`<p class="empty">New topics will appear here after our lessons.</p>`;
 
   /* errors */
   const er=groupBy(D.Errors||[],"Date");

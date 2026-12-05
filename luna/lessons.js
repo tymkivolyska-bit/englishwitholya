@@ -547,5 +547,125 @@ window.LESSONS = [
         ]
       }
     ]
+  },
+  {
+    id: "xmas",
+    title: "Decorate the Christmas tree",
+    ua: "Різдвяна ялинка: читаємо CVC-слова · урок на 60 хвилин 🎄",
+    words: [["cat", "кіт"], ["fox", "лис"], ["bat", "бита"], ["pig", "порося"], ["pan", "сковорідка"], ["zip", "блискавка"], ["sun", "сонце"], ["bus", "автобус"],
+            ["net", "сачок"], ["bed", "ліжко"], ["log", "колода (тут: торт-поліно)"], ["jam", "джем"], ["tap", "кран"], ["pin", "кнопка"], ["pen", "ручка"], ["box", "коробка"], ["bun", "булочка"], ["hat", "шапка"]],
+    ruleTitle: "Lesson plan · 60 minutes",
+    rule: [
+      ["1–2. Decorate the tree · First sound", "10 min"],
+      ["3–4. Build the word · Match", "13 min"],
+      ["5–6. Missing letter · Write the word", "12 min"],
+      ["7–8. Read the story and answer · True or false", "15 min"],
+      ["9–10. Story sentences · Speaking", "10 min"]
+    ],
+    tasks: [
+      {
+        type: "tree", min: 7, title: "Warm-up: Decorate the Christmas tree!", ua: "Розминка: прикрась ялинку",
+        intro: '<p class="speech">Ho-ho-ho! Our tree has no baubles! Read the words and decorate it, Luna! 🎄</p>',
+        items: [
+          { img: "img/xmas/cat.webp", w: "cat", options: ["cat", "cot", "cut"] },
+          { img: "img/xmas/fox.webp", w: "fox", options: ["fix", "fox", "box"] },
+          { img: "img/xmas/sun.webp", w: "sun", options: ["sun", "son", "sit"] },
+          { img: "img/xmas/pig.webp", w: "pig", options: ["peg", "pig", "big"] },
+          { img: "img/xmas/bus.webp", w: "bus", options: ["bus", "bat", "bun"] },
+          { img: "img/xmas/bed.webp", w: "bed", options: ["bad", "bud", "bed"] },
+          { img: "img/xmas/jam.webp", w: "jam", options: ["jam", "ham", "jet"] },
+          { img: "img/xmas/net.webp", w: "net", options: ["nut", "net", "not"] },
+          { img: "img/xmas/pan.webp", w: "pan", options: ["pin", "pen", "pan"] },
+          { img: "img/xmas/zip.webp", w: "zip", options: ["zip", "zap", "lip"] },
+          { img: "img/xmas/tap.webp", w: "tap", options: ["top", "tap", "tip"] },
+          { img: "img/xmas/pen.webp", w: "pen", options: ["pen", "pan", "pin"] }
+        ]
+      },
+      {
+        type: "choose", baubles: true, min: 3, title: "Flash cards: what is the first sound?", ua: "З якого звуку починається слово? Обери кульку з літерою",
+        items: [
+          { img: "img/xmas/cat.webp", q: "", options: ["c", "b", "a"], answer: "c" },
+          { img: "img/xmas/fox.webp", q: "", options: ["x", "f", "o"], answer: "f" },
+          { img: "img/xmas/log.webp", q: "", options: ["l", "g", "d"], answer: "l" },
+          { img: "img/xmas/zip.webp", q: "", options: ["s", "p", "z"], answer: "z" },
+          { img: "img/xmas/bat.webp", q: "", options: ["b", "d", "p"], answer: "b" },
+          { img: "img/xmas/jam.webp", q: "", options: ["g", "j", "m"], answer: "j" }
+        ]
+      },
+      {
+        type: "order", letters: true, baubles: true, sayWord: true, min: 8, title: "Word mat: use the bauble letters to build the word", ua: "Склади слово з кульок-літер",
+        items: [{ s: "cat", img: "img/xmas/cat.webp" }, { s: "fox", img: "img/xmas/fox.webp" }, { s: "bat", img: "img/xmas/bat.webp" }, { s: "pig", img: "img/xmas/pig.webp" },
+                { s: "pan", img: "img/xmas/pan.webp" }, { s: "zip", img: "img/xmas/zip.webp" }, { s: "log", img: "img/xmas/log.webp" }, { s: "pin", img: "img/xmas/pin.webp" }]
+      },
+      {
+        type: "match", min: 5, title: "Match the baubles", ua: "З'єднай кульку зі словом",
+        pairs: [["img/xmas/net.webp", "net"], ["img/xmas/bed.webp", "bed"], ["img/xmas/jam.webp", "jam"], ["img/xmas/tap.webp", "tap"], ["img/xmas/pin.webp", "pin"], ["img/xmas/pen.webp", "pen"]]
+      },
+      {
+        type: "fill", min: 6, title: "The missing letter", ua: "Впиши пропущену голосну (a, e, i, o, u)",
+        bank: ["a", "e", "i", "o", "u"],
+        items: [
+          { img: "img/xmas/cat.webp", q: "c ___ t", answer: "a" },
+          { img: "img/xmas/fox.webp", q: "f ___ x", answer: "o" },
+          { img: "img/xmas/pig.webp", q: "p ___ g", answer: "i" },
+          { img: "img/xmas/sun.webp", q: "s ___ n", answer: "u" },
+          { img: "img/xmas/bed.webp", q: "b ___ d", answer: "e" },
+          { img: "img/xmas/jam.webp", q: "j ___ m", answer: "a" },
+          { img: "img/xmas/pen.webp", q: "p ___ n", answer: "e" },
+          { img: "img/xmas/log.webp", q: "l ___ g", answer: "o" }
+        ]
+      },
+      {
+        type: "fill", min: 6, title: "Write the word", ua: "Напиши слово сама 🖊",
+        items: [
+          { img: "img/xmas/net.webp", q: "___", answer: "net" },
+          { img: "img/xmas/tap.webp", q: "___", answer: "tap" },
+          { img: "img/xmas/bus.webp", q: "___", answer: "bus" },
+          { img: "img/xmas/zip.webp", q: "___", answer: "zip" },
+          { img: "img/xmas/pin.webp", q: "___", answer: "pin" },
+          { img: "img/xmas/sun.webp", q: "___", answer: "sun" }
+        ]
+      },
+      {
+        type: "choose", min: 10, title: "Read the story: Pip and the Big Red Box", ua: "Прочитай історію сама (повільно, слово за словом) і дай відповіді",
+        intro: '<div class="storybox"><img src="img/xmas/pig.webp" alt=""><h4>Pip and the Big Red Box</h4><p>Pip is a pig. Pip has a big red box.</p><p>In the box is a red hat, a pen and a pot of jam. Yum!</p><p>Pip sits on the bed. A fox runs in. The fox gets the jam!</p><p>&ldquo;Stop, fox!&rdquo; Pip gets a net. The fox hops on the bus.</p><p>Pip is sad. Then Tom the cat comes in. Tom has a bun. Pip and Tom sit in the sun.</p></div>',
+        items: [
+          { q: "Who is Pip?", options: ["a cat", "a pig", "a fox"], answer: "a pig" },
+          { q: "What has Pip got?", options: ["a big red box", "a big bus", "a red bed"], answer: "a big red box" },
+          { q: "What is in the box?", options: ["a hat, a pen and jam", "a cat and a dog", "a bun and a net"], answer: "a hat, a pen and jam" },
+          { q: "What does the fox get?", options: ["the hat", "the jam", "the pen"], answer: "the jam" },
+          { q: "What does Pip get?", options: ["a net", "a pan", "a bat"], answer: "a net" },
+          { q: "Where does the fox hop?", options: ["on the bed", "in the box", "on the bus"], answer: "on the bus" },
+          { q: "What has Tom got?", options: ["a bun", "a hat", "a jam"], answer: "a bun" }
+        ]
+      },
+      {
+        type: "choose", min: 5, title: "True or false?", ua: "Правда чи ні? (подивись в історію вище)",
+        items: [
+          { q: "Pip has a big red box.", options: ["True ✓", "False ✗"], answer: "True ✓" },
+          { q: "The hat is red.", options: ["True ✓", "False ✗"], answer: "True ✓" },
+          { q: "Pip sits on the bus.", options: ["True ✓", "False ✗"], answer: "False ✗" },
+          { q: "The fox gets the jam.", options: ["True ✓", "False ✗"], answer: "True ✓" },
+          { q: "Tom is a dog.", options: ["True ✓", "False ✗"], answer: "False ✗" },
+          { q: "Pip and Tom sit in the sun.", options: ["True ✓", "False ✗"], answer: "True ✓" }
+        ]
+      },
+      {
+        type: "order", min: 3, title: "Story sentences", ua: "Склади речення з історії",
+        items: [{ s: "Pip is a pig.", img: "img/xmas/pig.webp" }, { s: "The fox gets the jam.", img: "img/xmas/jam.webp" }, { s: "Pip gets a net.", img: "img/xmas/net.webp" }, { s: "Pip and Tom sit in the sun.", img: "img/xmas/sun.webp" }]
+      },
+      {
+        type: "speak", min: 7, title: "Speaking: tell me about the story", ua: "Говоріння: дай відповідь вголос повним реченням",
+        intro: '<p class="speech">Close your eyes and remember the story. Now tell me! 🎤🎄</p>',
+        items: [
+          { img: "img/xmas/pig.webp", q: "Who is Pip?", need: ["pig"], hint: "Pip is a …" },
+          { img: "img/xmas/jam.webp", q: "What is in the box?", need: ["hat|pen|jam"], hint: "In the box is a …" },
+          { img: "img/xmas/fox.webp", q: "What does the fox do?", need: ["fox"], hint: "The fox gets the …" },
+          { img: "img/xmas/bus.webp", q: "Where does the fox go?", need: ["bus"], hint: "The fox hops on the …" },
+          { img: "img/xmas/cat.webp", q: "Who is Tom? What has he got?", need: ["cat|bun"], hint: "Tom is a … He has a …" },
+          { q: "What is on YOUR Christmas tree?", need: ["there is|there are|i have|on my tree"], hint: "On my tree there is a …" }
+        ]
+      }
+    ]
   }
 ];

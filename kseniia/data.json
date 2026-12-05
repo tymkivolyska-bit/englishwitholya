@@ -1,8 +1,14 @@
 {
   "student": "Kseniia",
   "level": "B1",
-  "updated": "2026-11-28T10:15:00.000Z",
+  "updated": "2026-12-03T11:45:00.000Z",
   "todo": [
+    {
+      "id": "t5",
+      "text": "Advent calendar: do Day 2 (Harry meets Ron and Hermione) and Day 3 (Let's talk about Christmas)\nhttps://tymkivolyska-bit.github.io/englishwitholya/advent-a2b1/",
+      "due": "",
+      "done": false
+    },
     {
       "id": "t3",
       "text": "Quizlet: practise the \"Let's get nails done\" flashcards\nhttps://quizlet.com/ua/1165325421/a2-b1-lets-get-nails-done-flash-cards/?i=45ddyf&x=1jqY",
@@ -19,13 +25,13 @@
       "id": "t1",
       "text": "Learn the 7 new Black Friday words in Flashcards below",
       "due": "",
-      "done": false
+      "done": true
     },
     {
       "id": "t2",
       "text": "Pronunciation: practise \"article\" /ˈɑːtɪkl/ and \"chosen\" /ˈtʃəʊzn/. Listen, repeat, and record yourself",
       "due": "",
-      "done": false
+      "done": true
     }
   ],
   "flashcards": [
@@ -221,6 +227,13 @@
   ],
   "feedback": [
     {
+      "id": "fb2",
+      "date": "2026-12-03",
+      "lesson": "Lesson review: past simple questions",
+      "text": "✏️ Corrections:\n1. I've geted → I've got\nIrregular verb: get – got – got (UK) / gotten (US). Never \"geted\".\n2. Did you looked…? → Did you watch…?\nAfter did we use the base verb: Did you watch? Did you see? We watch films and TV (not look).\n\n⭐ Remember:\nDid + base verb\nDid you go? Did you watch? Did she like it? No -ed after did!\nDid you watch the new episode?",
+      "next": "Practise past simple questions with Did + base verb, and the irregular verb get – got – got."
+    },
+    {
       "id": "f1",
       "date": "2026-11-28",
       "lesson": "Writing homework: My last manicure",
@@ -242,7 +255,7 @@
       "score": "5",
       "outOf": "10",
       "comment": "Most of the words were mispronounced ",
-      "next": "https://claude.ai/artifact/TcaKVEbXDZRtXqn4wwiZe9#send",
+      "next": "https://claude.ai/artifact/TcaKVEbXDZRtXqn4wwiZe9#send — done 03.12.2026 ✓",
       "sheetTab": "Vocabulary",
       "sheetRow": 5,
       "sent": "import"
@@ -256,7 +269,7 @@
       "score": "8",
       "outOf": "10",
       "comment": "Didn't study (not learned): to cut back on, to splurge, supply and demand, retailer, e-commerce, to splash out on, to pick up a bargain. Quizlet homework not done.",
-      "next": "Review these 7 words and complete the Quizlet set before next lesson",
+      "next": "Review these 7 words and complete the Quizlet set before next lesson — done 03.12.2026 ✓",
       "sheetTab": "Vocabulary",
       "sheetRow": 6,
       "sent": "import"
@@ -286,6 +299,20 @@
       "comment": "Good use of nails vocabulary. Main errors: present perfect instead of past simple (has started/has toked/has puted → started/took/put), spelling (sais, Ander, The), capitals and punctuation.",
       "next": "Practise past simple irregular verbs (took, put, cut, said)",
       "sheetTab": "Writing",
+      "sheetRow": 5,
+      "sent": "import"
+    },
+    {
+      "id": "g5",
+      "date": "2026-12-03",
+      "skill": "Grammar",
+      "topic": "Past simple: irregular verbs and Did questions",
+      "task": "Lesson: speaking, corrections from conversation",
+      "score": "",
+      "outOf": "",
+      "comment": "I've geted → I've got (get – got – got). Did you looked…? → Did you watch…? (Did + base verb; we watch films and TV, not look).",
+      "next": "Practise past simple questions with Did + base verb, and irregular verbs (get – got – got). Homework: Advent calendar Day 2 and Day 3 https://tymkivolyska-bit.github.io/englishwitholya/advent-a2b1/",
+      "sheetTab": "Grammar",
       "sheetRow": 5,
       "sent": "import"
     }

@@ -16,6 +16,8 @@ for (const les of L) {
     (t.items || []).forEach(it => {
       if (it.example) add(it.example);
       if (t.type === "spy") add(it.w);
+      if (t.type === "tree") { add(it.w); it.options.forEach(add); }
+      if (t.type === "order" && t.sayWord) add(typeof it === "string" ? it : it.s);
       if (t.type === "cvc") { add(it.w.replace(/-/g, "")); (it.w.includes("-") ? it.w.split("-") : it.w.split("")).forEach(snd); }
       if (t.type === "join") { add(it.w); it.cols.forEach(c => c.forEach(snd)); }
     });

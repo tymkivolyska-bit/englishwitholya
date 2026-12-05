@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lolita's English</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a calm, friendly study page for an A1/A2 learner
+   IDEA a pink-striped stationery folder: white paper sheets with tabs, laid on striped paper
+   PICTURE the striped ground itself (from Tymkiv's image) with paper sheets on top
+   COLOUR pink stripe #fbe4ec on white, ink #3b2431, rose #c2416b, mint tick #2f9e78
+   TYPE DM Serif Display + Nunito
+   LAYOUT laptop: header sheet, then homework + Miro side by side, words grid, corrections; phone: one column */
+:root{color-scheme:light dark;
+--s1:light-dark(#fde6ee,#3a2430);--s2:light-dark(#ffffff,#2c1b24);
+--paper:light-dark(#ffffff,#24161e);--ink:light-dark(#3b2431,#f6e6ec);--soft:light-dark(#7a5a68,#c9a8b6);
+--rose:light-dark(#c2416b,#f28cab);--blush:light-dark(#fdeef3,#3a2430);--line:light-dark(#f3cfdc,#4a3040);
+--mint:light-dark(#2f9e78,#6fd3ad);--bad:light-dark(#b8324f,#ff8fa6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;-webkit-text-size-adjust:100%;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+background-color:var(--s2);background-image:repeating-linear-gradient(90deg,var(--s1) 0 16px,var(--s2) 16px 34px)}
+.wrap{max-width:1080px;margin:0 auto;padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+.sheet{background:var(--paper);border-radius:18px;padding:clamp(20px,3vw,32px);border:1px solid var(--line);box-shadow:0 2px 0 var(--line)}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,56px)}
+h2{font-size:30px;margin-bottom:6px}
+.sub{color:var(--soft);margin:4px 0 0}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+.level{display:inline-flex;gap:6px;margin-top:14px}
+.pill{background:var(--blush);color:var(--rose);border-radius:99px;padding:3px 12px;font-weight:800;font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:15px}
+.nav a:hover{background:var(--blush)}
+.note{font-size:13px;color:var(--soft);margin:14px 0 0}
+.row{display:grid;gap:22px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+#miro{position:sticky;top:16px}
+.hw{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.hw li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--blush)}
+.hw input{appearance:none;flex:none;width:24px;height:24px;margin-top:2px;border:2px solid var(--rose);border-radius:7px;background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.hw input:checked{background:var(--mint);border-color:var(--mint)}
+.hw input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.hw input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.hw label{cursor:pointer;flex:1}
+.hw .t{font-weight:700;display:block}
+.hw .d{color:var(--soft);font-size:15px}
+.hw li.done .t{text-decoration:line-through;color:var(--soft)}
+.due{white-space:nowrap;font-size:13px;font-weight:800;color:var(--rose);margin-top:3px}
+.count{font-weight:700;color:var(--soft);font-size:15px}
+.miro{display:flex;flex-direction:column;gap:14px}
+.board{height:200px;border-radius:14px;background:var(--blush);position:relative;overflow:hidden}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.btn{display:block;text-align:center;background:var(--rose);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:13px 16px;min-height:48px}
+.btn:hover{filter:brightness(1.07)}
+.btn.off{background:transparent;color:var(--soft);border:2px dashed var(--line);pointer-events:none}
+.words{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer;min-height:38px}
+.chips button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.topic{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:24px;margin:26px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.hw li.grp{background:none;padding:8px 2px 0;justify-content:space-between;align-items:baseline;font-weight:800;color:var(--rose);flex-wrap:wrap}
+.hw li.grp:first-child{padding-top:0}
+.new{font-size:13px;background:var(--rose);color:#fff;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.go{flex:none;align-self:center;font-weight:800;font-size:14px;color:var(--rose);text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:6px 12px}
+.go:hover{background:var(--blush)}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--paper);cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:118px;display:block;width:100%}
+.card:hover{background:var(--blush)}
+.card:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.w{font-family:"DM Serif Display",Georgia,serif;font-size:24px;line-height:1.15;display:block;overflow-wrap:anywhere}
+.pos{font-size:13px;color:var(--rose);font-weight:800}
+.ipa{display:block;overflow-wrap:anywhere;font-family:"Charis SIL","Doulos SIL","Gentium Plus","Lucida Sans Unicode","Segoe UI",system-ui,sans-serif;font-size:17px;color:var(--ink);margin-top:4px}
+.uk{font-size:12px;font-weight:800;color:var(--soft);margin-right:4px}
+.tag{display:inline-block;margin-left:6px;font-size:12px;font-weight:800;border-radius:99px;padding:1px 8px;background:var(--blush);color:var(--rose)}
+.mean{display:block;margin-top:6px}
+.ex{display:block;color:var(--soft);font-style:italic;font-size:15px;margin-top:4px}
+.card{position:relative;padding-right:56px}
+.say{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--blush);color:var(--rose);display:grid;place-items:center;cursor:pointer;padding:0}
+.say:hover,.say.on{background:var(--rose);color:#fff}
+.say:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.say.sm{position:static;display:inline-grid;width:28px;height:28px;vertical-align:middle;margin-left:4px}
+.say.sm svg{width:15px;height:15px}
+.chips button[aria-selected=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.tsel{font-weight:700;font-size:15px;color:var(--soft)}
+.tsel select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 10px;max-width:60vw}
+.pbox{margin-top:16px;background:var(--blush);border-radius:16px;padding:clamp(16px,3vw,28px);min-height:320px}
+.pmeta{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--soft)}
+.ask{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:6px 0 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.say.inl{position:static;flex:none}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opt,.mt{font:inherit;font-weight:700;text-align:left;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;cursor:pointer}
+.opt:hover:not(:disabled),.mt:hover:not(:disabled){border-color:var(--rose)}
+.ok{border-color:var(--mint)!important;background:color-mix(in srgb,var(--mint) 16%,var(--paper))!important}
+.no{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 14%,var(--paper))!important}
+.sel{border-color:var(--rose)!important;background:var(--rose)!important;color:#fff!important}
+.pnext{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;min-height:48px;flex-wrap:wrap}
+.good{color:var(--mint);font-weight:800}.bad{color:var(--bad);font-weight:800}
+.pbtn{font:inherit;font-weight:800;background:var(--rose);color:#fff;border:0;border-radius:12px;padding:12px 20px;min-height:48px;cursor:pointer}
+.pbtn.soft{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.pend{text-align:center;padding-top:20px}
+.big{font-family:"DM Serif Display",Georgia,serif;font-size:56px;line-height:1;margin:0 0 8px}
+.miss{list-style:none;padding:0;margin:0 auto 16px;max-width:420px;text-align:left;display:grid;gap:6px}
+.miss li{background:var(--paper);border-radius:10px;padding:8px 12px}
+.bar{height:8px;background:var(--paper);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar span{display:block;height:100%;background:var(--mint);transition:width .3s}
+.flash{background:var(--paper);border-radius:14px;padding:20px;border:1px solid var(--line);min-height:190px}
+.flash .ask{margin:0 0 4px}
+.tr{font-size:22px;font-weight:800;color:var(--rose);margin:12px 0 4px}
+.flash .ex{display:block}
+.row2{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.mgrid>div{display:grid;gap:10px;align-content:start}
+.mt{font-size:15px;overflow-wrap:anywhere}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+.prog{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.ph{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;margin:16px 0 8px}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));margin-top:12px}
+.stat{background:var(--blush);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:28px;line-height:1.1;white-space:nowrap}
+.stat span{font-size:14px;color:var(--soft)}
+.plist{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.plist li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+.ask2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;background:var(--blush);border-radius:12px;padding:12px}
+.ask2 span{font-weight:700;flex:1 1 200px}
+#progText{width:100%;margin-top:10px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);color:var(--ink)}
+.card.lrn .w::after{content:" ✓";color:var(--mint);font-family:Nunito,sans-serif;font-size:18px;font-weight:800}
+[hidden]{display:none!important}
+.card .back{display:none}
+.card.open .back{display:block}
+.card.open .hint{display:none}
+.hint{display:block;margin-top:10px;font-size:13px;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.tools button{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer;min-height:38px}
+.tools button:hover{background:var(--blush)}
+.fix{display:grid;gap:12px;margin-top:14px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pair>div{padding:12px 16px}
+.wrong{background:var(--blush)}
+.lab{display:block;font-size:13px;font-weight:800}
+.wrong .lab{color:var(--bad)}
+.right .lab{color:var(--mint)}
+.wrong s{text-decoration-color:var(--bad);text-decoration-thickness:2px}
+.right b{color:var(--mint)}
+.why{grid-column:1/-1;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+footer{text-align:center;font-size:13px;color:var(--soft);background:var(--paper);border-radius:99px;padding:8px 16px;justify-self:center}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="sheet">
+    <div class="head">
+      <div>
+        <h1>Lolita's English</h1>
+        <p class="sub">Your homework, new words and corrections, all in one place.</p>
+        <div class="level"><span class="pill">A1</span><span class="pill">A2</span></div>
+      </div>
+      <nav class="nav">
+        <a href="#homework">Homework</a><a href="#words">Words</a><a href="#practice">Practice</a><a href="#corrections">Corrections</a><a href="#miro">Miro</a>
+      </nav>
+    </div>
+    <p class="note" id="updated"></p>
+  </header>
+
+  <div class="row">
+    <section class="sheet" id="homework">
+      <div class="tools"><h2>Homework</h2><span class="count" id="hwCount"></span></div>
+      <ul class="hw" id="hwList"></ul>
+    </section>
+    <section class="sheet miro" id="miro">
+      <h2>Miro board</h2>
+      <p class="sub" style="margin:0">All our lessons: Transport and Renting a Car.</p>
+      <div class="board" aria-hidden="true"><svg id="boardArt"></svg></div>
+      <a class="btn" id="miroBtn" href="#">Open my Miro board</a>
+    </section>
+  </div>
+
+  <section class="sheet" id="words">
+    <div class="tools"><h2>Words</h2><div><button id="showAll" type="button">Show all</button> <button id="hideAll" type="button">Hide all</button></div></div>
+    <p class="sub">Read the word and say it in Ukrainian. Then tap the card to check.</p>
+    <p class="note" id="voiceNote" style="margin-top:4px">Tap the speaker to hear the word.</p>
+    <div class="chips" id="chips" role="group" aria-label="Topics"></div>
+    <div id="wordGrid"></div>
+  </section>
+
+  <section class="sheet" id="practice">
+    <div class="tools"><h2>Practice</h2><label class="tsel">Words: <select id="pTopic"></select></label></div>
+    <div class="chips" id="pTabs" role="tablist"><button type="button" data-m="test" aria-selected="true">Test</button><button type="button" data-m="mem" aria-selected="false">Memorise</button><button type="button" data-m="match" aria-selected="false">Matching</button></div>
+    <div class="pbox" id="pBox"></div>
+    <div class="prog">
+      <div class="tools"><h3 class="ph" style="margin:0">My progress</h3><span class="note" id="progLast" style="margin:0"></span></div>
+      <div class="stats" id="progStats"></div>
+      <div id="progRecent"></div>
+      <div class="row2" style="justify-content:flex-start"><button class="pbtn soft" id="resetProg" type="button">Start again</button></div>
+      <div class="ask2" id="resetAsk" hidden><span>Delete all your progress on this device?</span><button class="pbtn soft" id="resetNo" type="button">No, keep it</button><button class="pbtn" id="resetYes" type="button">Yes, delete</button></div>
+      <textarea id="progText" rows="6" hidden aria-label="Your results"></textarea>
+      <p class="note">Your progress is saved only on this device. Nobody else can see it.</p>
+    </div>
+  </section>
+
+  <section class="sheet" id="corrections">
+    <h2>Corrections</h2>
+    <p class="sub">Mistakes are good. They show us what to practise next.</p>
+    <div class="fix" id="fixList"></div>
+  </section>
+
+  <footer>Made with care by your teacher</footer>
+</div>
+
+<script>
+{
+/* ===== EDIT HERE: lesson content ===== */
+const PAGE = {
+  updated: "Updated 2 December, after Renting a Car 2. Words and homework come from our Miro board.",
+  miroUrl: "https://miro.com/app/board/uXjVEcH1r_4=/?share_link_id=107478734698"
+};
+/* newest lesson first */
+const HOMEWORK = [
+  {lesson:"Renting a Car 2: At the Rental Desk", date:"2 December", latest:true, items:[
+    {t:"Voice message (1 minute)", d:"You are at a rental desk in a country you want to visit. Ask about insurance, mileage, the deposit and the return time, and make one polite request."},
+    {t:"Learn today's words", d:"agreement, possible, total, money, five euros… Say them with the right sounds.", link:"#words"}
+  ]},
+  {lesson:"Renting a Car", items:[
+    {t:"Learn the words", d:"Types of cars and words for renting a car.", link:"#words"},
+    {t:"Write an email (50–70 words)", d:"Write to a car rental company. Ask about the price, insurance and documents."},
+    {t:"Voice message", d:"Describe the car you want for your dream road trip."}
+  ]},
+  {lesson:"Getting Around: Transport", items:[
+    {t:"Learn the words", d:"Transport words game.", link:"https://wordwall.net/resource/106615854"},
+    {t:"Online practice", d:"Transport exercise.", link:"https://learningapps.org/watch?v=phjw1dmnk26"},
+    {t:"Message to a friend", d:"Your friend visits your city for one day. Give travel advice: from the airport, around the city, what is fast or cheap. (You wrote this one on the board.)", done:true}
+  ]}
+];
+/* tag: "pr" = pronunciation focus, "new" = new word */
+const TOPICS = [
+  {name:"Today, 2 December", words:[
+    {w:"agreement", ipa:"/əˈɡriːmənt/", pos:"noun", m:"угода, договір", ex:"The agreement is finished."},
+    {w:"come to an end", ipa:"/kʌm tʊ ən ˈend/", pos:"phrase", m:"закінчуватися", ex:"The agreement comes to an end."},
+    {w:"finished", ipa:"/ˈfɪnɪʃt/", pos:"adjective", m:"закінчений, завершений", ex:"The agreement is finished."},
+    {w:"look for", ipa:"/ˈlʊk fɔː/", pos:"verb", m:"шукати", ex:"Look for scratches before you drive."},
+    {w:"in general", ipa:"/ɪn ˈdʒenrəl/", pos:"phrase", m:"загалом, в цілому", ex:"In general, yes."},
+    {w:"money", ipa:"/ˈmʌni/", pos:"noun", tag:"pr", m:"гроші", ex:"Say: MUH-nee, not MO-ney."},
+    {w:"five euros", ipa:"/faɪv ˈjʊərəʊz/", pos:"phrase", tag:"pr", m:"п'ять євро", ex:"It's five euros. (YOOR-ohz)"},
+    {w:"possible", ipa:"/ˈpɒsəbl/", pos:"adjective", tag:"new", m:"можливий", ex:"Is it possible to have a second driver?"},
+    {w:"total", ipa:"/ˈtəʊtl/", pos:"noun", m:"сума, загальна сума", ex:"What's the total?"}
+  ]},
+  {name:"At the rental desk: phrases", words:[
+    {w:"I'd like to rent a car.", ipa:"/aɪd ˈlaɪk tə ˈrent ə ˈkɑː/", pos:"request", m:"Я б хотіла орендувати машину.", ex:"I'd like to rent a car for the weekend."},
+    {w:"I have a reservation under the name …", ipa:"/ˌrezəˈveɪʃn ˈʌndə ðə ˈneɪm/", pos:"phrase", m:"У мене бронювання на ім'я …", ex:"I have a reservation under the name Lolita."},
+    {w:"Could I pay by card?", ipa:"/kʊd‿aɪ ˈpeɪ baɪ ˈkɑːd/", pos:"request", m:"Чи можу я заплатити карткою?", ex:"Could I pay by card, please?"},
+    {w:"Is insurance included?", ipa:"/ɪz ɪnˈʃʊərəns ɪnˈkluːdɪd ↗/", pos:"question", m:"Страховка включена?", ex:"Is insurance included in the price?"},
+    {w:"Does the price include …?", ipa:"/dʌz ðə ˈpraɪs ɪnˈkluːd/", pos:"question", m:"Чи входить у ціну …?", ex:"Does the price include GPS?"},
+    {w:"How much is it per day?", ipa:"/ˌhaʊ ˈmʌtʃ ɪz ɪt pə ˈdeɪ ↘/", pos:"question", m:"Скільки це коштує за день?", ex:"How much is the SUV per day?"},
+    {w:"Sorry, could you repeat that, please?", ipa:"/kʊd juː rɪˈpiːt ˈðæt/", pos:"request", m:"Вибачте, чи не могли б ви повторити?", ex:"Sorry, could you repeat that, please?"},
+    {w:"Can I add a second driver?", ipa:"/kən aɪ ˈæd ə ˈsekənd ˈdraɪvə/", pos:"question", m:"Чи можу я додати другого водія?", ex:"Can I add a second driver? My friend wants to drive."},
+    {w:"What time do I need to return the car?", ipa:"/ˈwɒt ˈtaɪm duː aɪ ˈniːd tə rɪˈtɜːn/", pos:"question", m:"О котрій мені потрібно повернути машину?", ex:"By 10 a.m. on Friday."},
+    {w:"Yes, please. I'll take it.", ipa:"/aɪl ˈteɪk ɪt/", pos:"answer", m:"Так, будь ласка. Я візьму.", ex:"Full insurance? Yes, please. I'll take it."},
+    {w:"No, thanks. … is fine.", ipa:"/nəʊ ˈθæŋks … ɪz ˈfaɪn/", pos:"answer", m:"Ні, дякую. … підходить.", ex:"No, thanks. Basic insurance is fine."},
+    {w:"Can you write it down, please?", ipa:"/ˈraɪt ɪt ˈdaʊn/", pos:"request", m:"Запишіть це, будь ласка.", ex:"There's a scratch on the door. Can you write it down, please?"}
+  ]},
+  {name:"Renting a car: words", words:[
+    {w:"rent / hire a car", ipa:"/rent/ · /ˈhaɪə/", pos:"verb", m:"орендувати машину", ex:"We hired a car in Italy."},
+    {w:"reservation", ipa:"/ˌrezəˈveɪʃn/", pos:"noun", m:"бронювання", ex:"I have a reservation."},
+    {w:"driving licence", ipa:"/ˈdraɪvɪŋ ˌlaɪsns/", pos:"noun", m:"водійське посвідчення, права", ex:"Can I see your driving licence?"},
+    {w:"International Driving Permit", ipa:"/ˈpɜːmɪt/", pos:"noun", m:"міжнародне водійське посвідчення", ex:"Non-EU licences need an IDP."},
+    {w:"insurance", ipa:"/ɪnˈʃʊərəns/", pos:"noun", m:"страховка, страхування", ex:"Full insurance costs more."},
+    {w:"cover", ipa:"/ˈkʌvə/", pos:"verb", m:"покривати (про страховку)", ex:"What does the insurance cover?"},
+    {w:"deposit", ipa:"/dɪˈpɒzɪt/", pos:"noun", m:"застава, депозит", ex:"The deposit is 300 euros."},
+    {w:"surcharge", ipa:"/ˈsɜːtʃɑːdʒ/", pos:"noun", m:"доплата", ex:"Drivers under 25 pay a young driver surcharge."},
+    {w:"waiver", ipa:"/ˈweɪvə/", pos:"noun", m:"звільнення від відповідальності (страховий захист)", ex:"She adds collision damage waiver."},
+    {w:"mileage", ipa:"/ˈmaɪlɪdʒ/", pos:"noun", m:"пробіг", ex:"The car has unlimited mileage."},
+    {w:"unlimited", ipa:"/ʌnˈlɪmɪtɪd/", pos:"adjective", m:"необмежений", ex:"Unlimited mileage: drive as far as you want."},
+    {w:"a full tank", ipa:"/ə ˌfʊl ˈtæŋk/", pos:"phrase", m:"повний бак", ex:"Return the car with a full tank."},
+    {w:"full to full", ipa:"/ˌfʊl tə ˈfʊl/", pos:"phrase", m:"повний бак на повний бак", ex:"The fuel policy is full to full."},
+    {w:"fuel", ipa:"/ˈfjuːəl/", pos:"noun", m:"пальне, паливо", ex:"Is there a petrol station near here?"},
+    {w:"damage", ipa:"/ˈdæmɪdʒ/", pos:"noun", m:"пошкодження", ex:"Check the car for damage."},
+    {w:"scratch", ipa:"/skrætʃ/", pos:"noun", m:"подряпина", ex:"There's a scratch on the back door."},
+    {w:"second driver", ipa:"/ˈsekənd ˈdraɪvə/", pos:"noun", m:"другий водій", ex:"A second driver is 8 euros a day."},
+    {w:"per day", ipa:"/pə ˈdeɪ/", pos:"phrase", m:"за день, на добу", ex:"It's 30 euros per day."}
+  ]},
+  {name:"Types of cars", words:[
+    {w:"sedan", ipa:"/sɪˈdæn/", pos:"noun", m:"седан", ex:"A sedan is good for business trips."},
+    {w:"hatchback", ipa:"/ˈhætʃbæk/", pos:"noun", m:"хетчбек", ex:"The hatchback is 25 euros a day."},
+    {w:"SUV", ipa:"/ˌes juː ˈviː/", pos:"noun", m:"позашляховик, кросовер", ex:"We took an SUV to the mountains."},
+    {w:"convertible", ipa:"/kənˈvɜːtəbl/", pos:"noun", m:"кабріолет", ex:"A convertible for a drive by the sea!"},
+    {w:"minivan", ipa:"/ˈmɪnivæn/", pos:"noun", m:"мінівен", ex:"A family of five needs a minivan."},
+    {w:"sports car", ipa:"/ˈspɔːts kɑː/", pos:"noun", m:"спортивна машина", ex:"He drives a red sports car."},
+    {w:"electric car", ipa:"/ɪˌlektrɪk ˈkɑː/", pos:"noun", m:"електромобіль", ex:"An electric car is good for the city."},
+    {w:"pickup truck", ipa:"/ˈpɪkʌp ˌtrʌk/", pos:"noun", m:"пікап", ex:"A pickup truck can carry a lot."}
+  ]},
+  {name:"Transport", words:[
+    {w:"car", ipa:"/kɑː/", pos:"noun", m:"машина, автомобіль", ex:"We go by car."},
+    {w:"bus", ipa:"/bʌs/", pos:"noun", m:"автобус", ex:"The bus is cheaper."},
+    {w:"train", ipa:"/treɪn/", pos:"noun", m:"потяг", ex:"The train leaves at 10:30."},
+    {w:"plane", ipa:"/pleɪn/", pos:"noun", tag:"pr", m:"літак", ex:"They will travel by plane to Paris."},
+    {w:"bicycle / bike", ipa:"/ˈbaɪsɪkl/ · /baɪk/", pos:"noun", tag:"pr", m:"велосипед", ex:"I ride a bicycle along the coast."},
+    {w:"subway / underground", ipa:"/ˈsʌbweɪ/ · /ˈʌndəɡraʊnd/", pos:"noun", tag:"pr", m:"метро", ex:"I'll take the subway."},
+    {w:"tram", ipa:"/træm/", pos:"noun", tag:"pr", m:"трамвай", ex:"My brother takes the tram every day."},
+    {w:"taxi", ipa:"/ˈtæksi/", pos:"noun", tag:"pr", m:"таксі", ex:"We took a taxi to the airport."},
+    {w:"van", ipa:"/væn/", pos:"noun", tag:"pr", m:"фургон", ex:"A van carries boxes."},
+    {w:"lorry", ipa:"/ˈlɒri/", pos:"noun", m:"вантажівка", ex:"A lorry is slow."},
+    {w:"scooter", ipa:"/ˈskuːtə/", pos:"noun", m:"скутер, самокат", ex:"I go to work by scooter."},
+    {w:"motorbike", ipa:"/ˈməʊtəbaɪk/", pos:"noun", m:"мотоцикл", ex:"A motorbike is fast."},
+    {w:"boat", ipa:"/bəʊt/", pos:"noun", m:"човен", ex:"We went on a boat."},
+    {w:"ship", ipa:"/ʃɪp/", pos:"noun", m:"корабель", ex:"A cruise ship is very big."},
+    {w:"ferry", ipa:"/ˈferi/", pos:"noun", tag:"pr", m:"пором", ex:"I take the ferry to the island."},
+    {w:"flight", ipa:"/flaɪt/", pos:"noun", tag:"pr", m:"рейс, переліт", ex:"Where do I check in for my flight?"},
+    {w:"go by bus / train / car", ipa:"/ɡəʊ baɪ ˈbʌs/", pos:"phrase", m:"їхати автобусом / потягом / машиною", ex:"We go to the other city by train."},
+    {w:"on foot", ipa:"/ɒn ˈfʊt/", pos:"phrase", m:"пішки", ex:"I go to school on foot."},
+    {w:"take a bus / the subway", ipa:"/ˈteɪk ə ˈbʌs/", pos:"phrase", m:"сісти на автобус / поїхати метро", ex:"She takes the subway to work."},
+    {w:"one-way or return?", ipa:"/ˌwʌn ˈweɪ ɔː rɪˈtɜːn/", pos:"phrase", m:"в один бік чи туди й назад?", ex:"One-way, please."},
+    {w:"platform", ipa:"/ˈplætfɔːm/", pos:"noun", m:"платформа", ex:"The train leaves from platform 4."}
+  ]},
+  {name:"From our feedback", words:[
+    {w:"hour", ipa:"/ˈaʊə/", pos:"noun", tag:"pr", m:"година", ex:"It takes an hour."},
+    {w:"stand in a line / queue", ipa:"/ˌstænd ɪn ə ˈlaɪn/ · /kjuː/", pos:"phrase", m:"стояти в черзі / черга", ex:"We stood in a queue for 20 minutes."},
+    {w:"housework", ipa:"/ˈhaʊswɜːk/", pos:"noun", m:"хатня робота", ex:"I do housework on Saturday."},
+    {w:"be careful", ipa:"/bi ˈkeəfl/", pos:"phrase", m:"будь обережна", ex:"Be careful! The road is narrow."},
+    {w:"ladybird", ipa:"/ˈleɪdibɜːd/", pos:"noun", m:"сонечко (комаха)", ex:"There's a ladybird on the car."}
+  ]}
+];
+const TAGS = {pr:"Pronunciation", new:"New word"};
+/* real sentences from the lessons */
+const CORRECTIONS = [
+  {wrong:"I advise you to take a taxi because you have <s>a luggage</s>.", right:"…because you have <b>luggage</b>.", why:"Luggage is uncountable: no a, no -s. You can say a bag or a suitcase."},
+  {wrong:"I recommend that you <s>to travel</s> in the city by tram.", right:"I recommend that you <b>travel</b> by tram. / I recommend <b>travelling</b> by tram.", why:"After recommend that you we use the verb without to."},
+  {wrong:"<s>A metro</s> is fast, but a tram is cheaper.", right:"<b>The metro</b> is fast, but <b>the tram</b> is cheaper.", why:"We say the metro, the subway, the tram for the city's transport."},
+  {wrong:"I want to go <s>in Madeira</s>.", right:"I want to go <b>to</b> Madeira. / We were <b>on</b> Madeira.", why:"Small islands take on: on Madeira. For movement we use to."},
+  {wrong:"Could you tell me if insurance <s>included</s>?", right:"Could you tell me if insurance <b>is included</b>?", why:"We need the verb be: insurance is included."},
+  {wrong:"I need a <s>driving license</s>.", right:"I need a <b>driving licence</b>.", why:"British spelling of the noun is licence, with c."}
+];
+/* ===================================== */
+
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+$('updated').textContent = PAGE.updated;
+
+const done = store.get('lolita-hw') || {};
+const allHw = HOMEWORK.flatMap(g=>g.items.map(it=>({...it,key:g.lesson+'|'+it.t})));
+const isDone = it => it.key in done ? done[it.key] : !!it.done;
+function renderHw(){
+  let k=0;
+  $('hwList').innerHTML = HOMEWORK.map(g=>`<li class="grp"><span>${g.lesson}</span>${g.latest?`<span class="new">Latest${g.date?' · '+g.date:''}</span>`:''}</li>`+
+    g.items.map(it=>{const x=allHw[k],i=k++;return `<li class="${isDone(x)?'done':''}">
+    <input type="checkbox" id="hw${i}" ${isDone(x)?'checked':''}>
+    <label for="hw${i}"><span class="t">${it.t}</span><span class="d">${it.d}</span></label>
+    ${it.link?`<a class="go" href="${it.link}"${it.link[0]==='#'?'':' target="_blank" rel="noopener"'}>Open</a>`:''}</li>`}).join('')).join('');
+  const n = allHw.filter(isDone).length;
+  $('hwCount').textContent = n===allHw.length ? 'All done, well done!' : `${n} of ${allHw.length} done`;
+}
+$('hwList').addEventListener('change',e=>{
+  const i=+e.target.id.slice(2);done[allHw[i].key]=e.target.checked;store.set('lolita-hw',done);renderHw();if(typeof drawProg==='function')drawProg();
+});
+renderHw();
+
+/* British voice */
+const SPK='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const synth = window.speechSynthesis;
+let ukVoice = null;
+const PREF=[/Google UK English Female/i,/Google UK English Male/i,/Sonia.*Natural/i,/Libby.*Natural/i,/Ryan.*Natural/i,/Natural.*United Kingdom/i,/Serena/i,/Kate/i,/Daniel/i,/Hazel/i,/George/i,/Susan/i];
+function pickVoice(){ if(!synth) return; const vs=synth.getVoices().filter(v=>/^en[-_]GB/i.test(v.lang));
+  ukVoice = PREF.map(r=>vs.find(v=>r.test(v.name))).find(Boolean) || vs[0] || null;
+  const n=$('voiceNote'); if(n) n.textContent = ukVoice ? `Tap the speaker to hear the word. Voice: ${ukVoice.name.replace(/Microsoft |Google /,'')} (British).` : (synth.getVoices().length ? 'Tap the speaker to hear the word. Your device has no British voice installed, so you may hear a different accent.' : 'Tap the speaker to hear the word.'); }
+if(synth){ pickVoice(); try{synth.addEventListener('voiceschanged',pickVoice)}catch(e){synth.onvoiceschanged=pickVoice} }
+function speak(text,btn){
+  if(!synth){ $('voiceNote').textContent='Sorry, this browser cannot play sounds. Try Chrome or Safari.'; return; }
+  const t=text.replace(/…/g,' ').replace(/\s\/\s/g,', ').replace(/\(.*?\)/g,'');
+  synth.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='en-GB'; if(ukVoice) u.voice=ukVoice; u.rate=.85;
+  document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on')); btn.classList.add('on');
+  u.onend=u.onerror=()=>btn.classList.remove('on'); synth.speak(u);
+}
+let topic = 'all';
+$('chips').innerHTML = `<button type="button" data-t="all" aria-pressed="true">All (${TOPICS.reduce((a,t)=>a+t.words.length,0)})</button>`+
+  TOPICS.map((t,i)=>`<button type="button" data-t="${i}" aria-pressed="false">${t.name} (${t.words.length})</button>`).join('');
+function renderWords(){
+  $('wordGrid').innerHTML = TOPICS.map((t,i)=>topic!=='all'&&+topic!==i?'':`<h3 class="topic">${t.name}</h3><div class="words">`+
+    t.words.map(w=>`<div class="card" role="button" tabindex="0" aria-expanded="false" data-w="${w.w.replace(/"/g,'&quot;')}"><button class="say" type="button" data-say="${w.w.replace(/"/g,'&quot;')}" aria-label="Listen: ${w.w.replace(/"/g,'&quot;')}">${SPK}</button>
+    <span class="w">${w.w}</span><span class="pos">${w.pos}</span>${w.tag?`<span class="tag">${TAGS[w.tag]}</span>`:''}
+    ${w.ipa?`<span class="ipa"><span class="uk">UK</span>${w.ipa}</span>`:''}
+    <span class="hint">Tap to see the translation</span>
+    <span class="back">${w.m?`<span class="mean">${w.m}</span>`:''}<span class="ex">${w.ex} <button class="say sm" type="button" data-say="${w.ex.replace(/"/g,'&quot;')}" aria-label="Listen to the example">${SPK}</button></span></span></div>`).join('')+`</div>`).join('');
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.t;
+  $('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderWords();if(typeof drawProg==='function')drawProg()});
+renderWords();
+$('wordGrid').addEventListener('click',e=>{const b=e.target.closest('.say');if(b){e.stopPropagation();speak(b.dataset.say,b);return}
+  const c=e.target.closest('.card');if(c){c.classList.toggle('open');c.setAttribute('aria-expanded',c.classList.contains('open'))}});
+$('wordGrid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
+$('showAll').onclick=()=>document.querySelectorAll('.card').forEach(c=>c.classList.add('open'));
+$('hideAll').onclick=()=>document.querySelectorAll('.card').forEach(c=>c.classList.remove('open'));
+
+$('fixList').innerHTML = CORRECTIONS.map(c=>`<div class="pair">
+  <div class="wrong"><span class="lab">✗ You wrote</span>${c.wrong}</div>
+  <div class="right"><span class="lab">✓ Better</span>${c.right}</div>
+  <div class="why">${c.why}</div></div>`).join('');
+
+/* ===== Saved activity (on this device) ===== */
+const PROG_KEY='lolita-progress';
+const prog=Object.assign({tests:[],learned:{},matches:[],last:null},store.get(PROG_KEY)||{});
+const topicName=()=>pTopic==='all'?'All words':TOPICS[+pTopic].name;
+const today=()=>new Date().toISOString().slice(0,10);
+const fmtDate=d=>{try{return new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}catch(e){return d}};
+function saveProg(){prog.last=new Date().toISOString();store.set(PROG_KEY,prog);drawProg()}
+function drawProg(){
+  const total=TOPICS.reduce((a,t)=>a+t.words.length,0), nL=TOPICS.flatMap(t=>t.words).filter(w=>prog.learned[w.w]).length;
+  const best=prog.tests.length?Math.max(...prog.tests.map(t=>Math.round(t.score/t.total*100))):null;
+  const hwDone=allHw.filter(isDone).length;
+  $('progStats').innerHTML=[[nL+' / '+total,'words learned'],[prog.tests.length,'tests taken'],[best===null?'–':best+'%','best test'],[prog.matches.length,'matching rounds'],[hwDone+' / '+allHw.length,'homework done']]
+    .map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('progRecent').innerHTML=prog.tests.length?`<h3 class="ph">Recent tests</h3><ul class="plist">${prog.tests.slice(-5).reverse().map(t=>`<li><span>${fmtDate(t.date)} · ${t.topic}</span><b>${t.score}/${t.total}</b></li>`).join('')}</ul>`:'<p class="sub">Do a test or memorise some words, and your progress appears here.</p>';
+  $('progLast').textContent=prog.last?'Last practice: '+fmtDate(prog.last.slice(0,10)):'';
+  document.querySelectorAll('.card').forEach(c=>{c.classList.toggle('lrn',!!prog.learned[c.dataset.w])});
+}
+function summary(){
+  const nL=Object.keys(prog.learned).length;
+  const miss=[...new Set(prog.tests.slice(-5).flatMap(t=>t.missed))];
+  return `Lolita's English progress (${fmtDate(today())})\nWords learned: ${nL}\nTests: `+(prog.tests.slice(-5).map(t=>`${fmtDate(t.date)} ${t.topic} ${t.score}/${t.total}`).join('; ')||'none')+
+    `\nMatching rounds: ${prog.matches.length}\nHomework done: ${allHw.filter(isDone).map(h=>h.t).join(', ')||'none'}\nWords to practise: ${miss.join(', ')||'none'}`;
+}
+
+/* ===== Practice: test, memorise, matching ===== */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let pTopic='all', pMode='test';
+$('pTopic').innerHTML=`<option value="all">All words</option>`+TOPICS.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('');
+const pool=()=>pTopic==='all'?TOPICS.flatMap(t=>t.words):TOPICS[+pTopic].words;
+const box=$('pBox');
+const sayBtn=(i,list)=>`<button class="say inl" type="button" data-pi="${i}" aria-label="Listen">${SPK}</button>`;
+let P={};
+function startTest(){
+  const ws=shuffle(pool()), n=Math.min(10,ws.length);
+  P={type:'test',qs:ws.slice(0,n).map((w,k)=>{const dir=k%2?'uk':'en';const others=shuffle(pool().filter(x=>x!==w)).slice(0,3);return{w,dir,opts:shuffle([w,...others])}}),i:0,score:0,missed:[]};
+  drawTest();
+}
+function drawTest(){
+  const q=P.qs[P.i];
+  if(!q){if(!P.saved){P.saved=true;prog.tests.push({date:today(),topic:topicName(),score:P.score,total:P.qs.length,missed:P.missed.map(w=>w.w)});saveProg()}
+    box.innerHTML=`<div class="pend"><p class="big">${P.score} / ${P.qs.length}</p><p>${P.score===P.qs.length?'Perfect! Well done, Lolita!':P.score>=P.qs.length*.7?'Very good! Look at these words again:':'Good try! Practise these words:'}</p>
+    ${P.missed.length?`<ul class="miss">${P.missed.map(w=>`<li><b>${w.w}</b> = ${w.m}</li>`).join('')}</ul>`:''}<button class="pbtn" data-act="again" type="button">Try again</button></div>`;return}
+  const ask=q.dir==='en'?q.w.w:q.w.m;
+  box.innerHTML=`<p class="pmeta">Question ${P.i+1} of ${P.qs.length} · ${q.dir==='en'?'Choose the Ukrainian':'Choose the English'}</p>
+  <p class="ask">${ask} ${q.dir==='en'?sayBtn(0):''}</p>
+  <div class="opts">${q.opts.map((o,k)=>`<button class="opt" type="button" data-o="${k}">${q.dir==='en'?o.m:o.w}</button>`).join('')}</div><div class="pnext"></div>`;
+  P.cur=[q.w];
+}
+function answerTest(k){
+  const q=P.qs[P.i]; if(q.done)return; q.done=true;
+  const right=q.opts[k]===q.w; if(right)P.score++; else P.missed.push(q.w);
+  box.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.w)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+  box.querySelector('.pnext').innerHTML=`<span class="${right?'good':'bad'}">${right?'Correct!':'Not quite.'}</span><button class="pbtn" data-act="next" type="button">${P.i+1<P.qs.length?'Next':'See my score'}</button>`;
+}
+function startMem(){P={type:'mem',q:shuffle(pool().filter(w=>!prog.learned[w.w])).concat(shuffle(pool().filter(w=>prog.learned[w.w]))),learned:0,total:pool().length,shown:false};drawMem()}
+function drawMem(){
+  const w=P.q[0];
+  if(!w){box.innerHTML=`<div class="pend"><p class="big">All ${P.total} learned!</p><p>Come back tomorrow and do it again. Words stay in your head when you repeat them.</p><button class="pbtn" data-act="again" type="button">Start again</button></div>`;return}
+  P.cur=[w];
+  box.innerHTML=`<p class="pmeta">Learned ${P.learned} of ${P.total}</p><div class="bar"><span style="width:${P.learned/P.total*100}%"></span></div>
+  <div class="flash"><p class="ask">${w.w} ${sayBtn(0)}</p>${w.ipa?`<p class="ipa"><span class="uk">UK</span>${w.ipa}</p>`:''}
+  ${P.shown?`<p class="tr">${w.m}</p><p class="ex">${w.ex}</p>`:`<p class="sub">Say it in Ukrainian. Then check.</p>`}</div>
+  <div class="row2">${P.shown?`<button class="pbtn soft" data-act="again1" type="button">Not yet</button><button class="pbtn" data-act="knew" type="button">I knew it</button>`:`<button class="pbtn" data-act="show" type="button">Show translation</button>`}</div>`;
+  if(!P.shown){const b=box.querySelector('.say');}
+}
+function startMatch(){
+  const ws=shuffle(pool()).slice(0,Math.min(6,pool().length));
+  P={type:'match',ws,left:shuffle(ws.map((w,i)=>i)),right:shuffle(ws.map((w,i)=>i)),sel:null,done:new Set(),moves:0};drawMatch();
+}
+function drawMatch(){
+  const {ws}=P; P.cur=ws;
+  if(P.done.size===ws.length){box.innerHTML=`<div class="pend"><p class="big">Done in ${P.moves} tries!</p><p>${P.moves===ws.length?'No mistakes. Excellent!':'Can you do it with fewer tries?'}</p><button class="pbtn" data-act="again" type="button">New round</button></div>`;return}
+  box.innerHTML=`<p class="pmeta">Tap an English word, then its Ukrainian translation · ${P.done.size} of ${ws.length} pairs</p>
+  <div class="mgrid"><div>${P.left.map(i=>`<button class="mt${P.done.has(i)?' ok':''}${P.sel===i?' sel':''}" type="button" data-l="${i}" ${P.done.has(i)?'disabled':''}>${ws[i].w}</button>`).join('')}</div>
+  <div>${P.right.map(i=>`<button class="mt${P.done.has(i)?' ok':''}" type="button" data-r="${i}" ${P.done.has(i)?'disabled':''}>${ws[i].m}</button>`).join('')}</div></div>`;
+}
+function startP(){({test:startTest,mem:startMem,match:startMatch})[pMode]()}
+box.addEventListener('click',e=>{
+  const s=e.target.closest('.say'); if(s){speak(P.cur[+s.dataset.pi].w,s);return}
+  const o=e.target.closest('.opt'); if(o){answerTest(+o.dataset.o);return}
+  const l=e.target.closest('[data-l]'); if(l){const i=+l.dataset.l;P.sel=P.sel===i?null:i;drawMatch();if(P.sel!==null){const sb=document.createElement('span');}return}
+  const r=e.target.closest('[data-r]'); if(r){if(P.sel===null){r.classList.add('shake');setTimeout(()=>r.classList.remove('shake'),400);return}
+    P.moves++; const i=+r.dataset.r;
+    if(i===P.sel){P.done.add(i);P.sel=null;if(P.done.size===P.ws.length){prog.matches.push({date:today(),topic:topicName(),pairs:P.ws.length,tries:P.moves});saveProg()}drawMatch()}else{r.classList.add('no','shake');setTimeout(()=>r.classList.remove('no','shake'),500)}return}
+  const a=e.target.closest('[data-act]'); if(!a)return;
+  const act=a.dataset.act;
+  if(act==='again')startP();
+  else if(act==='next'){P.i++;drawTest()}
+  else if(act==='show'){P.shown=true;drawMem()}
+  else if(act==='knew'){prog.learned[P.q[0].w]=today();saveProg();P.q.shift();P.learned++;P.shown=false;drawMem()}
+  else if(act==='again1'){const w=P.q.shift();P.q.splice(Math.min(3,P.q.length),0,w);P.shown=false;drawMem()}
+});
+$('pTopic').addEventListener('change',e=>{pTopic=e.target.value;startP()});
+$('pTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pMode=b.dataset.m;
+  $('pTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));startP()});
+startP();
+drawProg();
+$('resetProg').onclick=()=>{$('resetAsk').hidden=false};
+$('resetNo').onclick=()=>{$('resetAsk').hidden=true};
+$('resetYes').onclick=()=>{prog.tests=[];prog.learned={};prog.matches=[];prog.last=null;store.set(PROG_KEY,prog);$('resetAsk').hidden=true;drawProg()};
+
+const btn=$('miroBtn');
+if(PAGE.miroUrl){btn.href=PAGE.miroUrl}else{btn.classList.add('off');btn.textContent='Board link coming soon';btn.removeAttribute('href')}
+
+/* little sticky-note board drawing */
+const svg=$('boardArt');
+const notes=[[.08,.14,'#ffd6e0',-4],[.38,.1,'#fff1a8',3],[.68,.18,'#d6f0e4',-2],[.18,.56,'#d9e6ff',2],[.52,.54,'#ffd6e0',-3]];
+const drawBoard=()=>{const W=svg.clientWidth,H=svg.clientHeight,s=Math.min(W*.26,H*.36);
+  svg.innerHTML=notes.map(([x,y,c,r])=>{const px=x*W,py=y*H;return `<g transform="rotate(${r} ${px+s/2} ${py+s/2})">
+  <rect x="${px+3}" y="${py+4}" width="${s}" height="${s}" rx="4" fill="rgba(0,0,0,.08)"/>
+  <rect x="${px}" y="${py}" width="${s}" height="${s}" rx="4" fill="${c}"/>
+  <rect x="${px+s*.15}" y="${py+s*.28}" width="${s*.6}" height="4" rx="2" fill="rgba(59,36,49,.35)"/>
+  <rect x="${px+s*.15}" y="${py+s*.45}" width="${s*.45}" height="4" rx="2" fill="rgba(59,36,49,.25)"/></g>`}).join('');};
+const ro=new ResizeObserver(drawBoard);ro.observe(svg);
+}
+</script>
+</body>
+</html>
