@@ -287,8 +287,30 @@ button, input, select { font: inherit; color: inherit; }
 .checklist label { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; cursor: pointer; }
 .checklist input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); flex: none; }
 
+/* labelled picture gallery (Day 5 vocabulary and equipment) */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 12px; margin-top: 12px; }
+.gallery.small { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+.gallery figure { margin: 0; padding: 10px 8px 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px; text-align: center; }
+.gallery img { width: 100%; height: 104px; object-fit: contain; }
+.gallery.small img { height: 72px; }
+.gallery figcaption { margin-top: 6px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; color: #a3302f; }
+
 /* "Check this task" row after each task section */
 .sec-check { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 4px 0 18px; padding-top: 10px; border-top: 1px dashed var(--line); }
 .sec-score { font-weight: 800; color: var(--bad); }
 .sec-score.full { color: var(--ok); }
 .reading b { color: var(--red); }
+
+/* original comic (Day 5) */
+.comic { margin-top: 12px; }
+.comic-title { margin: 0 0 10px; font-family: "Comic Neue", "Comic Sans MS", cursive; font-weight: 700; font-size: 28px; color: var(--red); text-align: center; letter-spacing: .02em; }
+.cp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; background: #fffdf4; border: 3px solid #2b211c; border-radius: 6px; }
+@media (max-width: 560px) { .cp-grid { grid-template-columns: 1fr; } }
+.cp { position: relative; margin: 0; border: 3px solid #2b211c; background: #fff; color: #2b211c; font-family: "Comic Neue", "Comic Sans MS", cursive; }
+.cp svg { display: block; width: 100%; height: auto; }
+.cp-cap { position: absolute; top: 0; left: 0; right: 30%; padding: 5px 8px; background: #f7e7a1; border-right: 3px solid #2b211c; border-bottom: 3px solid #2b211c; font-size: 14px; font-weight: 700; line-height: 1.25; }
+.cp-bub { position: relative; margin: 8px 10px; padding: 7px 11px; background: #fff; border: 2.5px solid #2b211c; border-radius: 18px; font-size: 16px; line-height: 1.3; font-weight: 700; }
+.cp-bub::after { content: ""; position: absolute; top: -10px; left: 22px; border: 8px solid transparent; border-bottom-color: #2b211c; border-top: 0; }
+.cp-bub.r { margin-left: 28px; }
+.cp-bub.r::after { left: auto; right: 22px; }
+.cp-n { position: absolute; top: 4px; right: 6px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #2b211c; color: #fff; font: 800 12px "Nunito Sans", sans-serif; }
