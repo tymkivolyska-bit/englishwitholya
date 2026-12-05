@@ -686,14 +686,14 @@ window.ADVENT = {
             { type: "choice", q: "Which word is about breath that smells bad?", options: ["puke breath", "cheek face", "scum"], answer: 0 },
             { type: "match", q: "Match the phrasal verbs and phrases with their meanings.", pairs: [["to act up", "to behave badly"], ["to dump on someone", "to criticise someone unfairly"], ["to wet the bed", "to pee in bed at night"]] },
 
-            { type: "heading", deco: "img/homealone/pizza.png", text: "Task 6. Watch more clips", sub: "Watch Clips 2 and 3 from the workbook (they open in Google Drive) and the traps scene. Then do Tasks 7 and 8." },
+            { type: "heading", deco: "img/homealone/pizza.png", text: "Task 7. Watch more clips", sub: "Watch Clips 2 and 3 from the workbook (they open in Google Drive) and the traps scene. Then do Tasks 8 and 9." },
             { type: "links", links: [
               { href: "https://drive.google.com/file/d/1v_klVH_cF12-WlE0mT-GyYY-_3lIxqp9/view", text: "Clip 2" },
               { href: "https://drive.google.com/file/d/1bxnJqoSYdWs5rBuyTaoPbj6bvBqeEyru/view", text: "Clip 3" }
             ] },
             { type: "video", youtube: "yv2V4lF6ZHI", title: "Kevin's traps" },
 
-            { type: "heading", deco: "img/homealone/kevin-face.png", text: "Task 7. The plot: true or false?", sub: "Think about the whole film." },
+            { type: "heading", deco: "img/homealone/kevin-face.png", text: "Task 8. The plot: true or false?", sub: "Think about the whole film." },
             { type: "choice", q: "The family is flying to Paris for Christmas.", options: ["True", "False"], answer: 0 },
             { type: "choice", q: "The family wakes up late because of a power cut.", options: ["True", "False"], answer: 0 },
             { type: "choice", q: "Kevin's mum gets home in a polka band's van, not by plane.", options: ["True", "False"], answer: 0 },
@@ -705,7 +705,7 @@ window.ADVENT = {
             { type: "choice", q: "What tool do burglars often use to force doors open?", options: ["a crowbar", "a hammer", "a screwdriver"], answer: 0 },
             { type: "choice", q: "What do people often drink in the USA at Christmas?", options: ["eggnog", "a mojito", "lemonade"], answer: 0 },
 
-            { type: "heading", deco: "img/homealone/marv.png", text: "Task 8. New grammar", sub: "Match each sentence with the grammar it shows." },
+            { type: "heading", deco: "img/homealone/marv.png", text: "Task 9. New grammar", sub: "Match each sentence with the grammar it shows." },
             { type: "match", q: "Which structure is it?", pairs: [
               ["If I lived alone, I would eat pizza every day.", "second conditional (unreal)"],
               ["If you call the police, they will come.", "first conditional (possible future)"],
@@ -752,7 +752,7 @@ window.ADVENT = {
             { type: "choice", q: "If the shop ___ open, we ___ buy the tree tomorrow.", options: ["is; will", "will be; will", "will be; —"], answer: 0 },
             { type: "write", q: "Write two sentences about the film: one with “should have” and one with “must have”." },
 
-            { type: "heading", deco: "img/homealone/envelope.png", text: "Task 9. More vocabulary: Christmas and useful phrases" },
+            { type: "heading", deco: "img/homealone/envelope.png", text: "Task 10. More vocabulary: Christmas and useful phrases" },
             { type: "gallery", pics: [{ src: "img/xmas/wreath.png", caption: "wreath" }, { src: "img/xmas/stocking.png", caption: "stocking" }, { src: "img/xmas/tree.png", caption: "ornaments" }, { src: "img/xmas/cocoa.png", caption: "eggnog?" }] },
             { type: "match", q: "Match the Christmas words with their meanings.", pairs: [["a wreath", "a ring of leaves, often on a door"], ["a nativity scene", "figures that show the birth of Jesus"], ["eggnog", "a drink of milk, sugar and eggs"], ["a sledge", "you ride it on snow"], ["a stocking", "a big sock for presents"], ["tinsel", "long shiny strips for decoration"]] },
             { type: "match", q: "Match the phrases with their meanings.", pairs: [["We slept in.", "We woke up late."], ["On the button!", "Exactly on time!"], ["Beat it!", "Go away!"], ["This is ridiculous!", "This is so silly!"], ["Give it a shot!", "Try it!"], ["You name it!", "and everything else"]] },
@@ -780,14 +780,14 @@ window.ADVENT = {
             { type: "heading", text: "Find the words", sub: "Tap the first letter, then the last letter of each word." },
             { type: "wordsearch", q: "Find the 10 words.", grid: ["MNATODMNUAPWBF", "WGDHPOMSMSIINP", "DUCMKPBOCGLMAS", "WMWHEEMLITCPTS", "RKLREKFOCYEKII", "RIFBEACWRTNBVL", "HWDMIAPPYOOEIV", "BYBIRLTSGENJTE", "UEYOCDFHKOMEYR", "EBOKEUPWFASRPT", "RLRIKRLNEDTKNU", "TFYRLFCORISETN", "SMCMUBKMUTIRIA", "KLTINSELYSFUAR"], words: ["DOPE", "JERK", "CHEAPSKATE", "RIDICULOUS", "TINSEL", "WIMP", "NATIVITY", "MORON", "SILVERTUNA", "WREATH"] },
 
-            { type: "heading", deco: "img/homealone/fireworks.png", text: "Task 10. Interesting facts about the film", sub: "Read and answer." },
+            { type: "heading", deco: "img/homealone/fireworks.png", text: "Task 11. Interesting facts about the film", sub: "Read and answer." },
             { type: "reading", text: "• Home Alone came out in 1990 and became one of the most successful family comedies ever.\n• The actor who played Kevin, Macaulay Culkin, was about ten years old during filming. His real younger brother appears in the film as Kevin's cousin.\n• The film Kevin watches on TV, with the famous gangster lines, is not a real old film: it was made especially for Home Alone.\n• The McCallisters' house is a real house near Chicago, and it is now a popular place for fans to visit.\n• The tarantula in the film was a real spider." },
             { type: "choice", q: "When did the film come out?", options: ["in 1990", "in 2000", "in 1980"], answer: 0 },
             { type: "choice", q: "The gangster film Kevin watches on TV…", options: ["was made especially for Home Alone", "is a famous old film", "is a real news programme"], answer: 0 },
             { type: "choice", q: "Who played Kevin's cousin?", options: ["Macaulay Culkin's real brother", "the director's son", "a famous singer"], answer: 0 },
             { type: "choice", q: "The tarantula was…", options: ["a real spider", "a toy", "made by a computer"], answer: 0 },
 
-            { type: "heading", deco: "img/homealone/burglars.png", text: "Task 11. Your turn", sub: "Write, then talk about it with your teacher." },
+            { type: "heading", deco: "img/homealone/burglars.png", text: "Task 12. Your turn", sub: "Write, then talk about it with your teacher." },
             { type: "write", q: "If you were home alone for three days, what would you do? Use the second conditional." },
             { type: "write", q: "What should Kevin's parents have done differently? Use “should have” / “shouldn't have”." },
             { type: "write", q: "Which character do you like most, and why?" }
