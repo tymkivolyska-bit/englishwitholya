@@ -103,6 +103,24 @@ h1{font-size:clamp(34px,5vw,50px);color:var(--pink)}
 .two3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
 .snowpick{border:2px solid var(--line);border-radius:16px;background:var(--bg);padding:4px}.snowpick svg{display:block;width:100%;height:auto}
 @media(max-width:600px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sheet.mute .spk,.sheet.mute .rd,.sheet.mute .all{display:none!important}
+.form select{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.bin{display:flex;flex-direction:column;align-items:stretch;text-align:center;min-height:180px;border:2px dashed var(--line);border-radius:18px;background:var(--bg);padding:10px 8px}
+.bin b{font-family:Fredoka;font-size:20px;color:var(--pink)}.bin .uk{font-size:14px}
+.bin .got{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:8px}
+.bin .got span{background:var(--okbg);border:1.5px solid var(--ok);border-radius:10px;padding:2px 8px;font-weight:700;font-size:14px}
+.bgtop{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
+.who{font-size:19px}.die{font-size:44px;line-height:1;display:inline-block}.die.spin{animation:roll .4s}
+@keyframes roll{50%{transform:rotate(180deg) scale(1.2)}}
+.pcard{background:var(--gold2);border-radius:18px;padding:14px 18px;margin-bottom:12px}.pcard .sqn{margin:0;font-weight:700;color:var(--soft)}.pcard p{margin:4px 0}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sq{position:relative;min-height:92px;border-radius:16px;background:var(--pink2);padding:6px 6px 22px;font-size:13px;font-weight:700;line-height:1.25}
+.sq:nth-child(odd){background:color-mix(in srgb,var(--pink2) 60%,var(--card))}
+.sq.sp{background:var(--gold2)}.sq i{font-style:normal;color:var(--soft);font-size:12px;display:block}
+.sq em{display:block;font-style:normal;color:var(--pink);font-size:12px;margin-top:2px}
+.toks{position:absolute;left:4px;right:4px;bottom:2px;font-size:20px;line-height:1}
+@media(max-width:600px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}.sq{min-height:84px}.bins{grid-template-columns:minmax(0,1fr)}.bin{min-height:90px}}
 .ghost{border:0;background:none;color:var(--soft);text-decoration:underline;padding:8px 0;font-weight:700}
 .story .en p{margin:0 0 8px;font-size:19px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -205,8 +223,9 @@ const score=x=>(isFem(x)?100:MALE.test(x.name)?0:40)+(/^en[-_]GB/i.test(x.lang)?
 function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));if(!v.length)return;VOICES=v.sort((a,b)=>score(b)-score(a));VOICE=VOICES.find(x=>x.name===savedVoice)||VOICES[0];fillVoices()}catch(e){}}
 function fillVoices(){const s=document.getElementById('voiceSel');if(!s)return;s.innerHTML=VOICES.map(x=>`<option value="${esc(x.name)}"${x===VOICE?' selected':''}>${esc(x.name.replace(/\s*\(.*\)/,''))} · ${esc(x.lang)}${isFem(x)?' · woman':''}</option>`).join('');document.getElementById('voiceBox').hidden=!VOICES.length}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;setTimeout(pickVoice,600);setTimeout(pickVoice,2000)}catch(e){}
-function say(t){try{if(!VOICE||!VOICES.length)pickVoice();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';if(VOICE)u.voice=VOICE;u.rate=.85;u.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-const spk=t=>`<button class="spk" data-say="${esc(t)}" aria-label="Listen">${SPK}</button>`;
+let MUTE=false;
+function say(t){if(MUTE)return;try{if(!VOICE||!VOICES.length)pickVoice();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';if(VOICE)u.voice=VOICE;u.rate=.85;u.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const spk=t=>MUTE?'':`<button class="spk" data-say="${esc(t)}" aria-label="Listen">${SPK}</button>`;
 let uid=0;const nid=()=>'w'+(++uid);let Q=[];
 /* ---------- saved progress (this device) ---------- */
 let CUR=0,TRACK=[],P={};try{P=JSON.parse(localStorage.getItem('advent-progress')||'{}')||{}}catch(e){P={}}
@@ -228,7 +247,7 @@ function fb(el,ok,msg){const p=el.querySelector('.fb');p.textContent=msg||(ok?pr
 const shake=b=>{b.classList.remove('no');void b.offsetWidth;b.classList.add('no')};
 
 function words(list){const i=nid();Q.push(()=>{const el=$('#'+i);el.addEventListener('click',e=>{if(e.target.closest('[data-say]'))return;const c=e.target.closest('.wc');if(c){c.classList.toggle('flip');if(c.classList.contains('flip'))say(c.dataset.en)}});el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('wc')){e.preventDefault();e.target.click()}})});
-  return `<p class="hint">Tap a card to hear it and see the Ukrainian word.</p><div class="words" id="${i}">${list.map(([en,uk,em])=>`<div class="wc" role="button" tabindex="0" data-en="${esc(en)}"><span class="em">${em}</span><b class="en">${esc(en)}</b><span class="ukw">${esc(uk)}</span>${spk(en)}</div>`).join('')}</div>`}
+  return `<p class="hint">${MUTE?'Tap a card to see the Ukrainian word.':'Tap a card to hear it and see the Ukrainian word.'}</p><div class="words" id="${i}">${list.map(([en,uk,em])=>`<div class="wc" role="button" tabindex="0" data-en="${esc(en)}"><span class="em">${em}</span><b class="en">${esc(en)}</b><span class="ukw">${esc(uk)}</span>${spk(en)}</div>`).join('')}</div>`}
 
 function mcq(q,opts,ans,uk){const i=track(nid());Q.push(()=>{const el=$('#'+i);if(isDone(i)){el.dataset.done=1;el.querySelector(`[data-k="${ans}"]`).classList.add('ok')}el.addEventListener('click',e=>{const b=e.target.closest('button.opt');if(!b||el.dataset.done)return;if(+b.dataset.k===ans){b.classList.add('ok');el.dataset.done=1;fb(el,true);pdone(i)}else{shake(b);fb(el,false)}})});
   return `<div class="q" id="${i}"><p class="qq">${q}${uk?` <span class="uk">${uk}</span>`:''}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`}
@@ -376,6 +395,59 @@ function listenSnow(){const i=track(nid());const COL=[['red','#e0405e'],['blue',
       if(right>=5){pdone(i);fb(el,true,line+' Five right! Great listening!');el.querySelector('.again').hidden=false}else setTimeout(round,1900)}else{shake(b);fb(el,false,'Listen again!')}});
   el.querySelector('.rd').onclick=()=>say(line);el.querySelector('.again').onclick=()=>{right=0;el.querySelector('.again').hidden=true;round()};round()});
   return `<div id="${i}"><p class="hint">Listen. Which snowman is it? Tap him. <span class="cnt"></span></p><div class="btns"><button class="btn main rd">${SPK}<span>Listen again</span></button></div><div class="two3"></div><p class="fb" aria-live="polite"></p><button class="btn main again" hidden>Play again</button></div>`}
+
+/* ---------- day 7 games ---------- */
+function sortGame(list,cats,uk){const i=track(nid());const K=Object.keys(cats);const cat=w=>K.find(k=>cats[k].includes(w));
+  Q.push(()=>{const el=$('#'+i);let placed=pget(i)||[],sel=null;const pool=el.querySelector('.pool');
+  const render=()=>{pool.innerHTML=list.filter(w=>!placed.includes(w)).map(w=>`<button class="chip${w===sel?' on':''}" data-w="${esc(w)}">${esc(w)}</button>`).join('')||'<p class="hint">All sorted!</p>';
+    K.forEach(k=>{el.querySelector(`.bin[data-c="${k}"] .got`).innerHTML=placed.filter(w=>cat(w)===k).map(w=>`<span>${esc(w)}</span>`).join('')});};
+  pool.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sel=b.dataset.w;render();el.querySelector('.fb').textContent=''});
+  el.querySelector('.bins').addEventListener('click',e=>{const bin=e.target.closest('.bin');if(!bin)return;if(!sel){fb(el,false,'Tap a word first.');return}
+    if(cat(sel)===bin.dataset.c){placed.push(sel);sel=null;pset(i,placed);render();if(placed.length===list.length){fb(el,true,'All the words are sorted! Super!');pdone(i)}else fb(el,true,praise())}
+    else{shake(bin);fb(el,false,'Not this box. Try again!')}});
+  el.querySelector('.again').onclick=()=>{placed=[];sel=null;pset(i,placed);el.querySelector('.fb').textContent='';render()};render()});
+  return `<div id="${i}"><p class="hint">Tap a word, then tap its box: Weather, Clothes or Activities.</p><div class="chips pool"></div><div class="bins">${K.map(k=>`<button class="bin" data-c="${k}"><b>${k}</b><span class="uk">${uk[k]}</span><div class="got"></div></button>`).join('')}</div><p class="fb" aria-live="polite"></p><button class="ghost again">Start again</button></div>`}
+const BOARD=[
+ {t:'START',s:1},
+ {t:'Say 3 winter words.',u:'Скажи 3 зимові слова.',h:'snow, mittens, sledding',ladder:9},
+ {t:"What's your favourite winter drink?",u:'Твій улюблений зимовий напій?',h:'My favourite winter drink is hot chocolate.'},
+ {t:'Name 2 winter clothes.',u:'Назви 2 речі зимового одягу.',h:'a hat and a scarf'},
+ {t:"What's your favourite winter activity?",u:'Твоє улюблене зимове заняття?',h:'My favourite winter activity is sledding.'},
+ {t:'Name 3 winter holidays.',u:'Назви 3 зимові свята.',h:'Christmas, New Year, St Nicholas Day'},
+ {t:'Build a snowman! Go back 1.',u:'Ліпимо сніговика! Назад на 1.',move:-1,s:1},
+ {t:'What is the weather like today?',u:'Яка сьогодні погода?',h:"It's cold and snowy."},
+ {t:'Say 3 winter words that start with S.',u:'Скажи 3 зимові слова на літеру S.',h:'snow, scarf, sledding'},
+ {t:"What's your favourite winter month?",u:'Твій улюблений зимовий місяць?',h:'My favourite month is December.'},
+ {t:'Where do you go in winter?',u:'Куди ти ходиш взимку?',h:'I go to the park. I go to Granny.'},
+ {t:'Do you like winter? Why?',u:'Ти любиш зиму? Чому?',h:'Yes, I do, because I like snow.'},
+ {t:'Drink hot chocolate! Go ahead 2.',u:'Пий гарячий шоколад! Вперед на 2.',move:2,s:1},
+ {t:'Name 3 winter sports.',u:'Назви 3 зимові види спорту.',h:'skiing, skating, snowboarding',slide:11},
+ {t:'Talk about your favourite winter holiday tradition.',u:'Розкажи про улюблену святкову традицію.',h:'We decorate the tree. We eat a big dinner.'},
+ {t:"Name 3 things you need when it's very cold.",u:'Назви 3 речі, потрібні, коли дуже холодно.',h:'a winter jacket, mittens, warm socks'},
+ {t:'Name 3 things you do at home in winter.',u:'Назви 3 речі, які ти робиш вдома взимку.',h:'I read books. I play games. I drink tea.'},
+ {t:'FINISH',s:1}];
+function boardGame(){const i=track(nid());const DOT=['','⚀','⚁','⚂','⚃','⚄','⚅'];const PL=[{n:'Me',e:'🦌'},{n:'Teacher',e:'🐧'}];
+  Q.push(()=>{const el=$('#'+i);let st=Object.assign({pos:[0,0],turn:0,win:-1},pget(i)||{});let busy=false;const bd=el.querySelector('.board'),card=el.querySelector('.pcard'),roll=el.querySelector('.roll'),die=el.querySelector('.die');
+  const cell=k=>{const cols=innerWidth<=600?3:6;const r=Math.floor(k/cols),c=k%cols;return {row:r,col:r%2?cols-1-c:c}};
+  const draw=()=>{bd.innerHTML=BOARD.map((b,k)=>{const {row,col}=cell(k);const here=PL.map((p,j)=>st.pos[j]===k?`<span class="tok">${p.e}</span>`:'').join('');
+      return `<div class="sq${b.s?' sp':''}${b.ladder?' up':''}${b.slide?' down':''}" style="grid-row:${row+1};grid-column:${col+1}"><i>${k||''}</i><span class="tx">${esc(b.t)}</span>${b.ladder?'<em>🪜 up to '+b.ladder+'</em>':''}${b.slide?'<em>↩ back to '+b.slide+'</em>':''}<div class="toks">${here}</div></div>`}).join('');
+    el.querySelector('.who').innerHTML=st.win>=0?`${PL[st.win].e} <b>${PL[st.win].n==='Me'?'You win!':'Teacher wins!'}</b>`:`${PL[st.turn].e} <b>${PL[st.turn].n==='Me'?'Your turn':"Teacher's turn"}</b>`;
+    roll.hidden=st.win>=0;el.querySelector('.again').hidden=st.win<0};
+  addEventListener('resize',()=>{if(el.isConnected)draw()});
+  const show=k=>{const b=BOARD[k];card.hidden=false;card.innerHTML=`<p class="sqn">Square ${k}</p><p class="qq" style="font-size:22px">${esc(b.t)}</p><p class="uk">${esc(b.u||'')}</p>${b.h?`<details><summary>Help me</summary><p>Try: <i>${esc(b.h)}</i></p></details>`:''}`};
+  const step=(j,to,done)=>{if(st.pos[j]===to){done();return}st.pos[j]+=st.pos[j]<to?1:-1;draw();setTimeout(()=>step(j,to,done),220)};
+  roll.onclick=()=>{if(busy||st.win>=0)return;busy=true;const n=1+Math.floor(Math.random()*6);die.textContent=DOT[n];die.classList.remove('spin');void die.offsetWidth;die.classList.add('spin');const j=st.turn;const last=BOARD.length-1;
+    setTimeout(()=>step(j,Math.min(last,st.pos[j]+n),()=>{let k=st.pos[j];const b=BOARD[k];const after=()=>{k=st.pos[j];
+        if(k===last){st.win=j;card.hidden=false;card.innerHTML=`<p class="qq" style="font-size:24px">${PL[j].e} FINISH! ${PL[j].n==='Me'?'Well done!':'Good game!'}</p>`;if(j===0)pdone(i)}else show(k);
+        st.turn=st.win>=0?st.turn:1-j;pset(i,st);busy=false;draw()};
+      if(b.ladder)setTimeout(()=>{st.pos[j]=b.ladder;after()},500);else if(b.slide)setTimeout(()=>{st.pos[j]=b.slide;after()},500);else if(b.move)setTimeout(()=>step(j,Math.max(0,Math.min(last,k+b.move)),after),500);else after()}),400)};
+  el.querySelector('.again').onclick=()=>{st={pos:[0,0],turn:0,win:-1};pset(i,st);card.hidden=true;draw()};draw()});
+  return `<div id="${i}"><p class="hint">Take turns with your teacher. Roll the dice, move, and answer the question on your square in English. 🪜 = go up, ↩ = go back.</p><div class="bgtop"><span class="who"></span><span class="die" aria-live="polite">🎲</span><button class="btn main roll">Roll the dice</button><button class="btn again" hidden>Play again</button></div><div class="pcard" hidden aria-live="polite"></div><div class="board"></div></div>`}
+function winterWriter(){const i=nid();const F=[['w1','In winter it is',['cold','snowy','freezing','chilly']],['w2','I wear',['a hat','mittens','a scarf','warm socks','a winter jacket','boots']],['w3','and',['a hat','mittens','a scarf','warm socks','a winter jacket','boots']],['w4','I like',['sledding','skiing','snowball fights','making a snowman','drinking hot chocolate']],['w5','My favourite winter month is',['December','January','February']]];
+  Q.push(()=>{const el=$('#'+i);const st=Object.assign({w1:'cold',w2:'a hat',w3:'mittens',w4:'sledding',w5:'December'},pget(i)||{});
+  const upd=()=>{F.forEach(([k])=>{el.querySelector('#'+i+k).value=st[k]});el.querySelector('.letter').innerHTML=`<p>My winter</p><p>In winter it is ${esc(st.w1)}. I wear ${esc(st.w2)} and ${esc(st.w3)}. I like ${esc(st.w4)}. My favourite winter month is ${esc(st.w5)}.</p>`};
+  el.addEventListener('change',e=>{const k=e.target.dataset.k;if(k){st[k]=e.target.value;pset(i,st);upd()}});upd()});
+  return `<div id="${i}"><p class="hint">Choose your words. Then read your text to your teacher.</p><div class="form">${F.map(([k,l,o])=>`<label>${l}<select id="${i}${k}" data-k="${k}">${o.map(v=>`<option>${v}</option>`).join('')}</select></label>`).join('')}</div><div class="letter"></div></div>`}
 /* ---------- cookies (day 5) ---------- */
 const SHAPES={star:()=>{let p=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?40:82;p.push((100+r*Math.cos(a)).toFixed(1)+','+(106+r*Math.sin(a)).toFixed(1))}return `<polygon points="${p.join(' ')}"/>`},
   heart:()=>'<path d="M100 172C30 122 22 64 62 52C84 46 100 62 100 78C100 62 116 46 138 52C178 64 170 122 100 172Z"/>',
@@ -480,25 +552,35 @@ const DAYS=[
  +sec('s2','Read the letter','Читаємо лист',letterHunt()+`<details class="notes" style="margin:14px 0 0"><summary>Show Ukrainian</summary><p class="uktext" style="margin-top:10px">Дорогий святий Миколаю! Мене звати ___. Мені 8 років. Я добра і допомагаю мамі. Я б хотіла ___ і ___, будь ласка. Дякую! З любов'ю, ___</p></details>`)
  +sec('s3','Write your letter','Напиши свій лист',letterWriter())
  +sec('s4','Your certificate','Твій сертифікат',`<p class="hint">Read your letter aloud, then get your Advent Star!</p>`+certificate()),
- notes:['Review game (8 min): the quiz, one question for each day.','Model text (5 min): read the letter, find "Dear" and "I would like".','Writing (12 min): she writes her own letter with the model.','Sharing and certificate (5 min): she reads it aloud and gets her Advent Star certificate.']}
+ notes:['Review game (8 min): the quiz, one question for each day.','Model text (5 min): read the letter, find "Dear" and "I would like".','Writing (12 min): she writes her own letter with the model.','Sharing and certificate (5 min): she reads it aloud and gets her Advent Star certificate.']},
+{n:7,mute:true,t:'Hello Winter',uk:'Привіт, зима! · без звуку',aims:'Winter words: weather, clothes and activities · speaking game · 60-minute lesson',
+ words:[['snow','сніг','❄️'],['snowflakes','сніжинки','🌨️'],['freezing','дуже холодно','🥶'],['chilly','прохолодно','🌬️'],['frost','мороз, іній','🧊'],['blizzard','хуртовина','🌪️'],['mittens','рукавиці','🧤'],['earmuffs','навушники від холоду','🎧'],['warm socks','теплі шкарпетки','🧦'],['winter jacket','зимова куртка','🧥'],['skiing','катання на лижах','⛷️'],['sledding','катання на санках','🛷'],['snowboarding','сноубординг','🏂'],['snowball fight','гра в сніжки','⚪'],['make a snowman','ліпити сніговика','⛄'],['drink hot chocolate','пити гарячий шоколад','☕']],
+ body:d=>sec('s0','Hello, winter!','Привіт, зима!',picker(['snowy','cold','sunny','windy','cloudy','freezing'],1,a=>[`It's ${a[0]} today.`],'What is the weather like today? Tap and say it.')+`<div class="q"><p class="qq">Do you like winter?</p>${picker(['Yes, I do.','No, I don\'t.'],1,a=>[a[0]],'')}${picker(['it\'s snowy','I like sledding','I like Christmas','I like hot chocolate','it\'s cold','it\'s dark'],1,a=>[`Because ${a[0]}.`],'Why? Choose one.')}</div>`)
+ +sec('s1','Winter words','Зимові слова',words(d.words)+`<div class="q"><p class="qq">Game: find the pairs</p>${memory(['snowflakes','mittens','sledding','blizzard','warm socks','drink hot chocolate'].map(w=>d.words.find(x=>x[0]===w)))}</div>`)
+ +sec('s2','Sort the words','Розсортуй слова',sortGame(d.words.map(w=>w[0]),{Weather:['snow','snowflakes','freezing','chilly','frost','blizzard'],Clothes:['mittens','earmuffs','warm socks','winter jacket'],Activities:['skiing','sledding','snowboarding','snowball fight','make a snowman','drink hot chocolate']},{Weather:'Погода',Clothes:'Одяг',Activities:'Заняття'}))
+ +sec('s3','What is it?','Що це?',mcq("It's very, very cold.",['chilly','freezing','snow'],1)+mcq('A big snow storm with a lot of wind.',['blizzard','frost','snowflakes'],0)+mcq('Gloves with no fingers.',['earmuffs','boots','mittens'],2)+mcq('We go down a hill on a sledge.',['skiing','sledding','snowboarding'],1)+mcq('We put them on our ears.',['earmuffs','warm socks','a scarf'],0)+mcq('We throw snow at our friends.',['make a snowman','snowball fight','frost'],1))
+ +sec('s4','Board game: Hello Winter','Настільна гра',boardGame())
+ +sec('s5','Make a sentence','Склади речення',scramble(['I like sledding in winter.','It is freezing today.','I wear mittens and a hat.','We make a snowman.']))
+ +sec('s6','My winter','Моя зима',winterWriter()),
+ notes:['No sound today: you read the words and she repeats.','Warm-up (4 min): weather, "Do you like winter? Why?"','Winter words (8 min): read each card together, she says the Ukrainian.','Find the pairs (5 min).','Sort the words (10 min): Weather / Clothes / Activities. She reads each word aloud as she sorts.','What is it? (5 min): read the clue to her.','Board game (20 min): you and her take turns. Answer each square in full sentences. Ladder and slide like snakes and ladders.','Make a sentence (4 min).','My winter (4 min): she makes her text and reads it to you.']},
 ];
 
 /* ---------- page ---------- */
 const grid=$('#grid'),sheet=$('#sheet');
-function drawGrid(){grid.innerHTML=Array.from({length:24},(_,k)=>{const n=k+1;return `<button class="door ${n<=6?'lesson':'soon'} ${stars[n]?'done':''}" data-n="${n}" aria-label="Door ${n}${n<=6?': lesson':''}${stars[n]?', star collected':''}"><img src="doors/d${n}.jpg" alt="" width="240" height="240"><span class="badge">${STAR('#f2c94c')}</span></button>`}).join('');
-  const c=[1,2,3,4,5,6].filter(d=>stars[d]).length;$('#tracker').innerHTML=[1,2,3,4,5,6].map(d=>STAR(stars[d]?'#f2c94c':'none')).join('')+`<b>${c} of 6 stars</b>`}
+function drawGrid(){grid.innerHTML=Array.from({length:24},(_,k)=>{const n=k+1;return `<button class="door ${n<=DAYS.length?'lesson':'soon'} ${stars[n]?'done':''}" data-n="${n}" aria-label="Door ${n}${n<=DAYS.length?': lesson':''}${stars[n]?', star collected':''}"><img src="doors/d${n}.jpg" alt="" width="240" height="240"><span class="badge">${STAR('#f2c94c')}</span></button>`}).join('');
+  const L=DAYS.map(d=>d.n),c=L.filter(d=>stars[d]).length;$('#tracker').innerHTML=L.map(d=>STAR(stars[d]?'#f2c94c':'none')).join('')+`<b>${c} of ${L.length} stars</b>`}
 function burst(){for(let k=0;k<14;k++){const s=document.createElement('div');s.className='burst';s.innerHTML=STAR('#f2c94c');s.style.left='50%';s.style.top='60%';s.style.setProperty('--dx',(Math.random()*500-250)+'px');s.style.setProperty('--dy',(-Math.random()*400-60)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}}
-function open(n,push){Q=[];uid=0;TRACK=[];CUR=n;P['seen:'+n]=1;psave();const d=DAYS[n-1];let html;
+function open(n,push){Q=[];uid=0;TRACK=[];CUR=n;MUTE=!!(DAYS[n-1]&&DAYS[n-1].mute);sheet.classList.toggle('mute',MUTE);P['seen:'+n]=1;psave();const d=DAYS[n-1];let html;
   const bar=`<div class="bar"><img src="doors/d${n}.jpg" alt=""><div class="t" id="sheetTitle">Door ${n}<small>${n} December</small></div><button class="x" aria-label="Close">×</button></div>`;
-  if(!d){html=bar+`<div class="lesson-body soonbox"><img src="doors/d${n}.jpg" alt="Door ${n}"><h2>See you on ${n} December!</h2><p class="uk" style="font-size:19px">Ці дверцята відкриються ${n} грудня.</p><p class="hint">Doors 1–6 have lessons now. Come back soon!</p><button class="btn main" data-open="1">Go to door 1</button></div>`}
+  if(!d){const now=new Date(),here=now.getFullYear()>2026||(now.getMonth()===11&&now.getDate()>=n);html=bar+`<div class="lesson-body soonbox"><img src="doors/d${n}.jpg" alt="Door ${n}"><h2>${here?'This lesson is coming soon!':`See you on ${n} December!`}</h2><p class="uk" style="font-size:19px">${here?'Цей урок скоро буде готовий.':`Ці дверцята відкриються ${n} грудня.`}</p><p class="hint">${here?'Your teacher is getting it ready.':'Come back soon!'} Doors 1–${DAYS.length} have lessons now.</p><button class="btn main" data-open="1">Go to door 1</button></div>`}
   else{const has=!!stars[n];html=bar+`<div class="lesson-body"><div class="hero"><img src="doors/d${n}.jpg" alt=""><div><h2>${esc(d.t)}</h2><span class="uk">${esc(d.uk)}</span><p class="aims">${esc(d.aims)}</p><p class="aims" id="doneCount" style="font-weight:800;color:var(--ok)"></p></div></div>${notes(d.notes)}<nav class="jump" id="jump"></nav>${d.body(d)}
     <div class="starbox" id="sStar"><p>${n===6?'You finished all six days!':'Finished the lesson?'}</p><button class="btn main getstar" data-n="${n}">${STAR('#fff')}<span>${has?'You have your star!':'Get my star'}</span></button></div>
-    <div class="nav">${n>1?`<button class="btn" data-open="${n-1}">← Door ${n-1}</button>`:'<span></span>'}${n<6?`<button class="btn" data-open="${n+1}">Door ${n+1} →</button>`:'<button class="btn" data-close="1">Back to the calendar</button>'}</div></div>`}
+    <div class="nav">${n>1?`<button class="btn" data-open="${n-1}">← Door ${n-1}</button>`:'<span></span>'}${n<DAYS.length?`<button class="btn" data-open="${n+1}">Door ${n+1} →</button>`:'<button class="btn" data-close="1">Back to the calendar</button>'}</div></div>`}
   sheet.innerHTML=html;Q.forEach(f=>{try{f()}catch(e){console.error(e)}});updCount();
   const j=sheet.querySelector('#jump');if(j)j.innerHTML=[...sheet.querySelectorAll('.sec')].map(s=>`<a href="#${n}" data-to="${s.id}">${esc(s.querySelector('h3').firstChild.textContent)}</a>`).join('')+`<a href="#${n}" data-to="sStar">Star</a>`;
   sheet.classList.add('open');sheet.scrollTop=0;document.body.style.overflow='hidden';sheet.querySelector('.x').focus({preventScroll:true});
   if(push!==false){try{history.replaceState(null,'','#day-'+n)}catch(e){}}}
-function close(){sheet.classList.remove('open');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}drawGrid()}
+function close(){MUTE=false;sheet.classList.remove('open');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}drawGrid()}
 grid.addEventListener('click',e=>{const b=e.target.closest('.door');if(b)open(+b.dataset.n)});
 sheet.addEventListener('click',e=>{
   const s=e.target.closest('[data-say]');if(s){e.preventDefault();say(s.dataset.say)}
