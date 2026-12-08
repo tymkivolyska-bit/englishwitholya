@@ -63,6 +63,30 @@
  ],
  "Homework": [
   {
+   "Set on": "2026-12-08",
+   "Lesson": "Lesson 3 · Customer problems",
+   "Task": "Write a 60–80-word email to a company about a tech problem: what happened, when it started, how often it happens and what you want them to do. Use at least 3 phrases from 2A.",
+   "Link": "",
+   "Due": "2026-12-10",
+   "Checked": false
+  },
+  {
+   "Set on": "2026-12-08",
+   "Lesson": "Lesson 3 · Customer problems",
+   "Task": "Learn the 10 phrases (flashcards). Next lesson your teacher will check them in a quick quiz.",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/alyona/problem.html",
+   "Due": "2026-12-10",
+   "Checked": false
+  },
+  {
+   "Set on": "2026-12-08",
+   "Lesson": "Lesson 3 · Customer problems",
+   "Task": "Listen to the call again and do the quiz on the ESL Lounge page.",
+   "Link": "https://esl-lounge.com/student/listening/3L4-online-trouble-2.php",
+   "Due": "2026-12-10",
+   "Checked": false
+  },
+  {
    "Set on": "2026-12-03",
    "Lesson": "Lesson 2 · Phone calls",
    "Task": "Record a 1-minute voice message to a supplier. Use 2 present simple and 2 present continuous sentences.",
@@ -639,6 +663,13 @@
   }
  ],
  "Flashcards": [
+  {
+   "Topic": "What seems to be the problem? (customer calls)",
+   "Lesson": "Lesson 3",
+   "Date": "2026-12-08",
+   "What's inside": "10 tech problem phrases, questions for a customer, key words, grammar watch, word stress",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/alyona/problem.html"
+  },
   {
    "Topic": "Could you say that again? (phone calls)",
    "Lesson": "Lesson 2",
