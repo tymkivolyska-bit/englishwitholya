@@ -7,6 +7,7 @@ Published with GitHub Pages: https://tymkivolyska-bit.github.io/englishwitholya/
   - Tabs: Overview (Miro, Zoom link, next lesson, goal), Timetable, Homework, Errors, Focus, Materials, Flashcards, Progress.
   - Header row is row 4 on every tab; keep the column names as they are.
   - The page reads the sheet live only while the sheet is shared as "Anyone with the link: Viewer". Otherwise it shows `data.json` (a copy of the sheet made on 27 Nov 2026), so update that file too if the sheet is private.
+- `phone.html`: the "Could you say that again?" flashcards (Lesson 2, 3 Dec 2026, phone calls and clarifying; card ids start with c).
 - `meeting.html`: the "Following a team meeting" flashcards (Lesson 1, 1 Dec 2026), same design and progress storage as `cards.html` (card ids start with m). Add a new topic's decks to `DECKSETS` in `index.html` so the hub shows its progress.
 - `cards.html`: the Lesson 7 flashcards (pronunciation with built-in British voice recordings in `audio/`, flashcards and quizzes, progress sent to the Zapier hook in `config.js`). Old `#join=` and `#teacher` links to `/alyona/` are forwarded here.
 - Homework ticks and flashcard progress are saved in the browser on Alyona's phone.
