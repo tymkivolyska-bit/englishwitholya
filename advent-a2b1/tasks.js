@@ -839,16 +839,127 @@ window.ADVENT = {
 
       ] },
 
-    { day: 6, title: "A letter to Santa", skill: "Reading",
-      intro: "Read Mia's letter and answer the questions.",
-      text: "Dear Santa,\nMy name is Mia and I am nine. This year I helped my mum every weekend and I learned to ride a bike. For Christmas I would like a pair of ice skates because my friends go skating every Saturday. I would also like a book about space. Please bring some warm socks for my grandpa, too. His feet are always cold!\nLove,\nMia",
+    { day: 6, title: "A Christmas Carol", skill: "Film workbook · Vocabulary, watching and speaking",
+      intro: "Ebenezer Scrooge loves money and hates Christmas, until three spirits visit him one night. Learn the words, watch the film part by part with your teacher, and answer the questions. Your answers are saved as you go.",
+      glossary: [
+        { title: "Words", rows: [
+          ["generous", "щедрий"], ["selfish", "егоїстичний"], ["ghost", "привид"], ["regret", "жаль"], ["kindness", "доброта"],
+          ["Christmas spirit", "Різдвяний дух"], ["forgiveness", "прощення"], ["transformation", "перетворення"], ["charity", "благодійність"]
+        ] }
+      ],
       items: [
-        { type: "choice", q: "Mia is nine years old.", options: ["True", "False"], answer: 0 },
-        { type: "choice", q: "Mia learned to swim this year.", options: ["True", "False"], answer: 1 },
-        { type: "choice", q: "Mia's friends go skating on Saturdays.", options: ["True", "False"], answer: 0 },
-        { type: "choice", q: "Mia wants a book about animals.", options: ["True", "False"], answer: 1 },
-        { type: "choice", q: "Who are the warm socks for?", options: ["her grandpa", "her mum", "her friend"], answer: 0 },
-        { type: "choice", q: "Why does Mia want ice skates?", options: ["Her friends go skating.", "Her old skates are small.", "Her mum likes skating."], answer: 0 }
+        { type: "heading", text: "Task 1. Learn the words", sub: "Look at the pictures and say each word." },
+        { type: "gallery", pics: [{ src: "img/carol/generous.png", caption: "generous – щедрий" }, { src: "img/carol/selfish.png", caption: "selfish – егоїстичний" }, { src: "img/carol/ghost.png", caption: "ghost – привид" }, { src: "img/carol/regret.png", caption: "regret – жаль" }, { src: "img/carol/kindness.png", caption: "kindness – доброта" }, { src: "img/carol/spirit.png", caption: "Christmas spirit – Різдвяний дух" }, { src: "img/carol/forgiveness.png", caption: "forgiveness – прощення" }, { src: "img/carol/transformation.png", caption: "transformation – перетворення" }, { src: "img/carol/charity.png", caption: "charity – благодійність" }] },
+
+        { type: "heading", text: "Task 2. Words and meanings", sub: "Match each word with its meaning." },
+        { type: "match", q: "Match.", pairs: [
+          ["generous", "happy to give money, time or help to others"],
+          ["selfish", "thinking only about yourself"],
+          ["ghost", "the spirit of a dead person that people can see"],
+          ["regret", "feeling sorry about something you did or didn't do"],
+          ["kindness", "being friendly and caring to other people"],
+          ["Christmas spirit", "the happy, loving feeling of the Christmas season"],
+          ["forgiveness", "stopping being angry with someone who did something wrong"],
+          ["transformation", "a big change, usually for the better"],
+          ["charity", "helping people in need without wanting anything back"]
+        ] },
+
+        { type: "heading", text: "Task 3. Your sentences", sub: "Write one sentence with each word." },
+        { type: "write", q: "generous" }, { type: "write", q: "selfish" }, { type: "write", q: "ghost" },
+        { type: "write", q: "regret" }, { type: "write", q: "kindness" }, { type: "write", q: "Christmas spirit" },
+        { type: "write", q: "forgiveness" }, { type: "write", q: "transformation" }, { type: "write", q: "charity" },
+
+        { type: "heading", text: "Task 4. Before we start", sub: "Answer in full sentences." },
+        { type: "write", q: "What do you usually do at Christmas?" },
+        { type: "write", q: "What do you like most about Christmas?" },
+        { type: "write", q: "What does “Christmas spirit” mean to you?" },
+
+        { type: "heading", text: "Task 5. The story in short", sub: "Complete the text with the words.", bank: ["kindness", "ghost", "generous", "selfish", "regret", "forgiveness", "Christmas spirit", "charity"] },
+        { type: "reading", text: "**A Christmas Carol** is a film based on a book by Charles Dickens. It is about Ebenezer Scrooge, an old man who loves money and hates Christmas." },
+        { type: "gap", q: "Scrooge is a cold, ___ man who thinks only about money.", answer: ["selfish"] },
+        { type: "gap", q: "One night, the ___ of his dead business partner, Marley, visits him.", answer: ["ghost"] },
+        { type: "gap", q: "Three spirits show him his past, other people's problems, and a sad future full of ___.", answer: ["regret"] },
+        { type: "gap", q: "Scrooge learns that ___ (being nice to people) is very important.", answer: ["kindness"] },
+        { type: "gap", q: "He also learns about ___: saying “it's OK” when people make mistakes.", answer: ["forgiveness"] },
+        { type: "gap", q: "In the end, he feels the ___ for the first time in years.", answer: ["Christmas spirit"] },
+        { type: "gap", q: "He becomes ___ and gives money and presents to others.", answer: ["generous"] },
+        { type: "gap", q: "He starts helping poor people and gives money to ___.", answer: ["charity"] },
+
+        { type: "heading", text: "Task 6. Watch: the first 15 minutes", sub: "Watch the beginning of the film with your teacher, or open the link. Then put the events in order." },
+        { type: "links", links: [{ href: "https://qrfy.io/sAXTGNo3il", text: "Watch the film (link from the workbook)" }] },
+        { type: "match", q: "What happens 1st, 2nd, 3rd…?", pairs: [
+          ["Marley dies. Scrooge signs the paper about his death.", "1st"],
+          ["Scrooge leaves Marley's funeral. He isn't sad at all.", "2nd"],
+          ["Seven years pass. It is Christmas Eve in London.", "3rd"],
+          ["Scrooge counts money in his cold, dark office.", "4th"],
+          ["His nephew Fred comes to say “Merry Christmas!”", "5th"],
+          ["Scrooge laughs at Fred and says no to his dinner invitation.", "6th"],
+          ["Two men come to ask for money for poor people.", "7th"],
+          ["Scrooge says no: poor people can go to prisons and workhouses.", "8th"]
+        ] },
+
+        { type: "heading", text: "Task 7. Let's talk!", sub: "Talk about these questions with your teacher. Give reasons." },
+        { type: "reading", text: "1. Do you know anyone like Scrooge in real life? What would you think of a person like him?\n2. Scrooge thinks Christmas is a waste of time. Do you agree? Why or why not?\n3. Scrooge doesn't give money to the poor. Can you understand him, or is he wrong?\n4. Fred invites Scrooge to dinner every year. Would you keep inviting him? Why?\n5. What does Christmas mean to you? How is it different from Scrooge's idea of Christmas?\n6. Are people born like Scrooge, or does life make them like that?" },
+
+        { type: "heading", text: "Task 8. Watch: minutes 15 to 30", sub: "True or false?" },
+        { type: "choice", q: "The ghost of Jacob Marley visits Scrooge.", options: ["True", "False"], answer: 0 },
+        { type: "choice", q: "Marley says that two spirits will visit Scrooge.", options: ["True", "False"], answer: 1 },
+        { type: "choice", q: "Scrooge is happy to listen to Marley and says thank you.", options: ["True", "False"], answer: 1 },
+        { type: "choice", q: "Marley's chains are made of the things he loved in life, like money boxes and locks.", options: ["True", "False"], answer: 0 },
+        { type: "choice", q: "Marley says Scrooge can't change his future.", options: ["True", "False"], answer: 1 },
+
+        { type: "heading", text: "Task 9. Let's talk!" },
+        { type: "reading", text: "1. Imagine you see a ghost like Scrooge did. How would you feel? Would you believe it?\n2. Marley says three spirits will come. What should Scrooge do now?" },
+
+        { type: "heading", text: "Task 10. Watch: minutes 30 to 45", sub: "True or false?" },
+        { type: "choice", q: "The Ghost of Christmas Past looks like a small, shining child.", options: ["True", "False"], answer: 0 },
+        { type: "choice", q: "Scrooge sees himself as a young boy, alone at Christmas.", options: ["True", "False"], answer: 0 },
+        { type: "choice", q: "Scrooge is happy to see his young self having fun at Christmas.", options: ["True", "False"], answer: 1 },
+        { type: "choice", q: "The ghost takes Scrooge to Fezziwig's happy Christmas party.", options: ["True", "False"], answer: 0 },
+        { type: "choice", q: "At the party, young Scrooge dances with Belle, the girl he wants to marry.", options: ["True", "False"], answer: 0 },
+        { type: "choice", q: "Old Scrooge feels only joy when he watches his past.", options: ["True", "False"], answer: 1 },
+        { type: "choice", q: "Scrooge sees a memory where money is more important to him than Belle.", options: ["True", "False"], answer: 0 },
+        { type: "choice", q: "Scrooge tries to stop Belle, but she leaves and doesn't listen.", options: ["True", "False"], answer: 0 },
+        { type: "choice", q: "Scrooge isn't sad at all when Belle leaves him.", options: ["True", "False"], answer: 1 },
+        { type: "choice", q: "The Ghost of Christmas Past disappears after showing Scrooge his young days.", options: ["True", "False"], answer: 1 },
+
+        { type: "heading", text: "Task 11. Let's talk!" },
+        { type: "reading", text: "1. How does Scrooge feel when he sees himself as a boy? Is he sorry about his choices? Why?\n2. Why did Scrooge and Belle break up? Was money the only reason?" },
+
+        { type: "heading", text: "Task 12. Watch: minutes 45 to 60", sub: "Choose the correct answer." },
+        { type: "choice", q: "What does the Ghost of Christmas Present show Scrooge about the Cratchit family?", options: ["They are rich and live in a big house.", "They are angry and fight all the time.", "They are poor, but they are full of love and happiness.", "They are having Christmas without Scrooge."], answer: 2 },
+        { type: "choice", q: "How does Scrooge feel when he sees that Tiny Tim is ill?", options: ["He doesn't care.", "He feels guilty and worried about Tim.", "He laughs at Tim.", "He wants to go back to his office."], answer: 1 },
+        { type: "choice", q: "What is the ghost's warning about Scrooge's future?", options: ["He will be rich forever.", "More ghosts will visit him.", "People will love him for his kindness.", "He will die alone and nobody will love him, like Marley."], answer: 3 },
+        { type: "choice", q: "How does Scrooge feel when he watches the Cratchits' Christmas?", options: ["Angry and upset", "Warm, and he feels sorry for them", "Jealous of them", "Nothing at all"], answer: 1 },
+        { type: "choice", q: "What does the ghost say about Tiny Tim's future?", options: ["Tim will die if nothing changes.", "Tim will grow up healthy and successful.", "Tim will become a great leader.", "Someone will take Tim away from his family."], answer: 0 },
+
+        { type: "heading", text: "Task 13. Watch: 1:02 to 1:03", sub: "Listen and complete Scrooge's words to the last ghost. (These lines come from Dickens's book.)" },
+        { type: "gap", q: "“Am I in the presence of the ___ of Christmas Yet to Come?”", answer: ["Ghost"] },
+        { type: "gap", q: "“You're about to ___ me shadows of the things…”", answer: ["show"] },
+        { type: "gap", q: "“…that have not ___, …”", answer: ["happened"] },
+        { type: "gap", q: "“…but will ___.”", answer: ["happen"] },
+        { type: "gap", q: "“Is that so, ___?”", answer: ["Spirit"] },
+        { type: "gap", q: "“___ of the Future, I fear you more than any spectre I have seen.”", answer: ["Ghost"] },
+        { type: "gap", q: "“But I know your ___ is to do me good.”", answer: ["purpose"] },
+        { type: "gap", q: "“I ___ to bear your company. Lead on.” (2 words)", answer: ["am prepared"] },
+        { type: "gap", q: "“The ___ is waning fast.”", answer: ["night"] },
+        { type: "gap", q: "“It's precious ___ to me.”", answer: ["time"] },
+        { type: "gap", q: "“Lead on, ___.”", answer: ["Spirit"] },
+
+        { type: "heading", text: "Task 14. What happens next?", sub: "Before you watch the last part, write your predictions." },
+        { type: "write", q: "What do you think the last ghost shows Scrooge? How does the story end?" },
+
+        { type: "heading", text: "Task 15. Watch to the end", sub: "Answer the questions. Then talk about them with your teacher." },
+        { type: "write", q: "Nobody cares that Scrooge is dead. How does he feel when he sees this? Does it make him want to change?" },
+        { type: "write", q: "The Cratchit family are sad about Tiny Tim. What does Scrooge learn from this?" },
+        { type: "write", q: "Does Scrooge really want to change, or is he just afraid of his future?" },
+        { type: "write", q: "Scrooge wakes up on Christmas morning and understands he can still change. How does he feel?" },
+        { type: "write", q: "Imagine you get a second chance, like Scrooge. What would you do?" },
+        { type: "write", q: "Why does Scrooge change so fast, from mean to kind?" },
+        { type: "write", q: "How will the Cratchit family feel when Scrooge is kind to them?" },
+        { type: "write", q: "What does the story teach us about changing ourselves?" },
+        { type: "write", q: "Will Scrooge stay kind, or will he become greedy again? Why?" },
+        { type: "write", q: "What is the most important lesson of the story for you?" }
       ] },
 
     { day: 7, title: "Little deer", skill: "Grammar · Present simple or continuous",
