@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festive Baking · Day 8</title>
+<meta name="theme-color" content="#f1eeea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f1eeea; --card: #fbf9f6; --ink: #3d3a38; --soft: #6d6764;
+  --red: #8e1b2c; --line: #9b3446; --green: #2f6b3f; --ok: #2f6b3f; --bad: #b3261e;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--red); }
+.wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 60px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.back { color: var(--red); text-decoration: none; letter-spacing: .04em; }
+.back:hover { text-decoration: underline; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--soft); cursor: pointer; user-select: none; }
+.toggle input { accent-color: var(--red); width: 18px; height: 18px; }
+
+header.hero { text-align: center; margin: 28px 0 20px; }
+.daynum { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 88px; line-height: 1;
+  background: linear-gradient(170deg, #e47784 0%, #b42238 28%, #7c0f22 55%, #a8213a 78%, #d45263 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px #6a0c1c;
+  filter: drop-shadow(0 4px 4px rgba(80,10,20,.28)); }
+.hero h1 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--red); font-size: clamp(40px, 9vw, 60px); line-height: 1.05; margin: 8px 0 8px; letter-spacing: -.01em; }
+.hero .meta { color: var(--soft); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+.stages-nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 18px 0 30px; }
+.stages-nav a { font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--red); background: var(--card); }
+.stages-nav a.done { background: var(--red); color: #fff; }
+
+section.stage { background: var(--card); border: 1.5px solid var(--line); padding: 22px 22px 26px; margin-bottom: 22px; scroll-margin-top: 12px; }
+.stage-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #e3d5d3; padding-bottom: 10px; margin-bottom: 14px; }
+.stage-head h2 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--red); font-size: 32px; margin: 0; line-height: 1.1; }
+.stage-head .kicker { display: block; font-style: normal; font-family: "Inter", sans-serif; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); font-weight: 700; margin-bottom: 2px; }
+.tmeta { font-size: 14px; color: var(--soft); white-space: nowrap; }
+h3 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; margin: 22px 0 8px; color: var(--ink); }
+h3:first-of-type { margin-top: 4px; }
+.instr { color: var(--soft); margin: 0 0 12px; }
+
+.tnote { background: #f6ece9; border-left: 3px solid var(--red); padding: 10px 14px; margin: 12px 0; font-size: 16px; }
+.tnote b { color: var(--red); font-weight: 700; }
+body:not(.teacher) .tnote, body:not(.teacher) .tmeta { display: none; }
+
+ol.q { padding-left: 24px; margin: 0; }
+ol.q > li { margin: 0 0 14px; padding-left: 4px; }
+
+/* lead-in pictures */
+.pics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 6px 0 16px; }
+.pics figure { margin: 0; }
+.pics img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 60%; display: block; border-radius: 4px; }
+.pics figcaption { font-size: 13px; color: var(--soft); text-align: center; margin-top: 4px; }
+
+/* inputs */
+select, input[type=text], textarea {
+  font: inherit; font-size: 17px; color: var(--ink); background: #fff;
+  border: 1px solid #cdbfbd; border-radius: 6px; padding: 8px 10px; max-width: 100%;
+}
+textarea { width: 100%; min-height: 70px; resize: vertical; line-height: 1.45; }
+input[type=text] { width: 100%; }
+select:focus, input:focus, textarea:focus { outline: 2px solid rgba(142,27,44,.35); border-color: var(--red); }
+.ok { border-color: var(--ok) !important; background: #eef6ef !important; }
+.bad { border-color: var(--bad) !important; background: #fbeeed !important; }
+
+.match { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.match-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; }
+.match-row select { width: 100%; }
+.defs { list-style: none; padding: 0; margin: 0 0 14px; font-size: 16px; }
+.defs li { padding: 3px 0; }
+.defs b { color: var(--red); }
+
+.choices { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.choice { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #ddd0ce; border-radius: 6px; padding: 9px 12px; cursor: pointer; background: #fff; }
+.choice input { margin-top: 5px; accent-color: var(--red); }
+.choice.ok { border-color: var(--ok); background: #eef6ef; }
+.choice.bad { border-color: var(--bad); background: #fbeeed; }
+
+.tfng { display: inline-flex; gap: 6px; margin: 6px 0; }
+.tfng button { font: inherit; font-size: 15px; min-width: 52px; padding: 4px 10px; border: 1px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; cursor: pointer; }
+.tfng button.sel { background: var(--red); color: #fff; }
+.tfng button.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.tfng button.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+.fix { margin-top: 4px; }
+
+.btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.btn { font: inherit; font-size: 16px; letter-spacing: .04em; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--red); background: var(--red); color: #fff; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--red); }
+.btn:hover { filter: brightness(1.08); }
+.score { align-self: center; font-size: 16px; color: var(--soft); }
+.answer { margin-top: 6px; font-size: 16px; color: var(--green); background: #eef6ef; border-radius: 6px; padding: 6px 10px; }
+
+.article-card { border: 1.5px solid var(--line); background: #fff; padding: 18px 20px; text-align: center; margin: 4px 0 18px; }
+.article-card .pub { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.article-card .atitle { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; font-weight: 400; color: var(--ink); line-height: 1.2; margin: 6px 0 4px; }
+.article-card .asub { font-style: italic; color: var(--soft); margin-bottom: 4px; }
+.article-card .by { font-size: 15px; color: var(--soft); margin-bottom: 14px; }
+.article-card .btn { text-decoration: none; display: inline-block; }
+
+.preds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.preds label { display: flex; gap: 8px; align-items: center; font-size: 15px; color: var(--soft); }
+.headings { padding-left: 22px; margin: 8px 0 0; }
+.headings li { margin: 4px 0; }
+
+.timer { display: inline-flex; gap: 8px; align-items: center; font-family: "Fredoka", sans-serif; font-size: 20px; color: var(--red); margin-left: 6px; }
+.timer button { font: inherit; font-family: "Inter", sans-serif; font-size: 14px; border: 1px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+
+.sayings { margin: 0 0 10px; padding-left: 0; list-style: none; }
+.sayings li { font-family: "Instrument Serif", Georgia, serif; font-size: 24px; font-style: italic; color: var(--red); margin: 4px 0; }
+
+.guide-tip { border: 1px dashed #cdbfbd; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; background: #fffdfb; }
+.guide-tip input { margin-bottom: 6px; font-weight: 700; }
+.vocab-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.chip { font-size: 14px; border: 1px solid #ddd0ce; border-radius: 999px; padding: 2px 10px; background: #fff; color: var(--soft); }
+.chip.used { background: var(--green); border-color: var(--green); color: #fff; }
+.count { font-size: 15px; color: var(--soft); margin-top: 6px; }
+
+details.key { background: var(--card); border: 1.5px solid var(--line); padding: 14px 22px; margin-bottom: 22px; }
+details.key summary { cursor: pointer; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; font-weight: 400; color: var(--red); }
+details.key dl { margin: 12px 0 0; font-size: 16px; }
+details.key dt { font-weight: 700; margin-top: 10px; }
+details.key dd { margin: 2px 0 0 0; }
+
+.finish { text-align: center; margin-top: 30px; }
+.embed-wrap { display: flex; justify-content: center; margin: 0 0 18px; }
+.embed-wrap .substack-post-embed { display: none; }
+.embed-wrap iframe { max-width: 100% !important; }
+.small { font-size: 14px; color: var(--soft); }
+.linkbtn { background: none; border: 0; font: inherit; font-size: 14px; color: var(--soft); text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  section.stage { padding: 18px 14px 22px; }
+  .match-row { grid-template-columns: 1fr; gap: 4px; }
+  .pics { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .preds { grid-template-columns: 1fr; }
+}
+/* day 8 extras */
+.recipes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 18px; }
+.recipes .article-card { margin: 0; }
+.recipes .atitle { font-size: 26px; }
+.gloss { font-size: 15px; color: var(--soft); border: 1px dashed #cdbfbd; border-radius: 6px; padding: 8px 12px; background: #fffdfb; margin: 0 0 14px; }
+.gloss b { color: var(--ink); }
+.pick { display: inline-flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.pick button { font: inherit; font-size: 15px; padding: 4px 12px; border: 1px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; cursor: pointer; }
+.pick button.sel { background: var(--red); color: #fff; }
+.pick button.yes { background: var(--ok); border-color: var(--ok); color: #fff; }
+.pick button.no { background: var(--bad); border-color: var(--bad); color: #fff; }
+.box { display: flex; flex-wrap: wrap; gap: 6px; border: 1.5px solid var(--line); border-radius: 6px; padding: 10px 12px; margin: 0 0 14px; background: #fff; }
+.box span { font-weight: 700; color: var(--red); }
+.box span:not(:last-child)::after { content: "·"; color: var(--soft); font-weight: 400; margin-left: 6px; }
+.gap input { width: 150px; display: inline-block; padding: 3px 8px; }
+.recipe-text { background: #fff; border: 1px solid #ddd0ce; border-radius: 6px; padding: 14px 16px; line-height: 2.2; }
+.recipe-text input { width: 120px; display: inline-block; padding: 2px 6px; font-size: 16px; }
+.recipe-text .n { font-size: 13px; color: var(--soft); font-weight: 700; }
+.num-row { display: grid; grid-template-columns: 70px 1fr; gap: 10px; align-items: center; margin-bottom: 8px; }
+.num-row b { font-family: "Fredoka", sans-serif; font-size: 20px; color: var(--red); }
+.examples { list-style: none; padding: 0; margin: 0 0 12px; }
+.examples li { background: #fff; border-left: 3px solid var(--line); padding: 6px 12px; margin: 6px 0; font-style: italic; }
+.examples li b { font-style: normal; color: var(--red); }
+.reveal { margin-top: 10px; }
+.reveal summary { cursor: pointer; color: var(--red); font-weight: 700; font-size: 15px; }
+.reveal .answer { margin-top: 8px; }
+.letters { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 6px 0 10px; }
+.word { display: inline-flex; gap: 2px; }
+.word button { font: inherit; font-size: 19px; min-width: 24px; padding: 2px 4px; border: 1px solid #ddd0ce; background: #fff; color: var(--ink); border-radius: 4px; cursor: pointer; }
+.word button.sel { background: var(--red); border-color: var(--red); color: #fff; }
+.word button.yes { background: var(--ok); border-color: var(--ok); color: #fff; }
+.word button.no { background: var(--bad); border-color: var(--bad); color: #fff; }
+.word button.miss { outline: 2px dashed var(--ok); }
+.word.syl button { min-width: 0; padding: 2px 8px; }
+.frame { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.uselang { font-size: 16px; padding-left: 20px; margin: 4px 0 10px; }
+.uselang li { margin: 4px 0; }
+.uselang b { color: var(--red); }
+.hwlist { padding-left: 22px; margin: 6px 0 12px; }
+.hwlist li { margin: 3px 0; }
+@media (max-width: 560px) { .recipes, .frame { grid-template-columns: 1fr; } .gap input { width: 120px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../">&larr; Advent calendar</a>
+    <label class="toggle"><input type="checkbox" id="teacherMode"> Teacher notes</label>
+  </div>
+
+  <header class="hero">
+    <div class="daynum">8</div>
+    <h1>Festive Baking</h1>
+    <div class="meta">Reading, vocabulary + grammar · B2/C1 · about 90 minutes</div>
+  </header>
+
+  <div class="tnote">
+    <b>Aims.</b> Main: reading two authentic magazine recipes for gist and specific detail. Subsidiary: precise cooking verbs and collocations (<i>pare, infuse, strain, knead, drizzle…</i>); participle clauses of manner and reduced time clauses (<i>shaking the pan often, while still tacky, once cool, as you go</i>); fluency describing a process.<br><br>
+    <b>Assumptions.</b> Ss know the imperative and basic food words (flour, sugar, oven). Many know <i>mix</i> and <i>cook</i> but not the more precise verbs.<br><br>
+    <b>Anticipated problems.</b> British baking terms (<i>caster sugar, self-raising flour, mixed peel, fan oven, gas 3</i>): glossary box in Stage 3; tell Ss they don’t block the gist task. Near-synonyms (<i>whisk / stir / fold, simmer / boil, dust / sprinkle</i>): mime + CCQs. Silent letters (<i>knead, whisk, almond</i>): drill in Stage 5. Ss read participle clauses as two actions in sequence: CCQ <i>Do you stop stirring before you roll the balls?</i> (No, at the same time). Food and alcohol may be sensitive: Stage 7 lets Ss choose any festive or family dish, with or without alcohol.<br><br>
+    <b>Timing.</b> 90 min. For 60 min, cut Exercise 4 and Exercise 9, and shorten Stage 7 to the presentations only.<br><br>
+    <b>Texts.</b> Both recipes are from <i>Sainsbury’s Magazine</i>; Ss open them with the buttons in Stage 3. The tasks follow the printed magazine page: the online pages may not show the <b>V / GF / ❄</b> symbols, so if you use the web versions, board the symbols or skip question 6 of Exercise 2.
+  </div>
+
+  <nav class="stages-nav" id="stagesNav"></nav>
+
+  <!-- Stage 1 -->
+  <section class="stage" id="s1" data-title="Lead-in">
+    <div class="stage-head"><h2><span class="kicker">Stage 1</span>Lead-in</h2><span class="tmeta">5 min · T–S, S–S</span></div>
+    <div class="tnote"><b>Aim:</b> to raise interest in the topic and activate schema. Show only the two recipe photos (cover the text, or share just the top of each page). Ask: <i>What do you think these are? What season are they for?</i> Pairs discuss the questions for 3 minutes. Short open-class feedback: take 2–3 interesting answers. Don’t correct language here.</div>
+    <h3>Look at the photos</h3>
+    <p class="instr">Your teacher will show you two photos from a magazine. What do you think these are? What season are they for?</p>
+    <h3>Talk about it <span class="timer" data-secs="180"><span>3:00</span><button type="button">Start</button></span></h3>
+    <ol class="q">
+      <li>Do you bake anything special for winter holidays? What?</li>
+      <li>When you visit someone for a festive dinner, what do you usually bring as a gift?</li>
+      <li>Would you rather receive a homemade treat or something from a shop? Why?</li>
+    </ol>
+  </section>
+
+  <!-- Stage 2 -->
+  <section class="stage" id="s2" data-title="Key words">
+    <div class="stage-head"><h2><span class="kicker">Stage 2</span>Key vocabulary</h2><span class="tmeta">10 min · S, S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to pre-teach verbs that would block understanding of the method. Ss do Exercise 1 alone (4 min), then check in pairs (2 min). Open-class check: mime <i>knead, toss, drizzle, sift</i> as you check. Drill <i>knead</i> /niːd/, <i>pare</i> /peə/, <i>infuse</i> /ɪnˈfjuːz/.<br><br>
+      <b>ICQs:</b> Are you working alone first? (Yes) How many definitions match each word? (One)<br>
+      <b>CCQs:</b> simmer: Are there big bubbles? (No, small ones) Is it hotter than boiling? (No, just below) · dust: Do you use a lot of powder? (No, a light layer) · tacky: Is the chocolate completely dry? (No) Is it wet? (No, a little sticky)</div>
+    <h3>Exercise 1 · Match the words from the recipes to their meanings</h3>
+    <ul class="defs" id="t1defs"></ul>
+    <div class="match" id="t1"></div>
+    <div class="btns"><button class="btn" data-check="t1">Check</button><span class="score" id="t1score"></span></div>
+    <p class="small"><b>Fast finishers:</b> find each word in the recipes and underline the noun that follows it.</p>
+  </section>
+
+  <!-- Stage 3 -->
+  <section class="stage" id="s3" data-title="Gist">
+    <div class="stage-head"><h2><span class="kicker">Stage 3</span>Reading for gist</h2><span class="tmeta">5 min · S, S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to practise reading quickly for general understanding. Strict 3-minute limit. Ss skim the intros, info boxes and symbols only, not every step. Pairs compare, then whole-class check.<br><br>
+      <b>ICQs:</b> Do you need to read every word? (No) How long do you have? (3 minutes)</div>
+    <h3>Today’s texts</h3>
+    <div class="recipes">
+      <div class="article-card">
+        <div class="pub">Sainsbury’s Magazine · recipe 1</div>
+        <div class="atitle">Mulled Wine Chocolate Mini Cakes</div>
+        <a class="btn" href="https://www.sainsburysmagazine.co.uk/recipes/baking/mulled-wine-chocolate-mini-cakes" target="_blank" rel="noopener">Open the recipe &rarr;</a>
+      </div>
+      <div class="article-card">
+        <div class="pub">Sainsbury’s Magazine · recipe 2</div>
+        <div class="atitle">Stollen Bonbons</div>
+        <a class="btn" href="https://www.sainsburysmagazine.co.uk/recipes/baking/stollen-bonbons" target="_blank" rel="noopener">Open the recipe &rarr;</a>
+      </div>
+    </div>
+    <div class="gloss"><b>British baking words</b> (you don’t need them for the gist task): <b>caster sugar</b> very fine white sugar · <b>self-raising flour</b> flour with baking powder already in it · <b>mixed peel</b> small pieces of sweet candied orange and lemon skin · <b>fan oven</b> an oven with a fan, so it needs a lower temperature · <b>gas 3</b> the setting on a gas oven</div>
+    <h3>Exercise 2 · Skim both recipes. Which one… <span class="timer" data-secs="180"><span>3:00</span><button type="button">Start</button></span></h3>
+    <ol class="q" id="t2"></ol>
+    <div class="btns"><button class="btn" data-check="t2">Check</button><span class="score" id="t2score"></span></div>
+  </section>
+
+  <!-- Stage 4 -->
+  <section class="stage" id="s4" data-title="Detail">
+    <div class="stage-head"><h2><span class="kicker">Stage 4</span>Reading for detail</h2><span class="tmeta">12 min · S, S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to practise reading for specific information and detailed understanding. Ss read the methods carefully and do Exercise 3 (6 min), underlining the words that prove each answer. Pairs compare and justify; monitor for disagreements. Whole-class check: Ss read out the evidence. Exercise 4 is a scan race in pairs (3 min).<br><br>
+      <b>ICQs:</b> What does “Not given” mean? (The text doesn’t say) Do you need to show the evidence? (Yes)</div>
+    <h3>Exercise 3 · True (T), False (F) or Not given (NG)?</h3>
+    <ol class="q" id="t3"></ol>
+    <div class="btns"><button class="btn" data-check="t3">Check</button><span class="score" id="t3score"></span></div>
+    <h3>Exercise 4 · Scan race: what do these numbers refer to? <span class="timer" data-secs="180"><span>3:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">Work with a partner. Find each number in the recipes as fast as you can.</p>
+    <div id="t4"></div>
+    <div class="btns"><button class="btn" data-check="t4">Check</button><span class="score" id="t4score"></span></div>
+    <p class="small"><b>Fast finishers:</b> write two more T/F/NG statements for a partner.</p>
+  </section>
+
+  <!-- Stage 5 -->
+  <section class="stage" id="s5" data-title="Language">
+    <div class="stage-head"><h2><span class="kicker">Stage 5</span>Meaning, form, pronunciation</h2><span class="tmeta">12 min · S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to clarify verb collocations, participle clauses and time linkers used in recipe writing. Exercise 5: Ss complete the phrases from memory, then check in the text. Exercise 6: guided discovery in pairs, then board the form (the rule table opens under the questions). Exercise 7: Ss find the silent letters, then drill chorally and individually; mark stress on the board.<br><br>
+      <b>CCQs:</b> “Stir the sauce, scraping the bottom.” Do you stop stirring to scrape? (No) How many actions? (Two) When? (At the same time)</div>
+    <h3>Exercise 5 · Complete the phrases from the recipes</h3>
+    <p class="instr">Use a verb from the box. Try from memory first, then check in the recipes.</p>
+    <div class="box" id="t5box"></div>
+    <ol class="q gap" id="t5"></ol>
+    <div class="btns"><button class="btn" data-check="t5">Check</button><span class="score" id="t5score"></span></div>
+
+    <h3>Exercise 6 · Guided discovery: participle clauses and time linkers</h3>
+    <p class="instr">Look at these sentences from the recipes.</p>
+    <ul class="examples">
+      <li>a) Grease the holes and dust well with cocoa powder, <b>trying</b> to get every part covered.</li>
+      <li>b) Toast the flaked almonds, <b>shaking</b> the pan often, until golden.</li>
+      <li>c) Roll into 30 balls, <b>transferring</b> them to a lined plate <b>as you go</b>.</li>
+      <li>d) <b>While still a little tacky</b>, top half the bonbons with the almonds.</li>
+      <li>e) Remove from the heat and leave to cool. <b>When cool</b>, drain the fruit.</li>
+    </ul>
+    <p class="instr">Answer the questions with a partner.</p>
+    <ol class="q" id="t6"></ol>
+    <details class="reveal">
+      <summary>Check the rule</summary>
+      <div class="table-scroll">
+        <table class="mfp">
+          <thead><tr><th>Structure</th><th>Form</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Participle clause of manner</td><td>imperative + , + verb-<i>ing</i></td><td>two actions at the same time; the <i>-ing</i> action shows how</td></tr>
+            <tr><td><i>as you go</i></td><td>imperative + <i>as you go</i></td><td>do it step by step during the process</td></tr>
+            <tr><td>Reduced time clause</td><td><i>while / when / once / until</i> + adjective</td><td><i>while (it is) still tacky, once (it is) cool</i></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="answer" id="t6key"></div>
+    </details>
+
+    <h3>Exercise 7 · Pronunciation</h3>
+    <p class="instr"><b>a)</b> Tap the silent letter(s) in each word, then say them.</p>
+    <div class="letters" id="t7a"></div>
+    <p class="instr"><b>b)</b> Tap the stressed syllable.</p>
+    <div class="letters" id="t7b"></div>
+    <div class="btns"><button class="btn" data-check="t7">Check</button><span class="score" id="t7score"></span></div>
+  </section>
+
+  <!-- Stage 6 -->
+  <section class="stage" id="s6" data-title="Practice">
+    <div class="stage-head"><h2><span class="kicker">Stage 6</span>Controlled practice</h2><span class="tmeta">15 min · S, S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> controlled, then semi-controlled practice of the target language. Exercise 8 alone (4 min), check in pairs, open-class feedback. Exercise 9 alone (4 min); nominate Ss to read whole sentences aloud. Exercise 10 in pairs (6 min): several answers are possible, so accept any that are accurate and natural.</div>
+    <h3>Exercise 8 · Join the two instructions into one using a participle clause</h3>
+    <p class="instr">Example: Fold in the flour. Try not to knock out the air. &rarr; <i>Fold in the flour, trying not to knock out the air.</i></p>
+    <ol class="q" id="t8"></ol>
+    <details class="reveal"><summary>Show model answers</summary><div class="answer" id="t8key"></div></details>
+
+    <h3>Exercise 9 · Complete the recipe for Spiced Hot Chocolate</h3>
+    <p class="instr">Use the words in the box. Some words are used twice.</p>
+    <div class="box" id="t9box"></div>
+    <div class="recipe-text" id="t9"></div>
+    <div class="btns"><button class="btn" data-check="t9">Check</button><span class="score" id="t9score"></span></div>
+
+    <h3>Exercise 10 · Upgrade the instructions</h3>
+    <p class="instr">Rewrite each one with a precise verb from the lesson.</p>
+    <ol class="q" id="t10"></ol>
+    <details class="reveal"><summary>Show model answers</summary><div class="answer" id="t10key"></div></details>
+    <p class="small"><b>Fast finishers:</b> add an adverb (<i>gently, evenly, generously…</i>) or a participle clause to three of your sentences.</p>
+  </section>
+
+  <!-- Stage 7 -->
+  <section class="stage" id="s7" data-title="Speaking">
+    <div class="stage-head"><h2><span class="kicker">Stage 7</span>Festive Kitchen Live</h2><span class="tmeta">20 min · S, S–S, groups</span></div>
+    <div class="tnote"><b>Aim:</b> fluency practice describing a process, using the lesson language where natural. <b>Prepare</b> (5 min): each S chooses a festive or family dish and makes notes in the frame, not full sentences. <b>Present</b> (8 min): in pairs, a 2-minute “TV cooking show” demo, miming the actions; the listener notes the steps and asks two follow-up questions. <b>Discuss</b> (7 min): groups of three choose three questions. Monitor throughout and note good language and 4–5 errors for Stage 8. Don’t interrupt. <b>1:1 variant:</b> T presents a dish too, then S asks the follow-up questions.<br><br>
+      <b>ICQs:</b> Do you write the whole recipe? (No, just notes) How long do you speak? (About two minutes) What does your partner do? (Notes the steps and asks two questions)</div>
+    <h3>Prepare your show <span class="timer" data-secs="300"><span>5:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">Choose a festive or family dish you know well. Make notes, not full sentences.</p>
+    <div class="frame" id="frame"></div>
+    <div class="vocab-chips" id="chips"></div>
+    <div class="count" id="vocabCount"></div>
+    <h3>Useful language</h3>
+    <ul class="uselang">
+      <li><b>Opening:</b> Today I’m going to show you how to make… / This is a dish my grandmother always made at…</li>
+      <li><b>Steps:</b> First of all… / Once that’s done… / While that’s simmering… / Keep stirring until…</li>
+      <li><b>Tips:</b> The secret is to… / Be careful not to… / If you’re short on time, you can…</li>
+      <li><b>Follow-up questions:</b> What happens if you…? / Could you swap the… for something else? / How far in advance can you make it?</li>
+    </ul>
+    <h3>Present <span class="timer" data-secs="120"><span>2:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">Give your partner a 2-minute TV cooking show and mime the actions. Listener: note the steps and ask two follow-up questions.</p>
+    <textarea data-save="steps" placeholder="My partner’s dish: the steps I heard…" style="min-height:70px"></textarea>
+    <h3>Discuss</h3>
+    <p class="instr">In groups of three, choose three questions.</p>
+    <ol class="q">
+      <li>Is a homemade gift worth more than an expensive bought one? Why?</li>
+      <li>The bonbon recipe warns about raw egg. How much responsibility should recipe writers and magazines take for food safety?</li>
+      <li>Why do you think so many winter festive foods use dried fruit, nuts and warm spices?</li>
+      <li>“Festive food is more about tradition than taste.” To what extent do you agree?</li>
+      <li>How have food traditions in your family changed over the last 20 years?</li>
+      <li>Magazines now print calories for every recipe. Is that helpful, or does it spoil the pleasure of festive food?</li>
+    </ol>
+  </section>
+
+  <!-- Stage 8 -->
+  <section class="stage" id="s8" data-title="Feedback">
+    <div class="stage-head"><h2><span class="kicker">Stage 8</span>Feedback and homework</h2><span class="tmeta">8 min · T–S, S–S</span></div>
+    <div class="tnote"><b>Content feedback</b> (2 min): <i>Whose dish would you most like to try? Why?</i> <b>Delayed error correction</b> (4 min): board 4–5 sentences you heard, mixing correct and incorrect ones; pairs decide which are wrong and correct them. Praise one or two good uses of the target language. <b>Homework</b> (2 min).</div>
+    <p class="instr"><b>Talk about it:</b> whose dish would you most like to try? Why?</p>
+    <h3>Right or wrong? Corrections from today</h3>
+    <textarea data-save="fb" placeholder="Write the sentences from the board here and correct the wrong ones…" style="min-height:110px"></textarea>
+    <h3>Homework · Write a magazine-style recipe (180–220 words)</h3>
+    <p class="instr">Write a recipe for a festive treat for a lifestyle magazine. Follow the model in today’s texts. Your recipe must include:</p>
+    <ul class="hwlist">
+      <li>a catchy title and a 1–2 sentence introduction that sells the dish</li>
+      <li>an info box: number of servings, hands-on time, total time</li>
+      <li>an ingredients list with amounts</li>
+      <li>a numbered method using at least <b>six</b> precise cooking verbs from the lesson</li>
+      <li>at least <b>two</b> participle clauses (e.g. <i>stirring until…</i>) and <b>two</b> reduced time clauses (e.g. <i>once cool…</i>)</li>
+      <li>one tip, variation or safety note</li>
+    </ul>
+    <p class="instr"><b>Extension (C1):</b> add a 100-word paragraph explaining the story or tradition behind the dish.</p>
+    <textarea data-save="hw" id="hw" placeholder="Grandma’s Poppy Seed Roll&#10;Serves 8 · Hands-on 40 min · Total 2 hrs&#10;…" style="min-height:220px"></textarea>
+    <div class="count" id="hwCount"></div>
+  </section>
+
+  <details class="key" id="key">
+    <summary>Answer key</summary>
+    <dl>
+      <dt>Exercise 1</dt><dd id="keyT1"></dd>
+      <dt>Exercise 2</dt><dd id="keyT2"></dd>
+      <dt>Exercise 3</dt><dd id="keyT3"></dd>
+      <dt>Exercise 4</dt><dd id="keyT4"></dd>
+      <dt>Exercise 5</dt><dd id="keyT5"></dd>
+      <dt>Exercise 7</dt><dd>Silent letters: <b>k</b>nead · w<b>h</b>isk · a<b>l</b>mond · ros<b>e</b>mary · dou<b>gh</b> · sa<b>l</b>mon · Chris<b>t</b>mas · ches<b>t</b>nut<br>Stress: <b>CIN</b>namon · <b>MAR</b>zipan · va<b>NIL</b>la · <b>CRAN</b>berries · <b>NUT</b>meg · <b>EX</b>tract (n.)</dd>
+      <dt>Exercise 9</dt><dd id="keyT9"></dd>
+    </dl>
+  </details>
+
+  <div class="finish">
+    <a class="btn" href="../#day-8">Finish and mark day 8 as done</a>
+    <p class="small">Your answers are saved on this device. <button class="linkbtn" id="clearAll" type="button">Clear my answers</button></p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const KEY = "advent-day8-v1";
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { st = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const norm = s => (s || "").toLowerCase().replace(/[’']/g, "'").replace(/[‐‑–—]/g, "-").replace(/[^a-z'\- ]/g, " ").replace(/\s+/g, " ").trim();
+  st.f = st.f || {};
+  st.p = st.p || {};
+
+  // ---------- teacher mode ----------
+  const tm = $("teacherMode");
+  tm.checked = !!st.teacher;
+  document.body.classList.toggle("teacher", tm.checked);
+  tm.addEventListener("change", () => { st.teacher = tm.checked; document.body.classList.toggle("teacher", tm.checked); save(); });
+
+  // ---------- stage nav ----------
+  const nav = $("stagesNav");
+  document.querySelectorAll("section.stage").forEach((s, i) => {
+    const a = document.createElement("a");
+    a.href = "#" + s.id; a.textContent = `${i + 1} · ${s.dataset.title}`; a.id = "nav-" + s.id;
+    nav.appendChild(a);
+  });
+  const markStage = (sid) => { st.stages = st.stages || {}; st.stages[sid] = true; save(); paintNav(); };
+  const paintNav = () => document.querySelectorAll(".stages-nav a").forEach(a => a.classList.toggle("done", !!(st.stages || {})[a.id.slice(4)]));
+
+  // ---------- Exercise 1: matching ----------
+  const T1 = {
+    words: ["pare", "simmer", "infuse", "strain", "grease", "dust", "sift", "drizzle", "knead", "toss", "clump", "tacky"],
+    defs: {
+      a: "slightly sticky, not yet completely dry",
+      b: "to pour a liquid through a sieve to separate out solid pieces",
+      c: "to cover a surface lightly with a fine powder",
+      d: "to cut away the thin outer skin of a fruit",
+      e: "to press, stretch and fold a mixture with your hands",
+      f: "to leave something in a liquid so its flavour passes into it",
+      g: "to cook gently just below boiling point, with small bubbles",
+      h: "to rub fat or oil over a tin so food doesn’t stick",
+      i: "to form a thick mass when small pieces stick together",
+      j: "to pour a thin stream of liquid over food",
+      k: "to mix lightly with a throwing movement so everything is coated",
+      l: "to shake a powder through a sieve to remove lumps",
+    },
+    key: ["d", "g", "f", "b", "h", "c", "l", "j", "e", "k", "i", "a"],
+  };
+  $("t1defs").innerHTML = Object.entries(T1.defs).map(([k, v]) => `<li><b>${k}.</b> ${esc(v)}</li>`).join("");
+  $("t1").innerHTML = T1.words.map((w, i) => `
+    <div class="match-row"><label for="t1-${i}"><b>${i + 1}.</b> ${w}</label>
+      <select id="t1-${i}" data-save="t1-${i}"><option value="">choose…</option>${Object.keys(T1.defs).map(k => `<option value="${k}">${k}</option>`).join("")}</select>
+    </div>`).join("");
+  $("keyT1").textContent = T1.key.map((k, i) => `${i + 1} ${k}`).join(" · ");
+
+  // ---------- pick-one buttons (Exercises 2 and 3) ----------
+  const pickRow = (id, opts) => `<div class="pick" data-pick="${id}">${opts.map(o => `<button type="button" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  const paintPick = id => document.querySelectorAll(`[data-pick="${id}"] button`).forEach(b => b.classList.toggle("sel", st.p[id] === b.dataset.v));
+
+  // ---------- Exercise 2: gist ----------
+  const CAKES = "Mini cakes", BONBONS = "Bonbons", BOTH = "Both";
+  const T2 = [
+    ["is suggested as a present for the person hosting Christmas dinner?", CAKES, "Mini cakes (“Pop these… in a gift box… to take to your Christmas host”)"],
+    ["is safe for a guest who cannot eat gluten?", BONBONS, "Bonbons (marked GF)"],
+    ["should a pregnant guest probably avoid, and why?", BONBONS, "Bonbons, because they contain raw egg", "Why?"],
+    ["makes more portions?", BONBONS, "Bonbons: 30, against 10 mini cakes"],
+    ["uses alcohol?", BOTH, "Both: red wine in the cakes, spiced rum in the bonbons"],
+  ];
+  $("t2").innerHTML = T2.map(([q, , , why], i) => `<li>${esc(q)}<br>${pickRow("t2-" + i, [CAKES, BONBONS, BOTH])}${why ? `<input type="text" data-save="t2why" placeholder="Why?">` : ""}</li>`).join("")
+    + `<li>What do you think the symbols <b>V</b>, <b>GF</b> and <b>❄</b> mean?<input type="text" data-save="t2sym" placeholder="V = … · GF = … · ❄ = …" style="margin-top:6px"></li>`;
+  $("keyT2").innerHTML = T2.map((x, i) => `${i + 1} ${esc(x[2])}`).join("<br>") + "<br>6 V = vegetarian · GF = gluten-free · ❄ = suitable for freezing";
+
+  // ---------- Exercise 3: T / F / NG ----------
+  const T3 = [
+    ["The orange peel is grated into the wine.", "F", "the peel is pared into 5 strips with a vegetable peeler"],
+    ["All twelve holes of the muffin tin are used.", "F", "only 10 holes of a 12-hole tin"],
+    ["The cakes are turned upside down onto the wire rack.", "T", "“turn them out, bottom side-up”"],
+    ["Frozen cranberries must be defrosted before you use them.", "T", "“or frozen, defrosted”"],
+    ["The icing should be thin and runny.", "F", "“a thick but still drizzly icing”"],
+    ["You can make the mini cakes a day in advance.", "NG", ""],
+    ["The liquid from the soaked fruit is added to the almond mixture.", "F", "“drain the fruit, discarding the liquid”"],
+    ["The bonbons go into the fridge twice.", "T", "1 hour after rolling, then about 40 minutes after coating"],
+    ["Every bonbon is sprayed with gold glitter.", "F", "only the ones not topped with almonds"],
+    ["The writer suggests a version using shop-bought marzipan for anyone worried about raw egg.", "T", "“Mix ready-made marzipan instead… to avoid using raw egg”"],
+  ];
+  $("t3").innerHTML = T3.map(([q], i) => `<li>${esc(q)}<br>${pickRow("t3-" + i, ["T", "F", "NG"])}</li>`).join("");
+  $("keyT3").innerHTML = T3.map(([, a, ev], i) => `${i + 1} ${a}${ev ? " — " + esc(ev) : ""}`).join("<br>");
+
+  document.querySelectorAll("[data-pick]").forEach(row => {
+    const id = row.dataset.pick;
+    row.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      st.p[id] = b.dataset.v; save();
+      row.querySelectorAll("button").forEach(x => x.classList.remove("yes", "no"));
+      paintPick(id);
+    }));
+    paintPick(id);
+  });
+  const checkPicks = (prefix, keys) => {
+    let n = 0;
+    keys.forEach((k, i) => {
+      const id = prefix + "-" + i, v = st.p[id];
+      n += v === k;
+      document.querySelectorAll(`[data-pick="${id}"] button`).forEach(b => {
+        b.classList.remove("yes", "no");
+        if (b.dataset.v === v) b.classList.add(v === k ? "yes" : "no");
+      });
+    });
+    return n;
+  };
+
+  // ---------- Exercise 4: numbers ----------
+  const T4 = [
+    ["5", "strips of orange peel"],
+    ["140", "the fan oven temperature (°C)"],
+    ["16–18", "baking time for the cakes, in minutes"],
+    ["120", "ml of water (and g of sugar) for the frosted cranberries"],
+    ["30", "the number of bonbons"],
+    ["1–2", "minutes to toast the flaked almonds"],
+    ["40", "minutes to chill the coated bonbons"],
+    ["317", "calories in one mini cake"],
+  ];
+  const T4opts = [3, 6, 0, 5, 7, 1, 4, 2]; // shuffled order of the meanings
+  $("t4").innerHTML = T4.map(([n], i) => `
+    <div class="num-row"><b>${n}</b><select id="t4-${i}" data-save="t4-${i}"><option value="">what does it refer to?</option>${T4opts.map(j => `<option value="${j}">${esc(T4[j][1])}</option>`).join("")}</select></div>`).join("");
+  $("keyT4").innerHTML = T4.map(([n, m]) => `<b>${n}</b> ${esc(m)}`).join(" · ") + " (40 is also the grams of raisins, mixed peel and cranberries)";
+
+  // ---------- Exercise 5: collocations ----------
+  const T5box = ["bring", "divide", "press", "loosen", "transfer", "shake", "tip", "coat", "dust", "toss"];
+  const T5 = [
+    ["the wine to a simmer", "bring"],
+    ["the mixture among the muffin-tin holes", "divide"],
+    ["down the top of each cake with a spoon", "press"],
+    ["the cakes from the tin with a table knife", "loosen"],
+    ["the cranberries to a lined plate with a slotted spoon", "transfer"],
+    ["the cranberries in sugar until evenly coated", "toss"],
+    ["the toasted almonds onto a plate", "tip"],
+    ["the worktop generously with icing sugar", "dust"],
+    ["the bonbons in melted chocolate", "coat"],
+    ["off the excess chocolate", "shake"],
+  ];
+  $("t5box").innerHTML = T5box.map(w => `<span>${w}</span>`).join("");
+  $("t5").innerHTML = T5.map(([post], i) => `<li><input type="text" id="t5-${i}" data-save="t5-${i}" autocomplete="off" autocapitalize="off" spellcheck="false"> ${esc(post)}</li>`).join("");
+  $("keyT5").textContent = T5.map((x, i) => `${i + 1} ${x[1]}`).join(" · ");
+
+  // ---------- Exercise 6: guided discovery ----------
+  const T6 = [
+    ["In b), do you shake the pan after you toast the almonds or at the same time?", "At the same time."],
+    ["What form of the verb follows the comma in a)–c)? Is there a subject?", "The -ing form. There is no subject, because it is the same as the main verb’s subject (you)."],
+    ["In c), what does <i>as you go</i> mean: all at the end, or one by one during the process?", "One by one, during the process."],
+    ["In d) and e), which words are missing after <i>while</i> and <i>when</i>? (Hint: while they are… / when it is…)", "Subject + be: while (they are) still tacky, when (it is) cool."],
+    ["Why do recipe writers use these structures, rather than two separate sentences?", "They are shorter, show that actions happen together, and save space on a magazine page."],
+  ];
+  $("t6").innerHTML = T6.map(([q], i) => `<li>${q}<textarea data-save="t6-${i}" placeholder="Your answer…" style="min-height:44px"></textarea></li>`).join("");
+  $("t6key").innerHTML = T6.map(([, a], i) => `${i + 1} ${esc(a)}`).join("<br>");
+
+  // ---------- Exercise 7: silent letters + stress ----------
+  // each word: [letters/syllables, indexes of the right ones]
+  const T7a = [
+    [["k", "n", "e", "a", "d"], [0]],
+    [["w", "h", "i", "s", "k"], [1]],
+    [["a", "l", "m", "o", "n", "d"], [1]],
+    [["r", "o", "s", "e", "m", "a", "r", "y"], [3]],
+    [["d", "o", "u", "g", "h"], [3, 4]],
+    [["s", "a", "l", "m", "o", "n"], [2]],
+    [["C", "h", "r", "i", "s", "t", "m", "a", "s"], [5]],
+    [["c", "h", "e", "s", "t", "n", "u", "t"], [4]],
+  ];
+  const T7b = [
+    [["cin", "na", "mon"], [0]],
+    [["mar", "zi", "pan"], [0]],
+    [["va", "nil", "la"], [1]],
+    [["cran", "ber", "ries"], [0]],
+    [["nut", "meg"], [0]],
+    [["ex", "tract (n.)"], [0]],
+  ];
+  const drawWords = (id, list, syl) => {
+    $(id).innerHTML = list.map(([parts], w) => `<span class="word${syl ? " syl" : ""}">${parts.map((p, j) => `<button type="button" data-w="${id}-${w}" data-j="${j}">${esc(p)}</button>`).join("")}</span>`).join("");
+    $(id).querySelectorAll("button").forEach(b => {
+      const k = b.dataset.w;
+      st.p[k] = st.p[k] || [];
+      b.classList.toggle("sel", st.p[k].includes(+b.dataset.j));
+      b.addEventListener("click", () => {
+        const j = +b.dataset.j, arr = st.p[k];
+        if (syl) st.p[k] = arr.includes(j) ? [] : [j];
+        else st.p[k] = arr.includes(j) ? arr.filter(x => x !== j) : [...arr, j];
+        save();
+        document.querySelectorAll(`[data-w="${k}"]`).forEach(x => { x.classList.remove("yes", "no", "miss"); x.classList.toggle("sel", st.p[k].includes(+x.dataset.j)); });
+      });
+    });
+  };
+  drawWords("t7a", T7a, false);
+  drawWords("t7b", T7b, true);
+  const checkWords = (id, list) => {
+    let n = 0;
+    list.forEach(([, key], w) => {
+      const k = `${id}-${w}`, sel = st.p[k] || [];
+      const ok = sel.length === key.length && key.every(x => sel.includes(x));
+      n += ok;
+      document.querySelectorAll(`[data-w="${k}"]`).forEach(b => {
+        const j = +b.dataset.j;
+        b.classList.remove("yes", "no", "miss");
+        if (sel.includes(j)) b.classList.add(key.includes(j) ? "yes" : "no");
+        else if (key.includes(j) && sel.length) b.classList.add("miss");
+      });
+    });
+    return n;
+  };
+
+  // ---------- Exercise 8: participle clauses ----------
+  const T8 = [
+    ["Stir the sauce. Scrape the bottom of the pan regularly.", "Stir the sauce, scraping the bottom of the pan regularly."],
+    ["Roll the dough into balls. Place them on a tray as you go.", "Roll the dough into balls, placing them on a tray as you go."],
+    ["Toast the hazelnuts in a dry pan. Shake it often.", "Toast the hazelnuts in a dry pan, shaking it often."],
+    ["Pour the icing over the cake. Let it run down the sides.", "Pour the icing over the cake, letting it run down the sides."],
+    ["Knead the dough for ten minutes. Add a little flour if it sticks.", "Knead the dough for ten minutes, adding a little flour if it sticks."],
+  ];
+  $("t8").innerHTML = T8.map(([q], i) => `<li>${esc(q)}<input type="text" data-save="t8-${i}" placeholder="One sentence…" style="margin-top:6px"></li>`).join("");
+  $("t8key").innerHTML = T8.map(([, a], i) => `${i + 1} ${esc(a)}`).join("<br>");
+
+  // ---------- Exercise 9: hot chocolate ----------
+  const T9box = ["gently", "until", "once", "while", "slightly", "then", "generously", "evenly", "immediately"];
+  const T9key = ["gently", "until", "once", "until", "while", "then", "slightly", "generously", "evenly", "immediately", "while"];
+  const T9text = "Heat the milk {} in a pan {} small bubbles appear around the edge. {} it is hot, remove from the heat and whisk in the chocolate {} smooth. {} the chocolate is melting, crush the cardamom pods and add them with the cinnamon stick. Leave to infuse for five minutes, {} strain into mugs. Allow to cool {}. Top {} with whipped cream and dust {} with cocoa powder. Serve {}, {} still warm.";
+  $("t9box").innerHTML = T9box.map(w => `<span>${w}</span>`).join("");
+  let g = 0;
+  $("t9").innerHTML = esc(T9text).replace(/\{\}/g, () => { const i = g++; return `<span class="n">(${i + 1})</span> <input type="text" id="t9-${i}" data-save="t9-${i}" autocomplete="off" autocapitalize="off" spellcheck="false">`; });
+  $("keyT9").textContent = T9key.map((w, i) => `${i + 1} ${w}`).join(" · ");
+
+  // ---------- Exercise 10: upgrade ----------
+  const T10 = [
+    ["Put a light layer of sugar powder on top of the cake.", "Dust the cake lightly with icing sugar."],
+    ["Push and fold the dough with your hands for five minutes.", "Knead the dough for five minutes."],
+    ["Cook the soup with small bubbles for twenty minutes.", "Simmer the soup for twenty minutes."],
+    ["Pour the liquid through a sieve and throw away the pieces.", "Strain the liquid, discarding the solids."],
+    ["Pour a thin line of melted chocolate over the biscuits.", "Drizzle the melted chocolate over the biscuits."],
+    ["Shake the flour through a sieve so there are no lumps.", "Sift the flour."],
+    ["Mix the salad leaves with the dressing so they are all covered.", "Toss the salad leaves in the dressing until evenly coated."],
+    ["Rub butter over the inside of the tin so the cake doesn’t stick.", "Grease the tin with butter."],
+  ];
+  $("t10").innerHTML = T10.map(([q], i) => `<li>${esc(q)}<input type="text" data-save="t10-${i}" placeholder="Upgrade it…" style="margin-top:6px"></li>`).join("");
+  $("t10key").innerHTML = T10.map(([, a], i) => `${i + 1} ${esc(a)}`).join("<br>") + "<br><i>Accept other accurate versions.</i>";
+
+  // ---------- Stage 7: planning frame + vocab chips ----------
+  const FRAME = [
+    ["Name of the dish and when it is eaten", "Kutia, on Christmas Eve…"],
+    ["Why it matters to me or my family", "My grandmother…"],
+    ["Key ingredients (5–6)", "wheat, poppy seeds, honey…"],
+    ["Main steps (4–6 precise verbs)", "soak, simmer, strain…"],
+    ["One tip or warning", "Be careful not to…"],
+  ];
+  $("frame").innerHTML = FRAME.map(([h, ph], i) => `<div class="guide-tip"${i === 3 ? ' style="grid-column:1/-1"' : ""}><b style="color:var(--red)">${esc(h)}</b><textarea data-save="fr-${i}" placeholder="${esc(ph)}" style="min-height:58px;margin-top:6px"></textarea></div>`).join("");
+  const LESSON_VOCAB = ["pare", "simmer", "infuse", "strain", "grease", "dust", "sift", "drizzle", "knead", "toss", "as you go", "once", "while", "until"];
+  $("chips").innerHTML = LESSON_VOCAB.map(w => `<span class="chip" data-w="${w}">${w}</span>`).join("");
+  const countVocab = () => {
+    const txt = " " + norm(Array.from(document.querySelectorAll("#frame textarea")).map(x => x.value).join(" ")) + " ";
+    let n = 0;
+    document.querySelectorAll("#chips .chip").forEach(c => {
+      const w = norm(c.dataset.w);
+      const used = new RegExp(`\\b${w.replace(/ /g, "\\s")}(s|ed|d|ing)?\\b`).test(txt) || (w.endsWith("e") && txt.includes(" " + w.slice(0, -1) + "ing"));
+      c.classList.toggle("used", used); n += used;
+    });
+    $("vocabCount").textContent = `${n} of today’s words used${n >= 4 ? " ✓" : " (aim for 4+)"}`;
+  };
+  const countHw = () => {
+    const words = ($("hw").value.match(/\S+/g) || []).length;
+    $("hwCount").textContent = `${words} words${words >= 180 && words <= 220 ? " ✓" : " (180–220)"}`;
+  };
+
+  // ---------- save / restore all inputs ----------
+  document.querySelectorAll("[data-save]").forEach(el => {
+    const k = el.dataset.save, v = st.f[k];
+    if (v != null) el.value = v;
+    el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+      st.f[k] = el.value; save();
+      el.classList.remove("ok", "bad");
+      if (k.startsWith("fr-")) countVocab();
+      if (el.id === "hw") countHw();
+    });
+  });
+  paintNav(); countVocab(); countHw();
+
+  // ---------- checking ----------
+  const setScore = (id, n, of) => { $(id + "score").textContent = `${n} / ${of} correct`; };
+  const checkSelects = (prefix, keys) => {
+    let n = 0;
+    keys.forEach((k, i) => { const s = $(prefix + "-" + i); const ok = s.value === String(k); n += ok; s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok && s.value !== ""); });
+    return n;
+  };
+  const checkInputs = (prefix, answers) => {
+    let n = 0;
+    answers.forEach((ans, i) => {
+      const inp = $(prefix + "-" + i), v = norm(inp.value);
+      const ok = ans.some(a => norm(a) === v);
+      n += ok; inp.classList.toggle("ok", ok); inp.classList.toggle("bad", !ok && inp.value.trim() !== "");
+      inp.title = ok ? "" : "Answer: " + ans[0];
+    });
+    return n;
+  };
+  const checks = {
+    t1() { setScore("t1", checkSelects("t1", T1.key), T1.key.length); markStage("s2"); },
+    t2() { setScore("t2", checkPicks("t2", T2.map(x => x[1])), T2.length); markStage("s3"); },
+    t3() { setScore("t3", checkPicks("t3", T3.map(x => x[1])), T3.length); },
+    t4() { setScore("t4", checkSelects("t4", T4.map((_, i) => i)), T4.length); markStage("s4"); },
+    t5() { setScore("t5", checkInputs("t5", T5.map(x => [x[1]])), T5.length); },
+    t7() { setScore("t7", checkWords("t7a", T7a) + checkWords("t7b", T7b), T7a.length + T7b.length); markStage("s5"); },
+    t9() { setScore("t9", checkInputs("t9", T9key.map(w => [w])), T9key.length); markStage("s6"); },
+  };
+  document.querySelectorAll("[data-check]").forEach(b => b.addEventListener("click", () => checks[b.dataset.check]()));
+
+  // stages without a checker count as done once you scroll past them
+  const auto = ["s1", "s7", "s8"];
+  const io = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const s = e.target.closest("section.stage"); if (auto.includes(s.id)) markStage(s.id);
+  }), { threshold: 1 });
+  if (io) auto.forEach(id => io.observe($(id).querySelector(".stage-head")));
+
+  // ---------- timers ----------
+  document.querySelectorAll(".timer").forEach(t => {
+    const total = +t.dataset.secs, out = t.querySelector("span"), btn = t.querySelector("button");
+    let left = total, h = null;
+    const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    btn.addEventListener("click", () => {
+      if (h) { clearInterval(h); h = null; left = total; out.textContent = fmt(left); btn.textContent = "Start"; return; }
+      btn.textContent = "Reset";
+      h = setInterval(() => { left--; out.textContent = fmt(Math.max(left, 0)); if (left <= 0) { clearInterval(h); h = null; out.textContent = "Time!"; btn.textContent = "Again"; left = total; } }, 1000);
+    });
+  });
+
+  // ---------- clear ----------
+  $("clearAll").addEventListener("click", () => {
+    if (!confirm("Clear all your answers for this lesson on this device?")) return;
+    const teacher = st.teacher; st = { teacher }; save(); location.reload();
+  });
+})();
+</script>
+</body>
+</html>
