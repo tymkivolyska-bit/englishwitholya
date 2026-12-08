@@ -434,6 +434,28 @@ window.ADVENT = {
             { type: "heading", text: "Task 8. What do you think?" },
             { type: "write", q: "Would you sell something you love to buy a present for someone? Why or why not?" },
 
+            { type: "heading", text: "Task 9. Grammar: past simple", sub: "The story happened in the past, so it uses the past simple. Read the rules and the examples about presents and love." },
+            { type: "reading", text: "**When do we use it?**\nFor things that started and finished in the past: yesterday, last Christmas, two days ago, in 1905.\n\n**Regular verbs: add -ed**\nlove → lov**ed** · want → want**ed** · hug → hug**ged** · cry → cr**ied**\nDella **loved** Jim. Jim **hugged** Della.\n\n**Irregular verbs: learn them by heart**\nbuy → **bought** · sell → **sold** · give → **gave** · get → **got** · make → **made**\nDella **sold** her hair. Jim **bought** combs for her.\n\n**Negatives: didn't + base verb**\nJim **didn't keep** his watch. (not “didn't kept”)\n\n**Questions: Did + base verb?**\n**Did** Della **buy** a chain? Yes, she **did**.\nWhat **did** Jim **buy**? He **bought** combs.\n\nRemember: love is not about expensive presents. Della and Jim **gave** the thing they **loved** most." },
+
+            { type: "heading", text: "Task 10. Put the two forms together", sub: "Match each verb with its past simple form." },
+            { type: "match", q: "Regular verbs (+ -ed)", pairs: [["love", "loved"], ["want", "wanted"], ["hug", "hugged"], ["cry", "cried"], ["smile", "smiled"], ["kiss", "kissed"]] },
+            { type: "match", q: "Irregular verbs", pairs: [["buy", "bought"], ["sell", "sold"], ["give", "gave"], ["get", "got"], ["make", "made"], ["find", "found"], ["go", "went"], ["feel", "felt"]] },
+
+            { type: "heading", text: "Task 11. Presents and love", sub: "Write the verb in the past simple." },
+            { type: "gap", q: "Della ___ (sell) her hair to buy a present for Jim.", answer: ["sold"] },
+            { type: "gap", q: "Jim ___ (buy) beautiful combs for Della.", answer: ["bought"] },
+            { type: "gap", q: "They ___ (love) each other very much.", answer: ["loved"] },
+            { type: "gap", q: "Last Christmas my grandma ___ (give) me a warm scarf.", answer: ["gave"] },
+            { type: "gap", q: "I ___ (make) a card for my mum.", answer: ["made"] },
+            { type: "gap", q: "My mum ___ (hug) me and said thank you.", answer: ["hugged"] },
+            { type: "gap", q: "Jim ___ (not / keep) his gold watch.", answer: ["didn't keep", "did not keep", "didn’t keep"] },
+            { type: "gap", q: "___ Della cry? Yes, she did.", answer: ["Did"] },
+            { type: "gap", q: "What ___ you get for your birthday?", answer: ["did"] },
+
+            { type: "heading", text: "Task 12. Speaking: presents I remember", sub: "Talk with your teacher or a partner. Answer in full sentences in the past simple." },
+            { type: "reading", text: "1. What was the best present you **got**? Who **gave** it to you?\n2. What present **did** you **give** to someone you love? **Did** you buy it or make it?\n3. How **did** you **feel** when you opened your present?\n4. What **did** you **do** last Christmas or New Year? Who were you with?\n5. Tell the story of Della and Jim in five sentences.\n\n**Example:** Last Christmas my dad **gave** me a book. I **opened** it and I **smiled**. I **made** a card for my sister. She **loved** it!" },
+            { type: "checklist", title: "Tick what you did:", items: ["I used past forms (gave, made, loved…)", "I used didn't + base verb", "I asked a question with Did…?", "I spoke for one minute without stopping"] },
+
             { type: "heading", text: "Homework", sub: "Watch the video. Then record yourself reading the story and send it to your teacher." },
             { type: "video", youtube: "CUATJU_CQfE", title: "Homework video" }
           ] },
@@ -508,6 +530,28 @@ window.ADVENT = {
             { type: "choice", q: "Why does Jim stare at Della “with that peculiar expression”?", options: ["He has already sold his watch to buy combs she can't use now.", "He is angry that she cut her hair.", "He doesn't recognise her."], answer: 0 },
             { type: "choice", q: "Why does the narrator call them “foolish children” and then “the wisest”?", options: ["Their gifts are useless, but they show perfect, unselfish love.", "They are young, but they are very good with money.", "They made mistakes, but they got their things back."], answer: 0 },
             { type: "write", q: "Was their sacrifice wise or foolish? What would you do?" },
+
+            { type: "heading", text: "Task H. Grammar: past simple", sub: "O. Henry tells the whole story in the past simple. Read the rules and the examples about presents and love." },
+            { type: "reading", text: "**When do we use it?**\nFor finished actions and events in the past, often with a time: last Christmas, the next day, in 1905, an hour ago. A story is a chain of past simple actions: Della **counted** the money, **sold** her hair and **bought** the chain.\n\n**Regular verbs: + -ed (watch the spelling)**\nlove → lov**ed** · hug → hug**ged** (one short vowel + consonant: double it) · cry → cr**ied** (consonant + y → ied) · stay → stay**ed**\n\n**Irregular verbs: learn them by heart**\nsell → **sold** · buy → **bought** · find → **found** · think → **thought** · leave → **left** · hold → **held**\n\n**be: was / were**\nDella **was** nervous. Her presents **were** useless now.\n\n**Negatives and questions use did + base verb**\nJim **didn't sell** his coat. He **sold** his watch.\n**Did** Della **regret** it? No, she **didn't**.\nWhy **did** they **sacrifice** their treasures? Because they **loved** each other.\n\nThe gifts **didn't work**, but the love behind them **did**. That is why O. Henry **called** them the wisest." },
+
+            { type: "heading", text: "Task I. Put the two forms together", sub: "Match each verb from the story with its past simple form." },
+            { type: "match", q: "Irregular verbs from the story", pairs: [["sell", "sold"], ["buy", "bought"], ["find", "found"], ["take", "took"], ["run", "ran"], ["fall", "fell"], ["think", "thought"], ["leave", "left"], ["stand", "stood"], ["hold", "held"]] },
+            { type: "match", q: "More verbs about presents and love", pairs: [["give", "gave"], ["get", "got"], ["feel", "felt"], ["bring", "brought"], ["choose", "chose"], ["hug", "hugged"], ["cry", "cried"], ["wrap", "wrapped"]] },
+
+            { type: "heading", text: "Task J. Presents and love", sub: "Write the verb in the past simple (positive, negative or question)." },
+            { type: "gap", q: "Della ___ (find) the perfect chain after two hours in the shops.", answer: ["found"] },
+            { type: "gap", q: "She ___ (pay) twenty-one dollars for it.", answer: ["paid"] },
+            { type: "gap", q: "When Jim came in, he ___ (stand) at the door without a word.", answer: ["stood"] },
+            { type: "gap", q: "Della ___ (think) Jim didn't love her any more, but she was wrong.", answer: ["thought"] },
+            { type: "gap", q: "Jim ___ (not / care) about her short hair at all.", answer: ["didn't care", "did not care", "didn’t care"] },
+            { type: "gap", q: "Last year I ___ (wrap) a present for my brother.", answer: ["wrapped"] },
+            { type: "gap", q: "Then I ___ (hide) it under my bed.", answer: ["hid"] },
+            { type: "gap", q: "Why ___ Jim sell his watch? To buy combs for Della.", answer: ["did"] },
+            { type: "gap", q: "My parents ___ (be) so happy when I gave them a photo book.", answer: ["were"] },
+
+            { type: "heading", text: "Task K. Speaking: a present with a story", sub: "Talk with your teacher or a partner for about two minutes. Use the past simple, and ask your partner at least three Did…? questions." },
+            { type: "reading", text: "1. Tell your partner about a present that **meant** a lot to you. Who **gave** it to you? Why **was** it special?\n2. **Did** you ever **give** up something to make someone you love happy? What **happened**?\n3. Describe your best Christmas or New Year: where **were** you, what **did** you **do**, what **did** you **eat**?\n4. Retell the story of Della and Jim from Jim's point of view: “That morning I **sold** my watch…”\n\n**Useful phrases:** At first… · Then… · When I opened it, I felt… · I didn't expect… · In the end…\n\n**Example:** Two years ago my little sister **made** me a bracelet. It **wasn't** expensive, but she **spent** a whole evening on it. When I **opened** it, I **felt** like Della with her combs!" },
+            { type: "checklist", title: "Tick what you did:", items: ["I used regular and irregular past forms correctly", "I used was / were", "I used didn't + base verb", "I asked at least three Did…? questions", "I spoke for about two minutes"] },
 
             { type: "heading", text: "Homework", sub: "Watch the video. Then record yourself reading paragraphs 5–6, using the same marking, and send it to your teacher." },
             { type: "video", youtube: "CUATJU_CQfE", title: "Homework video" }
