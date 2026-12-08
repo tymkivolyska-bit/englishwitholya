@@ -224,6 +224,32 @@ section.task{margin-top:34px;padding-top:24px;border-top:2px dashed var(--line)}
 .vframe{position:relative;margin-top:10px;aspect-ratio:16/9;background:#2b2523;border:5px solid #fff;border-radius:6px;box-shadow:0 4px 12px rgba(90,50,60,.2);overflow:hidden}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vlink{display:inline-block;margin-top:6px;font-size:.85em;color:var(--rose-d)}
+/* this or that */
+.totcard{background:#fbf8f1;border:1px solid var(--line);border-radius:14px;padding:12px}
+.totq{font:700 26px/1.1 var(--hand);color:var(--rose-d);text-align:center;margin-bottom:8px}
+.totpair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.totopt{border:3px solid var(--line);background:#fff;border-radius:14px;padding:8px;display:grid;gap:4px;justify-items:center;transition:transform .15s,opacity .2s,border-color .15s}
+.totopt img{width:100%;height:120px;object-fit:contain}
+.totopt span{font-weight:800}
+.totopt.sel{border-color:var(--rose);background:var(--rose-l);transform:scale(1.03)}
+.totopt.dim{opacity:.45}
+.or{font:700 26px/1 var(--hand);color:var(--mute)}
+.totsay{margin-top:10px;text-align:center}
+.totsay .spk{justify-content:center}
+.frame{margin:0 0 8px}
+.heard .try,.n3msg .try{color:var(--rose-d);font-weight:700}
+/* name 3 */
+.n3card{background:#fbf8f1;border:2px dashed #d9b0bf;border-radius:14px;padding:12px}
+.n3head{display:flex;align-items:center;gap:10px}
+.n3emo{font-size:38px;line-height:1}
+.n3cat{font:700 28px/1 var(--hand);color:var(--rose-d)}
+.n3go{margin-left:auto;padding:8px 14px;min-width:86px}
+.n3in{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.n3in input{width:100%;border:0;border-bottom:2px solid var(--ink);background:rgba(255,255,255,.6);padding:6px;font-weight:800;color:var(--rose-d);text-align:center;border-radius:4px 4px 0 0}
+.n3in input.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-l)}
+.n3in input.bad{color:var(--bad);border-color:var(--bad);background:var(--bad-l)}
+.n3msg{min-height:1.4em;margin-top:6px;font-weight:600}
+@media (max-width:460px){.totopt img{height:90px}.n3in{grid-template-columns:1fr}}
 /* christmas */
 .mins{font-size:.8em;font-weight:700;color:#3f7d4e;background:#e2efdc;border-radius:99px;padding:1px 9px}
 .baubles .chip,.items.baubles .opts .chip,.baubles.opts .chip,li.baubles .line .chip,li.baubles .pool .chip{border-radius:50%;width:56px;height:56px;min-height:0;padding:0;display:inline-grid;place-items:center;font:800 26px/1 var(--text);color:#d9481f;background:radial-gradient(circle at 35% 30%,#fffbe8 0 35%,#f7dc8a 70%,#d9a520 100%);border:3px solid #b8861a;position:relative;margin-top:10px}
@@ -347,8 +373,8 @@ section.task{margin-top:34px;padding-top:24px;border-top:2px dashed var(--line)}
   </main>
 </div>
 
-<script src="lessons.js?v=20261204a"></script>
-<script src="audio/index.js?v=20261204a"></script>
+<script src="lessons.js?v=20261208a"></script>
+<script src="audio/index.js?v=20261208a"></script>
 <script>
 (function(){
 "use strict";
@@ -371,7 +397,7 @@ function isImg(s){ return /\.(jpe?g|png|webp|gif|svg)$/i.test(String(s)); }
 function picHtml(src, no){ var srcs=[].concat(src); return '<span class="pic'+(srcs.length>1?' multi':'')+(no?' no':'')+'">'+srcs.map(function(x){ return '<img src="'+esc(x)+'" alt="" loading="lazy">'; }).join("")+'</span>'; }
 function withImg(li, it){ if (it.img){ li.classList.add("has-img"); li.insertBefore(el(picHtml(it.img, it.no)), li.firstChild); var w = el('<div></div>'); while (li.children.length>1) w.appendChild(li.children[1]); li.appendChild(w); } return li; }
 function el(html){ var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
-function count(t){ return t.type==="match" ? t.pairs.length : t.type==="plate" ? 1 : t.type==="colour" ? t.words.length : t.items.length; }
+function count(t){ return t.type==="match" ? t.pairs.length : t.type==="plate" ? 1 : t.type==="colour" ? t.words.length : t.type==="name3" ? t.items.length*3 : t.items.length; }
 function starsFor(score,total){ var p = total ? score/total : 0; return p>=.9?3:p>=.7?2:1; }
 function lessonStats(les){
   var sc=0, tot=0, done=0, s = store[les.id] || {};
@@ -513,7 +539,7 @@ function task(les,t,ti){
   var body = sec.querySelector(".body"), chk = sec.querySelector(".chk"), again = sec.querySelector(".again"), res = sec.querySelector(".result");
   var st = tState(les.id, ti); st.a = st.a || {};
   var seed = les.id+":"+ti;
-  var impl = ({choose:Choose,fill:Fill,match:Match,order:Order,plate:Plate,cvc:Cvc,speak:Speak,tree:Tree,spy:Spy,join:Join,colour:Colour})[t.type];
+  var impl = ({choose:Choose,fill:Fill,match:Match,order:Order,plate:Plate,cvc:Cvc,speak:Speak,tree:Tree,tot:Tot,name3:Name3,spy:Spy,join:Join,colour:Colour})[t.type];
   if (!impl){ body.textContent = "Unknown task type: "+t.type; return sec; }
   var api = impl(t, st, body, seed);
 
@@ -1007,6 +1033,94 @@ function Tree(t, st, body, seed){
   body.appendChild(el('<p class="ua" style="margin:8px 0 0">Look at the bauble, read the words and pick the right one. Then it goes on the tree! · Подивись на іграшку, прочитай слова і обери правильне — і іграшка опиниться на ялинці!</p>'));
   body.appendChild(wrap); draw();
   return { check: function(){ locked = true; var n=0; t.items.forEach(function(_,i){ if (st.a[i]===1) n++; }); opts.querySelectorAll("button").forEach(function(b){ b.disabled = true; }); return n; } };
+}
+
+/* listen once with the browser's speech recognition */
+function listenOnce(btn, onText, onErr){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var r = new SR(); r.lang = "en-GB"; r.interimResults = false; r.maxAlternatives = 3;
+  var label = btn.textContent; btn.disabled = true; btn.textContent = "👂 Listening…";
+  r.onresult = function(e){ onText([].slice.call(e.results[0]).map(function(x){ return x.transcript; })); };
+  r.onerror = function(e){ onErr(e.error); };
+  r.onend = function(){ btn.disabled = false; btn.textContent = label; };
+  try { r.start(); } catch(e){ btn.disabled = false; btn.textContent = label; }
+}
+
+/* This or That: pick one picture, then say why */
+function Tot(t, st, body, seed){
+  var hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  var ul = el('<ul class="items tot"></ul>');
+  t.items.forEach(function(it,i){
+    var li = el('<li class="totcard"><div class="q totq">'+esc(it.q)+'</div><div class="totpair"></div><div class="totsay" hidden></div></li>');
+    var pair = li.querySelector(".totpair"), sayBox = li.querySelector(".totsay");
+    var cards = it.o.map(function(o,j){
+      var c = el('<button class="totopt" type="button"><img src="'+esc(o.img)+'" alt=""><span>'+esc(o.w)+'</span></button>');
+      c.onclick = function(){ if (pair.classList.contains("locked")) return; st.a[i] = { pick:j }; save(); speak(o.w); show(); };
+      pair.appendChild(c); if (j===0) pair.appendChild(el('<span class="or">or</span>')); return c;
+    });
+    function show(){
+      var a = st.a[i];
+      cards.forEach(function(c,j){ c.classList.toggle("sel", !!a && a.pick===j); c.classList.toggle("dim", !!a && a.pick!==j); });
+      if (!a){ sayBox.hidden = true; return; }
+      var o = it.o[a.pick];
+      sayBox.hidden = false;
+      sayBox.innerHTML = '<p class="frame">Say: <b>“I like '+esc(o.w)+' because '+esc(it.why||"it is fun")+'.”</b><br><span class="ua">Tell why! · Скажи чому: '+esc(t.whyWords||"warm, fun, yummy, cute, cold, cool")+'</span></p><div class="spk"></div><div class="heard" aria-live="polite"></div>';
+      var spk = sayBox.querySelector(".spk"), heard = sayBox.querySelector(".heard");
+      if (a.ok) heard.innerHTML = a.text ? 'I heard: <b>“'+esc(a.text)+'”</b> <span class="good">⭐ Great!</span>' : '<span class="good">⭐ Well done!</span>';
+      if (hasSR){
+        var mic = el('<button class="btn mic" type="button">🎤 Speak</button>');
+        mic.onclick = function(){ listenOnce(mic, function(alts){
+          var key = norm(o.key || o.w.split(" ").pop());
+          var best = alts.filter(function(x){ return norm(x).indexOf(key)>-1 || / like | because /.test(" "+norm(x)+" "); })[0];
+          st.a[i] = { pick:a.pick, ok: !!best, text: best || alts[0] }; save(); show();
+          if (!best) heard.innerHTML = 'I heard: <b>“'+esc(alts[0])+'”</b> <span class="try">Try again: I like '+esc(o.w)+'…</span>';
+        }, function(err){ heard.innerHTML = err==="not-allowed" ? 'The microphone is off. Say it to your teacher and tap “I said it”.' : "I didn't hear you. Try again!"; }); };
+        spk.appendChild(mic);
+      }
+      var said = el('<button class="btn ghost said" type="button">✓ I said it</button>');
+      said.onclick = function(){ st.a[i] = { pick:a.pick, ok:true, text:a.ok ? a.text : "" }; save(); show(); };
+      spk.appendChild(said);
+    }
+    show(); ul.appendChild(li);
+  });
+  body.appendChild(el('<p class="ua" style="margin:8px 0 0">Choose this OR that, then say your answer out loud. There is no wrong answer! · Обери одне з двох і скажи вголос чому. Тут немає неправильних відповідей!</p>'));
+  body.appendChild(ul);
+  return { check: function(){ var n=0; t.items.forEach(function(_,i){ if (st.a[i] && st.a[i].ok) n++; }); ul.querySelectorAll(".totpair").forEach(function(p){ p.classList.add("locked"); }); lock(ul); return n; } };
+}
+
+/* Name 3: say and write three things in a category before the time runs out */
+function Name3(t, st, body, seed){
+  var ul = el('<ul class="items name3"></ul>');
+  t.items.forEach(function(it,i){
+    var li = el('<li class="n3card"><div class="n3head"><span class="n3emo">'+it.e+'</span><div><div class="n3cat">Name 3 '+esc(it.cat)+'!</div><div class="ua">'+esc(it.ua||"")+'</div></div><button class="btn ghost n3go" type="button">⏱ '+(t.seconds||30)+' s</button></div><div class="n3in"></div><div class="n3msg" aria-live="polite"></div></li>');
+    var box = li.querySelector(".n3in"), go = li.querySelector(".n3go"), msg = li.querySelector(".n3msg");
+    st.a[i] = st.a[i] || ["","",""];
+    for (var k=0;k<3;k++){ (function(k){
+      var inp = el('<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="'+(k+1)+'" placeholder="'+(k+1)+'">');
+      inp.value = st.a[i][k] || ""; inp.oninput = function(){ st.a[i][k] = inp.value; save(); };
+      box.appendChild(inp); })(k); }
+    var timer = null;
+    go.onclick = function(){
+      if (timer) return; var left = t.seconds||30; msg.textContent = "Go! Say them out loud and write them!"; go.textContent = "⏱ "+left;
+      box.querySelector("input").focus();
+      timer = setInterval(function(){ left--; go.textContent = "⏱ "+left; if (left<=0){ clearInterval(timer); timer = null; go.textContent = "⏱ again"; msg.innerHTML = "<b>Time's up!</b> 🔔"; } }, 1000);
+    };
+    ul.appendChild(li);
+  });
+  body.appendChild(el('<p class="ua" style="margin:8px 0 0">Press ⏱, then say three things out loud and write them before the time runs out! · Натисни ⏱, скажи три слова вголос і напиши їх, поки не закінчився час!</p>'));
+  body.appendChild(ul);
+  return { check: function(){
+    var n=0;
+    t.items.forEach(function(it,i){
+      var ok = it.ok.map(norm), seen = {}, li = ul.children[i], bad = 0;
+      li.querySelectorAll("input").forEach(function(inp,k){
+        var v = norm(inp.value).replace(/^(a|an|the) /,""), good = v && !seen[v] && (ok.indexOf(v)>-1 || ok.indexOf(v.replace(/s$/,""))>-1 || ok.indexOf(v+"s")>-1);
+        if (v) seen[v] = 1; inp.classList.add(good?"ok":"bad"); if (good) n++; else bad++;
+      });
+      if (bad) li.querySelector(".n3msg").innerHTML = '<span class="try">Red word? Check the spelling, or ask your teacher. Ideas: '+esc(it.ok.slice(0,6).join(", "))+'…</span>';
+    });
+    lock(ul); return n;
+  }};
 }
 
 /* ---------- routing ---------- */

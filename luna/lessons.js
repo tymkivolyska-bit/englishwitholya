@@ -667,5 +667,106 @@ window.LESSONS = [
         ]
       }
     ]
+  },
+  {
+    id: "thisorthat",
+    title: "This or That? Winter talk",
+    ua: "Говоримо! Що тобі більше подобається? · урок на 60 хвилин ❄️🎤",
+    words: [["hot chocolate", "гарячий шоколад"], ["slush", "крижаний напій"], ["sledging", "катання на санках"], ["ice skating", "катання на ковзанах"], ["skiing", "катання на лижах"], ["snowboarding", "сноубординг"],
+            ["snow angel", "сніжний ангел"], ["snowball", "сніжка"], ["mittens", "рукавиці"], ["earmuffs", "навушники від холоду"], ["icicle", "бурулька"], ["biscuits", "печиво"], ["gingerbread house", "пряниковий будиночок"],
+            ["jumper", "светр"], ["inside", "вдома, всередині"], ["outside", "надворі"], ["owl", "сова"], ["chipmunk", "бурундук"]],
+    ruleTitle: "Questions · Питання",
+    rule: [
+      ["What is it? — It's a snowman.", "Що це?"],
+      ["Who is it? — It's a girl. / It's Luna.", "Хто це?"],
+      ["What colour is it? — It's blue.", "Якого це кольору?"],
+      ["Where is it? — It's in the snow / on the table.", "Де це?"],
+      ["Do you like A or B? — I like A because it is fun!", "Що тобі більше подобається?"]
+    ],
+    tasks: [
+      {
+        type: "match", min: 5, title: "Warm-up: Match the picture to the word", ua: "Розминка: з'єднай картинку зі словом",
+        pairs: [["img/tot/w-hotchocolate.webp", "hot chocolate"], ["img/tot/w-snowman.webp", "snowman"], ["img/tot/w-sledge.webp", "sledge"], ["img/tot/w-snowball.webp", "snowball"],
+                ["img/tot/w-mittens.webp", "mittens"], ["img/tot/w-iceskates.webp", "ice skates"], ["img/tot/w-snowangel.webp", "snow angel"], ["img/tot/w-snowboard.webp", "snowboard"]]
+      },
+      {
+        type: "name3", min: 7, seconds: 30, title: "Game: Name 3! (round 1)", ua: "Гра «Назви 3»: раунд 1",
+        intro: '<p class="speech">Quick, quick! You have 30 seconds. Ready, steady… GO! ⏱</p>',
+        items: [
+          { e: "🧣", cat: "winter clothes", ua: "3 речі зимового одягу", ok: ["hat", "hats", "scarf", "scarves", "gloves", "glove", "mittens", "mitten", "coat", "boots", "boot", "earmuffs", "jumper", "sweater", "socks", "sock", "jacket", "hoodie", "trousers", "jeans", "tights", "cap"] },
+          { e: "❄️", cat: "snow things", ua: "3 речі зі снігу або взимку", ok: ["snowman", "snowball", "snow angel", "snowflake", "icicle", "igloo", "snow", "ice", "sledge", "sled", "skates", "skis", "snowboard", "snow globe", "frost"] },
+          { e: "🎨", cat: "colours", ua: "3 кольори", ok: ["red", "blue", "green", "yellow", "pink", "purple", "orange", "black", "white", "brown", "grey", "gray", "gold", "silver"] }
+        ]
+      },
+      {
+        type: "choose", min: 6, title: "Which question?", ua: "Прочитай відповідь і обери питання",
+        items: [
+          { img: "img/tot/w-snowman.webp", q: "“It's a snowman.”", options: ["What is it?", "Who is it?", "Where is it?"], answer: "What is it?" },
+          { img: "img/tot/snowangel.webp", q: "“It's a girl. Her name is Mia.”", options: ["What colour is it?", "Who is it?", "What is it?"], answer: "Who is it?" },
+          { img: "img/tot/hat.webp", q: "“It's blue and yellow.”", options: ["Where is it?", "What is it?", "What colour is it?"], answer: "What colour is it?" },
+          { img: "img/tot/owl.webp", q: "“It's in the snow.”", options: ["Where is it?", "Who is it?", "What colour is it?"], answer: "Where is it?" },
+          { img: "img/tot/chipmunk.webp", q: "“It's a chipmunk.”", options: ["Who is it?", "What is it?", "Where is it?"], answer: "What is it?" },
+          { img: "img/tot/sledging.webp", q: "“It's a boy. His name is Max.”", options: ["Who is it?", "What is it?", "Where is it?"], answer: "Who is it?" },
+          { img: "img/tot/snowflake.webp", q: "“It's white.”", options: ["What is it?", "What colour is it?", "Where is it?"], answer: "What colour is it?" },
+          { img: "img/tot/hotchocolate.webp", q: "“It's on the table.”", options: ["Who is it?", "What colour is it?", "Where is it?"], answer: "Where is it?" }
+        ]
+      },
+      {
+        type: "fill", min: 5, title: "Write the question word", ua: "Впиши: What, Who, Where або What colour",
+        bank: ["What", "Who", "Where", "What colour"],
+        items: [
+          { img: "img/tot/icicle.webp", q: "___ is it? — It's an icicle.", answer: "What" },
+          { img: "img/tot/iceskating.webp", q: "___ is it? — It's my friend Anna.", answer: "Who" },
+          { img: "img/tot/earmuffs.webp", q: "___ is it? — It's blue.", answer: "What colour" },
+          { img: "img/tot/snowball.webp", q: "___ is the snowball? — It's in the air!", answer: "Where" },
+          { img: "img/tot/jumper.webp", q: "___ is it? — It's a jumper.", answer: "What" },
+          { img: "img/tot/coat.webp", q: "___ is the coat? — It's green.", answer: "What colour" }
+        ]
+      },
+      {
+        type: "tot", min: 15, title: "This or That? Choose and say why!", ua: "Це чи те? Обери і скажи вголос чому",
+        intro: '<p class="speech">Hot chocolate or slush? Hmm… I like hot chocolate because it is warm! What about YOU? 🐼</p>',
+        whyWords: "warm, cold, fun, fast, yummy, sweet, cute, funny, pretty, soft",
+        items: [
+          { q: "Hot chocolate or slush?", why: "it is warm / cold / yummy", o: [{ w: "hot chocolate", img: "img/tot/hotchocolate.webp", key: "chocolate" }, { w: "slush", img: "img/tot/slush.webp" }] },
+          { q: "Sledging or ice skating?", why: "it is fun / fast", o: [{ w: "sledging", img: "img/tot/sledging.webp", key: "sledg" }, { w: "ice skating", img: "img/tot/iceskating.webp", key: "skating" }] },
+          { q: "Build a snowman or make a snow angel?", why: "it is fun / cool", o: [{ w: "building a snowman", img: "img/tot/buildsnowman.webp", key: "snowman" }, { w: "making a snow angel", img: "img/tot/snowangel.webp", key: "angel" }] },
+          { q: "Skiing or snowboarding?", why: "it is fast / fun", o: [{ w: "skiing", img: "img/tot/skiing.webp", key: "ski" }, { w: "snowboarding", img: "img/tot/snowboarding.webp", key: "snowboard" }] },
+          { q: "Throw a snowball or make a snow angel?", why: "it is fun / funny", o: [{ w: "throwing snowballs", img: "img/tot/snowball.webp", key: "snowball" }, { w: "making a snow angel", img: "img/tot/snowangel.webp", key: "angel" }] },
+          { q: "Hat or earmuffs?", why: "they are warm / cute", o: [{ w: "hats", img: "img/tot/hat.webp", key: "hat" }, { w: "earmuffs", img: "img/tot/earmuffs.webp", key: "earmuff" }] },
+          { q: "Snowflake or icicle?", why: "they are pretty / cold", o: [{ w: "snowflakes", img: "img/tot/snowflake.webp", key: "snowflake" }, { w: "icicles", img: "img/tot/icicle.webp", key: "icicle" }] },
+          { q: "Biscuits or gingerbread house?", why: "they are yummy / sweet", o: [{ w: "biscuits", img: "img/tot/biscuits.webp", key: "biscuit" }, { w: "gingerbread houses", img: "img/tot/gingerbread.webp", key: "gingerbread" }] },
+          { q: "Cosy jumper or warm coat?", why: "they are warm / soft", o: [{ w: "cosy jumpers", img: "img/tot/jumper.webp", key: "jumper" }, { w: "warm coats", img: "img/tot/coat.webp", key: "coat" }] },
+          { q: "Play inside or outside?", why: "it is warm / fun", o: [{ w: "playing inside", img: "img/tot/inside.webp", key: "inside" }, { w: "playing outside", img: "img/tot/outside.webp", key: "outside" }] },
+          { q: "A winter owl or a winter chipmunk?", why: "they are cute / funny", o: [{ w: "owls", img: "img/tot/owl.webp", key: "owl" }, { w: "chipmunks", img: "img/tot/chipmunk.webp", key: "chipmunk" }] }
+        ]
+      },
+      {
+        type: "speak", min: 10, title: "Picture talk: ask and answer", ua: "Подивись на картинку і дай відповідь повним реченням",
+        intro: '<div class="spypic" style="cursor:default"><img src="img/wv/park.webp" alt="Children playing in a snowy park: a snowman, a girl in a purple coat, a boy in a green coat, a boy on a sledge, birds and the sun."></div>',
+        items: [
+          { q: "Look at the white ball in the air. What is it?", need: ["snowball"], hint: "It's a snowball." },
+          { q: "Look at the girl in the purple coat. Who is it?", need: ["girl"], hint: "It's a girl. Her name is …" },
+          { q: "What colour is the boy's coat?", need: ["green"], hint: "It's green." },
+          { q: "What colour is the girl's scarf?", need: ["orange"], hint: "It's orange." },
+          { q: "Where is the snowman?", need: ["snowman"], hint: "The snowman is next to the tree / in the snow." },
+          { q: "Where is the boy with the sledge?", need: ["sledge|hill|snow"], hint: "He is on the sledge / on the hill." },
+          { q: "What is in the sky?", need: ["sun|bird|birds|snow"], hint: "The sun and the birds are in the sky." }
+        ]
+      },
+      {
+        type: "name3", min: 7, seconds: 30, title: "Game: Name 3! (final round)", ua: "Гра «Назви 3»: фінальний раунд",
+        intro: '<p class="speech">Final round! Can you beat the clock? ⏱🏆</p>',
+        items: [
+          { e: "🐾", cat: "animals", ua: "3 тварини", ok: ["cat", "dog", "fox", "pig", "owl", "chipmunk", "panda", "wolf", "giraffe", "hen", "bird", "fish", "rabbit", "bear", "polar bear", "penguin", "mouse", "horse", "cow", "duck", "lion", "tiger", "monkey", "elephant", "frog", "moose", "deer", "reindeer", "squirrel", "hamster", "snake", "sheep", "goat", "bat", "bee", "zebra"] },
+          { e: "🍪", cat: "things you can eat or drink", ua: "3 речі, які можна їсти або пити", ok: ["hot chocolate", "chocolate", "biscuits", "biscuit", "cookie", "cookies", "gingerbread", "cake", "pizza", "apple", "banana", "milk", "tea", "juice", "water", "bread", "cheese", "egg", "jam", "bun", "ice cream", "sweets", "candy", "soup", "carrot", "tomato", "orange", "strawberry", "sandwich", "slush", "cupcake", "doughnut", "nut", "nuts", "fish", "pasta", "rice", "cocoa"] },
+          { e: "🏠", cat: "things in your house", ua: "3 речі у твоєму домі", ok: ["bed", "table", "chair", "sofa", "lamp", "tv", "door", "window", "oven", "fridge", "refrigerator", "microwave", "cup", "mug", "plate", "bowl", "fork", "knife", "spoon", "pan", "pot", "tap", "box", "book", "pen", "computer", "phone", "toy", "toys", "clock", "mirror", "bath", "shower", "carpet", "rug", "bag", "desk", "shelf", "picture", "teddy", "doll", "ball", "mop", "christmas tree", "tree"] }
+        ]
+      },
+      {
+        type: "order", min: 5, title: "Make the questions", ua: "Склади питання",
+        items: ["What is it?", "Who is it?", "What colour is it?", "Where is the owl?", "Do you like hot chocolate?"]
+      }
+    ]
   }
 ];

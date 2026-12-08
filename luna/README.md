@@ -20,6 +20,8 @@ Lessons:
 
 5. "Decorate the Christmas tree" (60 minutes) from the Christmas CVC Word Mat and bauble Flash Cards: tree warm-up (`type:"tree"`: pick the word for each picture bauble and it goes on the tree), first sound with bauble letters, build the word (`order` with `letters`, `baubles`, `sayWord`), the CVC story "Pip and the Big Red Box" with questions. Each task has `min` (minutes, shown as a badge). Audio is on words only, not on sentences or the story. Pictures in `img/xmas/`.
 
+6. "This or That? Winter talk" (60 minutes, speaking) from the This or That Winter Edition slides: `type:"tot"` (pick one of two pictures, then say why; mic or "I said it"), `type:"name3"` (Name 3 game with a 30-second timer; `ok` lists the accepted words), and review of What / Who / What colour / Where is it? Pictures in `img/tot/`.
+
 A lesson can show a YouTube cartoon before its tasks: `video: { id: "RbKPdwBOPF8", title, ua }` (id or full link).
 
 Pictures in tasks: `img` can be one path or a list (shows them side by side); `no:true` draws a red "no" sign over the picture.
