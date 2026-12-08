@@ -63,6 +63,46 @@
  ],
  "Homework": [
   {
+   "Set on": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Task": "Record a 1-minute voice message to a supplier. Use 2 present simple and 2 present continuous sentences.",
+   "Link": "",
+   "Due": "2026-12-08",
+   "Checked": true
+  },
+  {
+   "Set on": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Task": "Listen again and do Tasks 1 and 2 on the British Council page.",
+   "Link": "https://learnenglish.britishcouncil.org/free-resources/listening/b1/phone-call-customer",
+   "Due": "2026-12-08",
+   "Checked": true
+  },
+  {
+   "Set on": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Task": "Write 3 clarification phrases you will use in your next real work call.",
+   "Link": "",
+   "Due": "2026-12-08",
+   "Checked": true
+  },
+  {
+   "Set on": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Task": "Practise the \"Could you say that again?\" flashcards until every deck is learned.",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/alyona/phone.html",
+   "Due": "2026-12-10",
+   "Checked": false
+  },
+  {
+   "Set on": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Task": "Go to Errors from our lessons, press \"Test myself\" and say each correct sentence out loud.",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/alyona/#errors",
+   "Due": "2026-12-10",
+   "Checked": false
+  },
+  {
    "Set on": "2026-12-01",
    "Lesson": "Lesson 1 · Team meeting",
    "Task": "Listen to the meeting again with the transcript and do Task 2 on the British Council page.",
@@ -152,6 +192,118 @@
   }
  ],
  "Errors": [
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "Grammar",
+   "You said / word": "I'm needing a favour.",
+   "Better / meaning": "I need a favour.",
+   "Why / tip": "need is a state verb, so no -ing: I need, not I'm needing."
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "Grammar",
+   "You said / word": "What are you meaning by cash flow?",
+   "Better / meaning": "What do you mean by cash flow?",
+   "Why / tip": "mean is a state verb too: What do you mean? not What are you meaning?"
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "Grammar",
+   "You said / word": "What do you mean by extend?",
+   "Better / meaning": "What do you mean by extending?",
+   "Why / tip": "After by, use a noun or a verb + -ing."
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "Word choice",
+   "You said / word": "Hello, it's Alona.",
+   "Better / meaning": "Hello, this is Alona.",
+   "Why / tip": "On the phone, say who you are with this is."
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "Word choice",
+   "You said / word": "The pack is delivered.",
+   "Better / meaning": "The package was delivered.",
+   "Why / tip": "A box you get by post is a package. It happened in the past: was delivered."
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "Word choice",
+   "You said / word": "The item is broken.",
+   "Better / meaning": "The item arrived broken.",
+   "Why / tip": "Say how it came: The item arrived broken (or damaged)."
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "Word choice",
+   "You said / word": "So I am waiting for your proposal how to resolve this situation.",
+   "Better / meaning": "Could you tell me how you can resolve this?",
+   "Why / tip": "Ask a short, polite question instead."
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "Pronunciation",
+   "You said / word": "cash flow",
+   "Better / meaning": "/ˈkæʃ fləʊ/",
+   "Why / tip": "CASH flow"
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "Pronunciation",
+   "You said / word": "extension",
+   "Better / meaning": "/ɪkˈstenʃn/",
+   "Why / tip": "ex-TEN-sion"
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "Pronunciation",
+   "You said / word": "delivery",
+   "Better / meaning": "/dɪˈlɪvəri/",
+   "Why / tip": "de-LIV-er-y"
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "New word",
+   "You said / word": "cash flow",
+   "Better / meaning": "рух грошових коштів",
+   "Why / tip": "We're having some cash flow problems."
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "New word",
+   "You said / word": "to make an exception",
+   "Better / meaning": "зробити виняток",
+   "Why / tip": "I think we can make an exception this time."
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "New word",
+   "You said / word": "an extension",
+   "Better / meaning": "відстрочка, більше часу",
+   "Why / tip": "Could we have an extension?"
+  },
+  {
+   "Date": "2026-12-03",
+   "Lesson": "Lesson 2 · Phone calls",
+   "Type": "New word",
+   "You said / word": "to catch (= to hear)",
+   "Better / meaning": "розчути",
+   "Why / tip": "Sorry, I didn't catch that."
+  },
   {
    "Date": "2026-12-01",
    "Lesson": "Lesson 1 · Team meeting",
@@ -487,6 +639,13 @@
   }
  ],
  "Flashcards": [
+  {
+   "Topic": "Could you say that again? (phone calls)",
+   "Lesson": "Lesson 2",
+   "Date": "2026-12-03",
+   "What's inside": "8 phone call words, 8 clarifying phrases, key words, lines from the call, present simple vs continuous, word stress",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/alyona/phone.html"
+  },
   {
    "Topic": "Following a team meeting",
    "Lesson": "Lesson 1",

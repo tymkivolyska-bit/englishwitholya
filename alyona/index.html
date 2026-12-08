@@ -134,7 +134,8 @@ const TABS={Overview:"A4:C",Timetable:"A4:D",Homework:"A4:F",Errors:"A4:F",Focus
 /* The flashcard decks on each flashcards page (card ids are prefix + number). Progress is read from the same browser storage. */
 const DECKSETS={
  "cards.html":[{id:"ph",title:"Discipline phrases",n:9},{id:"w",title:"Key words",n:18},{id:"g",title:"Collocations",n:17},{id:"st",title:"Word stress",n:8}],
- "meeting.html":[{id:"mp",title:"Meeting vocabulary",n:7},{id:"mf",title:"Useful meeting phrases",n:8},{id:"mw",title:"Key words",n:15},{id:"mg",title:"Complete the sentences",n:12},{id:"ms",title:"Word stress",n:8}]
+ "meeting.html":[{id:"mp",title:"Meeting vocabulary",n:7},{id:"mf",title:"Useful meeting phrases",n:8},{id:"mw",title:"Key words",n:15},{id:"mg",title:"Complete the sentences",n:12},{id:"ms",title:"Word stress",n:8}],
+ "phone.html":[{id:"cw",title:"Phone call words",n:8},{id:"cc",title:"Clarifying phrases",n:8},{id:"cp",title:"Key words",n:15},{id:"cg",title:"Rebuild the call",n:8},{id:"ct",title:"Always or just now?",n:10},{id:"cs",title:"Word stress",n:8}]
 };
 const decksFor=link=>{const m=String(link||"").match(/([\w-]+\.html)/);return DECKSETS[m?m[1]:"cards.html"]||[]};
 
