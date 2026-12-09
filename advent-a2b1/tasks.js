@@ -984,14 +984,152 @@ window.ADVENT = {
         { type: "order", q: "Put the words in order.", answer: "I bought a new candle" }
       ] },
 
-    { day: 9, title: "Wrap up warm", skill: "Vocabulary · Winter clothes",
-      intro: "Match and choose.",
+    { day: 9, title: "Christmas films worth watching", skill: "Reading a film blog · Film opinions · but, although, despite…",
+      intro: "A blogger writes about the only Christmas films she thinks are worth watching. Read her opinions, learn useful words for talking about films, and learn how to say “It's not a good film, but I love it”. Then defend your favourite Christmas film! The article is for higher levels, so don't worry about every word: you only need the writer's opinion.",
+      glossary: [
+        { title: "Phrases from the article", rows: [
+          ["give something too much slack", "бути надто поблажливим до чогось"], ["suspend your disbelief", "на час повірити в неймовірне"], ["sappy", "сльозливо-сентиментальний"], ["saccharine /ˈsækərɪn/", "приторно-солодкий, нещирий"],
+          ["contrived /kənˈtraɪvd/", "надуманий, штучний"], ["lackluster (BrE lacklustre)", "нудний, тьмяний"], ["wholesome", "добрий, для всієї родини"], ["steal the show", "бути найкращим, усіх затьмарити"],
+          ["get a little old", "трохи набриднути"], ["do the heavy lifting", "тягнути все на собі"], ["in small doses", "потроху, маленькими порціями"], ["unrequited love", "нерозділене кохання"],
+          ["hold a grudge", "тримати образу"], ["make amends", "загладити провину"], ["hilarity ensues", "і починаються кумедні пригоди"], ["get your money's worth", "отримати все за свої гроші"]
+        ] },
+        { title: "American and British English", rows: [["favorite", "favourite"], ["lackluster", "lacklustre"], ["movie", "film"]] }
+      ],
       items: [
-        { type: "match", q: "Where do you wear it?", pairs: [["hat", "on your head"], ["gloves", "on your hands"], ["scarf", "around your neck"], ["boots", "on your feet"]] },
-        { type: "choice", q: "It's freezing! ___ your coat.", options: ["Put on", "Take off", "Turn on"], answer: 0 },
-        { type: "choice", q: "Gloves without separate fingers are called ___.", options: ["mittens", "socks", "sleeves"], answer: 0 },
-        { type: "gap", q: "A warm knitted top with long sleeves is a ___.", answer: ["jumper", "sweater", "pullover"] },
-        { type: "choice", q: "This hat is too small. Can I ___ a bigger one?", options: ["try on", "put off", "get in"], answer: 0 }
+        { type: "heading", text: "Task 1. Christmas films and you", sub: "Answer in full sentences. Then talk about your answers with your teacher." },
+        { type: "write", q: "Finish the sentence: The perfect Christmas film is…" },
+        { type: "write", q: "Do you watch the same Christmas or New Year films every year? Which ones?" },
+        { type: "write", q: "Which Christmas film do people love, but you think is not so good (overrated)?" },
+        { type: "write", q: "Why do TV channels show so many Christmas films in December?" },
+
+        { type: "heading", text: "Task 2. Guess the clichés", sub: "The article is called “the only christmas films worth watching”. A cliché is an idea we see too often. Does the writer complain about these clichés? Guess first, then read the introduction of the article and check." },
+        { type: "choice", q: "Two people who look the same swap places by mistake.", options: ["Yes, she complains", "No, not in the article"], answer: 0 },
+        { type: "choice", q: "A talking animal saves Christmas.", options: ["Yes, she complains", "No, not in the article"], answer: 1 },
+        { type: "choice", q: "A woman leaves her big-city job for a man in a small town.", options: ["Yes, she complains", "No, not in the article"], answer: 0 },
+        { type: "choice", q: "A cute child actor.", options: ["Yes, she complains", "No, not in the article"], answer: 0 },
+        { type: "choice", q: "A bad guy steals all the presents.", options: ["Yes, she complains", "No, not in the article"], answer: 1 },
+        { type: "choice", q: "A happy character who is only there to spread Christmas joy.", options: ["Yes, she complains", "No, not in the article"], answer: 0 },
+        { type: "choice", q: "A snowstorm traps everyone in one house.", options: ["Yes, she complains", "No, not in the article"], answer: 1 },
+        { type: "choice", q: "A weak, unbelievable love story.", options: ["Yes, she complains", "No, not in the article"], answer: 0 },
+        { type: "choice", q: "A lesson about “the true meaning of Christmas”.", options: ["Yes, she complains", "No, not in the article"], answer: 0 },
+
+        { type: "heading", text: "Task 3. The four parts of the article", sub: "Look quickly at the four section headings (they are all in small letters, like in many personal blogs). What does each heading mean?" },
+        { type: "match", q: "Match the heading with its meaning.", pairs: [
+          ["1. christmas as a background character", "films that happen at Christmas but are really about something else"],
+          ["2. stacked cast makes up for everything else", "weak films saved by famous, talented actors"],
+          ["3. childhood nostalgia is doing the heavy lifting", "films I loved as a child, though they are not that good now"],
+          ["4. essential christmas viewing", "the films you simply have to watch every December"]
+        ] },
+        { type: "choice", q: "So, what does the writer think of Christmas films?", options: ["Something in between: she laughs at the clichés, but she still watches and loves many of the films.", "She hates all Christmas films.", "She loves every Christmas film."], answer: 0 },
+
+        { type: "heading", text: "Task 4. Read your part", sub: "Read one section (your teacher tells you which one), or all four if you can. For each film, choose the writer's opinion: + (she likes it), – (she doesn't think it's good) or mixed. Then tell the class about your films." },
+        { type: "match", q: "Section 1: christmas as a background character. She likes all five films (+). Why?", pairs: [
+          ["The Apartment (1960)", "almost perfect; the happy Christmas setting is very different from the lonely story"],
+          ["Little Women (2019)", "Greta Gerwig's directing and the story that jumps between past and present"],
+          ["Edward Scissorhands (1990)", "only a little Christmassy, but the ending is unforgettable"],
+          ["Last Holiday (2006)", "it says that things and shopping are not important, and the food"],
+          ["Black Christmas (1974)", "a clever film about violence against women"]
+        ] },
+        { type: "match", q: "Section 2: stacked cast makes up for everything else", pairs: [["This Is Christmas (2022)", "mixed: she watches it for one actor"], ["Love Actually (2003)", "–: not a good film, but fun to shout at"], ["The Preacher's Wife (1996)", "mixed: the two main actors are great together"], ["Happiest Season (2020)", "mixed: sometimes unbelievable, but sweet"]] },
+        { type: "match", q: "Section 3: childhood nostalgia is doing the heavy lifting", pairs: [["A Christmas Story (1983)", "mixed: nostalgia, but she is a bit bored of it now"], ["The Nightmare Before Christmas (1993)", "mixed: beautiful animation, thin story, too long"], ["How the Grinch Stole Christmas (2000)", "mixed: Jim Carrey saves a weak film, and she still cries"]] },
+        { type: "match", q: "Section 4: essential christmas viewing", pairs: [["The Holiday (2006)", "+: the actors, the music and two different love stories"], ["National Lampoon's Christmas Vacation (1989)", "+: it laughs at Christmas but is still sincere"], ["Home Alone 1 & 2 (1990, 1992)", "+: watch both; she prefers the New York one"], ["Elf (2003)", "+: a true classic"]] },
+
+        { type: "heading", text: "Task 5. Which film is it?", sub: "Use your notes and what your classmates told you." },
+        { type: "choice", q: "She watches it in the quiet week between Christmas and New Year.", options: ["Little Women", "Elf", "The Apartment", "Love Actually"], answer: 0 },
+        { type: "choice", q: "She enjoys shouting at the screen while she watches it.", options: ["Love Actually", "The Holiday", "Edward Scissorhands", "A Christmas Story"], answer: 0 },
+        { type: "choice", q: "She still cries at the ending, but she thinks the story is weak.", options: ["How the Grinch Stole Christmas", "Elf", "Black Christmas", "Happiest Season"], answer: 0 },
+        { type: "choice", q: "She wishes the two main actors had made a romantic comedy together.", options: ["The Preacher's Wife", "Love Actually", "Last Holiday", "Home Alone"], answer: 0 },
+        { type: "choice", q: "She prefers the second film because it happens in a bigger city.", options: ["Home Alone 2", "This Is Christmas", "The Nightmare Before Christmas", "Little Women"], answer: 0 },
+        { type: "choice", q: "She calls it one of the greatest films ever made.", options: ["Black Christmas", "Elf", "The Holiday", "A Christmas Story"], answer: 0 },
+        { type: "choice", q: "She likes its music by Hans Zimmer.", options: ["The Holiday", "The Apartment", "Edward Scissorhands", "How the Grinch Stole Christmas"], answer: 0 },
+        { type: "choice", q: "She thinks it would be better if it were shorter.", options: ["The Nightmare Before Christmas", "Elf", "Last Holiday", "The Preacher's Wife"], answer: 0 },
+        { type: "choice", q: "She likes that it laughs at Christmas but is still sincere.", options: ["National Lampoon's Christmas Vacation", "Love Actually", "Little Women", "Happiest Season"], answer: 0 },
+        { type: "choice", q: "She watches it mainly for one actor.", options: ["This Is Christmas", "Home Alone", "The Apartment", "A Christmas Story"], answer: 0 },
+
+        { type: "heading", text: "Task 6. Words for talking about films", sub: "Find these phrases in the article. Read the sentence around each one and guess the meaning. The word list at the top has translations." },
+        { type: "match", q: "Phrases 1–8", pairs: [
+          ["give something too much slack", "accept too many faults in something"],
+          ["suspend your disbelief", "choose to believe something unrealistic so you can enjoy a story"],
+          ["sappy", "emotional in a silly, exaggerated way"],
+          ["saccharine", "so sweet and sentimental that it feels false"],
+          ["contrived", "clearly planned or artificial; not believable"],
+          ["lackluster", "boring, with no energy or excitement"],
+          ["wholesome", "good and right for the whole family"],
+          ["steal the show", "be the best performer in something"]
+        ] },
+        { type: "match", q: "Phrases 9–16", pairs: [
+          ["get a little old", "become boring because you have seen it too often"],
+          ["do the heavy lifting", "be the main reason something works"],
+          ["in small doses", "a little at a time, not too much"],
+          ["unrequited love", "love for someone who doesn't love you back"],
+          ["hold a grudge", "stay angry with someone for a long time"],
+          ["make amends", "do something to fix a wrong you did"],
+          ["hilarity ensues", "lots of funny situations follow (often said ironically)"],
+          ["get your money's worth", "get full value for the money or time you spend"]
+        ] },
+
+        { type: "heading", text: "Task 7. Good or bad?", sub: "Would you use each phrase to praise a film (+), to criticise a film (–), or both (+/–)? (Unrequited love, hold a grudge and make amends are about the story, not about how good the film is.)" },
+        { type: "match", q: "Praise, criticise or both?", pairs: [
+          ["wholesome", "praise (+)"], ["steal the show", "praise (+)"], ["get your money's worth", "praise (+)"],
+          ["sappy", "criticise (–)"], ["saccharine", "criticise (–)"], ["contrived", "criticise (–)"], ["lackluster", "criticise (–)"], ["get a little old", "criticise (–)"], ["give something too much slack", "criticise (–)"],
+          ["suspend your disbelief", "both (+/–)"], ["do the heavy lifting", "both (+/–)"], ["in small doses", "both (+/–)"], ["hilarity ensues", "both (+/–)"]
+        ] },
+        { type: "heading", text: "Say it right", sub: "Which syllable is stressed? Say each word out loud." },
+        { type: "choice", q: "saccharine", options: ["SAC-cha-rine", "sac-CHA-rine", "sac-cha-RINE"], answer: 0 },
+        { type: "choice", q: "contrived", options: ["con-TRIVED", "CON-trived"], answer: 0 },
+        { type: "choice", q: "lackluster", options: ["LACK-lus-ter", "lack-LUS-ter", "lack-lus-TER"], answer: 0 },
+        { type: "choice", q: "wholesome", options: ["WHOLE-some", "whole-SOME"], answer: 0 },
+        { type: "choice", q: "unrequited", options: ["un-re-QUI-ted", "UN-re-qui-ted", "un-RE-qui-ted"], answer: 0 },
+        { type: "choice", q: "amends", options: ["a-MENDS", "A-mends"], answer: 0 },
+        { type: "choice", q: "ensues", options: ["en-SUES", "EN-sues"], answer: 0 },
+        { type: "choice", q: "nostalgia", options: ["nos-TAL-gia", "NOS-tal-gia", "nos-tal-GIA"], answer: 0 },
+        { type: "choice", q: "juxtapose", options: ["JUX-ta-pose", "jux-TA-pose", "jux-ta-POSE"], answer: 0 },
+
+        { type: "heading", text: "Task 8. Grammar: “It's not a good film, but I love it”", sub: "The writer often says a film is weak, but she still likes it. Read the sentences and answer the questions." },
+        { type: "reading", text: "a) It isn't a good film, **but** it's great fun to watch with friends.\nb) **Admittedly**, the plot makes no sense. **Still**, I watch it every year.\nc) **For all** its flaws, it's a film I'll always love.\nd) **While** the story is thin, the animation is stunning.\ne) **Even though** I know every line, I cry at the ending.\nf) The script is weak. The cast, **however**, is excellent." + "\ng) **Despite** its silly plot, it's a family favourite." },
+        { type: "choice", q: "Is the speaker's opinion in sentences a–g positive or negative overall?", options: ["Positive", "Negative"], answer: 0 },
+        { type: "choice", q: "Which part of the sentence carries the main opinion?", options: ["The part without the concession word (usually the second half)", "The part with while / despite / even though"], answer: 0 },
+        { type: "choice", q: "Which words come before a noun (like “its flaws”, “its silly plot”)?", options: ["despite, for all", "while, even though", "but, still"], answer: 0 },
+        { type: "choice", q: "Which words come before subject + verb (like “the story is thin”)?", options: ["while, even though, although", "despite, for all", "admittedly, however"], answer: 0 },
+        { type: "choice", q: "Which words stand alone, with a comma, at the start or in the middle of a sentence?", options: ["admittedly, still, however", "despite, for all", "while, even though"], answer: 0 },
+        { type: "choice", q: "Which words are more conversational (used more when we speak)?", options: ["but, still", "however, while, despite, for all"], answer: 0 },
+        { type: "reading", text: "**while / even though / although** + subject + verb: **While** the story is thin, …\n**despite / for all** + noun (or -ing): **Despite** its silly plot, … / **For all** its flaws, …\n**admittedly** + sentence (comma after it): **Admittedly**, the plot makes no sense.\n**still / however**: new sentence, or in the middle with commas: The cast, **however**, is excellent.\n**but** + subject + verb, in the same sentence: It isn't good, **but** it's fun.\n\nSay it with strong stress: For ALL its FLAWS, I LOVE it." },
+
+        { type: "heading", text: "Task 9. Join the sentences", sub: "Choose the correct way to join the two sentences with the word in brackets. Example: The plot is silly. It's a family favourite. (DESPITE) → Despite its silly plot, it's a family favourite." },
+        { type: "choice", q: "The script is sappy. The actors are brilliant. (WHILE)", options: ["While the script is sappy, the actors are brilliant.", "While the sappy script, the actors are brilliant.", "The script is sappy while, the actors are brilliant."], answer: 0 },
+        { type: "choice", q: "The ending is contrived. I still enjoyed it. (EVEN THOUGH)", options: ["Even though the ending is contrived, I still enjoyed it.", "Even though the contrived ending, I still enjoyed it.", "Even the ending is contrived though, I still enjoyed it."], answer: 0 },
+        { type: "choice", q: "It's a lackluster sequel. The soundtrack is wonderful. (HOWEVER)", options: ["It's a lackluster sequel. The soundtrack, however, is wonderful.", "However it's a lackluster sequel the soundtrack is wonderful.", "It's a lackluster sequel however the soundtrack wonderful."], answer: 0 },
+        { type: "choice", q: "The dialogue is saccharine. It's a lovely film for children. (ADMITTEDLY)", options: ["Admittedly, the dialogue is saccharine, but it's a lovely film for children.", "Admittedly the saccharine dialogue, it's a lovely film for children.", "The dialogue is admittedly, saccharine it's a lovely film for children."], answer: 0 },
+        { type: "choice", q: "It has a lot of flaws. I'll always love it. (FOR ALL)", options: ["For all its flaws, I'll always love it.", "For all it has a lot of flaws, I'll always love it.", "For all, its flaws I'll always love it."], answer: 0 },
+        { type: "choice", q: "The jokes get a little old. I watch it every December. (DESPITE)", options: ["Despite the jokes getting a little old, I watch it every December.", "Despite the jokes get a little old, I watch it every December.", "Despite of the jokes, they get a little old, I watch it every December."], answer: 0 },
+        { type: "write", q: "Now write two sentences of your own about a film you know. Use two different words: but, while, even though, despite, for all, admittedly, however." },
+
+        { type: "heading", text: "Task 10. A mini review", sub: "Complete the review of a (made-up) film with the words and phrases.", bank: ["admittedly", "contrived", "for all", "hilarity ensues", "in small doses", "lackluster", "money's worth", "sappy", "steals the show", "suspend your disbelief", "wholesome"] },
+        { type: "gap", q: "Snowed In at Fern Lodge is the kind of film you should probably watch ___.", answer: ["in small doses"] },
+        { type: "gap", q: "Two strangers get trapped in a mountain cabin on Christmas Eve, and, of course, ___.", answer: ["hilarity ensues"] },
+        { type: "gap", q: "___, the plot is very contrived: why would a top lawyer drive into a snowstorm to deliver one parcel?", answer: ["Admittedly"] },
+        { type: "gap", q: "Admittedly, the plot is very ___: why would a top lawyer drive into a snowstorm to deliver one parcel?", answer: ["contrived"] },
+        { type: "gap", q: "You will need to ___ more than once.", answer: ["suspend your disbelief"] },
+        { type: "gap", q: "The romance is ___, …", answer: ["lackluster", "lacklustre"] },
+        { type: "gap", q: "… and the final speech about family is so ___ that I groaned out loud.", answer: ["sappy"] },
+        { type: "gap", q: "But the grandmother, played by a 78-year-old theatre actress, completely ___.", answer: ["steals the show"] },
+        { type: "gap", q: "___ its faults, it's a wholesome, cosy watch.", answer: ["For all"] },
+        { type: "gap", q: "For all its faults, it's a ___, cosy watch.", answer: ["wholesome"] },
+        { type: "gap", q: "At £3.99 to rent, you'll get your ___.", answer: ["money's worth", "moneys worth"] },
+        { type: "write", q: "Extra: rewrite the review so it is completely negative, or completely positive." },
+
+        { type: "heading", text: "Task 11. The Christmas Film Court", sub: "A game for the class (or with your teacher)." },
+        { type: "reading", text: "**1. Sort the films.** In groups of three, take the films from Task 1 or your own favourites. Put them into the writer's four groups, or invent one new group with a fun, blog-style heading (for example “so bad it's good”).\n\n**2. Put a film on trial.** Each group chooses one film.\n• The **prosecutor** says it should NOT be on the “essential viewing” list (1 minute).\n• The **defender** says it deserves its place (1 minute).\n• The **judge** asks one question. Then the whole class votes!\n\n**Useful language**\nProsecutor: Let's be honest, … / It's lackluster at best. / The plot is so contrived that… / Nostalgia is doing all the heavy lifting here.\nDefender: Admittedly, …, but… / For all its flaws, … / You have to suspend your disbelief, but then… / X absolutely steals the show.\nJudge: Could you give an example? / Would you watch it again next year? / Isn't that just nostalgia talking?" },
+        { type: "heading", text: "Or talk about it", sub: "For one-to-one lessons or a quiet group. Write short answers, then discuss them with your teacher." },
+        { type: "write", q: "The writer likes Christmas cheer “in small doses”. How much Christmas content is too much for you?" },
+        { type: "write", q: "Why do people forgive clichés in Christmas films, but hate them in other films?" },
+        { type: "write", q: "Can a film be bad but still worth watching? Give an example." },
+        { type: "write", q: "Is it nostalgia or quality that makes us watch childhood films again?" },
+        { type: "write", q: "Would you trust a personal blog review more or less than a professional critic? Why?" },
+
+        { type: "heading", text: "Homework: write your own blog post", sub: "Write 150–250 words in the same informal style. Choose a title like “the only ___ worth ___”, for example “the only New Year traditions worth keeping” or “the only winter songs worth hearing twice”." },
+        { type: "checklist", title: "Your post must have:", items: ["a short introduction that complains about the clichés", "three groups with fun, blog-style headings", "2–3 things in each group, with your opinion and a reason", "at least six phrases from Task 6", "at least three different structures from Task 8 (but, while, despite…)", "a friendly ending that invites readers to disagree in the comments"] },
+        { type: "write", q: "Write your blog post here." }
       ] },
 
     { day: 10, title: "Traditions around the world", skill: "Reading",
