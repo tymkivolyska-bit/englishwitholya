@@ -385,6 +385,41 @@
   ],
   "homework": [
     {
+      "due": "2026-12-14",
+      "dueLabel": "Monday, 14 December",
+      "lesson": "Lesson 7 · Say It Like Her",
+      "note": "Do these before the next lesson and send your recordings to your teacher. Tick each task when it is done. Your notes stay on this device.",
+      "link": {
+        "url": "https://www.youtube.com/watch?v=AU5vwRyKgNE",
+        "label": "Watch Lydia Millen's haul (YouTube, 20:00 to 21:41)"
+      },
+      "phrasesTitle": "Your haul toolkit from the lesson",
+      "phrases": [
+        "5 target expressions: You're going to lose your mind · the ___ of dreams · I cannot tell you the joy of + -ing · It just makes me feel so ___ and ___ · I literally feel like a ___",
+        "5 voice tricks: long vowels (so beau~tiful) · pitch jump on the key word (tops of DREAMS) · pause before the reveal · repetition (Beautiful. Absolutely beautiful.) · intensifiers (absolutely, literally, so)",
+        "Connected speech: didja (did you) · gonna (going to) · gotta (got to) · im Pilates · browm boots · wotcha (what you)",
+        "Model: I've got to show you this coat… This is like the winter coat of dreams. Look at this collar! I literally feel like a film star in this."
+      ],
+      "tasks": [
+        {
+          "id": "l7hw1",
+          "title": "Homework 1 · Your own haul",
+          "detail": "Record a 60-second voice note or video “haul” about something you bought recently, or a Black Friday wish-list item. Plan it here first, then record it and send it to your teacher. No time for Round C (a real haul) in class? Do it here.",
+          "words": null,
+          "draft": true,
+          "phrases": true,
+          "check": "5 target expressions · 3 voice tricks · 2 connected-speech forms (didja, gonna, im Pilates …)"
+        },
+        {
+          "id": "l7hw2",
+          "title": "Homework 2 · Shadow again",
+          "detail": "Shadow the extract (20:00 to 21:41) three more times this week. Use the five steps from the lesson: 1 listen and read, 2 mumble along, 3 chunks (stop at each /), 4 full speed with her, 5 record and compare. Send your best recording.",
+          "words": null,
+          "check": "Pitch jumps on the key words · long vowels · pauses · linking"
+        }
+      ]
+    },
+    {
       "due": "2026-12-03",
       "dueLabel": "Thursday, 3 December",
       "lesson": "Lesson 6 · Backstage: Talking to the Press",
