@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Films Worth Watching · Day 9</title>
+<meta name="theme-color" content="#f1eeea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f1eeea; --card: #fbf9f6; --ink: #3d3a38; --soft: #6d6764;
+  --red: #8e1b2c; --line: #9b3446; --green: #2f6b3f; --ok: #2f6b3f; --bad: #b3261e;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--red); }
+.wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 60px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.back { color: var(--red); text-decoration: none; letter-spacing: .04em; }
+.back:hover { text-decoration: underline; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--soft); cursor: pointer; user-select: none; }
+.toggle input { accent-color: var(--red); width: 18px; height: 18px; }
+
+header.hero { text-align: center; margin: 28px 0 20px; }
+.daynum { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 88px; line-height: 1;
+  background: linear-gradient(170deg, #e47784 0%, #b42238 28%, #7c0f22 55%, #a8213a 78%, #d45263 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px #6a0c1c;
+  filter: drop-shadow(0 4px 4px rgba(80,10,20,.28)); }
+.hero h1 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--red); font-size: clamp(40px, 9vw, 60px); line-height: 1.05; margin: 8px 0 8px; letter-spacing: -.01em; }
+.hero .meta { color: var(--soft); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+.stages-nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 18px 0 30px; }
+.stages-nav a { font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--red); background: var(--card); }
+.stages-nav a.done { background: var(--red); color: #fff; }
+
+section.stage { background: var(--card); border: 1.5px solid var(--line); padding: 22px 22px 26px; margin-bottom: 22px; scroll-margin-top: 12px; }
+.stage-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #e3d5d3; padding-bottom: 10px; margin-bottom: 14px; }
+.stage-head h2 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--red); font-size: 32px; margin: 0; line-height: 1.1; }
+.stage-head .kicker { display: block; font-style: normal; font-family: "Inter", sans-serif; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); font-weight: 700; margin-bottom: 2px; }
+.tmeta { font-size: 14px; color: var(--soft); white-space: nowrap; }
+h3 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; margin: 22px 0 8px; color: var(--ink); }
+h3:first-of-type { margin-top: 4px; }
+.instr { color: var(--soft); margin: 0 0 12px; }
+
+.tnote { background: #f6ece9; border-left: 3px solid var(--red); padding: 10px 14px; margin: 12px 0; font-size: 16px; }
+.tnote b { color: var(--red); font-weight: 700; }
+body:not(.teacher) .tnote, body:not(.teacher) .tmeta { display: none; }
+
+ol.q { padding-left: 24px; margin: 0; }
+ol.q > li { margin: 0 0 14px; padding-left: 4px; }
+
+/* lead-in pictures */
+.pics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 6px 0 16px; }
+.pics figure { margin: 0; }
+.pics img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 60%; display: block; border-radius: 4px; }
+.pics figcaption { font-size: 13px; color: var(--soft); text-align: center; margin-top: 4px; }
+
+/* inputs */
+select, input[type=text], textarea {
+  font: inherit; font-size: 17px; color: var(--ink); background: #fff;
+  border: 1px solid #cdbfbd; border-radius: 6px; padding: 8px 10px; max-width: 100%;
+}
+textarea { width: 100%; min-height: 70px; resize: vertical; line-height: 1.45; }
+input[type=text] { width: 100%; }
+select:focus, input:focus, textarea:focus { outline: 2px solid rgba(142,27,44,.35); border-color: var(--red); }
+.ok { border-color: var(--ok) !important; background: #eef6ef !important; }
+.bad { border-color: var(--bad) !important; background: #fbeeed !important; }
+
+.match { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.match-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; }
+.match-row select { width: 100%; }
+.defs { list-style: none; padding: 0; margin: 0 0 14px; font-size: 16px; }
+.defs li { padding: 3px 0; }
+.defs b { color: var(--red); }
+
+.choices { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.choice { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #ddd0ce; border-radius: 6px; padding: 9px 12px; cursor: pointer; background: #fff; }
+.choice input { margin-top: 5px; accent-color: var(--red); }
+.choice.ok { border-color: var(--ok); background: #eef6ef; }
+.choice.bad { border-color: var(--bad); background: #fbeeed; }
+
+.tfng { display: inline-flex; gap: 6px; margin: 6px 0; }
+.tfng button { font: inherit; font-size: 15px; min-width: 52px; padding: 4px 10px; border: 1px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; cursor: pointer; }
+.tfng button.sel { background: var(--red); color: #fff; }
+.tfng button.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.tfng button.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+.fix { margin-top: 4px; }
+
+.btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.btn { font: inherit; font-size: 16px; letter-spacing: .04em; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--red); background: var(--red); color: #fff; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--red); }
+.btn:hover { filter: brightness(1.08); }
+.score { align-self: center; font-size: 16px; color: var(--soft); }
+.answer { margin-top: 6px; font-size: 16px; color: var(--green); background: #eef6ef; border-radius: 6px; padding: 6px 10px; }
+
+.article-card { border: 1.5px solid var(--line); background: #fff; padding: 18px 20px; text-align: center; margin: 4px 0 18px; }
+.article-card .pub { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.article-card .atitle { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; font-weight: 400; color: var(--ink); line-height: 1.2; margin: 6px 0 4px; }
+.article-card .asub { font-style: italic; color: var(--soft); margin-bottom: 4px; }
+.article-card .by { font-size: 15px; color: var(--soft); margin-bottom: 14px; }
+.article-card .btn { text-decoration: none; display: inline-block; }
+
+.preds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.preds label { display: flex; gap: 8px; align-items: center; font-size: 15px; color: var(--soft); }
+.headings { padding-left: 22px; margin: 8px 0 0; }
+.headings li { margin: 4px 0; }
+
+.timer { display: inline-flex; gap: 8px; align-items: center; font-family: "Fredoka", sans-serif; font-size: 20px; color: var(--red); margin-left: 6px; }
+.timer button { font: inherit; font-family: "Inter", sans-serif; font-size: 14px; border: 1px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+
+.sayings { margin: 0 0 10px; padding-left: 0; list-style: none; }
+.sayings li { font-family: "Instrument Serif", Georgia, serif; font-size: 24px; font-style: italic; color: var(--red); margin: 4px 0; }
+
+.guide-tip { border: 1px dashed #cdbfbd; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; background: #fffdfb; }
+.guide-tip input { margin-bottom: 6px; font-weight: 700; }
+.vocab-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.chip { font-size: 14px; border: 1px solid #ddd0ce; border-radius: 999px; padding: 2px 10px; background: #fff; color: var(--soft); }
+.chip.used { background: var(--green); border-color: var(--green); color: #fff; }
+.count { font-size: 15px; color: var(--soft); margin-top: 6px; }
+
+details.key { background: var(--card); border: 1.5px solid var(--line); padding: 14px 22px; margin-bottom: 22px; }
+details.key summary { cursor: pointer; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; font-weight: 400; color: var(--red); }
+details.key dl { margin: 12px 0 0; font-size: 16px; }
+details.key dt { font-weight: 700; margin-top: 10px; }
+details.key dd { margin: 2px 0 0 0; }
+
+.finish { text-align: center; margin-top: 30px; }
+.embed-wrap { display: flex; justify-content: center; margin: 0 0 18px; }
+.embed-wrap .substack-post-embed { display: none; }
+.embed-wrap iframe { max-width: 100% !important; }
+.small { font-size: 14px; color: var(--soft); }
+.linkbtn { background: none; border: 0; font: inherit; font-size: 14px; color: var(--soft); text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  section.stage { padding: 18px 14px 22px; }
+  .match-row { grid-template-columns: 1fr; gap: 4px; }
+  .pics { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .preds { grid-template-columns: 1fr; }
+}
+/* day 9 extras */
+.pick { display: inline-flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.pick button { font: inherit; font-size: 15px; padding: 4px 12px; border: 1px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; cursor: pointer; }
+.pick button.sel { background: var(--red); color: #fff; }
+.pick button.yes { background: var(--ok); border-color: var(--ok); color: #fff; }
+.pick button.no { background: var(--bad); border-color: var(--bad); color: #fff; }
+.box { display: flex; flex-wrap: wrap; gap: 6px; border: 1.5px solid var(--line); border-radius: 6px; padding: 10px 12px; margin: 0 0 14px; background: #fff; }
+.box span { font-weight: 700; color: var(--red); }
+.box span:not(:last-child)::after { content: "·"; color: var(--soft); font-weight: 400; margin-left: 6px; }
+.review { background: #fff; border: 1px solid #ddd0ce; border-radius: 6px; padding: 14px 16px; line-height: 2.2; }
+.review input { width: 170px; display: inline-block; padding: 2px 6px; font-size: 16px; }
+.review .n { font-size: 13px; color: var(--soft); font-weight: 700; }
+.examples { list-style: none; padding: 0; margin: 0 0 12px; }
+.examples li { background: #fff; border-left: 3px solid var(--line); padding: 6px 12px; margin: 6px 0; font-style: italic; }
+.examples li b { font-style: normal; color: var(--red); }
+.reveal { margin-top: 10px; }
+.reveal summary { cursor: pointer; color: var(--red); font-weight: 700; font-size: 15px; }
+.reveal .answer { margin-top: 8px; }
+.letters { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 6px 0 10px; }
+.word { display: inline-flex; gap: 2px; }
+.word button { font: inherit; font-size: 19px; padding: 2px 8px; border: 1px solid #ddd0ce; background: #fff; color: var(--ink); border-radius: 4px; cursor: pointer; }
+.word button.sel { background: var(--red); border-color: var(--red); color: #fff; }
+.word button.yes { background: var(--ok); border-color: var(--ok); color: #fff; }
+.word button.no { background: var(--bad); border-color: var(--bad); color: #fff; }
+.word button.miss { outline: 2px dashed var(--ok); }
+.uselang { font-size: 16px; padding-left: 20px; margin: 4px 0 10px; }
+.uselang li { margin: 4px 0; }
+.uselang b { color: var(--red); }
+.hwlist { list-style: none; padding-left: 0; margin: 6px 0 12px; }
+.hwlist li { margin: 4px 0; }
+.hwlist label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.hwlist input { margin-top: 6px; accent-color: var(--red); }
+.mfp { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 4px; }
+.mfp th, .mfp td { border-bottom: 1px solid #e3d5d3; padding: 7px 6px; text-align: left; vertical-align: top; }
+.mfp th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.mfp td:first-child { font-weight: 700; color: var(--red); }
+.table-scroll { overflow-x: auto; }
+.ticks { display: flex; flex-direction: column; gap: 6px; }
+.ticks label { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #ddd0ce; border-radius: 6px; padding: 7px 12px; background: #fff; cursor: pointer; }
+.ticks input { margin-top: 6px; accent-color: var(--red); }
+.ticks label.yes { border-color: var(--ok); background: #eef6ef; }
+.ticks label.no { border-color: var(--bad); background: #fbeeed; }
+.ticks label.miss { outline: 2px dashed var(--ok); }
+.groups { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.groups button { font: inherit; font-size: 15px; padding: 5px 14px; border: 1.5px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; cursor: pointer; }
+.groups button.sel { background: var(--red); color: #fff; }
+.film { border: 1px solid #ddd0ce; border-radius: 6px; background: #fff; padding: 10px 12px; margin: 0 0 10px; }
+.film > b { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 22px; color: var(--red); }
+.film .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.film .row input { font-size: 16px; }
+.sortrow { display: grid; grid-template-columns: 220px 1fr; gap: 8px; align-items: center; border-bottom: 1px dashed #e3d5d3; padding: 4px 0; }
+.sortrow .pick { margin: 2px 0; }
+.frame { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.verdict { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 24px; color: var(--red); text-align: center; margin: 6px 0 12px; }
+@media (max-width: 560px) {
+  .film .row, .frame { grid-template-columns: 1fr; }
+  .sortrow { grid-template-columns: 1fr; }
+  .review input { width: 140px; }
+  .mfp thead { display: none; } .mfp tr { display: block; border-bottom: 1px solid #e3d5d3; padding: 8px 0; } .mfp td { display: block; border: 0; padding: 1px 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../">&larr; Advent calendar</a>
+    <label class="toggle"><input type="checkbox" id="teacherMode"> Teacher notes</label>
+  </div>
+
+  <header class="hero">
+    <div class="daynum">9</div>
+    <h1>Christmas Films Worth Watching</h1>
+    <div class="meta">Reading, vocabulary + grammar · B2/C1 · about 90 minutes</div>
+  </header>
+
+  <div class="tnote">
+    <b>Aims.</b> Main: Ss read an informal opinion blog for gist and for the writer’s attitude. Subsidiary: informal evaluative phrases (<i>sappy, contrived, lackluster, steals the show, gets a little old</i>); concession in reviews (<i>admittedly, for all its flaws, while…, even though…</i>); fluency when giving and justifying opinions.<br><br>
+    <b>Assumptions.</b> Ss know basic film words (plot, cast, sequel, ending) and have seen at least some well-known Christmas films.<br><br>
+    <b>Before the lesson.</b> The text is long (about 3,300 words): the jigsaw in Stage 3 means each S reads only one section in detail. <b>One-to-one:</b> the S reads sections 1 and 4; you read sections 2 and 3 in advance and “teach” them in Stage 3. The article mentions adult themes: affairs (<i>The Apartment</i>), a horror film (<i>Black Christmas</i>), a terminal illness (<i>Last Holiday</i>) and a character coming out (<i>Happiest Season</i>). Fine for adult groups; with a younger or more conservative group, give section 1 to a strong S and keep it brief. Check the answer keys against the live article before class, in case the writer has edited it.<br><br>
+    <b>Anticipated problems.</b> Informal style (lower-case headings, slang, ironic tone): point it out in Stage 2 (<i>Is this a newspaper review? How do you know?</i>). American spellings and words (<i>favorite, lackluster, movie</i>): board them with the British form (<i>favourite, lacklustre, film</i>). Ss take irony literally: use the verdict column in Exercise 3 (+ / – / mixed) and ask for evidence. Unknown films: Ss only need the writer’s opinion, not the plot; allow 1 minute to search for a still. Pronunciation (<i>saccharine, contrived, nostalgia, juxtapose</i>): drill in Stage 4 and mark stress.<br><br>
+    <b>Timing.</b> 90 min. For 60 min, skip Exercise 6 and shorten Stage 7 to the ranking task.<br><br>
+    <b>Miro board:</b> the same lesson as an interactive board for online classes: <a href="MIRO_URL" target="_blank" rel="noopener">open the board</a>.
+  </div>
+
+  <nav class="stages-nav" id="stagesNav"></nav>
+
+  <!-- Stage 1 -->
+  <section class="stage" id="s1" data-title="Lead-in">
+    <div class="stage-head"><h2><span class="kicker">Stage 1</span>Lead-in</h2><span class="tmeta">7 min · T–S, S–S</span></div>
+    <div class="tnote"><b>Aim:</b> to raise interest and activate vocabulary for talking about films. Board <i>The perfect Christmas film is…</i> and elicit 2–3 endings. Pairs discuss the questions for 4 minutes. Open-class feedback: collect film titles on one side of the board. You will use them again in Stage 7.</div>
+    <div class="verdict">The perfect Christmas film is…</div>
+    <input type="text" data-save="perfect" placeholder="…one you can watch half-asleep on the sofa">
+    <h3>Talk about it <span class="timer" data-secs="240"><span>4:00</span><button type="button">Start</button></span></h3>
+    <ol class="q">
+      <li>Do you watch the same Christmas or New Year films every year? Which ones?</li>
+      <li>Which festive film do people love but you find overrated?</li>
+      <li>Why do you think TV channels show so many Christmas films in December?</li>
+    </ol>
+    <textarea data-save="titles" placeholder="Films we mentioned (you’ll need them in Stage 7)…" style="min-height:58px"></textarea>
+  </section>
+
+  <!-- Stage 2 -->
+  <section class="stage" id="s2" data-title="Gist">
+    <div class="stage-head"><h2><span class="kicker">Stage 2</span>Prediction and gist reading</h2><span class="tmeta">10 min · S–S, S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> practice in predicting content and reading quickly for the main idea. Show only the title and ask: <i>Is the writer a fan of Christmas films? What does “the only” tell you?</i> Pairs do Exercise 1, then Ss read <b>only the introduction</b> to check (3 min). Then Ss skim the four section headings and do Exercise 2 (2 min). Point out the blog style here: <i>Is this a newspaper review? How do you know?</i><br><br>
+      <b>ICQs:</b> Are you reading the whole article now? (No, only the introduction and headings) How long do you have? (3 minutes)</div>
+    <h3>Today’s text</h3>
+    <div class="article-card">
+      <div class="pub">musings from the meantime · Substack · 1 Dec 2025</div>
+      <div class="atitle">the only christmas films worth watching</div>
+      <div class="asub">christmas films for people who don’t really like christmas films</div>
+      <div class="by">by Mary Wallace</div>
+      <a class="btn" href="https://mjewrites.substack.com/p/the-only-christmas-films-worth-watching" target="_blank" rel="noopener">Open the article &rarr;</a>
+    </div>
+    <p class="instr">Look at the title only. Is the writer a fan of Christmas films? What does <i>“the only”</i> tell you?</p>
+
+    <h3>Exercise 1 · Which clichés does the writer complain about? <span class="timer" data-secs="180"><span>3:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">Tick four or more. Then read the introduction and check.</p>
+    <div class="ticks" id="t1"></div>
+    <div class="btns"><button class="btn" data-check="t1">Check</button><span class="score" id="t1score"></span></div>
+
+    <h3>Exercise 2 · Skim the four section headings. Match each heading to its meaning</h3>
+    <ul class="defs" id="t2defs"></ul>
+    <div class="match" id="t2"></div>
+    <div class="btns"><button class="btn" data-check="t2">Check</button><span class="score" id="t2score"></span></div>
+    <p class="instr" style="margin-top:14px"><b>Follow-up:</b> overall, is the writer a Christmas film hater, a fan, or something in between? What makes you think so?</p>
+    <div class="pick" data-pick="t2f"><button type="button" data-v="hater">a hater</button><button type="button" data-v="fan">a fan</button><button type="button" data-v="between">something in between</button></div>
+  </section>
+
+  <!-- Stage 3 -->
+  <section class="stage" id="s3" data-title="Jigsaw">
+    <div class="stage-head"><h2><span class="kicker">Stage 3</span>Jigsaw reading for detail</h2><span class="tmeta">18 min · S, S–S, groups, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> practice in reading for detail and identifying the writer’s attitude. Divide the class into four groups: A = section 1, B = section 2, C = section 3, D = section 4. Ss read alone and complete Exercise 3 for their section (7 min), then compare with someone from the same group (2 min). Regroup: one A, B, C and D per group. Each S tells the others about their films (5 min); listeners take brief notes. Mixed groups answer Exercise 4 from memory and notes (4 min). Check in open class.<br><br>
+      <b>ICQs:</b> Do you read the whole article? (No, only your section) Do you copy sentences into the table? (No, use your own words) What do you do after reading? (Tell your new group about your films)</div>
+    <h3>Exercise 3 · Read your section. Complete the notes for each film <span class="timer" data-secs="420"><span>7:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">Choose your group. Write what the film is about (max. 10 words), the writer’s verdict and her main reason, in your own words.</p>
+    <div class="groups" id="grp"></div>
+    <div id="t3"></div>
+    <div class="btns"><button class="btn" data-check="t3">Check verdicts</button><span class="score" id="t3score"></span></div>
+
+    <h3>Exercise 4 · Which film is it? Use your group’s notes <span class="timer" data-secs="240"><span>4:00</span><button type="button">Start</button></span></h3>
+    <ol class="q" id="t4"></ol>
+    <div class="btns"><button class="btn" data-check="t4">Check</button><span class="score" id="t4score"></span></div>
+  </section>
+
+  <!-- Stage 4 -->
+  <section class="stage" id="s4" data-title="Vocabulary">
+    <div class="stage-head"><h2><span class="kicker">Stage 4</span>Evaluative phrases</h2><span class="tmeta">12 min · S, S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to clarify and practise informal phrases for evaluating films. Ss scan the whole article (don’t read) for the phrases and do Exercise 5 from context (5 min). Pairs check, open-class feedback with CCQs. Pairs do Exercise 6 (2 min). Drill the pronunciation items and mark the stress on the board.<br><br>
+      <b>CCQs:</b> <i>contrived</i>: Does the plot feel natural? (No) Can you see the writer forcing it? (Yes) · <i>doing the heavy lifting</i>: Is the film good on its own? (Not really) What makes it work? (One element, e.g. nostalgia or an actor) · <i>hold a grudge</i>: Did the person forget the problem quickly? (No) For a long or short time? (Long)</div>
+    <h3>Exercise 5 · Match the phrases to their meanings</h3>
+    <ul class="defs" id="t5defs"></ul>
+    <div class="match" id="t5"></div>
+    <div class="btns"><button class="btn" data-check="t5">Check</button><span class="score" id="t5score"></span></div>
+
+    <h3>Exercise 6 · Sort the phrases</h3>
+    <p class="instr">Would you use each phrase to praise a film (+), to criticise it (–), or either, depending on context (+/–)? Three phrases describe the plot, not the film’s quality.</p>
+    <div id="t6"></div>
+    <div class="btns"><button class="btn" data-check="t6">Check</button><span class="score" id="t6score"></span></div>
+    <p class="small">The key is a suggestion: if you can justify a different answer, it may be right too.</p>
+
+    <h3>Pronunciation · Tap the stressed syllable</h3>
+    <div class="letters" id="t7"></div>
+    <div class="btns"><button class="btn" data-check="t7">Check</button><span class="score" id="t7score"></span></div>
+  </section>
+
+  <!-- Stage 5 -->
+  <section class="stage" id="s5" data-title="Grammar">
+    <div class="stage-head"><h2><span class="kicker">Stage 5</span>Concession in reviews</h2><span class="tmeta">10 min · S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to clarify the meaning, form and register of concession structures used to give balanced opinions. Elicit: <i>The writer often says a film is weak but she still likes it. How do we say that in English?</i> Pairs answer the questions in Exercise 7 (5 min). Feedback, then board the form table (it opens under the questions). Highlight punctuation: comma after <i>Admittedly</i>, <i>however</i> between commas. Drill 2–3 sentences for sentence stress: <i>For ALL its FLAWS, I LOVE it.</i><br><br>
+      <b>CCQs:</b> “While the story is thin, the animation is stunning.” Does the speaker like the film? (Yes, mostly) Which part is more important? (The second part)</div>
+    <h3>Exercise 7 · Guided discovery</h3>
+    <p class="instr">Read the sentences about films. Then answer the questions with a partner.</p>
+    <ul class="examples">
+      <li>a) It isn’t a good film, <b>but</b> it’s great fun to watch with friends.</li>
+      <li>b) <b>Admittedly</b>, the plot makes no sense. <b>Still</b>, I watch it every year.</li>
+      <li>c) <b>For all</b> its flaws, it’s a film I’ll always love.</li>
+      <li>d) <b>While</b> the story is thin, the animation is stunning.</li>
+      <li>e) <b>Even though</b> I know every line, I cry at the ending.</li>
+      <li>f) The script is weak. The cast, <b>however</b>, is excellent.</li>
+      <li>g) <b>Despite</b> its silly plot, it’s a family favourite.</li>
+    </ul>
+    <ol class="q" id="t8q"></ol>
+    <details class="reveal">
+      <summary>Check the rule</summary>
+      <div class="table-scroll">
+        <table class="mfp">
+          <thead><tr><th>Structure</th><th>Followed by</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>while / even though / although</td><td>clause</td><td>While the story is thin, …</td></tr>
+            <tr><td>despite / for all</td><td>noun phrase (or -ing)</td><td>Despite its silly plot, … / For all its flaws, …</td></tr>
+            <tr><td>admittedly</td><td>sentence (comma after it)</td><td>Admittedly, the plot makes no sense.</td></tr>
+            <tr><td>still / however</td><td>new sentence or mid-sentence, with commas</td><td>The cast, however, is excellent.</td></tr>
+            <tr><td>but</td><td>clause, in the same sentence</td><td>It isn’t good, but it’s fun.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="answer" id="t8key"></div>
+    </details>
+  </section>
+
+  <!-- Stage 6 -->
+  <section class="stage" id="s6" data-title="Practice">
+    <div class="stage-head"><h2><span class="kicker">Stage 6</span>Controlled practice</h2><span class="tmeta">13 min · S, S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> controlled practice of concession structures and the new vocabulary. Exercise 8 alone (5 min), pairs compare; nominate Ss to read whole sentences aloud. Exercise 9 alone (5 min), pairs check, open-class feedback.</div>
+    <h3>Exercise 8 · Join the two sentences using the word in brackets</h3>
+    <p class="instr">Example: The plot is silly. It’s a family favourite. (DESPITE) &rarr; <i>Despite its silly plot, it’s a family favourite.</i></p>
+    <ol class="q" id="t9"></ol>
+    <details class="reveal"><summary>Show model answers</summary><div class="answer" id="t9key"></div></details>
+
+    <h3>Exercise 9 · Complete the mini review</h3>
+    <p class="instr">Use the words and phrases in the box. Use each one once.</p>
+    <div class="box" id="t10box"></div>
+    <div class="review" id="t10"></div>
+    <div class="btns"><button class="btn" data-check="t10">Check</button><span class="score" id="t10score"></span></div>
+    <p class="small"><b>Fast finishers:</b> rewrite the review so it is completely negative, or completely positive.</p>
+    <textarea data-save="ff" placeholder="Snowed In at Fern Lodge is…" style="min-height:70px"></textarea>
+  </section>
+
+  <!-- Stage 7 -->
+  <section class="stage" id="s7" data-title="Tribunal">
+    <div class="stage-head"><h2><span class="kicker">Stage 7</span>Christmas Film Tribunal</h2><span class="tmeta">15 min · groups, whole class</span></div>
+    <div class="tnote"><b>Aim:</b> fluency practice in giving and justifying balanced opinions. <b>Categorise</b> (5 min): in groups of three, Ss take films from the board (Stage 1) or their own favourites and sort them into the writer’s four categories, or invent one new category with a catchy, blog-style heading (e.g. “so bad it’s good”). <b>Tribunal</b> (8 min): each group puts one film “on trial”. Prosecution: it should be removed from “essential viewing”. Defence: it deserves its place. Each speaks for one minute; the third S is the judge and asks one question. The class votes. Monitor throughout and note good language and 4–5 errors for delayed correction. <b>One-to-one or a quiet group:</b> use the discussion questions instead.<br><br>
+      <b>ICQs:</b> How many categories can you invent? (One) Who decides the verdict? (The whole class votes) How long does each lawyer speak? (One minute)</div>
+    <h3>1 · Categorise <span class="timer" data-secs="300"><span>5:00</span><button type="button">Start</button></span></h3>
+    <div class="frame" id="frame"></div>
+    <h3>2 · Put a film on trial <span class="timer" data-secs="60"><span>1:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">Prosecution: remove it from “essential viewing”. Defence: it deserves its place. Judge: ask one question. Then the class votes.</p>
+    <input type="text" data-save="trial" placeholder="The film on trial…">
+    <h3>Useful language</h3>
+    <ul class="uselang">
+      <li><b>Prosecution:</b> Let’s be honest, … / It’s lackluster at best. / The plot is so contrived that… / Nostalgia is doing all the heavy lifting here.</li>
+      <li><b>Defence:</b> Admittedly, …, but… / For all its flaws, … / You have to suspend your disbelief, but once you do… / X absolutely steals the show.</li>
+      <li><b>Judge:</b> Could you give an example? / Would you watch it again next year? / Isn’t that just nostalgia talking?</li>
+    </ul>
+    <div class="pick" data-pick="vote"><button type="button" data-v="guilty">Guilty: remove it</button><button type="button" data-v="innocent">Not guilty: it stays</button></div>
+    <h3>Or discuss</h3>
+    <ol class="q">
+      <li>The writer takes her Christmas cheer “in small doses”. How much festive content is too much for you?</li>
+      <li>Why do you think audiences forgive clichés in Christmas films that they would hate in other genres?</li>
+      <li>Can a film be objectively bad but still worth watching? Give an example.</li>
+      <li>Is it nostalgia or quality that makes us rewatch films from our childhood?</li>
+      <li>Would you trust a personal blog review more or less than a professional critic’s? Why?</li>
+    </ol>
+  </section>
+
+  <!-- Stage 8 -->
+  <section class="stage" id="s8" data-title="Feedback">
+    <div class="stage-head"><h2><span class="kicker">Stage 8</span>Feedback and homework</h2><span class="tmeta">5 min · T–S, S–S</span></div>
+    <div class="tnote"><b>Content feedback</b> (1 min): <i>Which verdict surprised you most?</i> <b>Delayed error correction</b> (3 min): board 4–5 sentences you heard, mixing correct and incorrect ones; pairs find and fix the errors. Praise good uses of the target language. <b>Homework</b> (1 min).</div>
+    <p class="instr"><b>Talk about it:</b> which verdict surprised you most?</p>
+    <h3>Right or wrong? Corrections from today</h3>
+    <textarea data-save="fb" placeholder="Write the sentences from the board here and correct the wrong ones…" style="min-height:110px"></textarea>
+    <h3>Homework · Write your own blog post (250–300 words)</h3>
+    <p class="instr">Write a blog post in the same informal style as the article. Choose a title like <i>“the only ___ worth ___”</i>, for example <i>the only New Year traditions worth keeping</i> or <i>the only winter songs worth hearing twice</i>. Your post must include:</p>
+    <ul class="hwlist" id="hwlist"></ul>
+    <p class="instr"><b>Extension (C1):</b> read one more section of the article that you didn’t read in class. Write three comments you would post under it, agreeing or disagreeing with the writer.</p>
+    <textarea data-save="hw" id="hw" placeholder="the only winter songs worth hearing twice&#10;&#10;let’s be honest: by 10 December I’ve heard…" style="min-height:220px"></textarea>
+    <div class="count" id="hwCount"></div>
+  </section>
+
+  <details class="key" id="key">
+    <summary>Answer key</summary>
+    <dl>
+      <dt>Exercise 1</dt><dd id="keyT1"></dd>
+      <dt>Exercise 2</dt><dd id="keyT2"></dd>
+      <dt>Exercise 3</dt><dd><div class="table-scroll"><table class="mfp"><thead><tr><th>Film</th><th>Verdict</th><th>Main reason</th></tr></thead><tbody id="keyT3"></tbody></table></div></dd>
+      <dt>Exercise 4</dt><dd id="keyT4"></dd>
+      <dt>Exercise 5</dt><dd id="keyT5"></dd>
+      <dt>Exercise 6</dt><dd id="keyT6"></dd>
+      <dt>Pronunciation</dt><dd>SACcharine · conTRIVED · LACKluster · WHOLEsome · unreQUIted · aMENDS · enSUES · nosTALgia · JUXtapose</dd>
+      <dt>Exercise 8</dt><dd id="keyT9"></dd>
+      <dt>Exercise 9</dt><dd id="keyT10"></dd>
+    </dl>
+  </details>
+
+  <div class="finish">
+    <a class="btn" href="../#day-9">Finish and mark day 9 as done</a>
+    <p class="small">Your answers are saved on this device. <button class="linkbtn" id="clearAll" type="button">Clear my answers</button></p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const KEY = "advent-day9-v1";
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { st = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const norm = s => (s || "").toLowerCase().replace(/[’']/g, "'").replace(/[‐‑–—]/g, "-").replace(/[^a-z'\- ]/g, " ").replace(/\s+/g, " ").trim();
+  st.f = st.f || {}; st.p = st.p || {}; st.c = st.c || {};
+
+  // ---------- teacher mode ----------
+  const tm = $("teacherMode");
+  tm.checked = !!st.teacher;
+  document.body.classList.toggle("teacher", tm.checked);
+  tm.addEventListener("change", () => { st.teacher = tm.checked; document.body.classList.toggle("teacher", tm.checked); save(); });
+
+  // ---------- stage nav ----------
+  const nav = $("stagesNav");
+  document.querySelectorAll("section.stage").forEach((s, i) => {
+    const a = document.createElement("a");
+    a.href = "#" + s.id; a.textContent = `${i + 1} · ${s.dataset.title}`; a.id = "nav-" + s.id;
+    nav.appendChild(a);
+  });
+  const markStage = sid => { st.stages = st.stages || {}; st.stages[sid] = true; save(); paintNav(); };
+  const paintNav = () => document.querySelectorAll(".stages-nav a").forEach(a => a.classList.toggle("done", !!(st.stages || {})[a.id.slice(4)]));
+
+  // ---------- helpers ----------
+  const pickRow = (id, opts) => `<div class="pick" data-pick="${id}">${opts.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<button type="button" data-v="${esc(v)}">${esc(l)}</button>`; }).join("")}</div>`;
+  const matchRows = (id, items, keys, w) => items.map((it, i) => `
+    <div class="match-row" style="grid-template-columns:${w || 150}px 1fr"><label for="${id}-${i}"><b>${i + 1}.</b> ${esc(it)}</label>
+      <select id="${id}-${i}" data-save="${id}-${i}"><option value="">choose…</option>${keys.map(k => `<option value="${k}">${k}</option>`).join("")}</select>
+    </div>`).join("");
+
+  // ---------- Exercise 1: clichés ----------
+  const T1 = [
+    ["Two people who look the same swap places by mistake", true],
+    ["A talking animal saves Christmas", false],
+    ["A woman gives up her big-city career for a man in a small town", true],
+    ["A cute child actor", true],
+    ["A villain steals all the presents", false],
+    ["A cheerful character who only exists to spread holiday joy", true],
+    ["A snowstorm traps everyone in one house", false],
+    ["A weak, unconvincing romance", true],
+    ["A lesson about “the true meaning of Christmas”", true],
+  ];
+  $("t1").innerHTML = T1.map(([t], i) => `<label id="t1l-${i}"><input type="checkbox" data-c="t1-${i}"> <span>${esc(t)}</span></label>`).join("");
+  $("keyT1").innerHTML = "Mentioned: " + T1.filter(x => x[1]).map(x => esc(x[0].toLowerCase())).join(" · ") + ".<br>Not mentioned: the talking animal, the villain, the snowstorm.";
+  document.querySelectorAll("[data-c]").forEach(cb => {
+    cb.checked = !!st.c[cb.dataset.c];
+    cb.addEventListener("change", () => { st.c[cb.dataset.c] = cb.checked; save(); const l = cb.closest("label"); if (l) l.classList.remove("yes", "no", "miss"); });
+  });
+
+  // ---------- Exercise 2: headings ----------
+  const T2heads = ["christmas as a background character", "stacked cast makes up for everything else", "childhood nostalgia is doing the heavy lifting", "essential christmas viewing"];
+  const T2defs = { a: "films I loved as a child, though they are not that good now", b: "the films you simply have to watch every December", c: "films that happen at Christmas but are really about something else", d: "weak films that are saved by their famous, talented actors" };
+  const T2key = ["c", "d", "a", "b"];
+  $("t2defs").innerHTML = Object.entries(T2defs).map(([k, v]) => `<li><b>${k}.</b> ${esc(v)}</li>`).join("");
+  $("t2").innerHTML = matchRows("t2", T2heads, Object.keys(T2defs), 330);
+  $("keyT2").innerHTML = "1 c · 2 d · 3 a · 4 b<br>Follow-up: in between. She is an affectionate critic: she dislikes the clichés but still watches and loves many of the films.";
+
+  // ---------- Exercise 3: jigsaw ----------
+  const FILMS = [
+    // [section, title, verdict, reason]
+    [1, "The Apartment (1960)", "+", "almost perfect; the festive setting contrasts with loneliness"],
+    [1, "Little Women (2019)", "+", "Greta Gerwig’s direction, non-linear structure"],
+    [1, "Edward Scissorhands (1990)", "+", "only “slightly Christmassy”, memorable ending"],
+    [1, "Last Holiday (2006)", "+", "anti-consumerist message, the food"],
+    [1, "Black Christmas (1974)", "+", "smart commentary on violence against women"],
+    [2, "This Is Christmas (2022)", "mixed", "watches it mainly for one actor"],
+    [2, "Love Actually (2003)", "–", "not a good film, but fun to shout at"],
+    [2, "The Preacher’s Wife (1996)", "mixed", "great chemistry between the two leads"],
+    [2, "Happiest Season (2020)", "mixed", "sometimes contrived, but sweet"],
+    [3, "A Christmas Story (1983)", "mixed", "nostalgia, but it gets a little old"],
+    [3, "The Nightmare Before Christmas (1993)", "mixed", "beautiful animation, thin story, too long"],
+    [3, "How the Grinch Stole Christmas (2000)", "mixed", "Jim Carrey carries a weak film; she still cries"],
+    [4, "The Holiday (2006)", "+", "cast, Hans Zimmer’s music, two contrasting romances"],
+    [4, "National Lampoon’s Christmas Vacation (1989)", "+", "mocks Christmas but stays sincere"],
+    [4, "Home Alone 1 & 2 (1990, 1992)", "+", "essential double bill; prefers the New York sequel"],
+    [4, "Elf (2003)", "+", "a true classic"],
+  ];
+  // accepted verdicts (Love Actually: – / fun; Preacher's Wife: mixed / +)
+  const OKV = { 6: ["–", "mixed"], 7: ["mixed", "+"] };
+  const GROUPS = [["A", 1, "christmas as a background character"], ["B", 2, "stacked cast makes up for everything else"], ["C", 3, "childhood nostalgia is doing the heavy lifting"], ["D", 4, "essential christmas viewing"]];
+  $("grp").innerHTML = GROUPS.map(([g, n, h]) => `<button type="button" data-g="${n}">Group ${g} · section ${n}</button>`).join("");
+  $("t3").innerHTML = FILMS.map(([sec, t], i) => `
+    <div class="film" data-sec="${sec}"><b>${esc(t)}</b>
+      <div>${pickRow("t3-" + i, [["+", "+ positive"], ["–", "– negative"], ["mixed", "mixed"]])}</div>
+      <div class="row"><input type="text" data-save="t3a-${i}" placeholder="What it’s about (max. 10 words)"><input type="text" data-save="t3r-${i}" placeholder="Her main reason"></div>
+    </div>`).join("");
+  const showGroup = n => {
+    st.grp = n; save();
+    document.querySelectorAll("#grp button").forEach(b => b.classList.toggle("sel", +b.dataset.g === n));
+    document.querySelectorAll("#t3 .film").forEach(f => f.hidden = n && +f.dataset.sec !== n);
+  };
+  document.querySelectorAll("#grp button").forEach(b => b.addEventListener("click", () => showGroup(+b.dataset.g === st.grp ? 0 : +b.dataset.g)));
+  showGroup(st.grp || 0);
+  $("keyT3").innerHTML = FILMS.map(([s, t, v, r], i) => `<tr><td>${s} · ${esc(t)}</td><td>${i === 6 ? "– / fun" : i === 7 ? "mixed / +" : esc(v)}</td><td>${esc(r)}</td></tr>`).join("");
+
+  // ---------- Exercise 4: which film ----------
+  const T4 = [
+    ["The writer watches it in the quiet week between Christmas and New Year.", "Little Women"],
+    ["She enjoys shouting at the screen while she watches it.", "Love Actually"],
+    ["She still cries at the ending, even though she thinks the story is weak.", "How the Grinch Stole Christmas"],
+    ["She wishes the two lead actors had made a romantic comedy together.", "The Preacher’s Wife"],
+    ["She prefers the sequel because of its bigger city setting.", "Home Alone 2"],
+    ["She calls it one of the greatest films ever made.", "Black Christmas"],
+    ["She praises its music by Hans Zimmer.", "The Holiday"],
+    ["She thinks it would be better if it were shorter.", "The Nightmare Before Christmas"],
+    ["She likes that it makes fun of Christmas but is still sincere.", "National Lampoon’s Christmas Vacation"],
+    ["She watches it mainly for one particular actor.", "This Is Christmas"],
+  ];
+  const T4opts = ["The Apartment", "Little Women", "Edward Scissorhands", "Last Holiday", "Black Christmas", "This Is Christmas", "Love Actually", "The Preacher’s Wife", "Happiest Season", "A Christmas Story", "The Nightmare Before Christmas", "How the Grinch Stole Christmas", "The Holiday", "National Lampoon’s Christmas Vacation", "Home Alone", "Home Alone 2", "Elf"];
+  $("t4").innerHTML = T4.map(([q], i) => `<li>${esc(q)}<br><select id="t4-${i}" data-save="t4-${i}" style="margin-top:6px"><option value="">which film?</option>${T4opts.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select></li>`).join("");
+  $("keyT4").textContent = T4.map(([, a], i) => `${i + 1} ${a}`).join(" · ");
+
+  // ---------- Exercise 5: phrases ----------
+  const T5phr = ["give something too much slack", "suspend your disbelief", "sappy", "saccharine", "contrived", "lackluster (BrE lacklustre)", "wholesome", "steal the show", "get a little old", "do the heavy lifting", "in small doses", "unrequited love", "hold a grudge", "make amends", "hilarity ensues", "get your money’s worth"];
+  const T5defs = {
+    a: "dull and without energy or excitement", b: "to do something to put right a wrong you have done", c: "to be too tolerant of something’s faults", d: "a little at a time, not too much",
+    e: "love for someone who does not love you back", f: "to get full value for the money or time you spend", g: "so sweet and sentimental that it feels false", h: "to be the most impressive performer in something",
+    i: "obviously planned or artificial; not believable", j: "to stay angry with someone for a long time", k: "emotional in a silly, exaggerated way", l: "to choose to accept something unrealistic so you can enjoy a story",
+    m: "to become boring because you have seen it too often", n: "morally good and suitable for the whole family", o: "to be the main reason something succeeds", p: "lots of funny situations follow (often used ironically)",
+  };
+  const T5key = ["c", "l", "k", "g", "i", "a", "n", "h", "m", "o", "d", "e", "j", "b", "p", "f"];
+  $("t5defs").innerHTML = Object.entries(T5defs).map(([k, v]) => `<li><b>${k}.</b> ${esc(v)}</li>`).join("");
+  $("t5").innerHTML = matchRows("t5", T5phr, Object.keys(T5defs), 240);
+  $("keyT5").textContent = T5key.map((k, i) => `${i + 1} ${k}`).join(" · ");
+
+  // ---------- Exercise 6: sort ----------
+  const T6 = [
+    ["wholesome", "+"], ["steal the show", "+"], ["get your money’s worth", "+"],
+    ["sappy", "–"], ["saccharine", "–"], ["contrived", "–"], ["lackluster", "–"], ["get a little old", "–"], ["give something too much slack", "–"],
+    ["suspend your disbelief", "±"], ["do the heavy lifting", "±"], ["in small doses", "±"], ["hilarity ensues", "±"],
+    ["unrequited love", "plot"], ["hold a grudge", "plot"], ["make amends", "plot"],
+  ];
+  const T6order = [4, 10, 0, 13, 7, 3, 11, 14, 6, 2, 15, 9, 1, 12, 5, 8];
+  $("t6").innerHTML = T6order.map(i => `<div class="sortrow"><b style="color:var(--red)">${esc(T6[i][0])}</b>${pickRow("t6-" + i, [["+", "praise +"], ["–", "criticise –"], ["±", "either +/–"], ["plot", "plot"]])}</div>`).join("");
+  $("keyT6").innerHTML = "Praise (+): " + T6.filter(x => x[1] === "+").map(x => x[0]).join(", ")
+    + "<br>Criticise (–): " + T6.filter(x => x[1] === "–").map(x => x[0]).join(", ")
+    + "<br>Either (+/–): " + T6.filter(x => x[1] === "±").map(x => x[0]).join(", ")
+    + "<br>Plot, not quality: " + T6.filter(x => x[1] === "plot").map(x => x[0]).join(", ") + "<br><i>Suggested; accept justified alternatives.</i>";
+
+  // ---------- Pronunciation ----------
+  const T7 = [
+    [["sac", "cha", "rine"], 0], [["con", "trived"], 1], [["lack", "lus", "ter"], 0], [["whole", "some"], 0], [["un", "re", "qui", "ted"], 2],
+    [["a", "mends"], 1], [["en", "sues"], 1], [["nos", "tal", "gia"], 1], [["jux", "ta", "pose"], 0],
+  ];
+  $("t7").innerHTML = T7.map(([parts], w) => `<span class="word">${parts.map((p, j) => `<button type="button" data-w="t7-${w}" data-j="${j}">${esc(p)}</button>`).join("")}</span>`).join("");
+  const paintWord = k => document.querySelectorAll(`[data-w="${k}"]`).forEach(x => { x.classList.remove("yes", "no", "miss"); x.classList.toggle("sel", st.p[k] === +x.dataset.j); });
+  document.querySelectorAll("#t7 button").forEach(b => {
+    const k = b.dataset.w;
+    b.addEventListener("click", () => { st.p[k] = st.p[k] === +b.dataset.j ? null : +b.dataset.j; save(); paintWord(k); });
+    paintWord(k);
+  });
+
+  // ---------- pick buttons ----------
+  const paintPick = id => document.querySelectorAll(`[data-pick="${id}"] button`).forEach(b => b.classList.toggle("sel", st.p[id] === b.dataset.v));
+  document.querySelectorAll("[data-pick]").forEach(row => {
+    const id = row.dataset.pick;
+    row.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      st.p[id] = b.dataset.v; save();
+      row.querySelectorAll("button").forEach(x => x.classList.remove("yes", "no"));
+      paintPick(id);
+    }));
+    paintPick(id);
+  });
+  const checkPick = (id, okList) => {
+    const v = st.p[id], ok = okList.includes(v);
+    document.querySelectorAll(`[data-pick="${id}"] button`).forEach(b => { b.classList.remove("yes", "no"); if (b.dataset.v === v) b.classList.add(ok ? "yes" : "no"); });
+    return ok;
+  };
+
+  // ---------- Exercise 7: guided discovery ----------
+  const T8 = [
+    ["In each sentence, is the speaker’s overall opinion positive or negative? Which half of the sentence carries the main opinion?", "All are positive overall. The main opinion comes in the part without the concession word (usually the second half)."],
+    ["Which words introduce the weaker point (the concession)? Which introduce the stronger point?", "Weaker point: admittedly, for all, while, even though, despite (and the clause before but / still / however). Stronger point: but, still, however."],
+    ["Which words are followed by a noun phrase? Which by a clause (subject + verb)? Which stand alone at the start or in the middle of a sentence?", "Noun phrase: for all, despite. Clause: while, even though. Stand alone: admittedly, still, however."],
+    ["Which words sound more formal or written? Which are more conversational?", "More formal or written: however, while, despite, for all. More conversational: but, still. Admittedly works in both."],
+  ];
+  $("t8q").innerHTML = T8.map(([q], i) => `<li>${esc(q)}<textarea data-save="t8-${i}" placeholder="Your answer…" style="min-height:44px"></textarea></li>`).join("");
+  $("t8key").innerHTML = T8.map(([, a], i) => `${i + 1} ${esc(a)}`).join("<br>");
+
+  // ---------- Exercise 8: join ----------
+  const T9 = [
+    ["The script is sappy. The actors are brilliant. (WHILE)", "While the script is sappy, the actors are brilliant."],
+    ["The ending is contrived. I still enjoyed it. (EVEN THOUGH)", "Even though the ending is contrived, I still enjoyed it."],
+    ["It’s a lackluster sequel. The soundtrack is wonderful. (HOWEVER)", "It’s a lackluster sequel. The soundtrack, however, is wonderful."],
+    ["The dialogue is saccharine. It’s a lovely film for children. (ADMITTEDLY)", "Admittedly, the dialogue is saccharine, but it’s a lovely film for children."],
+    ["It has a lot of flaws. I’ll always love it. (FOR ALL)", "For all its flaws, I’ll always love it."],
+    ["The jokes get a little old. I watch it every December. (DESPITE)", "Despite the jokes getting a little old, I watch it every December. / Despite the fact that the jokes get a little old, …"],
+  ];
+  $("t9").innerHTML = T9.map(([q], i) => `<li>${esc(q)}<input type="text" data-save="t9-${i}" placeholder="One sentence…" style="margin-top:6px"></li>`).join("");
+  $("t9key").innerHTML = $("keyT9").innerHTML = T9.map(([, a], i) => `${i + 1} ${esc(a)}`).join("<br>");
+
+  // ---------- Exercise 9: mini review ----------
+  const T10box = ["admittedly", "contrived", "for all", "hilarity ensues", "in small doses", "lackluster", "money’s worth", "sappy", "steals the show", "suspend your disbelief", "wholesome"];
+  const T10key = [["in small doses"], ["hilarity ensues"], ["admittedly"], ["contrived"], ["suspend your disbelief"], ["lackluster", "lacklustre"], ["sappy"], ["steals the show"], ["for all"], ["wholesome"], ["money's worth", "moneys worth"]];
+  const T10text = "<i>Snowed In at Fern Lodge</i> is the kind of film you should probably watch {}. Two strangers get trapped in a mountain cabin on Christmas Eve, and, of course, {}. {}, the plot is very {}: why would a top lawyer drive into a blizzard to deliver one parcel? You will need to {} more than once. The romance is {}, and the final speech about family is so {} that I groaned out loud. But the grandmother, played by a 78-year-old stage actress, completely {}. {} its faults, it’s a {}, cosy watch, and at £3.99 to rent, you’ll get your {}.";
+  $("t10box").innerHTML = T10box.map(w => `<span>${esc(w)}</span>`).join("");
+  let g = 0;
+  $("t10").innerHTML = T10text.replace(/\{\}/g, () => { const i = g++; return `<span class="n">(${i + 1})</span> <input type="text" id="t10-${i}" data-save="t10-${i}" autocomplete="off" autocapitalize="off" spellcheck="false">`; });
+  $("keyT10").textContent = T10key.map((w, i) => `${i + 1} ${w[0]}`).join(" · ");
+
+  // ---------- Stage 7 frame ----------
+  const FRAME = [
+    ["christmas as a background character", "films that happen at Christmas but are about something else"],
+    ["stacked cast makes up for everything else", "weak films saved by great actors"],
+    ["childhood nostalgia is doing the heavy lifting", "loved as a child, not so good now"],
+    ["essential christmas viewing", "you simply have to watch them"],
+    ["our new category (catchy, blog-style heading)", "so bad it’s good: …"],
+  ];
+  $("frame").innerHTML = FRAME.map(([h, ph], i) => `<div class="guide-tip"${i === 4 ? ' style="grid-column:1/-1"' : ""}><b style="color:var(--red)">${esc(h)}</b><textarea data-save="fr-${i}" placeholder="${esc(ph)}" style="min-height:58px;margin-top:6px"></textarea></div>`).join("");
+
+  // ---------- homework checklist ----------
+  const HW = [
+    "a short introduction that complains about the clichés",
+    "three categories with catchy, blog-style headings",
+    "2–3 items in each category, with your verdict and a reason",
+    "at least six phrases from Exercise 5",
+    "at least three different concession structures from Exercise 7",
+    "a friendly ending that invites readers to disagree in the comments",
+  ];
+  $("hwlist").innerHTML = HW.map((h, i) => `<li><label><input type="checkbox" data-c2="hw-${i}"> <span>${esc(h)}</span></label></li>`).join("");
+  document.querySelectorAll("[data-c2]").forEach(cb => { cb.checked = !!st.c[cb.dataset.c2]; cb.addEventListener("change", () => { st.c[cb.dataset.c2] = cb.checked; save(); }); });
+  const countHw = () => {
+    const words = ($("hw").value.match(/\S+/g) || []).length;
+    $("hwCount").textContent = `${words} words${words >= 250 && words <= 300 ? " ✓" : " (250–300)"}`;
+  };
+
+  // ---------- save / restore all inputs ----------
+  document.querySelectorAll("[data-save]").forEach(el => {
+    const k = el.dataset.save, v = st.f[k];
+    if (v != null) el.value = v;
+    el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+      st.f[k] = el.value; save();
+      el.classList.remove("ok", "bad");
+      if (el.id === "hw") countHw();
+    });
+  });
+  paintNav(); countHw();
+
+  // ---------- checking ----------
+  const setScore = (id, n, of) => { $(id + "score").textContent = `${n} / ${of} correct`; };
+  const checkSelects = (prefix, keys) => {
+    let n = 0;
+    keys.forEach((k, i) => { const s = $(prefix + "-" + i); const ok = s.value === String(k); n += ok; s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok && s.value !== ""); });
+    return n;
+  };
+  const checks = {
+    t1() {
+      let n = 0;
+      T1.forEach(([, yes], i) => {
+        const on = !!st.c["t1-" + i], l = $("t1l-" + i);
+        l.classList.remove("yes", "no", "miss");
+        if (on) l.classList.add(yes ? "yes" : "no"); else if (yes) l.classList.add("miss");
+        n += on === yes;
+      });
+      setScore("t1", n, T1.length);
+    },
+    t2() { setScore("t2", checkSelects("t2", T2key), 4); markStage("s2"); },
+    t3() {
+      let n = 0, of = 0;
+      FILMS.forEach(([sec, , v], i) => {
+        if (st.grp && sec !== st.grp) return;
+        of++; n += checkPick("t3-" + i, OKV[i] || [v]);
+      });
+      setScore("t3", n, of);
+    },
+    t4() { setScore("t4", checkSelects("t4", T4.map(x => x[1])), T4.length); markStage("s3"); },
+    t5() { setScore("t5", checkSelects("t5", T5key), T5key.length); },
+    t6() { let n = 0; T6.forEach(([, k], i) => { n += checkPick("t6-" + i, [k]); }); setScore("t6", n, T6.length); },
+    t7() {
+      let n = 0;
+      T7.forEach(([, key], w) => {
+        const k = "t7-" + w, sel = st.p[k];
+        n += sel === key;
+        document.querySelectorAll(`[data-w="${k}"]`).forEach(b => {
+          const j = +b.dataset.j; b.classList.remove("yes", "no", "miss");
+          if (sel === j) b.classList.add(j === key ? "yes" : "no"); else if (j === key && sel != null) b.classList.add("miss");
+        });
+      });
+      setScore("t7", n, T7.length); markStage("s4");
+    },
+    t10() {
+      let n = 0;
+      T10key.forEach((ans, i) => {
+        const inp = $("t10-" + i), v = norm(inp.value).replace(/^(the|your) /, "");
+        const ok = ans.some(a => norm(a) === v);
+        n += ok; inp.classList.toggle("ok", ok); inp.classList.toggle("bad", !ok && inp.value.trim() !== "");
+        inp.title = ok ? "" : "Answer: " + ans[0];
+      });
+      setScore("t10", n, T10key.length); markStage("s6");
+    },
+  };
+  document.querySelectorAll("[data-check]").forEach(b => b.addEventListener("click", () => checks[b.dataset.check]()));
+
+  // stages without a checker count as done once you scroll past them
+  const auto = ["s1", "s5", "s7", "s8"];
+  const io = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const s = e.target.closest("section.stage"); if (auto.includes(s.id)) markStage(s.id);
+  }), { threshold: 1 });
+  if (io) auto.forEach(id => io.observe($(id).querySelector(".stage-head")));
+
+  // ---------- timers ----------
+  document.querySelectorAll(".timer").forEach(t => {
+    const total = +t.dataset.secs, out = t.querySelector("span"), btn = t.querySelector("button");
+    let left = total, h = null;
+    const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    btn.addEventListener("click", () => {
+      if (h) { clearInterval(h); h = null; left = total; out.textContent = fmt(left); btn.textContent = "Start"; return; }
+      btn.textContent = "Reset";
+      h = setInterval(() => { left--; out.textContent = fmt(Math.max(left, 0)); if (left <= 0) { clearInterval(h); h = null; out.textContent = "Time!"; btn.textContent = "Again"; left = total; } }, 1000);
+    });
+  });
+
+  // ---------- clear ----------
+  $("clearAll").addEventListener("click", () => {
+    if (!confirm("Clear all your answers for this lesson on this device?")) return;
+    const teacher = st.teacher; st = { teacher }; save(); location.reload();
+  });
+})();
+</script>
+</body>
+</html>
