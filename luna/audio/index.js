@@ -200,5 +200,21 @@ window.AUDIO = {
 "playing inside": "658f13605312.mp3",
 "playing outside": "e7c3d4bdf88c.mp3",
 "owls": "2eb48b426c0e.mp3",
-"chipmunks": "e9ea2b27d508.mp3"
+"chipmunks": "e9ea2b27d508.mp3",
+"cook": "2877766134fe.mp3",
+"read": "aa5396566aee.mp3",
+"write": "0fd54b9c639b.mp3",
+"play": "4a0e842baa50.mp3",
+"run": "cb65af9c7e17.mp3",
+"swim": "de484ca3c406.mp3",
+"hike": "8fec9944ea0c.mp3",
+"ride a bike": "b54f16e76fc8.mp3",
+"drive": "fc2e4410c76c.mp3",
+"he": "ca0a5dcb58a4.mp3",
+"she": "f60fb0918d50.mp3",
+"they": "8f336744a6b1.mp3",
+"running": "f373de02f9f9.mp3",
+"swimming": "2cd6f8d93527.mp3",
+"cooking": "91091d22347e.mp3",
+"riding": "f1d9f1e09e0e.mp3"
 };
