@@ -39,7 +39,8 @@ window.DIANA = {
     { id: "l10", title: "Natural beauty routine", topic: "Make-up words and expressions" },
     { id: "l11", title: "A trip to the salon", topic: "Hair and salon words" },
     { id: "l12", title: "Self-care", topic: "30.11 · self-care words, reading «What Counts as Self-Care»" },
-    { id: "l13", title: "Lesson review 3 December", topic: "Pronunciation and new words" }
+    { id: "l13", title: "Lesson review 3 December", topic: "Pronunciation and new words" },
+    { id: "l14", title: "Lesson review 14 December", topic: "Pronunciation and new phrasal verbs" }
   ],
 
   // Homework. Put new tasks at the TOP. done: true = already done (shown as done on her page).
@@ -83,6 +84,9 @@ window.DIANA = {
 
   // Mistakes from our lessons (shown in the Report as "Remember").
   mistakes: [
+    { wrong: "e-LEK-tri-ci-ty", right: "electricity /ɪˌlekˈtrɪsəti/", note: "i-lek-TRI-suh-tee. Stress on the 3rd syllable. (14 Dec)" },
+    { wrong: "sinz", right: "since /sɪns/", note: "One syllable, a short \"i\" and a soft \"s\" at the end. (14 Dec)" },
+    { wrong: "kan / ken", right: "can /kæn/ · I can /kən/ swim", note: "Open \"a\" as in \"cat\"; in a fast sentence it is short: kuhn. (14 Dec)" },
     { wrong: "KA-ra-te", right: "karate /kəˈrɑːti/", note: "kuh-RAH-tee. Stress on the 2nd syllable. (3 Dec)" },
     { wrong: "mar-ti-al arts", right: "martial arts /ˌmɑːʃl ˈɑːts/", note: "MAH-shul ahts. \"ti\" sounds like \"sh\". (3 Dec)" },
     { wrong: "clo-thes", right: "clothes /kləʊðz/", note: "KLOHTHZ: one syllable! (3 Dec)" },
@@ -376,6 +380,14 @@ window.DIANA = {
       { w: "embroidered", t: "вишитий", ex: "She wears an embroidered shirt — a vyshyvanka." },
       { w: "jewels", t: "коштовності, прикраси", ex: "The crown is covered in jewels." },
       { w: "things", t: "речі", ex: "I have a lot of things in my bag. 🔊 Tongue between your teeth for \"th\"." }
+    ]},
+    { id: "l14", title: "Lesson 14 · 14 December review", cards: [
+      { w: "electricity", t: "електрика", ex: "There was no electricity for four hours. 🔊 i-lek-TRI-suh-tee, stress on the 3rd syllable." },
+      { w: "hooray!", t: "ура!", ex: "Hooray! The holidays are here! 🔊 hu-RAY." },
+      { w: "since", t: "відтоді як; з (якогось часу)", ex: "I have known her since 2020. 🔊 One syllable: sins." },
+      { w: "can", t: "могти, вміти", ex: "I can do my own make-up. 🔊 kan, like \"cat\"; fast: kuhn." },
+      { w: "dump on (someone)", t: "вивалювати (свої проблеми, злість) на когось", ex: "Sorry, I didn't want to dump on you. I just had a bad day." },
+      { w: "act up", t: "погано поводитися, вередувати; барахлити (про техніку)", ex: "My phone is acting up again. · The kids acted up in class." }
     ]}
   ],
 
@@ -533,6 +545,7 @@ window.DIANA = {
 
   feedback: [
     // { date: "2026-12-02", lesson: "l3", good: "…", work: "…", next: "…" }
+    { date: "2026-12-14", lesson: "l14", work: "Pronunciation: electricity /ɪˌlekˈtrɪsəti/ (i-lek-TRI-suh-tee), since /sɪns/ (one syllable), can /kæn/ (like \"cat\"; fast: kuhn). New: hooray! = ура!", next: "Learn the new phrasal verbs: dump on (someone), act up. They are in Flashcards, set «Lesson 14 · 14 December review»." },
     { date: "2026-12-03", lesson: "l13", work: "Pronunciation: karate /kəˈrɑːti/ (kuh-RAH-tee), martial arts /ˌmɑːʃl ˈɑːts/ (\"ti\" sounds like \"sh\"), clothes /kləʊðz/ (one syllable!), things /θɪŋz/ (tongue between your teeth).", next: "Learn the new words: bring pleasure, feel inspired, light them, embroidered, jewels. They are in Flashcards, set «Lesson 13 · 3 December review»." },
     { date: "2026-11-30", lesson: "l12", good: "Vocabulary test: 18 out of 18. Excellent!", next: "Learn the new words from this lesson." }
   ]
