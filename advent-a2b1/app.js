@@ -163,7 +163,7 @@
     if (!isOpen(n)) {
       $("dayBody").innerHTML = `<div class="locked-msg"><p>This door opens on <b>${n} December</b>. Come back then!</p></div>`;
     } else {
-      const dr = state.drafts && state.drafts[draftKey(d)];
+      const dr = state.drafts && (state.drafts[draftKey(d)] || (d.level && d.level === A.days[d.day - 1].levels[0] ? state.drafts[d.day] : null));
       work = dr && dr.length === d.items.length ? dr : blank(d);
       secState = {};
       renderTask(d, false);
@@ -347,7 +347,7 @@
     const cover = d.cover ? `<img class="cover" src="${esc(d.cover.src)}" alt="${esc(d.cover.alt || "")}" width="600" height="900">` : "";
     const lv = d.levels ? `<div class="levels" role="group" aria-label="Choose your level">${d.levels.map((l) => `<button type="button" class="level" data-level="${esc(l.id)}" aria-pressed="${d.level === l}"><b>${esc(l.label)}</b><span>${esc(l.tag || "")}</span></button>`).join("")}</div>` : "";
     if (d.levels && !d.level) {
-      $("dayBody").innerHTML = `<div class="top${cover ? " has-cover" : ""}">${cover}<div><p class="intro">${esc(A.days[d.day - 1].intro)}</p><p class="pick">Choose your level:</p>${lv}</div></div>`;
+      $("dayBody").innerHTML = `<div class="top${cover ? " has-cover" : ""}">${cover}<div><p class="intro">${esc(A.days[d.day - 1].intro)}</p><p class="pick">${esc(A.days[d.day - 1].pick || "Choose your level:")}</p>${lv}</div></div>`;
       return;
     }
     $("dayBody").innerHTML = `${prior}<div class="top${cover ? " has-cover" : ""}">${cover}<div>${lv}<p class="intro">${esc(d.intro)}</p></div></div>${gloss}
