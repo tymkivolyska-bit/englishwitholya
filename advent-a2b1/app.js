@@ -229,7 +229,7 @@
     if (it.type === "checklist") return `<li class="sec"><div class="checklist"><p>${esc(it.title)}</p>${it.items.map((t) => `<label><input type="checkbox"> ${esc(t)}</label>`).join("")}</div></li>`;
     if (it.type === "video") {
       const id = encodeURIComponent(it.youtube);
-      return `<li class="sec"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${esc(it.title || "Video")}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="hint"><a href="https://youtu.be/${id}" target="_blank" rel="noopener">Open the video on YouTube</a> (for subtitles, transcript or 0.75 speed)</p></li>`;
+      return `<li class="sec"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0${it.start ? "&start=" + it.start : ""}${it.end ? "&end=" + it.end : ""}" title="${esc(it.title || "Video")}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="hint"><a href="https://youtu.be/${id}" target="_blank" rel="noopener">Open the video on YouTube</a> (for subtitles, transcript or 0.75 speed)</p></li>`;
     }
     let body = "";
     if (it.type === "choice") {

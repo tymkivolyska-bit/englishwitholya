@@ -1049,10 +1049,14 @@ window.ADVENT = {
         { type: "gallery", small: true, pics: [{ src: "img/ukraine/didukh.svg", caption: "1" }, { src: "img/ukraine/kutia.svg", caption: "2" }, { src: "img/ukraine/star.svg", caption: "3" }, { src: "img/ukraine/vertep.svg", caption: "4" }, { src: "img/xmas/gingerbread.png", caption: "5" }, { src: "img/xmas/tree.png", caption: "6" }] },
         { type: "write", q: "Which of these do you have at Christmas? Which one is your favourite?" },
 
-        { type: "heading", text: "Task 2. Watch: what comes first?", sub: "Watch the video from 01:08 to 04:07, then from 05:26 to 07:45. Number the pictures in the order you see them. You don't need to understand every word." },
+        { type: "heading", text: "Task 2. Watch: what comes first?", sub: "Watch part A, then part B. Number the pictures in the order you see them. You don't need to understand every word." },
+        { type: "video", youtube: "R2WHzzP4X1g", start: 68, end: 247, title: "Christmas in Ukraine, part A (01:08–04:07)" },
+        { type: "video", youtube: "R2WHzzP4X1g", start: 326, end: 465, title: "Christmas in Ukraine, part B (05:26–07:45)" },
         { type: "match", images: true, q: "Put the pictures in order.", pairs: [["img/ukraine/didukh.svg", "6th"], ["img/ukraine/star.svg", "5th"], ["img/xmas/snowman.png", "3rd"], ["img/xmas/tree.png", "1st"], ["img/ukraine/kutia.svg", "7th"], ["img/ukraine/vertep.svg", "2nd"], ["img/ukraine/carollers.svg", "4th"], ["img/xmas/gingerbread.png", "8th"]] },
 
-        { type: "heading", text: "Task 3. Watch again: details", sub: "First read the questions and guess the answers with a partner. Then watch 05:26–07:45 again and 09:51–10:25 (the Christmas spider). Answer in 1–3 words." },
+        { type: "heading", text: "Task 3. Watch again: details", sub: "First read the questions and guess the answers with a partner. Then watch part B again and part C (the Christmas spider). Answer in 1–3 words." },
+        { type: "video", youtube: "R2WHzzP4X1g", start: 326, end: 465, title: "Christmas in Ukraine, part B again (05:26–07:45)" },
+        { type: "video", youtube: "R2WHzzP4X1g", start: 591, end: 625, title: "Christmas in Ukraine, part C: the Christmas spider (09:51–10:25)" },
         { type: "gap", q: "How many dishes are there on Christmas Eve? ___", answer: ["12", "twelve"] },
         { type: "choice", q: "Is there meat in them?", options: ["No", "Yes"], answer: 0 },
         { type: "gap", q: "What is the most important dish? ___", answer: ["kutia", "kutya"] },
@@ -1115,7 +1119,8 @@ window.ADVENT = {
 
         { type: "heading", text: "Task 8. Wrap-up", sub: "Your teacher writes some sentences from your presentations on the board. Find and fix the mistakes with a partner. Then finish the sentence below." },
         { type: "write", q: "My favourite Ukrainian Christmas tradition is … because …" },
-        { type: "write", q: "Extra (watch 08:48–09:22): What does Christmas smell like for you?" }
+        { type: "video", youtube: "R2WHzzP4X1g", start: 528, end: 562, title: "Extra: Christmas smells (08:48–09:22)" },
+        { type: "write", q: "Extra: What does Christmas smell like for you?" }
       ] },
 
     { day: 15, title: "Holiday plans", skill: "Grammar · going to",
