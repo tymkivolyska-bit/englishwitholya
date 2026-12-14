@@ -1182,7 +1182,20 @@ window.ADVENT = {
         { type: "choice", q: "rely", options: ["re-LY", "RE-ly"], answer: 0 },
         { type: "choice", q: "distance", options: ["DIS-tance", "dis-TANCE"], answer: 0 },
 
-        { type: "heading", text: "Task 6. Mia's Christmas party", sub: "Complete the sentences. Change the verb if you need to (for example, past simple).", bank: ["give", "wrap", "recognise", "keep", "catch", "rely", "shoulder", "hide"] },
+        { type: "heading", text: "Task 6. Idioms from the song", sub: "An idiom is a group of words with a special meaning. You can't always guess it from the single words! Read the explanations and examples." },
+        { type: "reading", text: "**catch my eye** = make me look; I notice it quickly (not with your hands! ≈ «впасти в око»)\nThat red jumper in the shop window caught my eye.\n\n**keep my distance** = stay away from someone because I don't want problems\nMy cousin was angry, so I kept my distance at dinner.\n\n**a shoulder to cry on** = a person who listens and helps when you are sad (not a body part here!)\nWhen my dog was ill, my grandma was a shoulder to cry on.\n\n**someone to rely on** = a person you can trust to help you\nMy older brother is someone to rely on – he always helps me with maths.\n\n**give it away** = give something you own to another person, so you don't have it any more\nThe book was too easy for me, so I gave it away to my little sister.\n\n**wrap it up** = cover a present with paper\nI bought a mug for Dad and wrapped it up in blue paper.\n\n**hide from someone** = go where someone can't see you\nMy little brother always hides from me behind the sofa." },
+        { type: "heading", text: "Fill in the missing words", sub: "Write the missing word in each idiom. Read the explanations above if you need help." },
+        { type: "gap", q: "The shiny gold star on the tree caught my ___.", answer: ["eye"] },
+        { type: "gap", q: "Tom was in a bad mood, so I kept my ___ from him.", answer: ["distance"] },
+        { type: "gap", q: "When I failed my test, my best friend was a shoulder to cry ___.", answer: ["on"] },
+        { type: "gap", q: "My mum is always there for me. She is someone to rely ___.", answer: ["on"] },
+        { type: "gap", q: "I didn't need my old bike, so I gave it ___ to my neighbour.", answer: ["away"] },
+        { type: "gap", q: "I bought a scarf for Grandma and wrapped it ___ with a red ribbon.", answer: ["up"] },
+        { type: "gap", q: "At the party, Sam didn't want to talk to Kate, so he hid ___ her in the kitchen.", answer: ["from"] },
+        { type: "gap", q: "A good friend is a shoulder to ___ on when you are sad.", answer: ["cry"] },
+        { type: "gap", q: "She has new hair! I didn't ___ her at first. (= know who she was)", answer: ["recognise", "recognize"] },
+
+        { type: "heading", text: "Task 7. Mia's Christmas party", sub: "Complete the sentences. Change the verb if you need to (for example, past simple).", bank: ["give", "wrap", "recognise", "keep", "catch", "rely", "shoulder", "hide"] },
         { type: "gap", q: "I bought a scarf for Tom and ___ it up in red paper.", answer: ["wrapped"] },
         { type: "gap", q: "Tom didn't like the scarf, so he ___ it away to his brother!", answer: ["gave"] },
         { type: "gap", q: "At first I didn't ___ Anna – she had new pink hair!", answer: ["recognise", "recognize"] },
@@ -1193,12 +1206,12 @@ window.ADVENT = {
         { type: "gap", q: "My little brother ___ from me behind the Christmas tree.", answer: ["hid"] },
         { type: "write", q: "Extra: write 3 true sentences about your own Christmas with the new phrases." },
 
-        { type: "heading", text: "Task 7. Christmas friendship rules", sub: "In groups of 3, write 5 rules for our class poster. Use at least 4 new phrases. Roles: writer, presenter (reads the rules to the class) and language checker. Then the class votes for the best 5 rules." },
+        { type: "heading", text: "Task 8. Christmas friendship rules", sub: "In groups of 3, write 5 rules for our class poster. Use at least 4 new phrases. Roles: writer, presenter (reads the rules to the class) and language checker. Then the class votes for the best 5 rules." },
         { type: "reading", text: "**Examples:** A good friend never gives your present away. · Be someone your friends can rely on. · Be a shoulder to cry on.\n**Phrase bank:** A good friend always / never … · Be someone to rely on." },
         { type: "write", q: "Our 5 Christmas friendship rules:" },
         { type: "checklist", title: "Language checker: tick the phrases you used.", items: ["give away", "wrap up", "recognise", "keep my distance", "catch my eye", "rely on", "a shoulder to cry on", "hide from"] },
 
-        { type: "heading", text: "Task 8. Wrap-up", sub: "Your teacher writes some sentences from Task 7 on the board. Find and fix the mistakes with a partner. Then sing the chorus together with the video!" },
+        { type: "heading", text: "Task 9. Wrap-up", sub: "Your teacher writes some sentences from Task 8 on the board. Find and fix the mistakes with a partner. Then sing the chorus together with the video!" },
         { type: "write", q: "Who is someone you can rely on?" },
         { type: "write", q: "What catches your eye in the shops at Christmas?" }
       ] },
