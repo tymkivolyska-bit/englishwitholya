@@ -225,7 +225,7 @@ window.ADVENT = {
 
         { type: "heading", deco: "img/hp/castle.png", text: "3. Watch for the main idea", sub: "Watch the whole clip with subtitles off." },
         { type: "video", youtube: "R9U5qEp_7eE", title: "Harry meets Ron and Hermione on the Hogwarts Express" },
-        { type: "match", q: "Put the events in order.", pairs: [["Ron asks to sit with Harry.", "1st"], ["Ron sees Harry's scar.", "2nd"], ["Harry buys sweets from the trolley.", "3rd"], ["A chocolate frog jumps out of the window.", "4th"], ["Ron tries a spell on his rat.", "5th"], ["Hermione mends Harry's glasses.", "6th"]] },
+        { type: "match", q: "Put the events in order.", pairs: [["A chocolate frog jumps out of the window.", "4th"], ["Ron asks to sit with Harry.", "1st"], ["Hermione mends Harry's glasses.", "6th"], ["Harry buys sweets from the trolley.", "3rd"], ["Ron tries a spell on his rat.", "5th"], ["Ron sees Harry's scar.", "2nd"]] },
         { type: "write", q: "Write one adjective for your first impression of each person (for example: shy, friendly, confident, bossy). Ron is… Hermione is…" },
 
         { type: "heading", deco: "img/hp/harry.png", text: "4. Who says it?", sub: "Watch again and choose the speaker." },
@@ -651,7 +651,7 @@ window.ADVENT = {
             { type: "video", youtube: "yv2V4lF6ZHI", title: "Kevin's traps" },
             { type: "picture", src: "img/homealone/traps-poster.jpg", alt: "Poster: Happy New Year, ya filthy animal! Drawings of Kevin's traps: hot iron, fan feathers, BB gun, blow torch, tarantula, hot door knob, fire crackers, paint cans, big nail", caption: "Kevin's traps. Which ones can you see in the video?" },
             { type: "match", q: "Match each trap with its effect on the burglars.", pairs: [["hot doorknob", "burns Harry's hand"], ["icy stairs", "the burglar falls backward onto the icy steps"], ["swinging paint cans", "knock both burglars over"], ["tar-covered stair", "Marv loses his shoes and steps on a nail"]] },
-            { type: "match", q: "Put the traps in the order they happen in the video.", pairs: [["The burglars slip on icy stairs.", "1st"], ["Kevin heats the doorknob.", "2nd"], ["Marv steps on a nail.", "3rd"], ["Paint cans swing down the stairs.", "4th"]] },
+            { type: "match", q: "Put the traps in the order they happen in the video.", pairs: [["Marv steps on a nail.", "3rd"], ["The burglars slip on icy stairs.", "1st"], ["Paint cans swing down the stairs.", "4th"], ["Kevin heats the doorknob.", "2nd"]] },
 
             { type: "heading", deco: "img/homealone/fireworks.png", text: "Task 8. Create your own trap", sub: "Kevin used everyday household things to make clever traps. Now it's your turn! Imagine you are protecting your house. Use the equipment below to invent your own trap.", bank: ["buckets", "ropes", "glue", "marbles", "chairs", "paint", "flour"] },
             { type: "gallery", small: true, pics: [{ src: "img/homealone/eq-bucket.png", caption: "buckets" }, { src: "img/homealone/eq-rope.png", caption: "ropes" }, { src: "img/homealone/eq-glue.png", caption: "glue" }, { src: "img/homealone/eq-marbles.png", caption: "marbles" }, { src: "img/homealone/eq-chairs.png", caption: "chairs" }, { src: "img/homealone/eq-paint.png", caption: "paint" }, { src: "img/homealone/eq-flour.png", caption: "flour" }] },
@@ -888,14 +888,14 @@ window.ADVENT = {
         { type: "heading", text: "Task 6. Watch: the first 15 minutes", sub: "Watch the beginning of the film with your teacher, or open the link. Then put the events in order." },
         { type: "links", links: [{ href: "https://qrfy.io/sAXTGNo3il", text: "Watch the film (link from the workbook)" }] },
         { type: "match", q: "What happens 1st, 2nd, 3rd…?", pairs: [
-          ["Marley dies. Scrooge signs the paper about his death.", "1st"],
-          ["Scrooge leaves Marley's funeral. He isn't sad at all.", "2nd"],
-          ["Seven years pass. It is Christmas Eve in London.", "3rd"],
-          ["Scrooge counts money in his cold, dark office.", "4th"],
-          ["His nephew Fred comes to say “Merry Christmas!”", "5th"],
-          ["Scrooge laughs at Fred and says no to his dinner invitation.", "6th"],
           ["Two men come to ask for money for poor people.", "7th"],
-          ["Scrooge says no: poor people can go to prisons and workhouses.", "8th"]
+          ["Scrooge leaves Marley's funeral. He isn't sad at all.", "2nd"],
+          ["His nephew Fred comes to say “Merry Christmas!”", "5th"],
+          ["Marley dies. Scrooge signs the paper about his death.", "1st"],
+          ["Scrooge counts money in his cold, dark office.", "4th"],
+          ["Scrooge laughs at Fred and says no to his dinner invitation.", "6th"],
+          ["Scrooge says no: poor people can go to prisons and workhouses.", "8th"],
+          ["Seven years pass. It is Christmas Eve in London.", "3rd"]
         ] },
 
         { type: "heading", text: "Task 7. Let's talk!", sub: "Talk about these questions with your teacher. Give reasons." },
@@ -1036,14 +1036,91 @@ window.ADVENT = {
         { type: "choice", q: "Who is the ___ person in your family?", options: ["funniest", "most funny", "funnyest"], answer: 0 }
       ] },
 
-    { day: 14, title: "It smells delicious", skill: "Grammar · Sense verbs",
-      intro: "Choose the right word.",
+    { day: 14, title: "Christmas in Ukraine", skill: "Vocabulary · Listening · Speaking",
+      intro: "Learn 8 words and phrases to talk about Ukrainian Christmas traditions in English. Watch parts of the video Christmas in Ukraine, then make a mini guide for Emily, an exchange student from the UK. You know these traditions, so the challenge is the English!",
+      glossary: [
+        { title: "New words", rows: [
+          ["decorate /ˈdekəreɪt/", "прикрашати"], ["ornament /ˈɔːnəmənt/", "ялинкова прикраса (НЕ орнамент!)"], ["carol /ˈkærəl/ · go carolling", "колядка · колядувати"], ["a symbol of /ˈsɪmbl/", "символ чогось"],
+          ["meatless /ˈmiːtləs/", "пісний, без м'яса"], ["tell fortunes /ˈfɔːtʃuːnz/", "ворожити"], ["gingerbread /ˈdʒɪndʒəbred/", "імбирний пряник"], ["bring good luck", "приносити удачу"]
+        ] }
+      ],
       items: [
-        { type: "choice", q: "Mmm! This cake smells ___.", options: ["delicious", "deliciously"], answer: 0 },
-        { type: "choice", q: "You look ___ in that red jumper!", options: ["great", "greatly"], answer: 0 },
-        { type: "choice", q: "This scarf feels ___.", options: ["soft", "softly"], answer: 0 },
-        { type: "gap", q: "This music ___ (sound) beautiful.", answer: ["sounds"] },
-        { type: "match", q: "Match the food words.", pairs: [["cinnamon", "a sweet brown spice"], ["ginger", "a hot spice in cookies"], ["honey", "sweet, made by bees"], ["lemon", "sour and yellow"]] }
+        { type: "heading", text: "Task 1. What do you have at Christmas?", sub: "Look at the pictures. Which of these do you have at Christmas? Which is your favourite? Talk with a partner or your teacher." },
+        { type: "gallery", small: true, pics: [{ src: "img/ukraine/didukh.svg", caption: "1" }, { src: "img/ukraine/kutia.svg", caption: "2" }, { src: "img/ukraine/star.svg", caption: "3" }, { src: "img/ukraine/vertep.svg", caption: "4" }, { src: "img/xmas/gingerbread.png", caption: "5" }, { src: "img/xmas/tree.png", caption: "6" }] },
+        { type: "write", q: "Which of these do you have at Christmas? Which one is your favourite?" },
+
+        { type: "heading", text: "Task 2. Watch: what comes first?", sub: "Watch part A, then part B. Number the pictures in the order you see them. You don't need to understand every word." },
+        { type: "video", youtube: "R2WHzzP4X1g", start: 68, end: 247, title: "Christmas in Ukraine, part A (01:08–04:07)" },
+        { type: "video", youtube: "R2WHzzP4X1g", start: 326, end: 465, title: "Christmas in Ukraine, part B (05:26–07:45)" },
+        { type: "match", images: true, q: "Put the pictures in order.", pairs: [["img/ukraine/didukh.svg", "6th"], ["img/ukraine/star.svg", "5th"], ["img/xmas/snowman.png", "3rd"], ["img/xmas/tree.png", "1st"], ["img/ukraine/kutia.svg", "7th"], ["img/ukraine/vertep.svg", "2nd"], ["img/ukraine/carollers.svg", "4th"], ["img/xmas/gingerbread.png", "8th"]] },
+
+        { type: "heading", text: "Task 3. Watch again: details", sub: "First read the questions and guess the answers with a partner. Then watch part B again and part C (the Christmas spider). Answer in 1–3 words." },
+        { type: "video", youtube: "R2WHzzP4X1g", start: 326, end: 465, title: "Christmas in Ukraine, part B again (05:26–07:45)" },
+        { type: "video", youtube: "R2WHzzP4X1g", start: 591, end: 625, title: "Christmas in Ukraine, part C: the Christmas spider (09:51–10:25)" },
+        { type: "gap", q: "How many dishes are there on Christmas Eve? ___", answer: ["12", "twelve"] },
+        { type: "choice", q: "Is there meat in them?", options: ["No", "Yes"], answer: 0 },
+        { type: "gap", q: "What is the most important dish? ___", answer: ["kutia", "kutya"] },
+        { type: "gap", q: "Kutia is a symbol of ___ (a rich year).", answer: ["prosperity"] },
+        { type: "choice", q: "What do people use to tell fortunes?", options: ["hot wax and water", "cards and candles", "snow and ice"], answer: 0 },
+        { type: "choice", q: "What shapes are the gingerbread cookies?", options: ["roosters, horses and ladies", "stars, hearts and trees", "cats, dogs and birds"], answer: 0 },
+        { type: "gap", q: "What is the Christmas spider made of? ___", answer: ["straw"] },
+        { type: "choice", q: "Why do people hang the spider?", options: ["to guard the family and bring good luck", "to catch flies", "to decorate the window for guests"], answer: 0 },
+
+        { type: "heading", text: "Task 4. What do the words mean?", sub: "Read the sentences from the video. Then match the bold words with their meanings." },
+        { type: "reading", text: "1. People **decorate** the Christmas tree with **ornaments** and garlands.\n2. At Christmas, children go carolling and sing **carols** to their neighbours.\n3. The Christmas star is **a symbol of** the coming of Christmas.\n4. On Christmas Eve, families eat 12 **meatless** dishes.\n5. Girls and boys **tell fortunes** with hot wax and water.\n6. There are **gingerbread** cookies shaped like roosters and horses.\n7. People hang the Christmas spider to **bring good luck**." },
+        { type: "match", q: "Match.", pairs: [
+          ["decorate", "make something look nice by putting pretty things on it"],
+          ["ornaments", "small pretty things you hang on a Christmas tree"],
+          ["carols", "traditional Christmas songs"],
+          ["a symbol of", "a thing that shows or means an idea"],
+          ["meatless", "with no meat"],
+          ["tell fortunes", "say what will happen in the future"],
+          ["gingerbread", "a sweet brown biscuit with ginger"],
+          ["bring good luck", "make good things happen"]
+        ] },
+
+        { type: "heading", text: "Task 5. Check the words", sub: "Answer the questions about the new words." },
+        { type: "choice", q: "When we decorate a tree, does it look nicer or worse?", options: ["nicer", "worse"], answer: 0 },
+        { type: "choice", q: "What is an ornament in English?", options: ["a small pretty thing on a Christmas tree", "a pattern on a vyshyvanka or rushnyk"], answer: 0 },
+        { type: "choice", q: "When we go carolling, do we stay at home?", options: ["No, we go to our neighbours' houses.", "Yes, we sing at home."], answer: 0 },
+        { type: "choice", q: "A heart is a symbol of…", options: ["love", "Christmas Eve", "food"], answer: 0 },
+        { type: "choice", q: "Can a meatless dish have fish?", options: ["Yes (fish is one of the 12 dishes)", "No"], answer: 0 },
+        { type: "choice", q: "When people tell fortunes, is it about the past or the future?", options: ["the future", "the past"], answer: 0 },
+        { type: "choice", q: "Is gingerbread sweet or salty?", options: ["sweet", "salty"], answer: 0 },
+        { type: "choice", q: "Which is correct?", options: ["It brings good luck.", "It brings a good luck."], answer: 0 },
+        { type: "heading", text: "Say it right", sub: "Ukrainian words have stress in a different place! Choose the stressed syllable, then say each word out loud." },
+        { type: "reading", text: "**Remember these chunks:**\ndecorate the tree **with** ornaments · **go carolling** · **a symbol of** + noun · **meatless** dishes · **tell** fortunes · gingerbread cookies · **bring good luck** (no a!)\n\nornament ≠ pattern · carol /æ/ as in **cat**, not /e/ as in bed" },
+        { type: "choice", q: "decorate", options: ["DEC-o-rate", "dec-o-RATE", "de-CO-rate"], answer: 0 },
+        { type: "choice", q: "ornament", options: ["OR-na-ment", "or-NA-ment", "or-na-MENT"], answer: 0 },
+        { type: "choice", q: "symbol", options: ["SYM-bol", "sym-BOL"], answer: 0 },
+        { type: "choice", q: "carol", options: ["CAR-ol", "car-OL"], answer: 0 },
+        { type: "choice", q: "gingerbread", options: ["GIN-ger-bread", "gin-GER-bread", "gin-ger-BREAD"], answer: 0 },
+        { type: "choice", q: "bring good luck", options: ["bring good LUCK", "BRING good luck"], answer: 0 },
+        { type: "choice", q: "Which is correct?", options: ["We go carolling.", "We go to carols.", "We sing carolling."], answer: 0 },
+        { type: "choice", q: "Which is correct?", options: ["The star is a symbol of Christmas.", "The star is a symbol for Christmas."], answer: 0 },
+        { type: "choice", q: "Which is correct?", options: ["Girls tell fortunes.", "Girls say fortunes."], answer: 0 },
+
+        { type: "heading", text: "Task 6. A letter to Emily", sub: "Complete the letter. Use each word once.", bank: ["meatless", "decorate", "ornament", "carolling", "symbol", "luck", "fortunes", "gingerbread"] },
+        { type: "reading", text: "Hi Emily! Christmas in my family is amazing." },
+        { type: "gap", q: "On Christmas Eve, my mum cooks twelve ___ dishes – there's no meat in them!", answer: ["meatless"] },
+        { type: "gap", q: "My little sister and I ___ the Christmas tree every year.", answer: ["decorate"] },
+        { type: "gap", q: "My favourite ___ is a glass star from my grandma.", answer: ["ornament"] },
+        { type: "gap", q: "In the evening, we go ___ and get sweets from our neighbours.", answer: ["carolling", "caroling"] },
+        { type: "gap", q: "Kutia is a ___ of a rich and happy year.", answer: ["symbol"] },
+        { type: "gap", q: "My grandma hangs a straw spider because it brings good ___.", answer: ["luck"] },
+        { type: "gap", q: "My friends and I tell ___ with hot wax and water.", answer: ["fortunes"] },
+        { type: "gap", q: "We bake ___ cookies in the shape of stars and horses.", answer: ["gingerbread"] },
+        { type: "write", q: "Extra: write 2 riddles with the new words. Example: It's made of straw. People hang it to bring good luck. What is it?" },
+
+        { type: "heading", text: "Task 7. A guide for Emily", sub: "Emily, an exchange student from the UK, is spending Christmas with our class. In groups of 3, make a mini poster: “Top 3 Ukrainian Christmas traditions Emily must try”." },
+        { type: "reading", text: "• Choose 3 traditions and write 1–2 sentences about each.\n• Use at least 4 new words.\n• Roles: **writer**, **presenter** (tells the class about your guide in 1 minute) and **language checker** (ticks the new words you used).\n• Then vote for the best guide (not your own!).\n\n**Phrase bank:** You must try … because … · It's a symbol of … · People believe it brings good luck. · On Christmas Eve we …" },
+        { type: "write", q: "Top 3 Ukrainian Christmas traditions Emily must try:" },
+        { type: "checklist", title: "Language checker: tick the new words in your guide.", items: ["decorate", "ornament", "carol / go carolling", "a symbol of", "meatless", "tell fortunes", "gingerbread", "bring good luck"] },
+
+        { type: "heading", text: "Task 8. Wrap-up", sub: "Your teacher writes some sentences from your presentations on the board. Find and fix the mistakes with a partner. Then finish the sentence below." },
+        { type: "write", q: "My favourite Ukrainian Christmas tradition is … because …" },
+        { type: "video", youtube: "R2WHzzP4X1g", start: 528, end: 562, title: "Extra: Christmas smells (08:48–09:22)" },
+        { type: "write", q: "Extra: What does Christmas smell like for you?" }
       ] },
 
     { day: 15, title: "Holiday plans", skill: "Grammar · going to",
