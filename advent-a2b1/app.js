@@ -163,7 +163,7 @@
     if (!isOpen(n)) {
       $("dayBody").innerHTML = `<div class="locked-msg"><p>This door opens on <b>${n} December</b>. Come back then!</p></div>`;
     } else {
-      const dr = state.drafts && (state.drafts[draftKey(d)] || (d.level && d.level === A.days[d.day - 1].levels[0] ? state.drafts[d.day] : null));
+      const dr = state.drafts && (state.drafts[draftKey(d)] || (d.level ? (d.level === A.days[d.day - 1].levels[0] ? state.drafts[d.day] : null) : Object.keys(state.drafts).filter((k) => k.startsWith(d.day + "-")).map((k) => state.drafts[k]).find((w) => w && w.length === d.items.length)));
       work = dr && dr.length === d.items.length ? dr : blank(d);
       secState = {};
       renderTask(d, false);
