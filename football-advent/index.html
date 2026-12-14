@@ -161,6 +161,43 @@ ul.talk li{margin:6px 0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .teacher{color:#a9c2ae}}
 .teacher .b{font-size:14px;min-height:40px}
 @media(max-width:520px){.tray{grid-template-columns:1fr 1fr}.tray .ribbon{grid-column:1/-1;grid-row:1}.match{grid-template-columns:1fr}.cards{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}}
+/* Day 13 additions: timeline, penalty, pitch, bingo, my card */
+.timeline .line{flex-direction:column;align-items:flex-start;border-style:solid;border-width:0 0 0 5px;border-color:var(--gold);border-radius:0;padding-left:14px;position:relative}
+.timeline .line::after{content:"";position:absolute;left:-12px;bottom:-14px;border:9px solid transparent;border-top:14px solid var(--gold)}
+.timeline .opts{border-top:2px dashed #d3c39d;padding-top:10px;margin-top:18px}
+.timeline .opts .b,.timeline .line .b{line-height:1.25;text-align:left}
+table.rule{border-collapse:collapse;width:100%}
+table.rule th,table.rule td{border:1px solid #d3c39d;padding:6px 8px;text-align:left;vertical-align:top}
+table.rule th{background:var(--green);color:#fff}
+.pk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center}
+.pksvg{display:block;width:100%;height:auto;border-radius:8px;background:#3f8a4f}
+.pksvg .pball,.pksvg .keeper{transition:transform .7s cubic-bezier(.2,.7,.3,1);transform-box:fill-box;transform-origin:center}
+.pkscore{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.pkscore span{width:28px;height:28px;border-radius:50%;border:2px solid var(--green);display:grid;place-items:center;font-size:15px;background:#fff}
+.pkscore span.g{background:var(--green);color:#fff}.pkscore span.s{background:#f7c9c6;border-color:var(--red)}
+.pkscore span.now{box-shadow:0 0 0 3px var(--gold)}
+.pkmsg{font:400 28px/1.1 "Alfa Slab One",serif;color:var(--green);min-height:32px}
+.pkmsg.s{color:var(--red)}
+@media(prefers-reduced-motion:reduce){.pksvg .pball,.pksvg .keeper{transition:none}}
+@media(max-width:600px){.pk{grid-template-columns:1fr}}
+svg.pitch{display:block;width:100%;max-width:560px;height:auto;margin:8px 0;border-radius:8px;border:3px solid #fff;box-shadow:0 2px 6px #0003}
+svg.pitch .pl{font:800 10px Nunito,sans-serif;fill:#2a2118;text-anchor:middle}
+svg.pitch .pn{font:800 9px Nunito,sans-serif;fill:#1d2a5c;text-anchor:middle}
+button.say{border:0;background:none;cursor:pointer;font-size:18px;padding:2px 6px;vertical-align:middle}
+button.say.b{border:2px solid var(--green);background:#fff;font-size:15px;margin:3px 0}
+.twister{font:400 22px/1.3 Lobster,cursive;color:var(--red)}
+.tmv{font:400 22px "Alfa Slab One",serif;color:var(--green);margin-left:6px}
+.pairs .opts .b{min-width:110px;font-size:18px}
+.bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:520px}
+.bingo .b{border-radius:8px;min-height:60px}
+.bingo .b.on{background:var(--gold);border-color:#7a5812;color:#2a2118}
+.mc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.mc label{display:block;font-weight:800;margin:6px 0}
+.mc input.gap,.mc select{width:100%;max-width:16em}
+.mc select{font:700 16px Nunito,sans-serif;padding:6px;border:2px solid var(--green);border-radius:4px;background:#fff}
+.mc .card{max-width:240px;cursor:default}
+.mc .mcs{background:#fffaf0;border-left:5px solid var(--gold);padding:8px 12px;margin-top:10px;font-weight:700}
+@media(max-width:600px){.mc{grid-template-columns:1fr}.bingo{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <div class="wrap">
@@ -228,7 +265,10 @@ const P=[
 ];
 
 /* ===== LESSONS: one object per day =====
- Task types: choice, gap, order, match, hunt (find phrases in a text), read (text block, no check), talk (speaking questions, no check).
+ Task types: choice, gap, order, match, hunt (find phrases in a text), read (text block, no check), talk (speaking questions, no check),
+ wheel, flash, feedback, penalty (gap items as a penalty shoot-out, "win" = goals needed), pairs (listen and pick: [["west","vest"],…]),
+ bingo (words to tick while watching, no check), mycard (pupil makes his own player card, no check).
+ Optional on any task: cls (extra CSS class, e.g. "timeline" for an order task with sentence cards), tag (label instead of Task / Speak).
  gap item: "sentence with ___|answer|other accepted answer"; two gaps: "___ x ___|ans1||ans2".
  "card": card number (1–24) won when that task is completed.
  Lesson "card": won when ALL checked tasks of the day are completed. */
@@ -419,7 +459,100 @@ const L={
      ["be born → was born","start your life","He was born in Mataró."]]},
    {type:"feedback",title:"My feedback",can:["use past simple verbs: won, chose, beat, became, played…","say -ed endings: /t/, /d/, /ɪd/","ask questions with did: Where did he win…?","remember: did + base verb (not did + won)","talk about my own best moments in the past"],ask:"What was the most interesting fact about Lamine Yamal? Which new word do you remember?"},
    {type:"talk",title:"Bonus video!",html:`<a class="vid" href="https://www.tiktok.com/@espnfc/video/7664713389544869133" target="_blank" rel="noopener">▶ Watch the ESPN FC video</a><p>Watch the video. Tell your partner one thing Lamine <b>did</b> in the video. Use a past simple verb!</p><p><i>He scored… He ran… He celebrated…</i></p>`}
+  ]},
+ 13:{title:"Jude Bellingham: the boy who became a star",grammar:"Prepositions: in, on, at, for, from, to",card:9,
+  intro:`<p>Today you will read about <b>Jude Bellingham</b>, put his story in order and practise <b>prepositions</b>: <b>in, on, at</b> for time, <b>in, on, next to, behind, in front of, between</b> for place, and <b>from, to, for</b> for teams.</p><p><b>He was born in 2003. He moved from Germany to Spain. He plays for Real Madrid.</b></p><p>Finish all the tasks to win the <b>Jude Bellingham card</b>!</p>`,
+  tasks:[
+   {type:"choice",title:"Guess the player!",note:"Read the clues one by one. Can you guess after clue 1? After clue 2?<br>🔎 <b>Clue 1:</b> He is English, but he plays in Spain.<br>🔎 <b>Clue 2:</b> His shirt number at his club is 5.<br>🔎 <b>Clue 3:</b> His brother is a footballer too.",items:[
+     {q:"Who is he?",options:["Harry Kane","Jude Bellingham","Bukayo Saka","Kylian Mbappé"],answer:"Jude Bellingham",explain:"Yes! Jude Bellingham plays for Real Madrid and England. His brother Jobe is a footballer too."}]},
+   {type:"talk",title:"It's Jude Bellingham! Look and talk",pics:["img/jude-real-madrid.jpg","img/jude-trophy.jpg","img/jude-arms-crossed.jpg"],items:["What is he wearing? Which team does he play for?","What is he holding in picture 2? How does he feel?","Where is he in picture 1? (on the pitch, in front of the stadium…)","Do you like football?","Who is your favourite player?","Which team do you support?","What position do you play?"]},
+   {type:"match",title:"Football words: match the word and the meaning",pairs:[
+     ["midfielder","a player who plays in the middle of the pitch"],
+     ["score a goal","put the ball in the net"],
+     ["fans","people who watch and love a team"],
+     ["coach","the person who teaches the players"],
+     ["draw","when the score is the same, like 2–2"],
+     ["pitch","the grass where players play football"],
+     ["proud","very happy about something good you did"],
+     ["match","a game between two teams"]]},
+   {type:"talk",title:"Before you read: true or false? Guess!",html:`<p>Don't read the text yet. Say <b>True</b> or <b>False</b> for each sentence. Then read and check in the next task.</p>`,items:["Jude started at a football academy when he was 8.","His old club stopped using his shirt number.","He plays for Barcelona.","He is taller than 1.80 m.","He helped build a school in Africa."]},
+   {type:"read",title:"Read the text: Jude Bellingham, fun facts",html:`<p>Jude was born in Stourbridge, England, <b>on 29 June 2003</b>. He joined Birmingham City's academy <b>at the age of 8</b>. When he was 16, he became Birmingham's youngest-ever first-team player. When he left for Germany, Birmingham stopped using his shirt number, 22. Nobody can wear it now!</p><p><b>At 17</b>, he moved <b>to</b> Borussia Dortmund in Germany. <b>In June 2023</b>, he joined Real Madrid in Spain. Now he plays <b>for</b> Real Madrid and <b>for</b> England. He is 1.86 m tall, so he is great at headers. At Euro 2024 he scored an amazing overhead kick against Slovakia. He also helped build a school in Kenya.</p><p>🤩 <b>Wow facts:</b> his transfer to Real Madrid cost about <b>£88 million</b>. How many footballs can you buy with that? His brother <b>Jobe</b> is a professional footballer too.</p>`},
+   {type:"choice",title:"Read and check: True or False?",items:[
+     {q:"Jude started at a football academy when he was 8.",options:TF,answer:"True"},
+     {q:"His old club stopped using his shirt number.",options:TF,answer:"True",explain:"Birmingham stopped using number 22."},
+     {q:"He plays for Barcelona.",options:TF,answer:"False",explain:"He plays for Real Madrid."},
+     {q:"He is taller than 1.80 m.",options:TF,answer:"True",explain:"He is 1.86 m tall."},
+     {q:"He helped build a school in Africa.",options:TF,answer:"True",explain:"He helped build a school in Kenya."}]},
+   {type:"order",cls:"timeline",title:"Jude's timeline: put his story in order",note:"Click the cards in the right order, from the first to the last. Then read the whole story aloud. <b>Extra:</b> close your eyes and tell the story from memory!",items:[
+     {words:["He was born in 2003.","At 8, he joined Birmingham's academy.","At 16, he played for Birmingham's first team.","At 17, he moved to Germany.","In 2023, he moved to Spain.","Now he plays for Real Madrid and England."],answer:"He was born in 2003. At 8, he joined Birmingham's academy. At 16, he played for Birmingham's first team. At 17, he moved to Germany. In 2023, he moved to Spain. Now he plays for Real Madrid and England."}]},
+   {type:"hunt",title:"Grammar hunt: click the 4 time phrases (in / on / at + time)",text:`<p>Jude was born in Stourbridge, England, [[on 29 June 2003]]. He joined Birmingham City's academy [[at the age of 8]]. When he was 16, he became Birmingham's youngest-ever first-team player.</p><p>[[At 17]], he moved to Borussia Dortmund in Germany. [[In June 2023]], he joined Real Madrid in Spain. Now he plays for Real Madrid and for England.</p>`},
+   {type:"read",title:"Remember: in, on, at and from, to, for",html:`<table class="rule"><tr><th>Time</th><th>Teams and moving</th></tr><tr><td><b>in</b> + year / month: in 2003, in June</td><td>move <b>from</b> Germany <b>to</b> Spain</td></tr><tr><td><b>on</b> + date / day: on 29 June, on Saturday</td><td>play <b>for</b> a team: He plays <b>for</b> Real Madrid.</td></tr><tr><td><b>at</b> + age / clock time: at 17, at 3 o'clock</td><td><b>Careful!</b> He plays <b>for</b> Real Madrid (not <s>in Real Madrid</s>). He plays <b>in</b> Spain.</td></tr></table>`},
+   {type:"penalty",title:"⚽ Penalty shoot-out!",note:"Write the missing word and shoot! A correct answer is a <b>GOAL</b>. A wrong answer is a <b>SAVE</b>. Score 7 goals or more to win the shoot-out.",win:7,items:[
+     "Jude was born ___ 2003.|in",
+     "The match is ___ Saturday.|on",
+     "He scored his first goal ___ 16.|at",
+     "Real Madrid play ___ Spain.|in",
+     "He moved ___ Germany ___ Spain.|from||to",
+     "The match starts ___ 8 o'clock.|at",
+     "Jude plays ___ England.|for",
+     "My birthday is ___ (your month).|in",
+     "I have football training ___ Monday.|on",
+     "Jude's birthday is ___ 29 June.|on"]},
+   {type:"choice",title:"On the pitch: where is it?",note:`<svg class="pitch" viewBox="0 0 320 210" role="img" aria-label="A football pitch with a goal, a goalkeeper, two players, a ball, the coach and the fans">
+<rect x="0" y="0" width="320" height="210" fill="#e9dcbc"/>
+<g fill="#b8262b"><circle cx="18" cy="16" r="7"/><circle cx="38" cy="14" r="7"/><circle cx="58" cy="16" r="7"/><circle cx="78" cy="14" r="7"/><circle cx="98" cy="16" r="7"/><circle cx="118" cy="14" r="7"/></g>
+<g fill="#1d2a5c"><circle cx="28" cy="26" r="6"/><circle cx="48" cy="25" r="6"/><circle cx="68" cy="26" r="6"/><circle cx="88" cy="25" r="6"/><circle cx="108" cy="26" r="6"/></g>
+<text x="68" y="44" class="pl">FANS</text>
+<rect x="135" y="40" width="180" height="140" fill="#3f8a4f" stroke="#fff" stroke-width="2"/>
+<path d="M315 75h-35v70h35M225 40v140" fill="none" stroke="#fff" stroke-width="2"/><circle cx="225" cy="110" r="22" fill="none" stroke="#fff" stroke-width="2"/>
+<rect x="135" y="88" width="10" height="44" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M135 88h-12v44h12" fill="none" stroke="#fff" stroke-width="3"/><path d="M123 92h12M123 98h12M123 104h12M123 110h12M123 116h12M123 122h12M123 128h12M126 88v44M130 88v44" stroke="#fff8" stroke-width="1"/>
+<g fill="#b8262b"><circle cx="100" cy="100" r="6"/><circle cx="100" cy="114" r="6"/><circle cx="100" cy="128" r="6"/><circle cx="88" cy="107" r="6"/><circle cx="88" cy="121" r="6"/></g>
+<text x="80" y="150" class="pl">FANS</text>
+<g><circle cx="158" cy="104" r="6" fill="#2a2118"/><rect x="152" y="110" width="12" height="16" rx="3" fill="#f2c200" stroke="#2a2118"/></g><text x="158" y="140" class="pl">KEEPER</text>
+<g><circle cx="205" cy="86" r="6" fill="#2a2118"/><rect x="199" y="92" width="12" height="16" rx="3" fill="#fff" stroke="#2a2118"/><text x="205" y="104" class="pn">5</text></g><text x="205" y="80" class="pl">JUDE</text>
+<g><circle cx="255" cy="86" r="6" fill="#2a2118"/><rect x="249" y="92" width="12" height="16" rx="3" fill="#b8262b" stroke="#2a2118"/></g>
+<circle cx="230" cy="102" r="5" fill="#fff" stroke="#2a2118" stroke-width="1.5"/>
+<g><circle cx="200" cy="190" r="6" fill="#2a2118"/><rect x="194" y="196" width="12" height="12" rx="3" fill="#6b5d49"/></g><text x="230" y="200" class="pl">COACH</text>
+</svg>`,items:[
+     {q:"Where is the ball?",options:["between the two players","behind the goal","next to the coach"],answer:"between the two players"},
+     {q:"Where is the goalkeeper?",options:["behind the goal","in front of the goal","between the fans"],answer:"in front of the goal"},
+     {q:"Where is the coach?",options:["in the net","next to the pitch","on the ball"],answer:"next to the pitch"},
+     {q:"Where are the fans on the left?",options:["in front of the goalkeeper","behind the goal","on the pitch"],answer:"behind the goal"},
+     {q:"Where is Jude (number 5)?",options:["on the pitch","under the pitch","behind the fans"],answer:"on the pitch"}]},
+   {type:"talk",title:"Coach says…",html:`<p>Play it like <b>Simon says</b>. Only do it when you hear <b>“Coach says”</b>!</p><p><i>Coach says: put the ball under the chair! · Coach says: stand behind the table! · Coach says: put the pen between two books! · Stand next to the door!</i> (Don't move! The coach didn't say it.)</p><p><b>Now swap:</b> you are the coach. Give your teacher 3 instructions with <b>behind, next to, between, under, in front of</b>.</p>`},
+   {type:"choice",title:"Say it right! Where is the stress?",note:"Press 🔊 to listen. Then say each word out loud and kick or clap on the strong part.",items:[
+     {q:"Bellingham",options:["BEL-ling-ham","bel-LING-ham","bel-ling-HAM"],answer:"BEL-ling-ham",explain:"/ˈbelɪŋəm/: the h is silent: BEL-ing-um."},
+     {q:"Birmingham",options:["BIR-ming-ham","bir-MING-ham","bir-ming-HAM"],answer:"BIR-ming-ham",explain:"/ˈbɜːmɪŋəm/: the h is silent again."},
+     {q:"Madrid",options:["MA-drid","ma-DRID"],answer:"ma-DRID",explain:"The first part is weak: /məˈdrɪd/."},
+     {q:"midfielder",options:["MID-field-er","mid-FIELD-er","mid-field-ER"],answer:"MID-field-er",explain:"Long /iː/ in field."},
+     {q:"champion",options:["CHAM-pi-on","cham-PI-on","cham-pi-ON"],answer:"CHAM-pi-on",explain:"ch = /tʃ/, not /ʃ/."},
+     {q:"England",options:["ENG-land","eng-LAND"],answer:"ENG-land",explain:"Say “ING-gland”: /ˈɪŋɡlənd/."},
+     {q:"celebrate",options:["CE-le-brate","ce-LE-brate","ce-le-BRATE"],answer:"CE-le-brate"},
+     {q:"Germany",options:["GER-ma-ny","ger-MA-ny","ger-ma-NY"],answer:"GER-ma-ny",explain:"It starts with /dʒ/ like jump."}].map(x=>({...x,q:x.q+` <button class="say" type="button" data-say="${x.q}" aria-label="Listen">🔊</button>`,word:x.q}))},
+   {type:"pairs",title:"Listen and point: which word do you hear?",note:"Press <b>Play</b>, listen, and click the word you hear. Careful with <b>/w/ – /v/</b>, <b>/θ/</b> (tongue between your teeth!) and <b>/h/</b> (a soft breath).",items:[["west","vest"],["wine","vine"],["wet","vet"],["three","tree"],["think","sink"],["thank","tank"],["heat","eat"],["hair","air"]]},
+   {type:"talk",title:"Say these words",html:`<p>Press 🔊, listen and repeat.</p><p><b>/w/:</b> ${["win","world","west"].map(w=>`<button class="say b" type="button" data-say="${w}">🔊 ${w}</button>`).join(" ")} <b>/v/:</b> ${["very","victory","vest"].map(w=>`<button class="say b" type="button" data-say="${w}">🔊 ${w}</button>`).join(" ")}</p><p><b>/h/:</b> ${["header","happy","help"].map(w=>`<button class="say b" type="button" data-say="${w}">🔊 ${w}</button>`).join(" ")}</p><p><b>/θ/:</b> ${["think","three","birthday"].map(w=>`<button class="say b" type="button" data-say="${w}">🔊 ${w}</button>`).join(" ")} <button class="say b" type="button" data-say="Thirty-three thousand fans!">🔊 Thirty-three thousand fans!</button></p>`},
+   {type:"talk",title:"Tongue twister race!",html:`<p class="twister">“Brave Bellingham beats Barcelona with a brilliant ball!”</p><p>Say it <b>slowly</b>, then <b>fast</b>. Then race the clock! Press Start, say it, and press Stop.</p><p><button class="say b" type="button" data-say="Brave Bellingham beats Barcelona with a brilliant ball!">🔊 Listen</button> <button class="b main tmr" type="button">Start</button> <b class="tmv">0.0 s</b> <span class="tmb"></span></p>`},
+   {type:"talk",tag:"Watch",title:"Video: Jude's post-match interview",html:`<a class="vid" href="https://www.reddit.com/r/realmadrid/comments/1yieqa3/jude_bellingham_postmatch_interview_after_real/" target="_blank" rel="noopener">▶ Open the video</a><p><b>Before you watch:</b> a reporter asks Jude questions after the match. What does he say? Make 2 or 3 guesses.</p><p><b>1st watch:</b> Is he happy or sad? Did Real Madrid <b>win</b>, <b>lose</b> or <b>draw</b>? Were your guesses right?</p>`},
+   {type:"bingo",tag:"Watch",title:"2nd watch: word bingo",note:"Watch again. Click every word you hear. Can you get BINGO?",words:["team","fans","goal","win","proud","coach","match","game"]},
+   {type:"talk",title:"After you watch",items:["Who does Jude thank?","What does he say about the next game?","How does he feel? Why?"],html:`<p><b>Shadowing:</b> your teacher chooses 2 short sentences Jude says. Listen and repeat them like Jude: same speed, same tune. Do your best “Jude impression”!</p>`},
+   {type:"mycard",tag:"Write",title:"Make your own Player Card",note:"You are a future football star! Fill in your card. Use <b>in, on, at, for</b>."},
+   {type:"talk",title:"Now YOU are the star!",html:`<p>You have just scored the winning goal! Your teacher is the reporter 🎤. Use your Player Card to answer.</p><p>Then <b>swap</b>: you are the reporter and your teacher is Jude Bellingham.</p>`,items:["Where were you born? → I was born in…","When did you start playing? → At 6…","Which team do you play for? → I play for…","How do you feel? → I'm proud / happy / tired!","Who do you want to say thank you to?"]},
+   {type:"talk",title:"Exit challenge",items:["Say one fun fact about Jude with in, on or at.","Say where something is in the room with behind, next to or between."],html:`<p><b>Homework:</b> write 5 sentences about your favourite footballer with <b>in, on, at, for, from, to</b>. Then draw the player on the pitch and write 2 sentences about where things are (<i>The ball is between…</i>).</p>`},
+   {type:"flash",title:"Flashcards: words from today",cards:[
+     ["midfielder","a player in the middle of the pitch","Jude is a midfielder."],
+     ["score a goal","put the ball in the net","He scored a goal at 16."],
+     ["fans","people who watch and love a team","The fans are behind the goal."],
+     ["coach","the person who teaches the players","The coach is next to the pitch."],
+     ["draw","the same score, like 2–2","It was a draw."],
+     ["proud","very happy about something you did","I'm proud of my team!"],
+     ["pitch","the grass where you play football","Jude is on the pitch."],
+     ["header","when you hit the ball with your head","He is great at headers."],
+     ["academy","a football school for young players","He joined the academy at 8."],
+     ["transfer","when a player moves to a new club","His transfer cost £88 million."]]},
+   {type:"feedback",title:"My feedback",can:["use in, on, at for time: in 2003, on Saturday, at 17","say where things are: behind, next to, between, in front of","talk about teams: play for, move from… to…","say Bellingham, Madrid and England the right way","tell a footballer's story in order"],ask:"What was the most interesting fact about Jude Bellingham? Did you win the penalty shoot-out?"}
   ]}
+
 };
 
 const YEAR=2026, $=s=>document.querySelector(s);
@@ -434,7 +567,11 @@ const save=()=>{try{localStorage.setItem("fac-state",JSON.stringify(S))}catch(e)
 const today=new Date();
 const isOpen=d=>S.teacher||today>=new Date(YEAR,11,d);
 const isToday=d=>today.getFullYear()===YEAR&&today.getMonth()===11&&today.getDate()===d;
-const free=t=>t.type==="read"||t.type==="talk"||t.type==="flash"||t.type==="feedback";
+const free=t=>["read","talk","flash","feedback","bingo","mycard"].includes(t.type);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KIT={red:{bg:"#b8262b",acc:"#ffffff",shirt:"#b8262b",shorts:"#ffffff",ink:"#b8262b"},blue:{bg:"#1f4fb4",acc:"#ffffff",shirt:"#1f4fb4",shorts:"#ffffff",ink:"#1f4fb4"},white:{bg:"#f2f2f2",acc:"#1d2a5c",shirt:"#ffffff",shorts:"#1d2a5c",ink:"#1d2a5c"},yellow:{bg:"#ffd700",acc:"#0057b7",shirt:"#ffd700",shorts:"#0057b7",ink:"#0057b7"},green:{bg:"#1f5a32",acc:"#f6d77a",shirt:"#2f7a45",shorts:"#ffffff",ink:"#1f5a32"},black:{bg:"#1a1a1a",acc:"#ffce00",shirt:"#1a1a1a",shorts:"#1a1a1a",ink:"#1a1a1a"},orange:{bg:"#f36c21",acc:"#ffffff",shirt:"#f36c21",shorts:"#1c2c5b",ink:"#1c2c5b"}};
+const say=w=>{if(!("speechSynthesis" in window))return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w),vs=speechSynthesis.getVoices(),v=vs.find(x=>/^en[-_]GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));u.lang="en-GB";u.rate=.85;if(v)u.voice=v;speechSynthesis.speak(u);return true};
+
 const lessonDone=d=>L[d]&&L[d].tasks.every((t,i)=>free(t)||S.done[d+"-"+i]);
 
 function player(p){
@@ -450,8 +587,8 @@ function player(p){
  <path d="M38 126h10M84 100l8 6" stroke="#2a2118" stroke-width="5"/></g>
  <circle cx="93" cy="118" r="7" fill="#fff" stroke="#2a2118" stroke-width="2"/><path d="M93 114l3 2-1 3h-4l-1-3z" fill="#2a2118"/></svg>`;
 }
-function cardHTML(i,tag="button"){
- const p=P[i];
+function cardHTML(i,tag="button",pp){
+ const p=pp||P[i];
  return `<${tag} class="card${p.gold?" gold":""}" ${tag==="button"?`type="button" data-card="${i}"`:""} style="--bg1:${p.bg.startsWith("linear")?"#c99a2e":p.bg};--acc:${p.acc};--ink1:${p.ink};${p.bg.startsWith("linear")?"background:"+p.bg:""}" aria-label="${p.first} ${p.last}, number ${p.n}">
   <span class="num">${p.n}</span>${player(p)}<span class="sig">${p.last.split(" ")[0]}</span><span class="side">${p.team}</span>
   <span class="nm"><i>${p.first===p.last?p.pos:p.first}</i><b style="font-size:${Math.min(17,150/Math.max(p.last.length,6))}cqw">${p.last}</b></span></${tag}>`;
@@ -478,6 +615,13 @@ function show(html){ov.innerHTML=html;ov.hidden=false;document.body.style.overfl
 function close(){ov.hidden=true;ov.innerHTML="";document.body.style.overflow="";render()}
 ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest(".x"))close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)close()});
+ov.addEventListener("click",e=>{
+ const s=e.target.closest(".say");if(s){if(!say(s.dataset.say))s.title="Sound is not available in this browser";return}
+ const tm=e.target.closest(".tmr");if(!tm)return;const v=tm.parentNode.querySelector(".tmv"),bb=tm.parentNode.querySelector(".tmb");
+ if(tm._t){clearInterval(tm._t);tm._t=0;const sec=(performance.now()-tm._s)/1000;v.textContent=sec.toFixed(1)+" s";tm.textContent="Start again";if(!S.twb||sec<S.twb){S.twb=+sec.toFixed(1);save()}bb.textContent=`Best time: ${S.twb} s`}
+ else{tm._s=performance.now();tm.textContent="Stop";tm._t=setInterval(()=>{if(!tm.isConnected){clearInterval(tm._t);return}v.textContent=((performance.now()-tm._s)/1000).toFixed(1)+" s"},100)}
+});
+
 
 let queue=[];
 function award(n){
@@ -515,7 +659,7 @@ function openDay(d){
  const l=L[d];
  if(!l){show(`<div class="sheet"><button class="x" aria-label="Close">×</button><div class="day">Day ${d}</div><div class="soon"><h3>Lesson coming soon</h3><p>Your teacher is getting this day ready. Check back later!</p></div></div>`);return}
  let num=0;
- const t=l.tasks.map((t,i)=>t.type==="read"?`<div class="task read" data-t="${i}"><h4>${t.title}</h4><div class="intro">${t.html}</div></div>`:`<div class="task${S.done[d+"-"+i]?" ok":""}${free(t)?" free":""}" data-t="${i}"><h4><em>${t.type==="flash"?"Words":t.type==="feedback"?"Feedback":free(t)?"Speak":"Task "+(++num)}</em>${t.title}${t.card?` <small>· wins card ${t.card}</small>`:""}</h4>${t.note?`<p class="q">${t.note}</p>`:""}${taskBody(t,i)}<div class="fb"></div></div>`).join("");
+ const t=l.tasks.map((t,i)=>t.type==="read"?`<div class="task read" data-t="${i}"><h4>${t.title}</h4><div class="intro">${t.html}</div></div>`:`<div class="task${S.done[d+"-"+i]?" ok":""}${free(t)?" free":""}${t.cls?" "+t.cls:""}" data-t="${i}"><h4><em>${t.tag?t.tag:t.type==="flash"?"Words":t.type==="feedback"?"Feedback":free(t)?"Speak":"Task "+(++num)}</em>${t.title}${t.card?` <small>· wins card ${t.card}</small>`:""}</h4>${t.note?`<p class="q">${t.note}</p>`:""}${taskBody(t,i)}<div class="fb"></div></div>`).join("");
  show(`<div class="sheet"><button class="x" aria-label="Close">×</button><div class="day">Day ${d} · ${l.grammar}</div><h3>${l.title}</h3><div class="intro">${l.intro}</div>${l.stickers?`<div class="sboard" id="sb" aria-label="My stickers"></div>`:""}${t}<p class="fb good">${l.card?`Finish all tasks to win card ${l.card}!`:""}</p></div>`);
  l.tasks.forEach((t,i)=>wire(d,t,i));
  drawStickers(d);
@@ -528,10 +672,29 @@ function taskBody(t,i){
  if(t.type==="wheel"){const n=t.items.length,a=360/n,R=100,pt=(r,g)=>[(r*Math.sin(g*Math.PI/180)).toFixed(2),(-r*Math.cos(g*Math.PI/180)).toFixed(2)];
   const seg=t.items.map((q,k)=>{const c=k*a,[x1,y1]=pt(R,c-a/2),[x2,y2]=pt(R,c+a/2),[tx,ty]=pt(78,c);return `<g class="seg${S.done[curDay+"-"+i+"-w"+k]?" got":""}" data-k="${k}" style="--c:${["#1f5a32","#b8262b","#f5ecd6","#c99a2e"][k%4]}"><path d="M0 0L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z"/><text x="${tx}" y="${ty}" transform="rotate(${c} ${tx} ${ty})">${k+1}</text></g>`}).join("");
   return `<div class="wheel"><div class="wwrap"><svg class="wsvg" viewBox="-104 -104 208 208" aria-label="Question wheel">${seg}<circle r="16" fill="#2a2118"/><circle r="9" fill="#fff"/></svg><div class="pin"></div></div><div class="wside"><button class="b main spin" type="button">Spin the wheel!</button><div class="wcard" hidden></div><p class="q">Answered: <b class="wc">0</b> / ${n}</p></div></div>`}
+ if(t.type==="penalty"){let net="";for(let x=62;x<250;x+=12)net+=`M${x} 33V120`;for(let y=42;y<120;y+=12)net+=`M53 ${y}H247`;
+  return `<div class="pk"><svg class="pksvg" viewBox="0 0 300 180" aria-hidden="true"><path d="M0 120h300M110 120l-20 30h120l-20-30" fill="none" stroke="#ffffff88" stroke-width="2"/><path d="${net}" stroke="#ffffff55" stroke-width="1"/><path d="M50 122V30h200v92" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+<g class="keeper"><path d="M139 80l-16-14M161 80l16-14M144 100l-4 20M156 100l4 20" stroke="#2a2118" stroke-width="6" stroke-linecap="round"/><rect x="138" y="72" width="24" height="30" rx="5" fill="#f2c200" stroke="#2a2118" stroke-width="2"/><circle cx="150" cy="62" r="9" fill="#2a2118"/><circle cx="122" cy="65" r="4" fill="#fff" stroke="#2a2118"/><circle cx="178" cy="65" r="4" fill="#fff" stroke="#2a2118"/></g>
+<g class="pball"><circle cx="150" cy="160" r="9" fill="#fff" stroke="#2a2118" stroke-width="2"/><path d="M150 155l4 3-1.5 4.5h-5L146 158z" fill="#2a2118"/></g></svg>
+<div><div class="pkscore">${t.items.map((x,k)=>`<span aria-label="Penalty ${k+1}">${k+1}</span>`).join("")}</div><p class="wtxt pkq"></p><button class="b main pkgo" type="button">Shoot! ⚽</button> <button class="b pknext" type="button" hidden>Next penalty</button><div class="pkmsg" aria-live="polite"></div></div></div>`}
+ if(t.type==="pairs")return `<div class="pairs"><p class="q">Round <b class="pr">1</b> / ${t.items.length}</p><button class="b main pplay" type="button">▶ Play</button><div class="opts"></div><p class="q pmsg" aria-live="polite"></p></div>`;
+ if(t.type==="bingo")return `<div class="bingo">${sh(t.words).map(w=>`<button class="b" type="button">${w}</button>`).join("")}</div><p class="pkmsg bgm" aria-live="polite"></p>`;
+ if(t.type==="mycard"){const m=S.my||{},v=k=>esc(m[k]||""),sel=(k,a)=>`<select data-f="${k}">${a.map(o=>`<option${m[k]===o?" selected":""}>${o}</option>`).join("")}</select>`;
+  return `<div class="mc"><div>
+<label>Name: <input class="gap" data-f="name" value="${v("name")}" placeholder="Max Petrenko" autocomplete="off"></label>
+<label>Born in: <input class="gap" data-f="city" value="${v("city")}" placeholder="Kyiv" autocomplete="off"></label>
+<label>on: <input class="gap" data-f="date" value="${v("date")}" placeholder="5 May 2016" autocomplete="off"></label>
+<label>Started playing at: <input class="gap" data-f="age" value="${v("age")}" placeholder="6" autocomplete="off"></label>
+<label>Plays for: <input class="gap" data-f="team" value="${v("team")}" placeholder="Dynamo Kyiv" autocomplete="off"></label>
+<label>Position: ${sel("pos",["Goalkeeper","Defender","Midfielder","Winger","Forward","Striker"])}</label>
+<label>Shirt number: <input class="gap" data-f="n" type="number" min="1" max="99" value="${v("n")}" placeholder="10"></label>
+<label>Special skill: <input class="gap" data-f="skill" value="${v("skill")}" placeholder="fast dribbling" autocomplete="off"></label>
+<label>Shirt colour: ${sel("col",Object.keys(KIT))}</label>
+</div><div><div class="mcp"></div><div class="mcs"></div><p class="q"><small>Draw your face or your goal celebration on paper next to your card!</small></p></div></div>`}
  if(t.type==="talk")return (t.pics?`<div class="pics">${t.pics.map((u,k)=>`<figure><img src="${u}" alt="Picture ${k+1}" loading="lazy"><figcaption>Picture ${k+1}</figcaption></figure>`).join("")}</div>`:"")+(t.items?`<ul class="talk">${t.items.map(x=>`<li>${x}</li>`).join("")}</ul>`:"")+(t.html||"");
  if(t.type==="hunt")return `<div class="intro hunt">${t.text.replace(/\[\[(.+?)\]\]|([^\s<>]+)(?![^<]*>)/g,(m,tg,w)=>tg?`<span class="hw" data-hit="1">${tg}</span>`:`<span class="hw">${w}</span>`)}</div><p class="q">Found: <b class="hc">0</b> / ${(t.text.match(/\[\[/g)||[]).length}</p>`;
  if(t.type==="gap")return t.items.map((s,k)=>{const[txt]=s.split("|");return `<p class="q">${k+1}. ${txt.split("___").map((x,j,a)=>x+(j<a.length-1?`<input class="gap" id="g${i}-${k}-${j}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${k+1}">`:"")).join("")}</p>`}).join("")+`<button class="b main chk" type="button">Check</button>`;
- if(t.type==="order")return t.items.map((q,k)=>`<div class="q" data-k="${k}">${k+1}. <div class="line"></div><div class="opts">${sh(q.words).map(w=>`<button class="b w" type="button">${w}</button>`).join("")}</div><button class="b main chk" type="button">Check</button> <span class="fb"></span></div>`).join("");
+ if(t.type==="order")return t.items.map((q,k)=>`<div class="q" data-k="${k}">${t.items.length>1?(k+1)+". ":""}<div class="line"></div><div class="opts">${sh(q.words).map(w=>`<button class="b w" type="button">${w}</button>`).join("")}</div><button class="b main chk" type="button">Check</button> <span class="fb"></span></div>`).join("");
  if(t.type==="match"){const L2=t.pairs.map(p=>p[0]),R=sh(t.pairs.map(p=>p[1]));return `<div class="match">${L2.map((a,k)=>`<button class="b" type="button" data-a="${k}">${a}</button><button class="b" type="button" data-b="${t.pairs.findIndex(p=>p[1]===R[k])}">${R[k]}</button>`).join("")}</div>`}
  return "";
 }
@@ -540,7 +703,7 @@ function wire(d,t,i){
  const good=m=>{fb.className="fb good";fb.textContent=m},bad=m=>{fb.className="fb bad";fb.textContent=m};
  if(t.type==="choice"){
   const ok=new Set();
-  box.querySelectorAll(".q").forEach(q=>{const it=t.items[q.dataset.k];q.querySelectorAll(".b").forEach(b=>{
+  box.querySelectorAll(".q[data-k]").forEach(q=>{const it=t.items[q.dataset.k];q.querySelectorAll(".b").forEach(b=>{
    if(done&&b.textContent===it.answer)b.classList.add("right");
    if(done)q.querySelector(".ex").hidden=!it.explain;
    b.onclick=()=>{if(b.textContent===it.answer){q.querySelectorAll(".b").forEach(x=>{x.disabled=x!==b;x.classList.remove("wrong")});b.classList.add("right");q.querySelector(".ex").hidden=!it.explain;ok.add(q.dataset.k);if(ok.size===t.items.length){good("Great job! ⚽");taskDone(d,i)}}else{b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong")}}})});
@@ -550,7 +713,7 @@ function wire(d,t,i){
  }
  if(t.type==="order"){
   const ok=new Set();
-  box.querySelectorAll(".q").forEach(q=>{const it=t.items[q.dataset.k],line=q.querySelector(".line"),pool=q.querySelector(".opts"),f=q.querySelector(".fb");
+  box.querySelectorAll(".q[data-k]").forEach(q=>{const it=t.items[q.dataset.k],line=q.querySelector(".line"),pool=q.querySelector(".opts"),f=q.querySelector(".fb");
    q.querySelectorAll(".w").forEach(w=>w.onclick=()=>{(w.parentNode===pool?line:pool).appendChild(w)});
    q.querySelector(".chk").onclick=()=>{const s=[...line.children].map(x=>x.textContent).join(" ");if(s===it.answer){f.className="fb good";f.textContent="Correct!";q.querySelectorAll(".b").forEach(x=>x.disabled=true);ok.add(q.dataset.k);if(ok.size===t.items.length){good("Well done!");taskDone(d,i)}}else{f.className="fb bad";f.textContent="Not quite. Try again!"}}});
  }
@@ -571,6 +734,52 @@ function wire(d,t,i){
   const spinTo=k=>{busy=true;const target=((-k*a)%360+360)%360,cur=((rot%360)+360)%360;rot+=1440+((target-cur+360)%360);const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;svg.style.transition=rm?"none":"transform 2.6s cubic-bezier(.17,.67,.2,1)";svg.style.transform=`rotate(${rot}deg)`;setTimeout(()=>{busy=false;ask(k)},rm?0:2700)};
   box.querySelector(".spin").onclick=()=>{if(busy)return;const left=t.items.map((q,k)=>k).filter(k=>!S.done[key(k)]),pool=left.length?left:t.items.map((q,k)=>k);card.hidden=true;spinTo(pool[Math.floor(Math.random()*pool.length)])};
   box.querySelectorAll(".seg").forEach(g=>g.onclick=()=>{if(!busy)spinTo(+g.dataset.k)});
+ }
+ if(t.type==="penalty"){
+  const q=box.querySelector(".pkq"),go=box.querySelector(".pkgo"),nx=box.querySelector(".pknext"),msg=box.querySelector(".pkmsg"),sc=[...box.querySelectorAll(".pkscore span")],ball=box.querySelector(".pball"),kp=box.querySelector(".keeper"),n=t.items.length,win=t.win||Math.ceil(n*.7);
+  let k=0,goals=0,shot=false;
+  const kick=()=>{ball.style.transform="";kp.style.transform="";shot=false;const[txt]=t.items[k].split("|");
+   q.innerHTML=`${k+1}. `+txt.split("___").map((x,j,a)=>x+(j<a.length-1?`<input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="missing word">`:"")).join("");
+   sc.forEach((x,m)=>x.classList.toggle("now",m===k));msg.textContent="";msg.className="pkmsg";go.hidden=false;nx.hidden=true;
+   q.querySelectorAll("input").forEach(x=>x.onkeydown=e=>{if(e.key==="Enter")shoot()});q.querySelector("input").focus({preventScroll:true})};
+  const shoot=()=>{if(shot)return;const ins=[...q.querySelectorAll("input")];if(ins.some(x=>!x.value.trim())){msg.className="pkmsg s";msg.textContent="Write a word first!";return}
+   shot=true;const ans=t.items[k].split("|").slice(1).join("|").split("||"),r=ins.every((x,j)=>ans[j].split("|").includes(x.value.trim().toLowerCase())),side=Math.random()<.5?-1:1;
+   ins.forEach(x=>{x.className="gap "+(r?"right":"wrong");x.disabled=true});
+   if(r){goals++;ball.style.transform=`translate(${side*72}px,-104px) scale(.75)`;kp.style.transform=`translate(${-side*38}px,8px) rotate(${-side*65}deg)`;sc[k].className="g";sc[k].textContent="⚽";msg.textContent="GOAL!"}
+   else{ball.style.transform=`translate(${side*44}px,-78px) scale(.8)`;kp.style.transform=`translate(${side*40}px,6px) rotate(${side*55}deg)`;sc[k].className="s";sc[k].textContent="✋";msg.className="pkmsg s";msg.innerHTML=`SAVED! <small style="font:700 16px Nunito,sans-serif;color:var(--ink)">Answer: ${ans.map(a=>a.split("|")[0]).join(" … ")}</small>`}
+   go.hidden=true;k++;
+   if(k<n){nx.textContent="Next penalty";nx.hidden=false;nx.focus({preventScroll:true});return}
+   if(goals>=win){good(`${goals} goals out of ${n}. You win the shoot-out! 🏆`);taskDone(d,i)}else bad(`${goals} goals out of ${n}. You need ${win} to win. Try again!`);
+   nx.textContent="Play again";nx.hidden=false};
+  go.onclick=shoot;
+  nx.onclick=()=>{if(k>=n){k=0;goals=0;sc.forEach((x,m)=>{x.className="";x.textContent=m+1});fb.textContent=""}kick()};
+  kick();
+ }
+ if(t.type==="pairs"){
+  const opts=box.querySelector(".opts"),pm=box.querySelector(".pmsg"),pr=box.querySelector(".pr"),tts="speechSynthesis" in window;let k=0,target=null;
+  if(done)pm.textContent="You did this task already. You can play again!";
+  if(!tts)pm.textContent="Your teacher says one of the two words. Click the word you hear.";
+  const round=()=>{target=null;pr.textContent=k+1;opts.innerHTML=sh(t.items[k]).map(w=>`<button class="b" type="button">${w}</button>`).join("");
+   opts.querySelectorAll(".b").forEach(b=>b.onclick=()=>{
+    if(tts&&!target){pm.textContent="Press ▶ Play first!";return}
+    if(!tts||b.textContent===target){b.classList.add("right");pm.textContent="Yes! ⚽";opts.querySelectorAll(".b").forEach(x=>x.disabled=true);
+     setTimeout(()=>{k++;if(k<t.items.length){pm.textContent="";round()}else{pm.textContent="";good("Great ears! 👂⚽");taskDone(d,i);k=0;round()}},800)}
+    else{b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");pm.textContent="Not this one. Listen again!";say(target)}})};
+  box.querySelector(".pplay").onclick=()=>{if(!tts){pm.textContent="Your teacher says one of the two words.";return}target=target||t.items[k][Math.random()<.5?0:1];say(target)};
+  round();
+ }
+ if(t.type==="bingo"){
+  const bs=[...box.querySelectorAll(".bingo .b")],m=box.querySelector(".bgm");
+  bs.forEach(b=>b.onclick=()=>{b.classList.toggle("on");m.textContent=bs.every(x=>x.classList.contains("on"))?"BINGO! 🎉":""});
+ }
+ if(t.type==="mycard"){
+  const pv=box.querySelector(".mcp"),ss=box.querySelector(".mcs"),f=[...box.querySelectorAll("[data-f]")];
+  const upd=()=>{const m={};f.forEach(x=>m[x.dataset.f]=x.value.trim());S.my=m;save();
+   const nm=(m.name||"Future Star").split(/\s+/),last=nm.length>1?nm.pop():nm[0],first=nm.length&&nm[0]!==last?nm.join(" "):m.pos,c=KIT[m.col]||KIT.red;
+   pv.innerHTML=cardHTML(0,"div",{first:esc(first),last:esc(last),n:esc(m.n||"?"),team:esc(m.team||"My team"),pos:m.pos,...c,fact:""});
+   const b=(w,x)=>x?`${w} <u>${esc(x)}</u>`:`${w} …`;
+   ss.innerHTML=`My name is ${esc(m.name||"…")}. I was born ${b("<b>in</b>",m.city)} ${b("<b>on</b>",m.date)}. I started playing ${b("<b>at</b>",m.age)}. I play ${b("<b>for</b>",m.team)}. I'm a ${esc((m.pos||"").toLowerCase())}. My shirt number is ${esc(m.n||"…")}. My special skill is ${esc(m.skill||"…")}.`};
+  f.forEach(x=>x.oninput=x.onchange=upd);upd();
  }
  if(t.type==="hunt"){
   const tot=box.querySelectorAll("[data-hit]").length,hc=box.querySelector(".hc");

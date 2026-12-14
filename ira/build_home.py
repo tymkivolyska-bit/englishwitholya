@@ -325,7 +325,7 @@ const paper=document.getElementById("paper");
 (function(){{
   let S=null; try{{S=JSON.parse(localStorage.getItem("writingExpertU1.progress.v1")||"null")}}catch(e){{}}
   if(!S||!S.log||!S.log.length) return;
-  const names={{text:"Text-speak",chat:"Chat replies",formal:"Formal emails",caption:"Captions & hair",grammar:"Grammar for your year",lessons:"From our lessons",award:"Words for the big night",all:"All words"}};
+  const names={{text:"Text-speak",chat:"Chat replies",formal:"Formal emails",caption:"Captions & hair",grammar:"Grammar for your year",lessons:"From our lessons",award:"Words for the big night",pilates:"Say it like her",tsound:"Feel every T",all:"All words"}};
   const box=document.getElementById("live"); box.textContent="";
   const tests=S.tests||{{}}, ids=Object.keys(names).filter(k=>tests[k]&&tests[k].best!=null);
   const p=document.createElement("p"); p.style.margin="0";

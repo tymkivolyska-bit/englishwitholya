@@ -768,5 +768,101 @@ window.LESSONS = [
         items: ["What is it?", "Who is it?", "What colour is it?", "Where is the owl?", "Do you like hot chocolate?"]
       }
     ]
+  },
+  {
+    id: "doing",
+    title: "What are you doing?",
+    ua: "Що ти зараз робиш? Дієслова + ing · урок на 60 хвилин 🏃‍♀️",
+    words: [["cook", "готувати їжу"], ["read", "читати"], ["write", "писати"], ["play", "гратися"], ["run", "бігати"], ["swim", "плавати"], ["hike", "ходити в похід"], ["ride a bike", "їздити на велосипеді"], ["drive", "керувати машиною"],
+            ["he", "він"], ["she", "вона"], ["they", "вони"]],
+    ruleTitle: "What are you doing? · verb + ing",
+    rule: [
+      ["cook → cooking, read → reading, play → playing", "+ ing"],
+      ["write → writing, ride → riding, drive → driving, hike → hiking", "e зникає (-e + ing)"],
+      ["run → running, swim → swimming", "подвоюємо останню літеру"],
+      ["I am running. · He / She is running. · They are running.", "am / is / are + ing"],
+      ["What are you doing? — I am reading.", "Що ти робиш?"],
+      ["What is he doing? — He is swimming.", "Що він робить?"]
+    ],
+    tasks: [
+      {
+        type: "name3", min: 6, seconds: 30, title: "Warm-up: Name 3 things you can do!", ua: "Розминка: назви 3 речі, які ти вмієш робити",
+        intro: '<p class="speech">What can you do? I can eat and sleep… a LOT! 🐼 What about you, Luna?</p>',
+        items: [
+          { e: "🏫", cat: "things you can do in class", ua: "3 речі, які ти робиш на уроці", ok: ["read", "write", "draw", "sing", "listen", "speak", "talk", "count", "colour", "color", "paint", "learn", "play", "spell", "sit", "cut", "glue", "think"] },
+          { e: "🏠", cat: "things you can do at home", ua: "3 речі, які ти робиш вдома", ok: ["cook", "read", "write", "draw", "sleep", "eat", "drink", "play", "watch tv", "watch", "sing", "dance", "clean", "wash", "help", "bake", "paint", "talk", "sit", "listen", "brush", "tidy"] },
+          { e: "🌳", cat: "things you can do outside", ua: "3 речі, які ти робиш надворі", ok: ["run", "swim", "hike", "ride", "ride a bike", "play", "jump", "walk", "climb", "skate", "ski", "fly", "dig", "drive", "skip", "throw", "catch", "kick", "sledge", "sled", "dance", "sing", "hop"] }
+        ]
+      },
+      {
+        type: "match", min: 6, title: "Action words", ua: "З'єднай картинку з дією",
+        pairs: [["img/act/cook.webp", "cook"], ["img/act/read.webp", "read"], ["img/act/hike.webp", "hike"], ["img/act/write.webp", "write"], ["img/act/run.webp", "run"],
+                ["img/act/swim.webp", "swim"], ["img/act/play.webp", "play"], ["img/act/ride.webp", "ride"], ["img/act/drive.webp", "drive"]]
+      },
+      {
+        type: "fill", min: 8, title: "Add -ing", ua: "Додай -ing. Подивись на картку «Remember» вгорі!",
+        intro: '<p class="speech">Careful! Some words lose the <b>e</b>, and some words get a double letter: swi<b>mm</b>ing! 🏊‍♀️</p>',
+        items: [
+          { img: "img/act/cook.webp", q: "cook → ___", answer: "cooking" },
+          { img: "img/act/read.webp", q: "read → ___", answer: "reading" },
+          { img: "img/act/play.webp", q: "play → ___", answer: "playing" },
+          { img: "img/act/write.webp", q: "write → ___", answer: "writing" },
+          { img: "img/act/ride.webp", q: "ride → ___", answer: "riding" },
+          { img: "img/act/hike.webp", q: "hike → ___", answer: "hiking" },
+          { img: "img/act/run.webp", q: "run → ___", answer: "running" },
+          { img: "img/act/swim.webp", q: "swim → ___", answer: "swimming" },
+          { img: "img/act/drive.webp", q: "drive → ___", answer: "driving" }
+        ]
+      },
+      {
+        type: "order", letters: true, sayWord: true, min: 5, title: "Build the -ing word", ua: "Склади слово з літер",
+        items: [{ s: "running", img: "img/act/run.webp" }, { s: "swimming", img: "img/act/swim.webp" }, { s: "cooking", img: "img/act/cook.webp" }, { s: "riding", img: "img/act/ride.webp" }]
+      },
+      {
+        type: "choose", min: 8, title: "What is he doing? What are they doing?", ua: "Подивись на картинку і обери речення",
+        items: [
+          { img: "img/act/run-kids.webp", q: "What are they doing?", options: ["They are running.", "They are swimming.", "He is running."], answer: "They are running." },
+          { img: "img/act/write-boy.webp", q: "What is he doing?", options: ["She is writing.", "He is writing.", "He is reading."], answer: "He is writing." },
+          { img: "img/act/read.webp", q: "What are they doing?", options: ["They are reading.", "They are cooking.", "They is reading."], answer: "They are reading." },
+          { img: "img/act/hike.webp", q: "What are they doing?", options: ["They are hiking.", "They are driving.", "They are hike."], answer: "They are hiking." },
+          { img: "img/act/swim.webp", q: "What is he doing?", options: ["He is swimming.", "He is swiming.", "He are swimming."], answer: "He is swimming." },
+          { img: "img/act/cook.webp", q: "What is she doing?", options: ["She is reading.", "She is cooking.", "She cooking."], answer: "She is cooking." },
+          { img: "img/act/ride.webp", q: "What is she doing?", options: ["She is riding a bike.", "She is driving.", "She is ride a bike."], answer: "She is riding a bike." },
+          { img: "img/act/play.webp", q: "What are they doing?", options: ["They are playing.", "They are swimming.", "He is playing."], answer: "They are playing." }
+        ]
+      },
+      {
+        type: "match", min: 7, title: "Read and match", ua: "Прочитай речення і з'єднай з картинкою",
+        pairs: [["img/act/run-pool.webp", "She is running."], ["img/act/ride.webp", "She is riding."], ["img/act/read.webp", "They are reading."], ["img/act/write.webp", "She is writing."],
+                ["img/act/drive.webp", "He is driving."], ["img/act/play.webp", "They are playing."], ["img/act/swim.webp", "He is swimming."], ["img/act/hike.webp", "They are hiking."]]
+      },
+      {
+        type: "choose", min: 5, title: "Is this correct?", ua: "Це правильно? Подивись на картинку",
+        items: [
+          { img: "img/act/hiker.webp", q: "She is hiking.", options: ["Yes ✓", "No ✗ He is hiking."], answer: "No ✗ He is hiking." },
+          { img: "img/act/drive.webp", q: "He is driving.", options: ["Yes ✓", "No ✗"], answer: "Yes ✓" },
+          { img: "img/act/cook.webp", q: "She is cooking.", options: ["Yes ✓", "No ✗"], answer: "Yes ✓" },
+          { img: "img/act/run-pool.webp", q: "She is swimming.", options: ["Yes ✓", "No ✗ She is running."], answer: "No ✗ She is running." },
+          { img: "img/act/write-boy.webp", q: "They are writing.", options: ["Yes ✓", "No ✗ He is writing."], answer: "No ✗ He is writing." }
+        ]
+      },
+      {
+        type: "order", min: 5, title: "Make the sentences", ua: "Склади речення",
+        items: [{ s: "She is swimming.", img: "img/act/run-pool.webp" }, { s: "They are cooking.", img: "img/act/cook.webp" }, { s: "What are you doing?", img: "img/act/write-boy.webp" }, { s: "I am reading a book.", img: "img/act/read.webp" }]
+      },
+      {
+        type: "speak", min: 10, title: "Speaking: What are you doing?", ua: "Говоріння: подивись на картинку і скажи повним реченням",
+        intro: '<p class="speech">Let\'s play! Pretend you are doing it, and say what you are doing! 🎭</p>',
+        items: [
+          { img: "img/act/run.webp", q: "What are you doing? (pretend!)", need: ["i am|i'm", "running"], hint: "I am running." },
+          { img: "img/act/cook.webp", q: "What is she doing?", need: ["she", "cooking"], hint: "She is cooking." },
+          { img: "img/act/swim.webp", q: "What is he doing?", need: ["he", "swimming"], hint: "He is swimming." },
+          { img: "img/act/hike.webp", q: "What are they doing?", need: ["they", "hiking"], hint: "They are hiking." },
+          { img: "img/act/drive.webp", q: "What is he doing?", need: ["he", "driving"], hint: "He is driving." },
+          { q: "What are YOU doing now?", need: ["i am|i'm"], hint: "I am …ing." },
+          { q: "What is your mum or dad doing now?", need: ["is"], hint: "My mum is …ing." }
+        ]
+      }
+    ]
   }
 ];

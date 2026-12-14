@@ -29,6 +29,11 @@
       "id": "l6",
       "date": "",
       "note": ""
+    },
+    {
+      "id": "l7",
+      "date": "",
+      "note": "Use of English Unit 3, Section 1 (Miro): time expressions, hold/run/catch/keep, phrasal verbs, words with prepositions, comparisons"
     }
   ],
   "nmtTests": [
@@ -44,6 +49,20 @@
       "url": "https://abitly.org/uk/tests/anglijska-mova/nmt-onlain-2026-roku-z-anhliiskoi-movy-1-sesiia-2523",
       "date": "",
       "score": "",
+      "lesson": ""
+    },
+    {
+      "title": "Test on the NMT Advanced vocabulary board (Miro)",
+      "url": "https://miro.com/app/board/uXjVEYyysCc=/",
+      "date": "",
+      "score": "6 mistakes",
+      "lesson": "l7"
+    },
+    {
+      "title": "NMT 2025 English: session 1",
+      "url": "https://abitly.org/uk/tests/anglijska-mova/nmt-2025-1-sesiya-anhliyska-mova-145",
+      "date": "2026-12-09",
+      "score": "3 mistakes",
       "lesson": ""
     }
   ],
