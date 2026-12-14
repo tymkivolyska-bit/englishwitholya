@@ -1141,7 +1141,7 @@ window.ADVENT = {
             { type: "write", q: "Look at the title “Last Christmas”. What do you think happened last Christmas?" },
 
             { type: "heading", text: "Task 2. Watch: what is the story?", sub: "Watch the whole video. You don't need to understand every word. Then check your guess from Task 1." },
-            { type: "video", youtube: "E8gmARGvPlI", title: "Wham! – Last Christmas" },
+            { type: "video", youtube: "KhqNTjbQ71A", title: "Last Christmas" },
             { type: "choice", q: "Is the song happy or sad?", options: ["sad", "happy"], answer: 0 },
             { type: "choice", q: "What did the singer give last Christmas?", options: ["his heart (his love)", "a scarf", "a Christmas card"], answer: 0 },
             { type: "choice", q: "What happened the very next day?", options: ["The other person gave it away.", "The other person said thank you.", "The other person sent a present back."], answer: 0 },
