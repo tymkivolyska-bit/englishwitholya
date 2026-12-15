@@ -216,5 +216,14 @@ window.AUDIO = {
 "running": "f373de02f9f9.mp3",
 "swimming": "2cd6f8d93527.mp3",
 "cooking": "91091d22347e.mp3",
-"riding": "f1d9f1e09e0e.mp3"
+"riding": "f1d9f1e09e0e.mp3",
+"hop": "04798b60617c.mp3",
+"hug": "bbac81ffc392.mp3",
+"nap": "29b78c264fcc.mp3",
+"reading": "9a866e1645f5.mp3",
+"riding a bike": "4633d8150b9d.mp3",
+"driving a car": "6e5321241f2c.mp3",
+"hiking": "adf8ebbed76d.mp3",
+"playing": "5e5a230bfb41.mp3",
+"/r": "1be8ed65f6ca.mp3"
 };

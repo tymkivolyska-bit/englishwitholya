@@ -864,5 +864,125 @@ window.LESSONS = [
         ]
       }
     ]
+  },
+  {
+    id: "doing2",
+    title: "Busy day! What is she doing?",
+    ua: "Повторюємо: am / is / are + ing · урок на 60 хвилин 🤸‍♀️",
+    words: [["cook", "готувати їжу"], ["read", "читати"], ["write", "писати"], ["swim", "плавати"], ["drive", "керувати машиною"], ["hike", "ходити в похід"],
+            ["sit", "сидіти"], ["hop", "стрибати на одній нозі"], ["dig", "копати"], ["hug", "обіймати"], ["nap", "дрімати"], ["cut", "різати"]],
+    ruleTitle: "I am · he / she is · you / they are",
+    rule: [
+      ["I am cooking.", "Я готую."],
+      ["He is hiking. · She is riding.", "він / вона → is"],
+      ["You are swimming. · They are running.", "ти / ви / вони → are"],
+      ["run → running, sit → sitting, hop → hopping", "короткі слова: подвоюємо останню літеру"],
+      ["write → writing, ride → riding", "-e зникає"],
+      ["What is she doing? — She is reading.", "Що вона робить?"]
+    ],
+    tasks: [
+      {
+        type: "tot", min: 6, title: "Warm-up: This or That?", ua: "Розминка: що тобі більше подобається? Обери і скажи чому",
+        intro: '<p class="speech">Swimming or running? Hmm… I like swimming because it is fun! What about YOU? 🐼</p>',
+        whyWords: "fun, cool, fast, easy, yummy, exciting",
+        items: [
+          { q: "Swimming or running?", why: "it is fun / fast", o: [{ w: "swimming", img: "img/act/swim.webp", key: "swim" }, { w: "running", img: "img/act/run.webp", key: "run" }] },
+          { q: "Cooking or reading?", why: "it is fun / yummy", o: [{ w: "cooking", img: "img/act/cook.webp", key: "cook" }, { w: "reading", img: "img/act/read.webp", key: "read" }] },
+          { q: "Riding a bike or driving a car?", why: "it is fast / cool", o: [{ w: "riding a bike", img: "img/act/ride.webp", key: "rid" }, { w: "driving a car", img: "img/act/drive.webp", key: "driv" }] },
+          { q: "Hiking or playing?", why: "it is fun / exciting", o: [{ w: "hiking", img: "img/act/hike.webp", key: "hik" }, { w: "playing", img: "img/act/play.webp", key: "play" }] }
+        ]
+      },
+      {
+        type: "match", min: 5, title: "Match the words with the pictures", ua: "З'єднай слово з картинкою",
+        pairs: [["img/act/cook.webp", "cook"], ["img/act/read.webp", "read"], ["img/act/write.webp", "write"], ["img/act/swim.webp", "swim"], ["img/act/drive.webp", "drive"], ["img/act/hike.webp", "hike"]]
+      },
+      {
+        type: "cvc", min: 6, title: "Let's read! Short action words", ua: "Читаємо короткі слова-дії: звук за звуком",
+        intro: '<p class="speech">These words are short: three sounds! Read them and find the picture. 🐸</p>',
+        items: [
+          { w: "run", pic: "🏃‍♀️", options: ["🏃‍♀️", "🪑", "✂️"] },
+          { w: "sit", pic: "🪑", options: ["🐸", "🪑", "🤗"] },
+          { w: "hop", pic: "🐸", options: ["😴", "⛏️", "🐸"] },
+          { w: "dig", pic: "⛏️", options: ["⛏️", "🏃‍♀️", "😴"] },
+          { w: "hug", pic: "🤗", options: ["✂️", "🤗", "🪑"] },
+          { w: "nap", pic: "😴", options: ["😴", "🐸", "⛏️"] },
+          { w: "cut", pic: "✂️", options: ["🤗", "🏃‍♀️", "✂️"] }
+        ]
+      },
+      {
+        type: "fill", min: 7, title: "Write the sentences in the correct form", ua: "Напиши правильно: додай -ing",
+        intro: '<p class="speech">Example: I am cook → I am <b>cooking</b>. 🍳</p>',
+        items: [
+          { img: "img/act/run.webp", q: "I am run → I am ___", answer: "running" },
+          { img: "img/act/write.webp", q: "I am write → I am ___", answer: "writing" },
+          { img: "img/act/swim.webp", q: "I am swim → I am ___", answer: "swimming" },
+          { img: "img/act/play.webp", q: "I am play → I am ___", answer: "playing" },
+          { img: "img/act/ride.webp", q: "I am ride → I am ___", answer: "riding" },
+          { img: "img/act/hiker.webp", q: "I am hike → I am ___", answer: "hiking" },
+          { img: "img/act/drive.webp", q: "I am drive → I am ___", answer: "driving" }
+        ]
+      },
+      {
+        type: "fill", min: 4, title: "Double the letter!", ua: "Короткі слова: подвоюємо останню літеру і додаємо -ing",
+        intro: '<p class="speech">r-u-n → ru<b>nn</b>ing. Now you try! ✏️</p>',
+        items: [
+          { q: "🪑 sit → ___", answer: "sitting" },
+          { q: "🐸 hop → ___", answer: "hopping" },
+          { q: "⛏️ dig → ___", answer: "digging" },
+          { q: "🤗 hug → ___", answer: "hugging" }
+        ]
+      },
+      {
+        type: "choose", min: 6, title: "Choose am, is or are", ua: "Обери правильне слово",
+        items: [
+          { img: "img/act/cook.webp", q: "I ___ cooking.", options: ["am", "is", "are"], answer: "am" },
+          { img: "img/act/ride.webp", q: "She ___ riding.", options: ["am", "is", "are"], answer: "is" },
+          { img: "img/act/swim.webp", q: "You ___ swimming.", options: ["am", "is", "are"], answer: "are" },
+          { img: "img/act/run-kids.webp", q: "They ___ running.", options: ["am", "is", "are"], answer: "are" },
+          { img: "img/act/hiker.webp", q: "He ___ hiking.", options: ["am", "is", "are"], answer: "is" },
+          { img: "img/act/drive.webp", q: "You ___ driving.", options: ["am", "is", "are"], answer: "are" },
+          { img: "img/act/write.webp", q: "I ___ writing.", options: ["am", "is", "are"], answer: "am" },
+          { img: "img/act/write-boy.webp", q: "He ___ reading.", options: ["am", "is", "are"], answer: "is" }
+        ]
+      },
+      {
+        type: "order", min: 6, title: "Rearrange the sentences", ua: "Склади речення",
+        items: [{ s: "You are cooking.", img: "img/act/cook.webp" }, { s: "I am riding.", img: "img/act/ride.webp" }, { s: "She is swimming.", img: "img/act/swim.webp" },
+                { s: "He is driving.", img: "img/act/drive.webp" }, { s: "They are cooking.", img: "img/act/cook.webp" }, { s: "They are hiking.", img: "img/act/hike.webp" }]
+      },
+      {
+        type: "fill", min: 5, title: "Fill in the missing words", ua: "Встав пропущене слово",
+        bank: ["is", "are", "he", "she", "they"],
+        items: [
+          { img: "img/act/write.webp", q: "What is ___ doing?", answer: "she" },
+          { img: "img/act/play.webp", q: "What ___ they doing?", answer: "are" },
+          { q: "👦 ___ is running.", answer: ["he", "He"] },
+          { img: "img/act/read.webp", q: "___ are reading.", answer: ["they", "They"] },
+          { img: "img/act/ride.webp", q: "She ___ riding.", answer: "is" }
+        ]
+      },
+      {
+        type: "choose", min: 7, title: "Read the story: A busy day", ua: "Прочитай історію і дай відповідь на питання",
+        intro: '<div class="storybox"><h4>A busy day</h4><p>Tom is a cat. Tom is running to the bus. 🐱</p><p>Ben is a dog. Ben is digging in the mud. 🐶</p><p>Pam is a hen. Pam is sitting on a box. 🐔</p><p>Now Tom, Ben and Pam are hot. They are having a nap! 😴</p></div>',
+        items: [
+          { q: "What is Tom doing?", options: ["He is running.", "He is digging.", "He is cooking."], answer: "He is running." },
+          { q: "Who is digging in the mud?", options: ["Tom", "Ben", "Pam"], answer: "Ben" },
+          { q: "What is Pam?", options: ["a cat", "a dog", "a hen"], answer: "a hen" },
+          { q: "Where is Pam sitting?", options: ["on a box", "on a bus", "in the mud"], answer: "on a box" },
+          { q: "What are they doing now?", options: ["They are running.", "They are having a nap.", "They are swimming."], answer: "They are having a nap." }
+        ]
+      },
+      {
+        type: "speak", min: 8, title: "Speaking: answer in full sentences", ua: "Говоріння: подивись на картинку і скажи повним реченням",
+        intro: '<p class="speech">Say a full sentence: He is… / She is… / They are… 🎤</p>',
+        items: [
+          { img: "img/act/swim.webp", q: "What is he doing?", need: ["he", "swimming"], hint: "He is swimming." },
+          { img: "img/act/run.webp", q: "What is she doing?", need: ["she", "running"], hint: "She is running." },
+          { img: "img/act/play.webp", q: "What are they doing?", need: ["they", "playing"], hint: "They are playing." },
+          { img: "img/act/cook.webp", q: "What is she doing?", need: ["she", "cooking"], hint: "She is cooking." },
+          { q: "What are you doing now?", need: ["i am|i'm"], hint: "I am …ing." }
+        ]
+      }
+    ]
   }
 ];
