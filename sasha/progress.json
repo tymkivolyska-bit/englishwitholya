@@ -189,8 +189,24 @@
           "url": "https://www.essentialenglish.review/apps/english-grammar-in-use-with-answers/unit-75-the-3-children-the-children/#74"
         }
       ],
-      "hw": [],
-      "hwNote": ""
+      "hw": [
+        {
+          "unit": 76,
+          "title": "the 4 (the giraffe / the telephone / the piano etc., the + adjective)",
+          "url": "https://www.essentialenglish.review/apps/english-grammar-in-use-with-answers/unit-76-the-4-the-giraffe-the-telephone-the-piano-etc-the-adjective/#75"
+        },
+        {
+          "unit": 77,
+          "title": "Names with and without the 1",
+          "url": "https://www.essentialenglish.review/apps/english-grammar-in-use-with-answers/unit-77-names-with-and-without-the-1/#76"
+        },
+        {
+          "unit": 78,
+          "title": "Names with and without the 2",
+          "url": "https://www.essentialenglish.review/apps/english-grammar-in-use-with-answers/unit-78-names-with-and-without-the-2/#77"
+        }
+      ],
+      "hwNote": "for 16 Dec"
     }
   ],
   "homework": [
@@ -208,6 +224,23 @@
         {
           "title": "Revise all the words with the flashcards",
           "url": "https://tymkivolyska-bit.github.io/englishwitholya/sasha/"
+        }
+      ]
+    },
+    {
+      "due": "2026-12-16",
+      "tasks": [
+        {
+          "title": "Grammar Unit 76: the 4 (the giraffe / the telephone / the piano etc., the + adjective)",
+          "url": "https://www.essentialenglish.review/apps/english-grammar-in-use-with-answers/unit-76-the-4-the-giraffe-the-telephone-the-piano-etc-the-adjective/#75"
+        },
+        {
+          "title": "Grammar Unit 77: Names with and without the 1",
+          "url": "https://www.essentialenglish.review/apps/english-grammar-in-use-with-answers/unit-77-names-with-and-without-the-1/#76"
+        },
+        {
+          "title": "Grammar Unit 78: Names with and without the 2",
+          "url": "https://www.essentialenglish.review/apps/english-grammar-in-use-with-answers/unit-78-names-with-and-without-the-2/#77"
         }
       ]
     }
