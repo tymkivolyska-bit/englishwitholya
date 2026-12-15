@@ -984,5 +984,143 @@ window.LESSONS = [
         ]
       }
     ]
+  },
+  {
+    id: "revise1",
+    title: "Let's revise! Beach, park and me",
+    ua: "Повторення всього, що ми вивчили · опиши картинки · інтерв'ю · урок на 60 хвилин 🌟",
+    words: [["beach", "пляж"], ["park", "парк"], ["sandcastle", "замок з піску"], ["boat", "човен"], ["umbrella", "парасолька"], ["slide", "гірка"], ["swing", "гойдалка"],
+            ["bench", "лавка"], ["butterfly", "метелик"], ["ball", "м'яч"], ["tree", "дерево"], ["flowers", "квіти"]],
+    ruleTitle: "Describe a picture",
+    rule: [
+      ["This is a beach. · This is a park.", "Це пляж. Це парк."],
+      ["There is a dog. · There are two boats.", "Є (один) · Є (багато)"],
+      ["There isn't a cat. · There aren't any snowmen.", "Немає"],
+      ["The boy is running. · They are swimming.", "is / are + ing"],
+      ["The slide is red. · The dog is on the grass.", "колір · де?"],
+      ["My name is Luna. I am … years old. I like …", "Розкажи про себе"]
+    ],
+    tasks: [
+      {
+        type: "name3", min: 5, seconds: 30, title: "Warm-up: Name 3! What do you remember?", ua: "Розминка: назви 3 слова, які ми вчили",
+        intro: '<p class="speech">Big revision day! Let\'s see what you remember. Ready, steady… GO! ⏱🐼</p>',
+        items: [
+          { e: "🍽️", cat: "things in the kitchen", ua: "3 речі на кухні", ok: ["plate", "plates", "cup", "cups", "mug", "bowl", "fork", "knife", "spoon", "oven", "fridge", "table", "chair", "pan", "pot", "glass", "kettle", "sink", "cooker", "microwave", "can", "jar"] },
+          { e: "🧣", cat: "winter clothes", ua: "3 речі зимового одягу", ok: ["hat", "hats", "scarf", "scarves", "gloves", "glove", "mittens", "mitten", "coat", "boots", "boot", "earmuffs", "jumper", "sweater", "socks", "sock", "jacket"] },
+          { e: "🏃‍♀️", cat: "action words", ua: "3 дії (що ти робиш?)", ok: ["run", "running", "swim", "swimming", "cook", "cooking", "read", "reading", "write", "writing", "play", "playing", "ride", "riding", "drive", "driving", "hike", "hiking", "sit", "sitting", "hop", "hopping", "dig", "digging", "jump", "jumping", "sing", "dance", "eat", "sleep", "draw"] }
+        ]
+      },
+      {
+        type: "match", min: 5, title: "Do you remember?", ua: "Пам'ятаєш ці слова? З'єднай картинку зі словом",
+        pairs: [["img/panda.webp", "panda"], ["img/bus.webp", "bus"], ["img/plate.webp", "plate"], ["img/fork.webp", "fork"], ["img/wv/scarf.webp", "scarf"],
+                ["img/wv/snowman.webp", "snowman"], ["img/w/hat.webp", "hat"], ["img/act/swim.webp", "swim"]]
+      },
+      {
+        type: "spy", min: 5, tall: true, title: "At the beach: I spy!", ua: "На пляжі: прочитай слово і знайди це на картинці",
+        intro: '<p class="speech">Wow, it\'s hot and sunny! I spy with my little eye… 🏖️🔎</p>',
+        img: "img/rev/beach.webp", alt: "A sunny beach with children building a sandcastle, people swimming, boats, palm trees and umbrellas.",
+        items: [
+          { w: "sun", box: [62, 5, 82, 15] },
+          { w: "sandcastle", box: [24, 67, 63, 89] },
+          { w: "boat", box: [[69, 41, 78, 48], [88, 41, 97, 49]] },
+          { w: "ball", box: [[88, 61, 100, 69], [0, 82, 7, 91]] },
+          { w: "bird", box: [23, 57, 35, 65] },
+          { w: "umbrella", box: [[0, 43, 19, 53], [16, 43, 30, 49]] },
+          { w: "basket", box: [0, 85, 20, 100] },
+          { w: "duck", box: [72, 68, 94, 77] },
+          { w: "palm tree", box: [[0, 9, 31, 43], [78, 20, 100, 41]] }
+        ]
+      },
+      {
+        type: "choose", min: 6, title: "At the beach: read and choose", ua: "Подивись на пляж і обери правильну відповідь",
+        items: [
+          { img: "img/rev/beach-castle.webp", q: "What are they doing?", options: ["They are building a sandcastle.", "They are swimming.", "They are cooking."], answer: "They are building a sandcastle." },
+          { img: "img/rev/beach-swim.webp", q: "What are they doing?", options: ["They are running.", "They are swimming.", "They are reading."], answer: "They are swimming." },
+          { img: "img/rev/beach-boats.webp", q: "There ___ two boats.", options: ["is", "are"], answer: "are" },
+          { img: "img/rev/beach.webp", q: "There ___ a sandcastle.", options: ["is", "are"], answer: "is" },
+          { img: "img/rev/beach.webp", q: "Is there a snowman on the beach?", options: ["Yes, there is.", "No, there isn't."], answer: "No, there isn't." },
+          { img: "img/rev/beach.webp", q: "What is the weather like?", options: ["It is sunny and hot.", "It is snowy and cold."], answer: "It is sunny and hot." }
+        ]
+      },
+      {
+        type: "spy", min: 5, tall: true, title: "In the park: I spy!", ua: "У парку: прочитай слово і знайди це на картинці",
+        intro: '<p class="speech">Now we are in the park! Can you find everything? 🌳🔎</p>',
+        img: "img/rev/park.webp", alt: "A sunny park with children on a slide and swings, boys playing football, a dog, a bench, ducks and flowers.",
+        items: [
+          { w: "slide", box: [10, 28, 50, 56] },
+          { w: "swing", box: [42, 20, 80, 48] },
+          { w: "dog", box: [0, 68, 37, 92] },
+          { w: "ball", box: [58, 74, 76, 86] },
+          { w: "sun", box: [19, 0, 36, 9] },
+          { w: "butterfly", box: [73, 84, 89, 95] },
+          { w: "bench", box: [86, 32, 100, 43] },
+          { w: "duck", box: [[65, 26, 75, 33], [87, 27, 96, 34]] },
+          { w: "cap", box: [73, 49, 99, 62] }
+        ]
+      },
+      {
+        type: "choose", min: 6, title: "In the park: What? Who? What colour? Where?", ua: "Подивись на парк і дай відповідь на питання",
+        items: [
+          { img: "img/rev/park-slide.webp", q: "Who is on the slide?", options: ["a boy", "a girl", "a dog"], answer: "a boy" },
+          { img: "img/rev/park-slide.webp", q: "What colour is the slide?", options: ["It's red.", "It's blue.", "It's green."], answer: "It's red." },
+          { img: "img/rev/park-dog.webp", q: "Where is the dog?", options: ["on the grass", "on the bench", "in the water"], answer: "on the grass" },
+          { img: "img/rev/park-football.webp", q: "What are the boys doing?", options: ["They are playing football.", "They are swimming.", "They are reading."], answer: "They are playing football." },
+          { img: "img/rev/park-football.webp", q: "What colour is the cap?", options: ["It's yellow.", "It's blue.", "It's pink."], answer: "It's blue." },
+          { img: "img/rev/park-swings.webp", q: "What is it?", options: ["It's a swing.", "It's a bus.", "It's a bench."], answer: "It's a swing." }
+        ]
+      },
+      {
+        type: "cvc", min: 5, title: "Let's read! Words from the pictures", ua: "Читаємо слова з картинок: звук за звуком",
+        intro: '<p class="speech">All these words are in the beach and park pictures! 🐶☀️</p>',
+        items: [
+          { w: "sun", pic: "☀️", options: ["☀️", "🐶", "🧢"] },
+          { w: "dog", pic: "🐶", options: ["⛵", "🐶", "🦆"] },
+          { w: "cap", pic: "🧢", options: ["🧢", "☀️", "🧺"] },
+          { w: "run", pic: "🏃‍♀️", options: ["🐶", "🏃‍♀️", "🧢"] },
+          { w: "dig", pic: "⛏️", options: ["☀️", "🦆", "⛏️"] },
+          { w: "hot", pic: "🔥", options: ["🔥", "🧢", "🐶"] }
+        ]
+      },
+      {
+        type: "fill", min: 5, title: "Write the words", ua: "Напиши слово, яке бачиш на картинці",
+        bank: ["dog", "sun", "ball", "boat", "slide", "swing"],
+        items: [
+          { img: "img/rev/park-dog.webp", q: "It is a ___.", answer: "dog" },
+          { img: "img/rev/park-slide.webp", q: "It is a red ___.", answer: "slide" },
+          { img: "img/rev/beach-boats.webp", q: "It is a ___.", answer: "boat" },
+          { img: "img/rev/park-football.webp", q: "The boys are playing with a ___.", answer: "ball" },
+          { img: "img/rev/park-swings.webp", q: "The girl is on the ___.", answer: "swing" },
+          { q: "☀️ The ___ is hot.", answer: "sun" }
+        ]
+      },
+      {
+        type: "speak", min: 8, title: "Speaking: describe the pictures", ua: "Говоріння: опиши картинки повними реченнями",
+        intro: '<p class="speech">Look at the beach and the park. Tell me what you can see! There is… There are… He is… They are… 🎤</p>',
+        items: [
+          { img: "img/rev/beach.webp", q: "What is this place? What is the weather like?", need: ["beach", "sunny|hot|warm"], hint: "This is a beach. It is sunny and hot." },
+          { img: "img/rev/beach.webp", q: "What can you see at the beach?", need: ["there is|there are|i can see|i see"], hint: "There is a sandcastle. There are two boats." },
+          { img: "img/rev/beach-castle.webp", q: "What are the children doing?", need: ["they|children", "building|playing"], hint: "They are building a sandcastle." },
+          { img: "img/rev/park.webp", q: "What is this place? What can you see?", need: ["park", "there is|there are|i can see|i see"], hint: "This is a park. There is a slide." },
+          { img: "img/rev/park-swings.webp", q: "What colour are their T-shirts?", need: ["purple|pink|blue"], hint: "Her T-shirt is purple. His T-shirt is blue." },
+          { img: "img/rev/park-dog.webp", q: "What is the dog doing?", need: ["running|playing|jumping"], hint: "The dog is running." },
+          { q: "Which place do you like: the beach or the park? Why?", need: ["i like", "because"], hint: "I like the beach because it is fun." }
+        ]
+      },
+      {
+        type: "speak", min: 10, title: "Interview: tell me about you!", ua: "Інтерв'ю: вчителька питає, Луна відповідає повним реченням",
+        intro: '<p class="speech">I am a reporter! 🎤 Can I ask you some questions, Luna?</p>',
+        items: [
+          { q: "What is your name?", need: ["my name is|i am|i'm"], hint: "My name is Luna." },
+          { q: "How old are you?", need: ["i am|i'm"], hint: "I am … years old." },
+          { q: "Where are you from?", need: ["i am from|i'm from"], hint: "I am from Ukraine." },
+          { q: "What is your favourite colour?", need: ["my favourite colour is|my favorite color is|my favourite color is|i like"], hint: "My favourite colour is pink." },
+          { q: "What is your favourite food?", need: ["my favourite food is|my favorite food is|i like"], hint: "My favourite food is pizza." },
+          { q: "Have you got a pet?", need: ["i have|i've got|i have got|i don't|no|yes"], hint: "Yes, I have got a cat. / No, I haven't." },
+          { q: "What do you like doing?", need: ["i like"], hint: "I like swimming and reading." },
+          { q: "Do you like winter? Why?", need: ["yes|no|i like|i don't"], hint: "Yes, I do. I like snowmen!" },
+          { q: "What are you doing now?", need: ["i am|i'm"], hint: "I am speaking English!" }
+        ]
+      }
+    ]
   }
 ];

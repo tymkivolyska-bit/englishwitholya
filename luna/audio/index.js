@@ -225,5 +225,21 @@ window.AUDIO = {
 "driving a car": "6e5321241f2c.mp3",
 "hiking": "adf8ebbed76d.mp3",
 "playing": "5e5a230bfb41.mp3",
-"/r": "1be8ed65f6ca.mp3"
+"/r": "1be8ed65f6ca.mp3",
+"beach": "00a4d39fa20d.mp3",
+"park": "9bdc88c262be.mp3",
+"sandcastle": "dafbb2e31a23.mp3",
+"boat": "165ba7e91d31.mp3",
+"umbrella": "bd2a1441c4ef.mp3",
+"slide": "00db17c4c049.mp3",
+"swing": "929c742673ba.mp3",
+"bench": "70edf42cf450.mp3",
+"butterfly": "7585482c3da6.mp3",
+"ball": "788b92aa9e1a.mp3",
+"tree": "31c892c69e2a.mp3",
+"flowers": "c89bf7d6bf09.mp3",
+"basket": "3ac7e2c8f221.mp3",
+"duck": "30f446e2984a.mp3",
+"palm tree": "7d7ebcc2a36c.mp3",
+"cap": "111ac3621626.mp3"
 };
