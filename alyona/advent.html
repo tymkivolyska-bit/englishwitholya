@@ -113,9 +113,26 @@ const GAPS=[
 const STRESS=[["cosy","CO-sy",1,"ˈkəʊzi"],["layers","LAY-ers",1,"ˈleɪəz"],["clutter","CLUT-ter",1,"ˈklʌtə"],["impulse","IM-pulse",1,"ˈɪmpʌls"],
  ["embrace","em-BRACE",2,"ɪmˈbreɪs"],["relaxing","re-LAX-ing",2,"rɪˈlæksɪŋ"],["December","De-CEM-ber",2,"dɪˈsembə"],["enthusiasm","en-THU-si-asm",2,"ɪnˈθjuːziæzəm"]]
  .map(([w,s,n,ipa],i)=>({id:"xs"+i,en:w,q:w,a:n===1?"1st syllable":"2nd syllable",show:s,ipa}));
+const CONTEXT=[
+ ["We bought thick curtains and soft cushions, and now our little flat feels really ___.","cosy",["long-lasting","sparingly","ambiance"],"cosy · затишний"],
+ ["It's minus ten today, so wear warm ___: a thermal top, a jumper and a coat.","layers",["insulation","clutter","hints"],"layers · шари одягу"],
+ ["Our bills went down after we put new ___ in the walls and the roof.","insulation",["layers","ambiance","clutter"],"insulation · утеплення"],
+ ["Candles, soft music and fairy lights give the restaurant a lovely ___.","ambiance",["insulation","impulse buy","clutter"],"ambiance · атмосфера"],
+ ["Gas is expensive this winter, so we use the heating ___.","sparingly",["cosy","long-lasting","wishful"],"use something sparingly · використовувати ощадливо"],
+ ["Instead of complaining about the cold, she decided to ___ winter and go ice skating.","embrace",["drop","clutter","layer"],"embrace · прийняти з радістю"],
+ ["He thinks he'll get a pay rise without asking for one, but that's just ___.","wishful thinking",["an impulse buy","a far cry from","clutter"],"wishful thinking · видавати бажане за дійсне"],
+ ["I didn't need another mug. It was ___ at the Christmas market.","an impulse buy",["wishful thinking","a far cry from","clutter"],"an impulse buy · спонтанна покупка"],
+ ["This tiny hotel room is ___ the photos on the website!","a far cry from",["long-lasting","an impulse buy","wishful thinking"],"a far cry from · зовсім не те, що"],
+ ["My sister keeps ___ about a new perfume. She wants it for Christmas.","dropping hints",["embracing","using sparingly","cluttering"],"drop hints · натякати"],
+ ["My son has his ___ a puppy. He doesn't want any other present.","heart set on",["eye on","hints on","layers on"],"have your heart set on · дуже хотіти саме це"],
+ ["I've had my ___ this coat for weeks. Maybe I'll buy it in the sale.","eye on",["hint on","cry from","layer on"],"have your eye on · придивлятися до"],
+ ["Our kitchen table is covered in papers, keys and old letters. I hate all this ___!","clutter",["ambiance","insulation","layers"],"clutter · безлад, непотрібні речі"],
+ ["Good boots are expensive, but they're ___: mine are ten years old.","long-lasting",["cosy","sparingly","wishful"],"long-lasting · довготривалий"]
+].map(([q,a,wrong,uk],i)=>({id:"xc"+i,q,a,wrong,uk,en:q.replace("___",a)}));
 const DECKS=[
  {id:"xh",badge:"D1",title:"Cosy home words",about:"Advent Day 1, Romanticizing Winter: words for a warm, cosy winter. Meaning, Ukrainian and pronunciation.",kind:"phrase",cards:COSY},
  {id:"xw",badge:"D2",title:"Wishes and wishlists",about:"Advent Day 2, The Art of the Wishlist: phrases for wanting things.",kind:"phrase",cards:WISH},
+ {id:"xc",badge:"Test",title:"Use it in context",about:"A test with all 14 words: read the sentence and choose the word that fits.",kind:"context",per:14,cards:CONTEXT},
  {id:"xg",badge:"Gap",title:"Complete the sentences",about:"Type the missing word from Days 1 and 2.",kind:"gap",cards:GAPS},
  {id:"xs",badge:"Aa",title:"Word stress",about:"Is the first or the second syllable stressed?",kind:"stress",cards:STRESS}
 ];
@@ -132,7 +149,7 @@ function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.te
   voice=fem(gb)||fem(v)||gb.find(x=>!MALE.test(x.name))||v.find(x=>!MALE.test(x.name))||gb[0]||v[0]||null;
   fallbackPitch=voice&&FEMALE.test(voice.name)?1:1.25}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-const AUDIO={"cosy": "cosy-2b80b6.mp3", "Our living room is really cosy with candles and blankets.": "our-living-room-is-really-cosy-with-cand-1251cb.mp3", "layers": "layers-668165.mp3", "Wear layers: a T-shirt, a jumper and a warm coat.": "wear-layers-a-t-shirt-a-jumper-and-a-war-a48caf.mp3", "insulation": "insulation-69c877.mp3", "Good insulation keeps the house warm and the bills low.": "good-insulation-keeps-the-house-warm-and-85c12b.mp3", "ambiance": "ambiance-a26188.mp3", "I love the ambiance of this café at Christmas.": "i-love-the-ambiance-of-this-caf-at-chris-41bb0f.mp3", "use something sparingly": "use-something-sparingly-22d800.mp3", "We use the heating sparingly to save money.": "we-use-the-heating-sparingly-to-save-mon-7a47bb.mp3", "embrace": "embrace-c88f94.mp3", "Don't fight the dark evenings. Embrace them!": "don-t-fight-the-dark-evenings-embrace-th-7bfae0.mp3", "wishful thinking": "wishful-thinking-29a134.mp3", "Snow in London on Christmas Day? That's wishful thinking.": "snow-in-london-on-christmas-day-that-s-w-a4ecd6.mp3", "an impulse buy": "an-impulse-buy-a102a2.mp3", "This scarf was an impulse buy, but I love it.": "this-scarf-was-an-impulse-buy-but-i-love-f3d9e4.mp3", "a far cry from": "a-far-cry-from-cde425.mp3", "far cry from": "far-cry-from-453ebc.mp3", "A gift card is a far cry from a present you choose with love.": "a-gift-card-is-a-far-cry-from-a-present--1420e6.mp3", "drop hints": "drop-hints-41a3d4.mp3", "She's been dropping hints about a new phone for weeks.": "she-s-been-dropping-hints-about-a-new-ph-1c7e57.mp3", "have your heart set on": "have-your-heart-set-on-12eada.mp3", "He has his heart set on a red bike.": "he-has-his-heart-set-on-a-red-bike-8569c1.mp3", "have your eye on": "have-your-eye-on-c7a4a3.mp3", "I've had my eye on those boots since October.": "i-ve-had-my-eye-on-those-boots-since-oct-6a0357.mp3", "clutter": "clutter-d3f0d2.mp3", "I want fewer things and less clutter at home.": "i-want-fewer-things-and-less-clutter-at--bcdc42.mp3", "long-lasting": "long-lasting-3e2a5a.mp3", "Experiences often bring long-lasting joy.": "experiences-often-bring-long-lasting-joy-818b3b.mp3", "My flat is small but very cosy.": "my-flat-is-small-but-very-cosy-875ee0.mp3", "In winter I wear layers: a T-shirt, a jumper and a coat.": "in-winter-i-wear-layers-a-t-shirt-a-jump-4eb58d.mp3", "Old houses often have bad insulation, so they lose heat.": "old-houses-often-have-bad-insulation-so--382e57.mp3", "Try to embrace the dark evenings with candles and tea.": "try-to-embrace-the-dark-evenings-with-ca-8e45d8.mp3", "Snow on Christmas Day? That's wishful thinking.": "snow-on-christmas-day-that-s-wishful-thi-ae04cd.mp3", "I didn't plan to buy this jumper. It was an impulse buy.": "i-didn-t-plan-to-buy-this-jumper-it-was--5228b7.mp3", "She keeps dropping hints about a new handbag.": "she-keeps-dropping-hints-about-a-new-han-edc8d5.mp3", "He has his heart set on a new laptop.": "he-has-his-heart-set-on-a-new-laptop-d9cc7b.mp3", "Give experiences, not things: less clutter at home!": "give-experiences-not-things-less-clutter-34ce4b.mp3", "impulse": "impulse-724f70.mp3", "relaxing": "relaxing-6e9387.mp3", "December": "december-65640c.mp3", "enthusiasm": "enthusiasm-2acc57.mp3"};
+const AUDIO={"cosy": "cosy-2b80b6.mp3", "Our living room is really cosy with candles and blankets.": "our-living-room-is-really-cosy-with-cand-1251cb.mp3", "layers": "layers-668165.mp3", "Wear layers: a T-shirt, a jumper and a warm coat.": "wear-layers-a-t-shirt-a-jumper-and-a-war-a48caf.mp3", "insulation": "insulation-69c877.mp3", "Good insulation keeps the house warm and the bills low.": "good-insulation-keeps-the-house-warm-and-85c12b.mp3", "ambiance": "ambiance-a26188.mp3", "I love the ambiance of this café at Christmas.": "i-love-the-ambiance-of-this-caf-at-chris-41bb0f.mp3", "use something sparingly": "use-something-sparingly-22d800.mp3", "We use the heating sparingly to save money.": "we-use-the-heating-sparingly-to-save-mon-7a47bb.mp3", "embrace": "embrace-c88f94.mp3", "Don't fight the dark evenings. Embrace them!": "don-t-fight-the-dark-evenings-embrace-th-7bfae0.mp3", "wishful thinking": "wishful-thinking-29a134.mp3", "Snow in London on Christmas Day? That's wishful thinking.": "snow-in-london-on-christmas-day-that-s-w-a4ecd6.mp3", "an impulse buy": "an-impulse-buy-a102a2.mp3", "This scarf was an impulse buy, but I love it.": "this-scarf-was-an-impulse-buy-but-i-love-f3d9e4.mp3", "a far cry from": "a-far-cry-from-cde425.mp3", "far cry from": "far-cry-from-453ebc.mp3", "A gift card is a far cry from a present you choose with love.": "a-gift-card-is-a-far-cry-from-a-present--1420e6.mp3", "drop hints": "drop-hints-41a3d4.mp3", "She's been dropping hints about a new phone for weeks.": "she-s-been-dropping-hints-about-a-new-ph-1c7e57.mp3", "have your heart set on": "have-your-heart-set-on-12eada.mp3", "He has his heart set on a red bike.": "he-has-his-heart-set-on-a-red-bike-8569c1.mp3", "have your eye on": "have-your-eye-on-c7a4a3.mp3", "I've had my eye on those boots since October.": "i-ve-had-my-eye-on-those-boots-since-oct-6a0357.mp3", "clutter": "clutter-d3f0d2.mp3", "I want fewer things and less clutter at home.": "i-want-fewer-things-and-less-clutter-at--bcdc42.mp3", "long-lasting": "long-lasting-3e2a5a.mp3", "Experiences often bring long-lasting joy.": "experiences-often-bring-long-lasting-joy-818b3b.mp3", "We bought thick curtains and soft cushions, and now our little flat feels really cosy.": "we-bought-thick-curtains-and-soft-cushio-5a5179.mp3", "It's minus ten today, so wear warm layers: a thermal top, a jumper and a coat.": "it-s-minus-ten-today-so-wear-warm-layers-c1e427.mp3", "Our bills went down after we put new insulation in the walls and the roof.": "our-bills-went-down-after-we-put-new-ins-d24c44.mp3", "Candles, soft music and fairy lights give the restaurant a lovely ambiance.": "candles-soft-music-and-fairy-lights-give-1903c1.mp3", "Gas is expensive this winter, so we use the heating sparingly.": "gas-is-expensive-this-winter-so-we-use-t-c00048.mp3", "Instead of complaining about the cold, she decided to embrace winter and go ice skating.": "instead-of-complaining-about-the-cold-sh-358d85.mp3", "He thinks he'll get a pay rise without asking for one, but that's just wishful thinking.": "he-thinks-he-ll-get-a-pay-rise-without-a-351aa0.mp3", "I didn't need another mug. It was an impulse buy at the Christmas market.": "i-didn-t-need-another-mug-it-was-an-impu-3c1c02.mp3", "This tiny hotel room is a far cry from the photos on the website!": "this-tiny-hotel-room-is-a-far-cry-from-t-72e98f.mp3", "My sister keeps dropping hints about a new perfume. She wants it for Christmas.": "my-sister-keeps-dropping-hints-about-a-n-306a1d.mp3", "My son has his heart set on a puppy. He doesn't want any other present.": "my-son-has-his-heart-set-on-a-puppy-he-d-4401dc.mp3", "I've had my eye on this coat for weeks. Maybe I'll buy it in the sale.": "i-ve-had-my-eye-on-this-coat-for-weeks-m-1e38b2.mp3", "Our kitchen table is covered in papers, keys and old letters. I hate all this clutter!": "our-kitchen-table-is-covered-in-papers-k-deb5c1.mp3", "Good boots are expensive, but they're long-lasting: mine are ten years old.": "good-boots-are-expensive-but-they-re-lon-57bc25.mp3", "My flat is small but very cosy.": "my-flat-is-small-but-very-cosy-875ee0.mp3", "In winter I wear layers: a T-shirt, a jumper and a coat.": "in-winter-i-wear-layers-a-t-shirt-a-jump-4eb58d.mp3", "Old houses often have bad insulation, so they lose heat.": "old-houses-often-have-bad-insulation-so--382e57.mp3", "Try to embrace the dark evenings with candles and tea.": "try-to-embrace-the-dark-evenings-with-ca-8e45d8.mp3", "Snow on Christmas Day? That's wishful thinking.": "snow-on-christmas-day-that-s-wishful-thi-ae04cd.mp3", "I didn't plan to buy this jumper. It was an impulse buy.": "i-didn-t-plan-to-buy-this-jumper-it-was--5228b7.mp3", "She keeps dropping hints about a new handbag.": "she-keeps-dropping-hints-about-a-new-han-edc8d5.mp3", "He has his heart set on a new laptop.": "he-has-his-heart-set-on-a-new-laptop-d9cc7b.mp3", "Give experiences, not things: less clutter at home!": "give-experiences-not-things-less-clutter-34ce4b.mp3", "impulse": "impulse-724f70.mp3", "relaxing": "relaxing-6e9387.mp3", "December": "december-65640c.mp3", "enthusiasm": "enthusiasm-2acc57.mp3"};
 function speakTTS(text){try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-GB";u.rate=.9;u.pitch=fallbackPitch;speechSynthesis.speak(u)}catch(e){}}
 let curAudio=null;
 function say(text){
@@ -194,7 +211,7 @@ function streak(){
 function pick(deck){
   const now=Date.now();
   return [...deck.cards].map(c=>({c,w:(prog[c.id]?.box||0)*10+Math.random()*8-(now-(prog[c.id]?.last||0))/864e5*.5}))
-   .sort((a,b)=>a.w-b.w).slice(0,PER_SESSION).map(x=>x.c).sort(()=>Math.random()-.5);
+   .sort((a,b)=>a.w-b.w).slice(0,deck.per||PER_SESSION).map(x=>x.c).sort(()=>Math.random()-.5);
 }
 const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.?!,]/g,"").replace(/\s+/g," ").trim();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -248,6 +265,7 @@ function faces(c,k){
     `<div class="big" style="font-size:22px">${esc(c.en)}</div><div class="uk">${esc(c.uk)}</div><div class="def">= ${esc(c.def)}</div><div class="ex">“${esc(c.ex)}”</div>${sayBtn(c.ex)}`];
   if(k==="word")return[`<span class="tag">word</span><div class="big">${esc(c.en)}</div><div class="ipa">/${esc(c.ipa)}/</div>${sayBtn(c.en.replace(/^a /,""))}`,
     `<div class="big" style="font-size:22px">${esc(c.en)}</div><div class="uk">${esc(c.uk)}</div>${sayBtn(c.en.replace(/^a /,""))}`];
+  if(k==="context")return[`<span class="tag">in context</span><div class="mid">${blank(c.q)}</div>`,`<div class="mid">${esc(c.en)}</div><div class="uk" style="font-size:19px">${esc(c.uk)}</div>${sayBtn(c.en)}`];
   if(k==="gap")return[`<span class="tag">complete</span><div class="mid">${blank(c.q)}</div>`,`<div class="mid">${esc(c.en)}</div>${sayBtn(c.en)}`];
   return[`<span class="tag">stress</span><div class="big">${esc(c.en)}</div><div class="small">Which syllable is stressed?</div>`,
     `<div class="big">${esc(c.show)}</div><div class="uk">${esc(c.a)}</div>${c.ipa?`<div class="ipa">/${esc(c.ipa)}/</div>`:""}${sayBtn(c.en)}`];
@@ -264,7 +282,7 @@ function card(){
     const cd=document.getElementById("cd");
     const draw=()=>{cd.className="card"+(flipped?" back":"");cd.innerHTML=(flipped?b:f)+(flipped?"":'<span class="flipnote">tap to flip</span>');wireSay(cd)};
     draw();
-    cd.onclick=()=>{flipped=!flipped;draw();document.getElementById("grade").hidden=false;if(flipped&&k!=="gap")say(c.en.replace(/^a /,""))};
+    cd.onclick=()=>{flipped=!flipped;draw();document.getElementById("grade").hidden=false;if(flipped&&k!=="gap"&&k!=="context")say(c.en.replace(/^a /,""))};
     document.getElementById("yes").onclick=()=>grade(true);
     document.getElementById("no").onclick=()=>grade(false);
   }else if(k==="gap"){
@@ -276,6 +294,8 @@ function card(){
     let prompt,opts,right;
     if(k==="stress"){prompt=`<span class="tag">stress</span><div class="big">${esc(c.en)}</div>${sayBtn(c.en)}<div class="small">Which syllable is stressed?</div>`;
       opts=["1st syllable","2nd syllable"].map(x=>({key:x,label:x}));right=c.a;}
+    else if(k==="context"){prompt=`<span class="tag">in context</span><div class="mid">${blank(c.q)}</div><div class="small">Choose the word that fits.</div>`;
+      opts=shuffle([c.a,...c.wrong]).map(x=>({key:x,label:x}));right=c.a;}
     else{
       const useDef=k==="phrase"&&Math.random()<.5;
       prompt=useDef?`<span class="tag">meaning</span><div class="mid" style="font-style:italic">${esc(c.def)}</div><div class="small">Which phrase means this?</div>`
@@ -293,12 +313,12 @@ function card(){
   document.getElementById("quit").onclick=()=>{if(S.i>0)finish(true);else home()};
 }
 
-function answerText(c,k){return k==="gap"?c.en:k==="stress"?c.show:c.en+(c.ipa?"  /"+c.ipa+"/":"")}
+function answerText(c,k){return k==="gap"||k==="context"?c.en:k==="stress"?c.show:c.en+(c.ipa?"  /"+c.ipa+"/":"")}
 function feedback(ok,c,given){
   record(ok,c,given);const k=S.deck.kind;
   const w=document.getElementById("fbw");
-  w.innerHTML=`<div class="fb ${ok?"good":"no"}">${ok?"Correct!":"Answer: "}<b>${esc(answerText(c,k))}</b>${c.uk&&k!=="stress"?`<div class="small">${esc(c.uk)}</div>`:""}</div><div class="row">${sayBtn(k==="gap"?c.en:c.en.replace(/^a /,""))}<button class="grow" id="nx">Next</button></div>`;
-  wireSay(w);if(k!=="gap")say(c.en.replace(/^a /,""));
+  w.innerHTML=`<div class="fb ${ok?"good":"no"}">${ok?"Correct!":"Answer: "}<b>${esc(answerText(c,k))}</b>${c.uk&&k!=="stress"?`<div class="small">${esc(c.uk)}</div>`:""}</div><div class="row">${sayBtn(k==="gap"||k==="context"?c.en:c.en.replace(/^a /,""))}<button class="grow" id="nx">Next</button></div>`;
+  wireSay(w);if(k==="context")say(c.en);else if(k!=="gap")say(c.en.replace(/^a /,""));
   const nx=document.getElementById("nx");nx.focus();nx.onclick=next;
 }
 function record(ok,c,given){
@@ -310,7 +330,7 @@ function grade(ok){record(ok,S.cards[S.i],"");next()}
 function next(){S.i++;card()}
 
 function missLine(m,k){const c=m.c;
-  const what=k==="gap"?c.q+" → "+c.a:k==="stress"?c.en+" → "+c.show:c.en+" ("+c.uk+")";
+  const what=k==="gap"||k==="context"?c.q+" → "+c.a:k==="stress"?c.en+" → "+c.show:c.en+" ("+c.uk+")";
   return "• "+what+(m.given?" (answered: "+m.given+")":"")}
 function finish(early){
   const done=early?S.i:S.cards.length;if(!done)return home();
