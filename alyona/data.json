@@ -63,6 +63,14 @@
  ],
  "Homework": [
   {
+   "Set on": "2026-12-15",
+   "Lesson": "Advent · Days 1–2",
+   "Task": "Advent Day 1 and Day 2: study the words and relax.",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/advent/",
+   "Due": "2026-12-17",
+   "Checked": false
+  },
+  {
    "Set on": "2026-12-08",
    "Lesson": "Lesson 3 · Customer problems",
    "Task": "Write a 60–80-word email to a company about a tech problem: what happened, when it started, how often it happens and what you want them to do. Use at least 3 phrases from 2A.",
@@ -664,6 +672,12 @@
    "Type": "Notes",
    "Link": "https://tymkivolyska-bit.github.io/englishwitholya/alyona/notes/2026-12-15.jpg",
    "Notes": "New words, fixes and pronunciation"
+  },
+  {
+   "Title": "Advent calendar",
+   "Type": "Game",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/advent/",
+   "Notes": "Days 1 and 2 done together"
   },
   {
    "Title": "Lesson 7 words: English version",
