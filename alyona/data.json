@@ -63,6 +63,14 @@
  ],
  "Homework": [
   {
+   "Set on": "2026-12-15",
+   "Lesson": "Advent · Days 1–2",
+   "Task": "Advent Day 1 and Day 2: study the words and relax.",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/advent/",
+   "Due": "2026-12-17",
+   "Checked": false
+  },
+  {
    "Set on": "2026-12-08",
    "Lesson": "Lesson 3 · Customer problems",
    "Task": "Write a 60–80-word email to a company about a tech problem: what happened, when it started, how often it happens and what you want them to do. Use at least 3 phrases from 2A.",
@@ -216,6 +224,94 @@
   }
  ],
  "Errors": [
+  {
+   "Date": "2026-12-15",
+   "Lesson": "Lesson notes · 15 Dec",
+   "Type": "Grammar",
+   "You said / word": "It is quite problem.",
+   "Better / meaning": "It is quite problematic.",
+   "Why / tip": "Use the adjective problematic, or the noun with a: It's quite a problem."
+  },
+  {
+   "Date": "2026-12-15",
+   "Lesson": "Lesson notes · 15 Dec",
+   "Type": "Word choice",
+   "You said / word": "twice as less cheaper",
+   "Better / meaning": "half the price",
+   "Why / tip": "It's half the price. / It's twice as cheap. / It costs half as much."
+  },
+  {
+   "Date": "2026-12-15",
+   "Lesson": "Lesson notes · 15 Dec",
+   "Type": "Pronunciation",
+   "You said / word": "certificate",
+   "Better / meaning": "/səˈtɪfɪkət/",
+   "Why / tip": "ser-TIF-i-kut"
+  },
+  {
+   "Date": "2026-12-15",
+   "Lesson": "Lesson notes · 15 Dec",
+   "Type": "Pronunciation",
+   "You said / word": "Santa Claus",
+   "Better / meaning": "/ˈsæntə klɔːz/",
+   "Why / tip": "SAN-tuh KLAWZ"
+  },
+  {
+   "Date": "2026-12-15",
+   "Lesson": "Lesson notes · 15 Dec",
+   "Type": "Pronunciation",
+   "You said / word": "horizon",
+   "Better / meaning": "/həˈraɪzn/",
+   "Why / tip": "huh-RY-zn"
+  },
+  {
+   "Date": "2026-12-15",
+   "Lesson": "Lesson notes · 15 Dec",
+   "Type": "Pronunciation",
+   "You said / word": "problematic",
+   "Better / meaning": "/ˌprɒbləˈmætɪk/",
+   "Why / tip": "prob-luh-MAT-ik"
+  },
+  {
+   "Date": "2026-12-15",
+   "Lesson": "Lesson notes · 15 Dec",
+   "Type": "New word",
+   "You said / word": "to be on the horizon",
+   "Better / meaning": "coming soon · на горизонті",
+   "Why / tip": "Big changes are on the horizon for our team."
+  },
+  {
+   "Date": "2026-12-15",
+   "Lesson": "Lesson notes · 15 Dec",
+   "Type": "New word",
+   "You said / word": "problematic",
+   "Better / meaning": "causing problems · проблематичний",
+   "Why / tip": "The new schedule is quite problematic."
+  },
+  {
+   "Date": "2026-12-15",
+   "Lesson": "Lesson notes · 15 Dec",
+   "Type": "New word",
+   "You said / word": "to be running on empty",
+   "Better / meaning": "to have no energy left · бути без сил",
+   "Why / tip": "I've worked all week. I'm running on empty."
+  },
+  {
+   "Date": "2026-12-15",
+   "Lesson": "Lesson notes · 15 Dec",
+   "Type": "New word",
+   "You said / word": "to go together",
+   "Better / meaning": "to look good together / to go somewhere with someone · пасувати / піти разом",
+   "Why / tip": "This bag and these shoes go together."
+  },
+  {
+   "Date": "2026-12-15",
+   "Lesson": "Lesson notes · 15 Dec",
+   "Type": "New word",
+   "You said / word": "to take advantage of someone",
+   "Better / meaning": "to use someone unfairly · користуватися кимось",
+   "Why / tip": "Don't let them take advantage of you."
+  },
   {
    "Date": "2026-12-03",
    "Lesson": "Lesson 2 · Phone calls",
@@ -571,6 +667,18 @@
   }
  ],
  "Materials": [
+  {
+   "Title": "Lesson notes · 15 Dec",
+   "Type": "Notes",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/alyona/notes/2026-12-15.jpg",
+   "Notes": "New words, fixes and pronunciation"
+  },
+  {
+   "Title": "Advent calendar",
+   "Type": "Game",
+   "Link": "https://tymkivolyska-bit.github.io/englishwitholya/advent/",
+   "Notes": "Days 1 and 2 done together"
+  },
   {
    "Title": "Lesson 7 words: English version",
    "Type": "Game",
