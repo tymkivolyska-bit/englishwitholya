@@ -1120,6 +1120,24 @@ window.LESSONS = [
           { q: "Do you like winter? Why?", need: ["yes|no|i like|i don't"], hint: "Yes, I do. I like snowmen!" },
           { q: "What are you doing now?", need: ["i am|i'm"], hint: "I am speaking English!" }
         ]
+      },
+      {
+        type: "cards", title: "Homework: flashcards 🏠", ua: "Домашнє завдання: подивись на картку, скажи слово вголос і переверни, щоб перевірити",
+        intro: '<p class="speech">Homework time! Look, say the word, then flip the card. Can you get 12 stars? ⭐🐼</p>',
+        items: [
+          { w: "beach", ua: "пляж", img: "img/rev/beach.webp" },
+          { w: "park", ua: "парк", img: "img/rev/park.webp" },
+          { w: "sandcastle", ua: "замок з піску", img: "img/rev/beach-castle.webp", ok: ["sand castle"] },
+          { w: "boat", ua: "човен", img: "img/rev/beach-boats.webp" },
+          { w: "umbrella", ua: "парасолька", e: "⛱️" },
+          { w: "slide", ua: "гірка", img: "img/rev/park-slide.webp" },
+          { w: "swing", ua: "гойдалка", img: "img/rev/park-swings.webp" },
+          { w: "bench", ua: "лавка", img: "img/rev/park-bench.webp" },
+          { w: "butterfly", ua: "метелик", img: "img/rev/park-butterfly.webp" },
+          { w: "ball", ua: "м'яч", img: "img/rev/park-football.webp" },
+          { w: "tree", ua: "дерево", img: "img/rev/park-tree.webp" },
+          { w: "flowers", ua: "квіти", img: "img/rev/park-flowers.webp", ok: ["flower"] }
+        ]
       }
     ]
   }

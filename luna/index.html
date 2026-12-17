@@ -284,6 +284,21 @@ section.task{margin-top:34px;padding-top:24px;border-top:2px dashed var(--line)}
 .spyword{font-size:20px;min-height:40px}
 .spypic{position:relative;margin-top:12px;border:5px solid #fff;box-shadow:0 4px 12px rgba(90,50,60,.2);border-radius:6px;overflow:hidden;cursor:crosshair}
 .spypic img{display:block;width:100%;height:auto}
+.cards{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px}
+.fcard{width:min(320px,100%);aspect-ratio:3/4;perspective:1000px;cursor:pointer;background:none;border:0;padding:0}
+.fcard .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .in{transform:rotateY(180deg)}
+.fcard .side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fffdf7;border:6px solid #fff;outline:2px dashed #e7a9bd;outline-offset:-14px;border-radius:16px;box-shadow:0 6px 16px rgba(90,50,60,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:10px}
+.fcard .side img{max-width:100%;max-height:78%;object-fit:contain;border-radius:8px}
+.fcard .emo{font-size:110px;line-height:1}
+.fcard .back{transform:rotateY(180deg);background:#fdeef3}
+.fcard .word{font:700 54px/1.1 var(--hand);color:var(--rose-d);text-align:center}
+.fcard .tr{color:#8a6b74;font-size:18px}
+.fcard .ftip{color:#a5838d;font-size:13px}
+.fcard.said .side::after{content:"⭐";position:absolute;top:10px;right:14px;font-size:28px}
+.cardnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.cardnav .n{font-weight:700;min-width:64px;text-align:center}
+.cardbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .spypic.tall{max-width:440px;margin-left:auto;margin-right:auto}
 .spypic.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -374,8 +389,8 @@ section.task{margin-top:34px;padding-top:24px;border-top:2px dashed var(--line)}
   </main>
 </div>
 
-<script src="lessons.js?v=20261215b"></script>
-<script src="audio/index.js?v=20261215b"></script>
+<script src="lessons.js?v=20261217a"></script>
+<script src="audio/index.js?v=20261217a"></script>
 <script>
 (function(){
 "use strict";
@@ -540,7 +555,7 @@ function task(les,t,ti){
   var body = sec.querySelector(".body"), chk = sec.querySelector(".chk"), again = sec.querySelector(".again"), res = sec.querySelector(".result");
   var st = tState(les.id, ti); st.a = st.a || {};
   var seed = les.id+":"+ti;
-  var impl = ({choose:Choose,fill:Fill,match:Match,order:Order,plate:Plate,cvc:Cvc,speak:Speak,tree:Tree,tot:Tot,name3:Name3,spy:Spy,join:Join,colour:Colour})[t.type];
+  var impl = ({choose:Choose,fill:Fill,match:Match,order:Order,plate:Plate,cvc:Cvc,speak:Speak,tree:Tree,tot:Tot,name3:Name3,spy:Spy,cards:Cards,join:Join,colour:Colour})[t.type];
   if (!impl){ body.textContent = "Unknown task type: "+t.type; return sec; }
   var api = impl(t, st, body, seed);
 
@@ -887,6 +902,52 @@ function Speak(t, st, body, seed){
     var n = 0; t.items.forEach(function(_,i){ if (st.a[i] && st.a[i].ok) n++; });
     lock(ul); return n;
   }};
+}
+
+/* Flashcards: look at the picture, flip, listen, say the word */
+function Cards(t, st, body, seed){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var cur = 0, wrap = el('<div class="cards"></div>');
+  var card = el('<button class="fcard" type="button" aria-label="Flip the card"><div class="in"><div class="side front"></div><div class="side back"></div></div></button>');
+  var nav = el('<div class="cardnav"><button class="btn ghost prev" type="button">◀</button><span class="n"></span><button class="btn ghost next" type="button">▶</button></div>');
+  var btns = el('<div class="cardbtns"></div>'), heard = el('<p class="heard" aria-live="polite"></p>');
+  var lis = el('<button class="listen" type="button"><span class="say">'+speakIcon+'</span>Listen</button>');
+  var mic = el('<button class="btn mic" type="button">🎤 Say it</button>');
+  var said = el('<button class="btn ghost said" type="button">✓ I said it</button>');
+  btns.appendChild(lis); if (SR) btns.appendChild(mic); btns.appendChild(said);
+  function okWord(it, txt){ var x = " "+norm(txt)+" "; return [it.w].concat(it.ok||[]).some(function(w){ w = norm(w); return x.indexOf(" "+w+" ")>-1 || x.indexOf(" "+w+"s ")>-1 || x.indexOf(" "+w.replace(/s$/,"")+" ")>-1; }); }
+  function show(){
+    var it = t.items[cur], a = st.a[cur];
+    card.querySelector(".front").innerHTML = (it.img ? '<img src="'+esc(it.img)+'" alt="">' : '<span class="emo">'+esc(it.e||"❓")+'</span>')+'<span class="ftip">What is it? Say it, then tap to flip! · Що це? Скажи і переверни</span>';
+    card.querySelector(".back").innerHTML = '<span class="word">'+esc(it.w)+'</span>'+(it.ua?'<span class="tr">'+esc(it.ua)+'</span>':'')+'<span class="ftip">tap to flip back</span>';
+    card.classList.remove("flip"); card.classList.toggle("said", !!(a && a.ok));
+    nav.querySelector(".n").textContent = (cur+1)+" / "+t.items.length;
+    var done = 0; t.items.forEach(function(_,i){ if (st.a[i] && st.a[i].ok) done++; });
+    heard.innerHTML = (a && a.text ? 'I heard: <b>“'+esc(a.text)+'”</b> '+(a.ok?'<span class="good">⭐ Great!</span>':'<span class="try">Listen and try again!</span>')+'<br>' : a && a.ok ? '<span class="good">⭐ Well done!</span><br>' : '')+'<span class="ua">'+done+' of '+t.items.length+' words said</span>';
+  }
+  card.onclick = function(){ card.classList.toggle("flip"); };
+  nav.querySelector(".prev").onclick = function(){ cur = (cur+t.items.length-1)%t.items.length; show(); };
+  nav.querySelector(".next").onclick = function(){ cur = (cur+1)%t.items.length; show(); };
+  lis.onclick = function(){ speak(t.items[cur].w); };
+  function next(){ setTimeout(function(){ if (cur < t.items.length-1){ cur++; show(); } }, 1200); }
+  mic.onclick = function(){
+    var i = cur, r = new SR(); r.lang = "en-GB"; r.interimResults = false; r.maxAlternatives = 5;
+    mic.disabled = true; mic.textContent = "👂 Listening…";
+    r.onresult = function(e){
+      var alts = [].slice.call(e.results[0]).map(function(x){ return x.transcript; });
+      var best = alts.filter(function(x){ return okWord(t.items[i], x); })[0];
+      st.a[i] = { text: best || alts[0], ok: !!best || !!(st.a[i] && st.a[i].ok) }; save(); show();
+      if (best){ card.classList.add("flip"); next(); }
+    };
+    r.onerror = function(e){ heard.innerHTML = e.error==="not-allowed" ? 'The microphone is off. Say the word to your mum and tap “I said it”.' : "I didn't hear you. Try again!"; };
+    r.onend = function(){ mic.disabled = false; mic.textContent = "🎤 Say it"; };
+    try { r.start(); } catch(e){ mic.disabled = false; }
+  };
+  said.onclick = function(){ st.a[cur] = { self:true, ok:true }; save(); show(); card.classList.add("flip"); next(); };
+  wrap.appendChild(card); wrap.appendChild(nav); wrap.appendChild(btns); wrap.appendChild(heard);
+  body.appendChild(el('<p class="ua" style="margin:4px 0 0">Look at the picture and say the word out loud. Press 🎤 (allow the microphone) or tap “I said it”. Tap the card to check.<br>Подивись на картинку і скажи слово вголос. Натисни на картку, щоб перевірити.</p>'));
+  body.appendChild(wrap); show();
+  return { check: function(){ var n = 0; t.items.forEach(function(_,i){ if (st.a[i] && st.a[i].ok) n++; }); lock(btns); mic.disabled = said.disabled = true; return n; } };
 }
 
 /* I Spy: read a word, then find it in the picture */
