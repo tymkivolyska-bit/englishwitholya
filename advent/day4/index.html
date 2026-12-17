@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishlists &amp; Wallets: Revision · Day 4</title>
+<meta name="theme-color" content="#f1eeea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f1eeea; --card: #fbf9f6; --ink: #3d3a38; --soft: #6d6764;
+  --red: #8e1b2c; --line: #9b3446; --green: #2f6b3f; --ok: #2f6b3f; --bad: #b3261e;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--red); }
+.wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 60px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.back { color: var(--red); text-decoration: none; letter-spacing: .04em; }
+.back:hover { text-decoration: underline; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--soft); cursor: pointer; user-select: none; }
+.toggle input { accent-color: var(--red); width: 18px; height: 18px; }
+
+header.hero { text-align: center; margin: 28px 0 20px; }
+.daynum { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 88px; line-height: 1;
+  background: linear-gradient(170deg, #e47784 0%, #b42238 28%, #7c0f22 55%, #a8213a 78%, #d45263 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px #6a0c1c;
+  filter: drop-shadow(0 4px 4px rgba(80,10,20,.28)); }
+.hero h1 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--red); font-size: clamp(40px, 9vw, 60px); line-height: 1.05; margin: 8px 0 8px; letter-spacing: -.01em; }
+.hero .meta { color: var(--soft); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+.stages-nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 18px 0 30px; }
+.stages-nav a { font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--red); background: var(--card); }
+.stages-nav a.done { background: var(--red); color: #fff; }
+
+section.stage { background: var(--card); border: 1.5px solid var(--line); padding: 22px 22px 26px; margin-bottom: 22px; scroll-margin-top: 12px; }
+.stage-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #e3d5d3; padding-bottom: 10px; margin-bottom: 14px; }
+.stage-head h2 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--red); font-size: 32px; margin: 0; line-height: 1.1; }
+.stage-head .kicker { display: block; font-style: normal; font-family: "Inter", sans-serif; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); font-weight: 700; margin-bottom: 2px; }
+.tmeta { font-size: 14px; color: var(--soft); white-space: nowrap; }
+h3 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; margin: 22px 0 8px; color: var(--ink); }
+h3:first-of-type { margin-top: 4px; }
+.instr { color: var(--soft); margin: 0 0 12px; }
+
+.tnote { background: #f6ece9; border-left: 3px solid var(--red); padding: 10px 14px; margin: 12px 0; font-size: 16px; }
+.tnote b { color: var(--red); font-weight: 700; }
+body:not(.teacher) .tnote, body:not(.teacher) .tmeta { display: none; }
+
+ol.q { padding-left: 24px; margin: 0; }
+ol.q > li { margin: 0 0 14px; padding-left: 4px; }
+
+/* lead-in pictures */
+.pics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 6px 0 16px; }
+.pics figure { margin: 0; }
+.pics img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 60%; display: block; border-radius: 4px; }
+.pics figcaption { font-size: 13px; color: var(--soft); text-align: center; margin-top: 4px; }
+
+/* inputs */
+select, input[type=text], textarea {
+  font: inherit; font-size: 17px; color: var(--ink); background: #fff;
+  border: 1px solid #cdbfbd; border-radius: 6px; padding: 8px 10px; max-width: 100%;
+}
+textarea { width: 100%; min-height: 70px; resize: vertical; line-height: 1.45; }
+input[type=text] { width: 100%; }
+select:focus, input:focus, textarea:focus { outline: 2px solid rgba(142,27,44,.35); border-color: var(--red); }
+.ok { border-color: var(--ok) !important; background: #eef6ef !important; }
+.bad { border-color: var(--bad) !important; background: #fbeeed !important; }
+
+.match { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.match-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; }
+.match-row select { width: 100%; }
+.defs { list-style: none; padding: 0; margin: 0 0 14px; font-size: 16px; }
+.defs li { padding: 3px 0; }
+.defs b { color: var(--red); }
+
+.choices { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.choice { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #ddd0ce; border-radius: 6px; padding: 9px 12px; cursor: pointer; background: #fff; }
+.choice input { margin-top: 5px; accent-color: var(--red); }
+.choice.ok { border-color: var(--ok); background: #eef6ef; }
+.choice.bad { border-color: var(--bad); background: #fbeeed; }
+
+.tfng { display: inline-flex; gap: 6px; margin: 6px 0; }
+.tfng button { font: inherit; font-size: 15px; min-width: 52px; padding: 4px 10px; border: 1px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; cursor: pointer; }
+.tfng button.sel { background: var(--red); color: #fff; }
+.tfng button.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.tfng button.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+.fix { margin-top: 4px; }
+
+.btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.btn { font: inherit; font-size: 16px; letter-spacing: .04em; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--red); background: var(--red); color: #fff; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--red); }
+.btn:hover { filter: brightness(1.08); }
+.score { align-self: center; font-size: 16px; color: var(--soft); }
+.answer { margin-top: 6px; font-size: 16px; color: var(--green); background: #eef6ef; border-radius: 6px; padding: 6px 10px; }
+
+.article-card { border: 1.5px solid var(--line); background: #fff; padding: 18px 20px; text-align: center; margin: 4px 0 18px; }
+.article-card .pub { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.article-card .atitle { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; font-weight: 400; color: var(--ink); line-height: 1.2; margin: 6px 0 4px; }
+.article-card .asub { font-style: italic; color: var(--soft); margin-bottom: 4px; }
+.article-card .by { font-size: 15px; color: var(--soft); margin-bottom: 14px; }
+.article-card .btn { text-decoration: none; display: inline-block; }
+
+.preds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.preds label { display: flex; gap: 8px; align-items: center; font-size: 15px; color: var(--soft); }
+.headings { padding-left: 22px; margin: 8px 0 0; }
+.headings li { margin: 4px 0; }
+
+.timer { display: inline-flex; gap: 8px; align-items: center; font-family: "Fredoka", sans-serif; font-size: 20px; color: var(--red); margin-left: 6px; }
+.timer button { font: inherit; font-family: "Inter", sans-serif; font-size: 14px; border: 1px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+
+.sayings { margin: 0 0 10px; padding-left: 0; list-style: none; }
+.sayings li { font-family: "Instrument Serif", Georgia, serif; font-size: 24px; font-style: italic; color: var(--red); margin: 4px 0; }
+
+.guide-tip { border: 1px dashed #cdbfbd; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; background: #fffdfb; }
+.guide-tip input { margin-bottom: 6px; font-weight: 700; }
+.vocab-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.chip { font-size: 14px; border: 1px solid #ddd0ce; border-radius: 999px; padding: 2px 10px; background: #fff; color: var(--soft); }
+.chip.used { background: var(--green); border-color: var(--green); color: #fff; }
+.count { font-size: 15px; color: var(--soft); margin-top: 6px; }
+
+details.key { background: var(--card); border: 1.5px solid var(--line); padding: 14px 22px; margin-bottom: 22px; }
+details.key summary { cursor: pointer; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; font-weight: 400; color: var(--red); }
+details.key dl { margin: 12px 0 0; font-size: 16px; }
+details.key dt { font-weight: 700; margin-top: 10px; }
+details.key dd { margin: 2px 0 0 0; }
+
+.finish { text-align: center; margin-top: 30px; }
+.embed-wrap { display: flex; justify-content: center; margin: 0 0 18px; }
+.embed-wrap .substack-post-embed { display: none; }
+.embed-wrap iframe { max-width: 100% !important; }
+.small { font-size: 14px; color: var(--soft); }
+.linkbtn { background: none; border: 0; font: inherit; font-size: 14px; color: var(--soft); text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  section.stage { padding: 18px 14px 22px; }
+  .match-row { grid-template-columns: 1fr; gap: 4px; }
+  .pics { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .preds { grid-template-columns: 1fr; }
+}
+/* day 3 extras */
+.video-card { border: 1.5px solid var(--line); background: #fff; padding: 18px 20px; text-align: center; margin: 4px 0 18px; }
+.video-card .pub { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.video-card .atitle { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; color: var(--ink); line-height: 1.2; margin: 6px 0 12px; }
+.video-card .btn { text-decoration: none; display: inline-block; }
+.video-card .soon { font-size: 15px; color: var(--soft); font-style: italic; }
+.order-row { display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center; margin-bottom: 8px; }
+.mfp { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 4px; }
+.mfp th, .mfp td { border-bottom: 1px solid #e3d5d3; padding: 7px 6px; text-align: left; vertical-align: top; }
+.mfp th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.mfp td:first-child { font-weight: 700; color: var(--red); }
+.mfp .ua { color: var(--soft); font-style: italic; }
+.table-scroll { overflow-x: auto; }
+.spell input { width: 220px; display: inline-block; padding: 4px 8px; margin-left: 6px; }
+.spell .wrong { text-decoration: line-through; text-decoration-color: var(--bad); color: var(--soft); }
+.gap input { width: 210px; display: inline-block; padding: 4px 8px; }
+.budget { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .budget { grid-template-columns: 1fr; } .order-row { grid-template-columns: 80px 1fr; } .mfp thead { display: none; } .mfp tr { display: block; border-bottom: 1px solid #e3d5d3; padding: 8px 0; } .mfp td { display: block; border: 0; padding: 1px 0; } }
+.rule { border-left: 4px solid var(--red); background: #fffdfb; padding: 10px 14px; margin: 0 0 14px; border-radius: 0 6px 6px 0; font-size: 16px; line-height: 1.6; }
+.rule b.h { display: block; color: var(--red); margin-bottom: 2px; }
+.fix .wrongchunk { color: var(--soft); }
+.match-row.rv { grid-template-columns: 190px 1fr; }
+@media (max-width: 560px) { .match-row.rv { grid-template-columns: 1fr; } }
+.fix .wrongchunk { display: block; }
+.fix input { margin-top: 4px; max-width: 320px; display: block; }
+/* day 4 extras */
+.story { background: #fff; border: 1px solid #e3d5d3; border-radius: 6px; padding: 16px 18px; line-height: 2.1; font-size: 17px; }
+.story p { margin: 0 0 12px; }
+.story p:last-child { margin-bottom: 0; }
+.story input { display: inline-block; width: 190px; padding: 2px 8px; font-size: 16px; }
+.story .n { font-size: 12px; font-weight: 800; color: var(--red); vertical-align: super; margin-right: 2px; }
+.bank { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.bank span { font-size: 14px; border: 1px dashed var(--line); border-radius: 999px; padding: 2px 10px; background: #fffdfb; color: var(--red); }
+.cliff { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 22px; color: var(--red); margin: 14px 0 6px; }
+.tr { margin-bottom: 16px; }
+.tr .kw { display: inline-block; font-weight: 800; letter-spacing: .06em; color: #fff; background: var(--red); border-radius: 4px; padding: 0 8px; font-size: 14px; margin: 4px 0; }
+.tr input { display: inline-block; width: 200px; padding: 4px 8px; }
+.short input { width: 120px; display: inline-block; padding: 4px 8px; }
+@media (max-width: 560px) { .story input { width: 150px; } }
+.match-row.wide { grid-template-columns: 1fr 210px; }
+.match-row.half { grid-template-columns: 1fr 1fr; }
+.match .match-row.wide, .match .match-row.half { border-bottom: 1px solid #efe5e3; padding-bottom: 8px; }
+@media (max-width: 560px) { .match-row.wide, .match-row.half { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../">&larr; Advent calendar</a>
+    <label class="toggle"><input type="checkbox" id="teacherMode"> Teacher notes</label>
+  </div>
+
+  <header class="hero">
+    <div class="daynum">4</div>
+    <h1>Wishlists &amp; Wallets: Revision</h1>
+    <div class="meta">Revision of Days 2–3 · chunks, grammar, story · B2/C1 · about 60 minutes</div>
+  </header>
+
+  <div class="tnote">
+    <b>Aims.</b> Main: recycle the chunks from Day 2 (The Art of the Wishlist) and Day 3 (How Not to Overspend for Christmas) so Ss can recall them, use them with the right grammar, and use them freely in writing and speaking. Subsidiary: the grammar that follows each chunk (noun, -ing or to-infinitive; intransitive chunks with no object); creative writing: finish a story with 5+ chunks.<br><br>
+    <b>Anticipated problems.</b> <i>could do with <s>to buy</s></i>, <i>dying <s>to seeing</s></i>, <i>heart set <s>in</s></i>, <i>Christmas <s>rolls around us</s></i>, <i>my budget <s>got out of the hand</s></i>, <i>an <s>impulsive</s> buy</i>. Weaker Ss: let them use the word bank and the chips under the story.<br><br>
+    <b>Before class:</b> nothing to prepare. If Ss noted an item for their wishlist after Day 3, start Stage 1 with it.<br><br>
+    <b>1:1 variant:</b> T does Stage 5 too and Ss vote on whose ending is better. <b>Short on time:</b> set Stage 5 as homework and do the speaking in the next lesson.
+  </div>
+
+  <nav class="stages-nav" id="stagesNav"></nav>
+
+  <!-- Stage 1 -->
+  <section class="stage" id="s1" data-title="Recall">
+    <div class="stage-head"><h2><span class="kicker">Stage 1</span>Remember the chunks?</h2><span class="tmeta">8 min · S, S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to activate the Day 2–3 chunks before practising them. Ss complete the chunks alone without looking back (3 min), compare, check. Then the three quick questions in pairs (3 min): every answer needs a chunk.</div>
+    <h3>Task 1 · One word is missing</h3>
+    <p class="instr">Write the missing word in each chunk. Don’t look back at Days 2 and 3!</p>
+    <ol class="q short" id="t1"></ol>
+    <div class="btns"><button class="btn" data-check="t1">Check</button><span class="score" id="t1score"></span></div>
+    <h3>Quick chat <span class="timer" data-secs="180"><span>3:00</span><button type="button">Start</button></span></h3>
+    <ol class="q">
+      <li>What have you <b>got your heart set on</b> this Christmas? Is it on your wishlist?</li>
+      <li>What <b>could</b> you <b>do with</b> right now, and what <b>wouldn’t</b> you <b>say no to</b>?</li>
+      <li>What was your <b>hot take</b> on Christmas spending last lesson? Do you still think so?</li>
+    </ol>
+  </section>
+
+  <!-- Stage 2 -->
+  <section class="stage" id="s2" data-title="Meaning">
+    <div class="stage-head"><h2><span class="kicker">Stage 2</span>Which chunk is it?</h2><span class="tmeta">7 min · S, S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to check meaning. Ss match alone, compare, check. CCQs if needed: <i>clutter: useful or useless things? (useless) · long-lasting: for a week or for years? (years) · hot take: popular or bold? (bold)</i>.</div>
+    <h3>Task 2 · Match the situation to the chunk</h3>
+    <p class="instr">Read each situation. Which chunk describes it best?</p>
+    <div class="match" id="t2"></div>
+    <div class="btns"><button class="btn" data-check="t2">Check</button><span class="score" id="t2score"></span></div>
+  </section>
+
+  <!-- Stage 3 -->
+  <section class="stage" id="s3" data-title="Grammar">
+    <div class="stage-head"><h2><span class="kicker">Stage 3</span>Chunks + grammar</h2><span class="tmeta">12 min · T–S, S, S–S</span></div>
+    <div class="tnote"><b>Aim:</b> to clarify and practise the grammar that follows the chunks. Go through the rule box with Ss and elicit one example for each line (4 min). Task 3: Ss do it alone, then compare (5 min). Task 4 is a key word transformation, like the Cambridge B2/C1 exams: 2–5 words, keep the key word as it is (5 min). Point out that tense and pronouns can change.<br>
+      <b>Watch for:</b> <i>could do with <s>to have</s></i>, <i>wouldn’t say no <s>to go</s></i>, <i>has her heart set <s>to buy</s></i>.</div>
+    <div class="rule">
+      <b class="h">What comes after the chunk?</b>
+      <b>+ noun or -ing</b> (the chunk ends in a preposition): have your heart set <b>on</b> (going) · have your eye <b>on</b> (a camera) · wouldn’t say no <b>to</b> (a hot chocolate / going out) · a far cry <b>from</b> (the photos) · spend money <b>on</b> (gifts) · instead <b>of</b> (buying)<br>
+      <b>+ noun only:</b> I could do with <b>a break</b>. (not <s>to have a break</s>)<br>
+      <b>+ to-infinitive:</b> I’m dying <b>to open</b> my presents. (here <i>to</i> is part of the verb)<br>
+      <b>keep + -ing:</b> She keeps <b>dropping</b> hints.<br>
+      <b>No object at all:</b> When Christmas <b>rolls around</b>, … · Things <b>got out of hand</b>. (the subject is the time / the situation, not a person)
+    </div>
+    <h3>Task 3 · Choose the correct form</h3>
+    <p class="instr">Choose the option that is grammatically correct.</p>
+    <div class="match" id="t3"></div>
+    <div class="btns"><button class="btn" data-check="t3">Check</button><span class="score" id="t3score"></span></div>
+
+    <h3>Task 4 · Say it with a chunk</h3>
+    <p class="instr">Complete the second sentence so it means the same as the first. Use the word in red and 2–5 words in total.</p>
+    <ol class="q" id="t4"></ol>
+    <div class="btns"><button class="btn" data-check="t4">Check</button><span class="score" id="t4score"></span></div>
+  </section>
+
+  <!-- Stage 4 -->
+  <section class="stage" id="s4" data-title="Story">
+    <div class="stage-head"><h2><span class="kicker">Stage 4</span>Mia’s Christmas plan</h2><span class="tmeta">10 min · S, S–S, T–S</span></div>
+    <div class="tnote"><b>Aim:</b> to see all the chunks working together in a longer text, and to set up the writing in Stage 5. Ss read once for gist first (<i>Did Mia stick to her plan?</i> Not yet: we don’t know). Then they fill the gaps from the word bank, changing the form where needed. Compare, then check. Don’t reveal the ending: that’s Stage 5.</div>
+    <h3>Task 5 · Fill the gaps in the story</h3>
+    <p class="instr">Use the chunks in the box. You may need to change the form (e.g. <i>roll around → rolls around</i>).</p>
+    <div class="bank" id="bank"></div>
+    <div class="story" id="story"></div>
+    <div class="btns"><button class="btn" data-check="t5">Check</button><span class="score" id="t5score"></span></div>
+  </section>
+
+  <!-- Stage 5 -->
+  <section class="stage" id="s5" data-title="Finish it">
+    <div class="stage-head"><h2><span class="kicker">Stage 5</span>Finish the story</h2><span class="tmeta">15 min · S, S–S, Ss–T</span></div>
+    <div class="tnote"><b>Aim:</b> freer practice: Ss use the chunks creatively in writing, then in speaking. Ss write the ending alone (8 min), aiming for 5+ chunks; the chips turn green as they use them. Then they read their endings in small groups or to the class; others listen and count the chunks. Class votes for the best ending and the best use of a chunk. Monitor and note errors for Stage 6. Stronger Ss: write it as Mia’s TikTok voice-over (“POV: …”).</div>
+    <p class="cliff">Her phone buzzed. It was a message from her brother…</p>
+    <h3>Task 6 · What happens next? <span class="timer" data-secs="480"><span>8:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">Write the ending (80–120 words). Use <b>at least five</b> chunks from Days 2–3. Think about:</p>
+    <ol class="q">
+      <li>What did her brother’s message say?</li>
+      <li>Did Mia press “Buy now”? What did she keep, and what did she give up?</li>
+      <li>How did Christmas Day go? Did she stay her best financial self?</li>
+    </ol>
+    <textarea data-save="end" id="end" placeholder="“Hey sis, I need to tell you something…”" style="min-height:190px"></textarea>
+    <div class="vocab-chips" id="chips"></div>
+    <div class="count" id="vocabCount"></div>
+    <h3>Task 7 · Share and vote</h3>
+    <p class="instr">Read your ending to your group. Listen to the others: how many chunks did they use? Which ending is the best? Which ending is the most realistic?</p>
+    <input type="text" data-save="vote" placeholder="The best ending was … because …">
+  </section>
+
+  <!-- Stage 6 -->
+  <section class="stage" id="s6" data-title="Feedback">
+    <div class="stage-head"><h2><span class="kicker">Stage 6</span>Feedback</h2><span class="tmeta">5 min · T–S, S–S</span></div>
+    <div class="tnote"><b>Aim:</b> delayed feedback on language. Board 3–4 errors and 2 great sentences from Stage 5; Ss correct in pairs. Set homework.</div>
+    <h3>Great language and corrections from today</h3>
+    <textarea data-save="fb" placeholder="Write the sentences from the board here…" style="min-height:110px"></textarea>
+    <h3>Homework (optional)</h3>
+    <p class="instr">Write <b>your own</b> short Christmas story (120–150 words) about a wish, a gift or a budget that went wrong (or right!). Use at least six chunks from Days 2–3 and underline them.</p>
+    <textarea data-save="hw" id="hw" placeholder="Last December, when Christmas rolled around…" style="min-height:180px"></textarea>
+    <div class="count" id="hwCount"></div>
+  </section>
+
+  <details class="key" id="key">
+    <summary>Answer key</summary>
+    <dl>
+      <dt>Task 1</dt><dd id="keyT1"></dd>
+      <dt>Task 2</dt><dd id="keyT2"></dd>
+      <dt>Task 3</dt><dd id="keyT3"></dd>
+      <dt>Task 4</dt><dd id="keyT4"></dd>
+      <dt>Task 5</dt><dd id="keyT5"></dd>
+    </dl>
+  </details>
+
+  <div class="finish">
+    <a class="btn" href="../#day-4">Finish and mark day 4 as done</a>
+    <p class="small">Your answers are saved on this device. <button class="linkbtn" id="clearAll" type="button">Clear my answers</button></p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const KEY = "advent-day4-v1";
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { st = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const norm = s => (s || "").toLowerCase().replace(/[’']/g, "'").replace(/[‐‑–—]/g, "-").replace(/[^a-z'\- ]/g, " ").replace(/\s+/g, " ").trim();
+  const inp = (id, extra = "") => `<input type="text" id="${id}" data-save="${id}" autocomplete="off" autocapitalize="off" spellcheck="false"${extra}>`;
+
+  // ---------- teacher mode ----------
+  const tm = $("teacherMode");
+  tm.checked = !!st.teacher;
+  document.body.classList.toggle("teacher", tm.checked);
+  tm.addEventListener("change", () => { st.teacher = tm.checked; document.body.classList.toggle("teacher", tm.checked); save(); });
+
+  // ---------- stage nav ----------
+  const nav = $("stagesNav");
+  document.querySelectorAll("section.stage").forEach((s, i) => {
+    const a = document.createElement("a");
+    a.href = "#" + s.id; a.textContent = `${i + 1} · ${s.dataset.title}`; a.id = "nav-" + s.id;
+    nav.appendChild(a);
+  });
+  const markStage = (sid) => { st.stages = st.stages || {}; st.stages[sid] = true; save(); paintNav(); };
+  const paintNav = () => document.querySelectorAll(".stages-nav a").forEach(a => a.classList.toggle("done", !!(st.stages || {})[a.id.slice(4)]));
+
+  // ---------- Task 1: missing word ----------
+  const T1 = [
+    ["have your heart", "on", "set"],
+    ["have your", "on something", "eye"],
+    ["I could do", "a new scarf.", "with"],
+    ["I’m", "to see the Christmas lights!", "dying"],
+    ["I wouldn’t say", "to a hot chocolate.", "no"],
+    ["a far", "from the photos online", "cry"],
+    ["", "thinking", "wishful"],
+    ["an", "buy", "impulse"],
+    ["when December rolls", "", "around"],
+    ["my spending got out of", "", "hand"],
+    ["a high-", "savings account", "yield"],
+    ["be your best", "self", "financial"],
+  ];
+  $("t1").innerHTML = T1.map(([a, b], i) => `<li>${esc(a)} ${inp("t1-" + i)} ${esc(b)}</li>`).join("");
+  $("keyT1").textContent = T1.map((x, i) => `${i + 1} ${x[2]}`).join(" · ");
+
+  // ---------- Task 2: situations ----------
+  const T2 = {
+    sits: [
+      "Your flat is full of things you never use: three candles, a fondue set, a broken lamp.",
+      "You saw reindeer socks at the checkout and bought them without thinking.",
+      "You haven’t saved anything yet, but you’re sure you’ll have €1,000 by January.",
+      "Every time you pass the shop, you say: “Oh, that scarf is so lovely…”",
+      "A wool coat that will still look good in ten years.",
+      "“Secret Santa is the worst Christmas tradition.” (a bold opinion)",
+      "Buying far more than you need, especially on Black Friday.",
+      "Money kept in a separate place just for Christmas.",
+    ],
+    opts: { a: "an impulse buy", b: "clutter", c: "wishful thinking", d: "a savings pot", e: "dropping hints", f: "overconsumption", g: "long-lasting", h: "a hot take" },
+    key: ["b", "a", "c", "e", "g", "h", "f", "d"],
+  };
+  $("t2").innerHTML = T2.sits.map((s, i) => `
+    <div class="match-row wide"><label for="t2-${i}"><b>${i + 1}.</b> ${esc(s)}</label>
+      <select id="t2-${i}" data-save="t2-${i}"><option value="">choose…</option>${Object.entries(T2.opts).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select>
+    </div>`).join("");
+  $("keyT2").textContent = T2.key.map((k, i) => `${i + 1} ${T2.opts[k]}`).join(" · ");
+
+  // ---------- Task 3: choose the form ----------
+  const T3 = [
+    ["I could do with", ["a long holiday", "to have a long holiday"], 0],
+    ["My niece has her heart set on", ["to get a puppy", "getting a puppy"], 1],
+    ["I’m dying", ["to try the mulled wine", "trying the mulled wine"], 0],
+    ["I wouldn’t say no to", ["spend Christmas in the mountains", "spending Christmas in the mountains"], 1],
+    ["Every year, when Christmas", ["rolls around us", "rolls around"], 1],
+    ["Last year our spending", ["got out of hand", "got out of the hand"], 0],
+    ["He keeps", ["to drop hints about a watch", "dropping hints about a watch"], 1],
+    ["We roughly spend £200", ["on gifts", "for gifts"], 0],
+  ];
+  $("t3").innerHTML = T3.map(([q, opts], i) => `
+    <div class="match-row half"><label for="t3-${i}"><b>${i + 1}.</b> ${esc(q)} …</label>
+      <select id="t3-${i}" data-save="t3-${i}"><option value="">choose…</option>${opts.map((o, j) => `<option value="${j}">… ${esc(o)}</option>`).join("")}</select>
+    </div>`).join("");
+  $("keyT3").textContent = T3.map((x, i) => `${i + 1} ${x[1][x[2]]}`).join(" · ");
+
+  // ---------- Task 4: key word transformations ----------
+  const T4 = [
+    ["I really, really want to see the Christmas lights in Lviv.", "DYING", "I’m", "the Christmas lights in Lviv.", ["dying to see"]],
+    ["I’d be happy to accept an invitation to the ice rink.", "SAY", "I wouldn’t", "an invitation to the ice rink.", ["say no to"]],
+    ["My sister wants that perfume and nothing else will do.", "SET", "My sister has", "that perfume.", ["her heart set on", "got her heart set on"]],
+    ["My phone case is falling apart. I need a new one.", "DO", "I", "a new phone case.", ["could do with", "could really do with"]],
+    ["Our Christmas spending became impossible to control last year.", "HAND", "Our Christmas spending", "last year.", ["got out of hand", "went out of hand"]],
+    ["I spend about €150 on gifts every year.", "ROUGHLY", "I", "€150 on gifts every year.", ["roughly spend", "spend roughly"]],
+    ["The real hotel was very different from the photos online.", "CRY", "The real hotel was", "the photos online.", ["a far cry from"]],
+    ["She has been quietly thinking about buying that camera for weeks.", "EYE", "She has", "that camera for weeks.", ["had her eye on", "had an eye on"]],
+    ["Every time it’s Christmas again, I promise to save more.", "ROLLS", "Every time Christmas", ", I promise to save more.", ["rolls around", "rolls round"]],
+    ["He gives us little clues all the time about the gift he wants.", "HINTS", "He keeps", "about the gift he wants.", ["dropping hints"]],
+  ];
+  $("t4").innerHTML = T4.map(([a, kw, pre, post], i) => `<li class="tr">${esc(a)}<br><span class="kw">${kw}</span><br>${esc(pre)} ${inp("t4-" + i)} ${esc(post)}</li>`).join("");
+  $("keyT4").textContent = T4.map((x, i) => `${i + 1} ${x[4][0]}`).join(" · ");
+
+  // ---------- Task 5: story gap-fill ----------
+  const BANK = ["roll around", "be your best financial self", "roughly spend", "impulse buy", "clutter", "high-yield savings account", "savings pot", "have your heart set on", "drop hints", "have your eye on", "long-lasting", "could do with", "a far cry from", "get out of hand", "wishful thinking"];
+  const STORY = [
+    "Every year, when December [[rolls around|rolls round]], Mia promises herself that this time she’ll be her [[best financial self]]. This year she was serious. She checked her bank app and saw that last Christmas she had [[roughly spent|spent roughly]] £600 on presents. Most of them had been [[impulse buys]]: candles nobody lit and gadgets that quickly turned into [[clutter]].",
+    "So in January she opened a [[high-yield savings account|high yield savings account]] and started a Christmas [[savings pot]], putting £30 into it every month. She felt very proud of herself.",
+    "Then came November. Her little brother had had his [[heart set on]] a new games console for months, and her best friend kept [[dropping hints]] about a designer bag. Mia herself had had her [[eye on]] a pair of [[long-lasting|long lasting]] leather boots. “Well, I [[could do with]] new boots anyway,” she told herself. “They’d be worth every penny.”",
+    "On Black Friday she opened her laptop “just to look”. Two hours later her basket was full, and her budget was [[a far cry from]] the plan she’d made in January. Things were starting to [[get out of hand]]. “Saving money for Christmas? That was just [[wishful thinking]],” she sighed, her finger above the “Buy now” button.",
+  ];
+  const T5 = [];
+  $("bank").innerHTML = BANK.map(w => `<span>${esc(w)}</span>`).join("");
+  $("story").innerHTML = STORY.map(p => "<p>" + esc(p).replace(/\[\[(.+?)\]\]/g, (_, a) => {
+    const i = T5.length; T5.push(a.split("|"));
+    return `<span class="n">${i + 1}</span>${inp("t5-" + i, ` aria-label="gap ${i + 1}"`)}`;
+  }) + "</p>").join("");
+  $("keyT5").textContent = T5.map((a, i) => `${i + 1} ${a[0]}`).join(" · ");
+
+  // ---------- Task 6: chips (Day 2 + Day 3 chunks) ----------
+  const CHUNKS = [
+    ["heart set on"], ["eye on"], ["dying to"], ["could do with"], ["say no to"], ["wishful thinking"],
+    ["impulse buy"], ["clutter"], ["hint"], ["far cry from"], ["long-lasting", "long lasting"],
+    ["roughly"], ["savings pot"], ["high-yield", "high yield"], ["rolls around", "rolled around", "roll around", "rolls round", "rolled round"],
+    ["overconsumption"], ["out of hand"], ["hot take"], ["financial self"],
+  ];
+  $("chips").innerHTML = CHUNKS.map((v, i) => `<span class="chip" data-i="${i}">${esc(v[0])}</span>`).join("");
+  const countVocab = () => {
+    const txt = norm($("end").value);
+    let n = 0;
+    document.querySelectorAll("#chips .chip").forEach(c => { const used = CHUNKS[c.dataset.i].some(w => txt.includes(norm(w))); c.classList.toggle("used", used); n += used; });
+    $("vocabCount").textContent = `${n} chunks used${n >= 5 ? " ✓" : " (aim for 5+)"} · ${($("end").value.match(/\S+/g) || []).length} words`;
+    if (n >= 5) markStage("s5");
+  };
+  const countHw = () => {
+    const words = ($("hw").value.match(/\S+/g) || []).length;
+    $("hwCount").textContent = `${words} words${words >= 120 && words <= 150 ? " ✓" : " (120–150)"}`;
+  };
+
+  // ---------- save / restore all inputs ----------
+  st.f = st.f || {};
+  document.querySelectorAll("[data-save]").forEach(el => {
+    const k = el.dataset.save, v = st.f[k];
+    if (v != null) el.value = v;
+    el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+      st.f[k] = el.value; save();
+      el.classList.remove("ok", "bad");
+      if (el.id === "end") countVocab();
+      if (el.id === "hw") countHw();
+    });
+  });
+  paintNav(); countVocab(); countHw();
+
+  // ---------- checking ----------
+  const setScore = (id, n, of) => { $(id + "score").textContent = `${n} / ${of} correct`; };
+  const checkSelects = (prefix, keys) => {
+    let n = 0;
+    keys.forEach((k, i) => { const s = $(prefix + "-" + i); const ok = s.value === String(k); n += ok; s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok && s.value !== ""); });
+    return n;
+  };
+  const checkInputs = (prefix, answers) => {
+    let n = 0;
+    answers.forEach((ans, i) => {
+      const el = $(prefix + "-" + i), v = norm(el.value);
+      const ok = ans.some(a => norm(a) === v);
+      n += ok; el.classList.toggle("ok", ok); el.classList.toggle("bad", !ok && el.value.trim() !== "");
+      el.title = ok ? "" : "Answer: " + ans[0];
+    });
+    return n;
+  };
+  const checks = {
+    t1() { setScore("t1", checkInputs("t1", T1.map(x => [x[2]])), T1.length); markStage("s1"); },
+    t2() { setScore("t2", checkSelects("t2", T2.key), T2.key.length); markStage("s2"); },
+    t3() { setScore("t3", checkSelects("t3", T3.map(x => x[2])), T3.length); },
+    t4() { setScore("t4", checkInputs("t4", T4.map(x => x[4])), T4.length); markStage("s3"); },
+    t5() { setScore("t5", checkInputs("t5", T5), T5.length); markStage("s4"); },
+  };
+  document.querySelectorAll("[data-check]").forEach(b => b.addEventListener("click", () => checks[b.dataset.check]()));
+
+  // feedback stage counts as done once you scroll to it
+  const io = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) markStage("s6"); }), { threshold: 1 });
+  if (io) io.observe($("s6").querySelector(".stage-head"));
+
+  // ---------- timers ----------
+  document.querySelectorAll(".timer").forEach(t => {
+    const total = +t.dataset.secs, out = t.querySelector("span"), btn = t.querySelector("button");
+    let left = total, h = null;
+    const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    btn.addEventListener("click", () => {
+      if (h) { clearInterval(h); h = null; left = total; out.textContent = fmt(left); btn.textContent = "Start"; return; }
+      btn.textContent = "Reset";
+      h = setInterval(() => { left--; out.textContent = fmt(Math.max(left, 0)); if (left <= 0) { clearInterval(h); h = null; out.textContent = "Time!"; btn.textContent = "Again"; left = total; } }, 1000);
+    });
+  });
+
+  // ---------- clear ----------
+  $("clearAll").addEventListener("click", () => {
+    if (!confirm("Clear all your answers for this lesson on this device?")) return;
+    const teacher = st.teacher; st = { teacher }; save(); location.reload();
+  });
+})();
+</script>
+</body>
+</html>
