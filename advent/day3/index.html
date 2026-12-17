@@ -168,6 +168,17 @@ details.key dd { margin: 2px 0 0 0; }
 @media (max-width: 560px) { .match-row.rv { grid-template-columns: 1fr; } }
 .fix .wrongchunk { display: block; }
 .fix input { margin-top: 4px; max-width: 320px; display: block; }
+/* level switcher */
+.levels { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.levels .lbl { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.levels a { font-family: "Fredoka", sans-serif; font-size: 18px; text-decoration: none; min-width: 54px; text-align: center; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 14px; color: var(--red); background: var(--card); }
+.levels a.on { background: var(--red); color: #fff; }
+body.lvl-b1 [data-lv]:not([data-lv~="b1"]),
+body.lvl-b2 [data-lv]:not([data-lv~="b2"]),
+body.lvl-c1 [data-lv]:not([data-lv~="c1"]) { display: none !important; }
+.gap select { font-size: 16px; padding: 4px 8px; }
+.bank { font-size: 15px; color: var(--soft); margin: -4px 0 12px; }
+.bank b { color: var(--red); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -180,11 +191,19 @@ details.key dd { margin: 2px 0 0 0; }
   <header class="hero">
     <div class="daynum">3</div>
     <h1>How Not to Overspend for Christmas</h1>
-    <div class="meta">Revision of Days 1–2, listening, vocabulary + spelling · B2/C1 · about 75 minutes</div>
+    <div class="meta">Revision of Days 1–2, listening, vocabulary + spelling · <span id="lvlName">C1</span> · about <span data-lv="b1">70</span><span data-lv="b2 c1">75</span> minutes</div>
+    <nav class="levels" aria-label="Choose your level"><span class="lbl">Choose your level</span><a href="?level=b1" data-l="b1">B1</a><a href="?level=b2" data-l="b2">B2</a><a href="?level=c1" data-l="c1">C1</a></nav>
   </header>
 
-  <div class="tnote">
+  <div class="tnote" data-lv="b1">
+    <b>Aims.</b> Revision (Stage 1): recycle 6 chunks from Day 1 (Romanticizing Winter) and Day 2 (The Art of the Wishlist), and the form that follows them (-ing or to + verb). Main: listening for gist and for simple specific information in a short TikTok with three tips on not overspending at Christmas. Subsidiary: 6 money words from the video (meaning, form, pronunciation) and their spelling. Speaking: planning a simple Christmas budget.<br><br>
+    <b>Anticipated problems.</b> The speaker is fast and uses slang: play the video two or three times, pause after each tip, and turn captions on for the detail listen. Ss only need the B1 questions in Task 2, not every detail. Leave out the harder items (<i>high-yield, rolls around, be your best financial self</i>) unless Ss ask; give them as “nice to know”. Money talk may feel private: Ss can plan for an imaginary person.<br><br>
+    <b>Before class:</b> watch the video and note her answers to Task 2.<br><br>
+    <b>Miro board:</b> the B2/C1 version of this lesson: <a href="https://miro.com/app/board/uXjVEIy0va8=/" target="_blank" rel="noopener">open the board</a>.
+  </div>
+  <div class="tnote" data-lv="b2 c1">
     <b>Aims.</b> Revision (Stage 1): recycle the chunks from Day 1 (Romanticizing Winter) and Day 2 (The Art of the Wishlist), with the verb patterns that follow them (-ing or to-infinitive), so Ss can use them accurately and freely. Main: listening for gist and specific information in an authentic short TikTok with three tips on not overspending at Christmas. Subsidiary: money vocabulary from the video (meaning, form, pronunciation), accurate spelling of the target words, and fluency practice planning a realistic Christmas budget.<br><br>
+    <span data-lv="b2"><b>B2 version:</b> same video and lexis as C1, but the revision tasks are shorter, Task 5 has a word bank, and the homework is shorter (100–130 words).<br><br></span>
     <b>Personal aim:</b> keep teacher talking time low in the listening stages and let Ss compare before feedback.<br><br>
     <b>Anticipated problems.</b> Fast native speech and slang: easy gist task first, second listen, pause at key lines. Idiomatic items (<i>get out of hand, roll around</i>): teach from context with CCQs, not translation first. Spelling of <i>consumption, yield, account, guilty</i>: dedicated spelling stage. Money talk may feel private: Ss can talk about “people in general” or an imaginary budget.<br><br>
     <b>Before class:</b> watch the video and finish the Task 3 key with her exact words. If it has captions, turn them off for the gist listen and on for the detail listen if Ss struggle. Ask Ss to note one item they’d actually put on their wishlist, to link to Day 4.<br><br>
@@ -196,24 +215,35 @@ details.key dd { margin: 2px 0 0 0; }
   <!-- Stage 1: revision of Days 1-2 -->
   <section class="stage" id="rev" data-title="Revision">
     <div class="stage-head"><h2><span class="kicker">Stage 1</span>Revision: chunks from Days 1–2</h2><span class="tmeta">15 min · S, S–S, T–S</span></div>
-    <div class="tnote"><b>Aim:</b> to recycle the Day 1–2 chunks (meaning, form and the grammar that follows them) before the new lesson, and to lead into today’s topic of Christmas spending.<br>
+    <div class="tnote" data-lv="b1"><b>Aim:</b> to recycle 6 chunks from Days 1–2 and the form that follows them, and to lead into today’s topic of Christmas spending.<br>
+      <b>Procedure:</b> R1 alone, then check (3 min). R2: read the rule box together; Ss choose the right form, compare, check (4 min). R3 in pairs (3 min). R4: pairs ask and answer; finish with Q3 to lead into the video (4 min).<br>
+      <b>Watch for:</b> <i>an impulsive buy</i>, <i>worth every pence</i>, <i>make the most from</i>, <i>looking forward to see</i>.<br>
+      <b>Short on time:</b> set R3 as homework.</div>
+    <div class="tnote" data-lv="b2 c1"><b>Aim:</b> to recycle the Day 1–2 chunks (meaning, form and the grammar that follows them) before the new lesson, and to lead into today’s topic of Christmas spending.<br>
       <b>Procedure:</b> R1 alone, then check (3 min). R2: go through the rule box with Ss first; elicit why <i>dying <b>to</b> see</i> is different from <i>say no <b>to</b> going</i> (to = part of the infinitive vs to = preposition). Ss do R2 alone, compare, check (5 min). R3 in pairs as a race (3 min). R4: pairs discuss, Ss try to use 4+ chunks; finish with Q3 to lead into the video (4 min).<br>
       <b>Watch for:</b> <i>an impulsive buy</i>, <i>heart set in</i>, <i>a far cry of</i>, <i>worth to pay</i>, <i>dying to seeing</i>.<br>
       <b>1:1 variant:</b> T asks the R4 questions and answers them too, using a chunk in every answer. <b>Short on time:</b> set R3 as homework.</div>
 
     <h3>Task R1 · Put the chunks back together</h3>
-    <p class="instr">Match the beginnings (1–10) to the endings (a–j). All the chunks are from Days 1 and 2.</p>
+    <p class="instr">Match the beginnings (<span id="r1range">1–10</span>) to the endings (<span id="r1letters">a–j</span>). All the chunks are from Days 1 and 2.</p>
     <div class="match" id="r1"></div>
     <div class="btns"><button class="btn" data-check="r1">Check</button><span class="score" id="r1score"></span></div>
 
     <h3>Task R2 · Chunks + the right verb form</h3>
-    <div class="rule">
+    <div class="rule" data-lv="b1">
+      <b class="h">The grammar after the chunk</b>
+      After a <b>preposition</b> (on, from, of, about) → <b>verb + -ing</b>: make the most <b>of being</b> outside · instead <b>of buying</b><br>
+      After <b>worth</b> and <b>keep</b> → <b>-ing</b>: This coat is worth <b>buying</b>. She keeps <b>dropping</b> hints. · After <b>look forward to</b> → <b>-ing</b>: I’m looking forward <b>to seeing</b> you. (Here <i>to</i> is a preposition!)<br>
+      After <b>want</b>, <b>decide</b>, <b>try</b>, <b>need</b> → <b>to + verb</b>: I want <b>to save</b> money.
+    </div>
+    <div class="rule" data-lv="b2 c1">
       <b class="h">The grammar after the chunk</b>
       Chunk ending in a <b>preposition</b> (on, to, of, from, about) → <b>-ing</b>: have your heart set <b>on going</b> · wouldn’t say no <b>to trying</b> · a far cry <b>from choosing</b> · instead <b>of complaining</b><br>
       <b>worth</b> → <b>-ing</b>: These boots are worth <b>paying</b> extra for. · <b>keep</b> → <b>-ing</b>: She keeps <b>dropping</b> hints.<br>
       <b>be dying to</b>, <b>decide</b>, <b>can’t wait</b>, <b>try</b> → <b>to + infinitive</b>: I’m dying <b>to see</b> it. (Here <i>to</i> is part of the verb, not a preposition!)
     </div>
-    <p class="instr">Put the verb in brackets in the correct form.</p>
+    <p class="instr" data-lv="b1">Choose the correct form of the verb.</p>
+    <p class="instr" data-lv="b2 c1">Put the verb in brackets in the correct form.</p>
     <ol class="q gap" id="r2"></ol>
     <div class="btns"><button class="btn" data-check="r2">Check</button><span class="score" id="r2score"></span></div>
 
@@ -224,7 +254,13 @@ details.key dd { margin: 2px 0 0 0; }
 
     <h3>Task R4 · Chunks and Christmas money <span class="timer" data-secs="240"><span>4:00</span><button type="button">Start</button></span></h3>
     <p class="instr">Ask and answer with a partner. Use a chunk from R1 in every answer.</p>
-    <ol class="q">
+    <ol class="q" data-lv="b1">
+      <li>What would be <b>worth every penny</b> for you this winter?</li>
+      <li>Have you ever made <b>an impulse buy</b>? What was it?</li>
+      <li>What do you <b>use sparingly</b> in winter: the heating, hot water, something else?</li>
+      <li>How can you <b>make the most of</b> winter without spending much money?</li>
+    </ol>
+    <ol class="q" data-lv="b2 c1">
       <li>What have you <b>had your eye on</b> for a while? Would it be <b>worth every penny</b>, or just <b>an impulse buy</b>?</li>
       <li>What do you <b>use sparingly</b> in winter to save money: the heating, hot water, something else?</li>
       <li>Is a “no-spend Christmas” realistic, or is it just <b>wishful thinking</b>?</li>
@@ -243,7 +279,12 @@ details.key dd { margin: 2px 0 0 0; }
       <figure><a href="img/after-christmas-mess.jpg" target="_blank"><img src="img/after-christmas-mess.jpg" alt="A living room after Christmas: torn wrapping paper, empty boxes and ribbons everywhere, with two tired dogs." loading="lazy"></a><figcaption>the morning after</figcaption></figure>
     </div>
     <h3>Talk about it</h3>
-    <ol class="q">
+    <ol class="q" data-lv="b1">
+      <li>Look at the first picture. What does the woman want? Do you sometimes feel like her?</li>
+      <li>Look at the second picture. What happened here? Did this family spend a lot of money?</li>
+      <li>Do people in your country spend a lot of money at Christmas or New Year? On what?</li>
+    </ol>
+    <ol class="q" data-lv="b2 c1">
       <li>Look at the first picture. Can you relate? What’s the shop window <i>you</i> can’t walk past?</li>
       <li>Look at the second picture. What happened here? How much do you think this family spent?</li>
       <li>How much do people in your country spend at Christmas or New Year? Have you ever spent more than you planned?</li>
@@ -260,7 +301,7 @@ details.key dd { margin: 2px 0 0 0; }
       <div class="atitle">How not to overspend for Christmas</div>
       <div id="videoLink"></div>
     </div>
-    <p class="instr">The video gives <b>three tips</b> on not overspending at Christmas. What do you think they are?</p>
+    <p class="instr">The video gives <b>three tips</b> on not overspending at Christmas. What do you think they are?<span data-lv="b1"> (For example: make a list, don’t buy online at night…)</span></p>
     <div class="guide-tip"><b style="color:var(--red)">Tip 1</b><input type="text" data-save="p1" placeholder="My guess…" style="margin-top:6px"></div>
     <div class="guide-tip"><b style="color:var(--red)">Tip 2</b><input type="text" data-save="p2" placeholder="My guess…" style="margin-top:6px"></div>
     <div class="guide-tip"><b style="color:var(--red)">Tip 3</b><input type="text" data-save="p3" placeholder="My guess…" style="margin-top:6px"></div>
@@ -269,7 +310,8 @@ details.key dd { margin: 2px 0 0 0; }
   <!-- Stage 4 -->
   <section class="stage" id="s3" data-title="Gist">
     <div class="stage-head"><h2><span class="kicker">Stage 4</span>Listening for gist</h2><span class="tmeta">5 min · S, S–S, T–S</span></div>
-    <div class="tnote"><b>Aim:</b> to practise listening for gist. Play the video once. ICQs: <i>How many tips? Do you write or just listen the first time?</i> Ss compare in pairs, then brief feedback.</div>
+    <div class="tnote" data-lv="b1"><b>Aim:</b> to practise listening for gist. Read the three tips with Ss first and check they understand them (<i>last year’s spend</i> = how much you spent last year). Play the video once, or twice if needed. Ss compare in pairs, then brief feedback.</div>
+    <div class="tnote" data-lv="b2 c1"><b>Aim:</b> to practise listening for gist. Play the video once. ICQs: <i>How many tips? Do you write or just listen the first time?</i> Ss compare in pairs, then brief feedback.</div>
     <h3>Task 1 · Put the tips in order</h3>
     <p class="instr">Watch once. Were any of your predictions right? Number the tips 1–3 in the order you hear them.</p>
     <div id="t1"></div>
@@ -279,8 +321,10 @@ details.key dd { margin: 2px 0 0 0; }
   <!-- Stage 5 -->
   <section class="stage" id="s4" data-title="Detail">
     <div class="stage-head"><h2><span class="kicker">Stage 5</span>Listening for detail</h2><span class="tmeta">8 min · S, S–S, T–S</span></div>
-    <div class="tnote"><b>Aim:</b> to practise listening for specific information. Ss read the questions first. Play again and pause after each tip if needed. Ss compare, then check with the teacher. The answers depend on her exact words, so fill in your own key before class.</div>
+    <div class="tnote" data-lv="b1"><b>Aim:</b> to practise listening for specific information. Ss read the questions first; check any new words. Play again with captions on and pause after each tip. Ss can answer in a few words. Fill in your own key before class.</div>
+    <div class="tnote" data-lv="b2 c1"><b>Aim:</b> to practise listening for specific information. Ss read the questions first. Play again and pause after each tip if needed. Ss compare, then check with the teacher. The answers depend on her exact words, so fill in your own key before class.</div>
     <h3>Task 2 · Answer the questions</h3>
+    <p class="instr" data-lv="b1">Watch again. Short answers are fine.</p>
     <ol class="q" id="t2"></ol>
   </section>
 
@@ -297,7 +341,9 @@ details.key dd { margin: 2px 0 0 0; }
   <!-- Stage 7 -->
   <section class="stage" id="s6" data-title="Clarification">
     <div class="stage-head"><h2><span class="kicker">Stage 7</span>Meaning, form, pronunciation</h2><span class="tmeta">6 min · T–S</span></div>
-    <div class="tnote"><b>Aim:</b> to clarify form and pronunciation. Use the CCQs below. Drill chorally and individually: stress in overcon<b>SUMP</b>tion, fi<b>NAN</b>cial; /jiːld/ in yield. Highlight the form: hyphen in <i>high-yield</i>, <i>spend on</i>, <i>get out of hand</i> as a verb phrase.<br><br>
+    <div class="tnote" data-lv="b1"><b>Aim:</b> to clarify meaning, form and pronunciation. Drill chorally and individually: fi<b>NAN</b>cial, a<b>CCOUNT</b>, overcon<b>SUMP</b>tion; silent <i>gh</i> in <i>roughly</i>.<br><br>
+      <b>CCQs:</b> roughly spend: the exact amount? (no) · savings pot: money for anything or for one goal? (one goal) · savings account: is the money in your wallet or in a bank? (bank) · overconsumption: buying what you need or more? (more) · get out of hand: under control? (no) · hot take: a popular or a bold opinion? (bold)</div>
+    <div class="tnote" data-lv="b2 c1"><b>Aim:</b> to clarify form and pronunciation. Use the CCQs below. Drill chorally and individually: stress in overcon<b>SUMP</b>tion, fi<b>NAN</b>cial; /jiːld/ in yield. Highlight the form: hyphen in <i>high-yield</i>, <i>spend on</i>, <i>get out of hand</i> as a verb phrase.<br><br>
       <b>CCQs:</b> be your best financial self: earning more or managing money well? (managing) · roughly spend: the exact amount? (no) · savings pot: money for anything or for one goal? (one goal) · high-yield account: does the bank pay you a lot or a little? (a lot) · rolls around: once or regularly? (regularly) · overconsumption: buying what you need or more? (more) · get out of hand: under control? (no) · hot take: a popular or a bold opinion? (bold)</div>
     <div class="table-scroll">
       <table class="mfp">
@@ -310,13 +356,14 @@ details.key dd { margin: 2px 0 0 0; }
   <!-- Stage 8 -->
   <section class="stage" id="s7" data-title="Spelling">
     <div class="stage-head"><h2><span class="kicker">Stage 8</span>Spelling focus</h2><span class="tmeta">8 min · S, S–S</span></div>
-    <div class="tnote"><b>Aim:</b> to practise accurate spelling of the target words. (a) Ss correct the six words alone. (b) Dictation race: read six words aloud (e.g. account, yield, financial, guilty, consumption, savings); Ss write them and their partner checks against the board. If short on time, cut the race.</div>
+    <div class="tnote" data-lv="b1"><b>Aim:</b> to practise accurate spelling of the target words. (a) Ss correct the five words alone. (b) Dictation race: read five words aloud (account, financial, savings, roughly, consumption); Ss write them and their partner checks. If short on time, cut the race.</div>
+    <div class="tnote" data-lv="b2 c1"><b>Aim:</b> to practise accurate spelling of the target words. (a) Ss correct the six words alone. (b) Dictation race: read six words aloud (e.g. account, yield, financial, guilty, consumption, savings); Ss write them and their partner checks against the board. If short on time, cut the race.</div>
     <h3>Task 4 · Spot the spelling mistake</h3>
     <p class="instr">Each word is spelt wrong. Write it correctly.</p>
     <ol class="q spell" id="t4"></ol>
     <div class="btns"><button class="btn" data-check="t4">Check</button><span class="score" id="t4score"></span></div>
     <h3>Dictation race</h3>
-    <p class="instr">Your teacher reads six words. Write them as fast as you can, then swap and check with your partner.</p>
+    <p class="instr">Your teacher reads <span data-lv="b1">five</span><span data-lv="b2 c1">six</span> words. Write them as fast as you can, then swap and check with your partner.</p>
     <textarea data-save="dict" placeholder="1. …  2. …  3. …" style="min-height:58px"></textarea>
   </section>
 
@@ -326,6 +373,7 @@ details.key dd { margin: 2px 0 0 0; }
     <div class="tnote"><b>Aim:</b> to practise using the items in context. Ss do it alone, check in pairs, then whole-class check.</div>
     <h3>Task 5 · Complete the sentences</h3>
     <p class="instr">Use words from Task 3. Change the form if you need to.</p>
+    <p class="bank" id="t5bank" hidden></p>
     <ol class="q gap" id="t5"></ol>
     <div class="btns"><button class="btn" data-check="t5">Check</button><span class="score" id="t5score"></span></div>
   </section>
@@ -333,9 +381,11 @@ details.key dd { margin: 2px 0 0 0; }
   <!-- Stage 10 -->
   <section class="stage" id="s9" data-title="Speaking">
     <div class="stage-head"><h2><span class="kicker">Stage 10</span>Your best financial self</h2><span class="tmeta">10 min · S–S, S–T</span></div>
-    <div class="tnote"><b>Aim:</b> fluency practice using the target lexis. Pairs plan for 5 minutes, then share their “hot take” with the class. Monitor and note errors and good language for Stage 11. If money feels too personal, Ss can plan for an imaginary person. <b>1:1 variant:</b> T and S both make a plan and compare.</div>
+    <div class="tnote" data-lv="b1"><b>Aim:</b> fluency practice using the target words. Pairs plan for 5 minutes (give 2 more if they need it), then tell the class. Monitor and note errors and good language for Stage 11. Ss can plan for an imaginary person. <b>1:1 variant:</b> T and S both make a plan and compare.</div>
+    <div class="tnote" data-lv="b2 c1"><b>Aim:</b> fluency practice using the target lexis. Pairs plan for 5 minutes, then share their “hot take” with the class. Monitor and note errors and good language for Stage 11. If money feels too personal, Ss can plan for an imaginary person. <b>1:1 variant:</b> T and S both make a plan and compare.</div>
     <h3>Task 6 · Make a Christmas plan <span class="timer" data-secs="300"><span>5:00</span><button type="button">Start</button></span></h3>
-    <p class="instr">With a partner, plan a “best financial self” Christmas.</p>
+    <p class="instr" data-lv="b1">With a partner, plan a Christmas that doesn’t cost too much.</p>
+    <p class="instr" data-lv="b2 c1">With a partner, plan a “best financial self” Christmas.</p>
     <div class="budget">
       <div class="guide-tip"><b style="color:var(--red)">Our budget</b><textarea data-save="b1" placeholder="We’ll roughly spend… on…" style="min-height:58px;margin-top:6px"></textarea></div>
       <div class="guide-tip"><b style="color:var(--red)">What goes in our savings pot</b><textarea data-save="b2" placeholder="Every month we’ll put…" style="min-height:58px;margin-top:6px"></textarea></div>
@@ -345,7 +395,7 @@ details.key dd { margin: 2px 0 0 0; }
     <div class="vocab-chips" id="chips"></div>
     <div class="count" id="vocabCount"></div>
     <h3>Task 7 · Your hot take</h3>
-    <p class="instr">Finish the sentence and share it with the class. Does anyone disagree?</p>
+    <p class="instr">Finish the sentence and share it with the class. Does anyone disagree?<span data-lv="b1"> (A <i>hot take</i> = your bold, honest opinion.)</span></p>
     <input type="text" data-save="hot" placeholder="My hot take on Christmas spending is…">
   </section>
 
@@ -356,7 +406,9 @@ details.key dd { margin: 2px 0 0 0; }
     <h3>Great language and corrections from today</h3>
     <textarea data-save="fb" placeholder="Write the sentences from the board here…" style="min-height:110px"></textarea>
     <h3>Homework (optional)</h3>
-    <p class="instr">Write a short Christmas <b>“wishlist and budget”</b> post (120–150 words) in the style of a TikTok caption or voice-over. Use at least five words from today and give your own hot take on Christmas spending.</p>
+    <p class="instr" data-lv="b1">Write a short Christmas <b>“wishlist and budget”</b> post (80–100 words). Say what you want, how much you will roughly spend, and how you will save. Use at least three words from today.</p>
+    <p class="instr" data-lv="b2">Write a short Christmas <b>“wishlist and budget”</b> post (100–130 words) in the style of a TikTok caption or voice-over. Use at least five words from today and give your own hot take on Christmas spending.</p>
+    <p class="instr" data-lv="c1">Write a short Christmas <b>“wishlist and budget”</b> post (120–150 words) in the style of a TikTok caption or voice-over. Use at least five words from today and give your own hot take on Christmas spending.</p>
     <textarea data-save="hw" id="hw" placeholder="POV: it’s December and I’m trying to be my best financial self…" style="min-height:180px"></textarea>
     <div class="count" id="hwCount"></div>
   </section>
@@ -386,7 +438,19 @@ details.key dd { margin: 2px 0 0 0; }
   // Paste the TikTok link between the quotes to show the "Watch" button.
   const VIDEO_URL = "https://vt.tiktok.com/ZSsUQU4MC/";
 
-  const KEY = "advent-day3-v1";
+  // ---------- level ----------
+  const LEVELS = ["b1", "b2", "c1"];
+  let lvl = (new URLSearchParams(location.search).get("level") || "").toLowerCase();
+  if (!LEVELS.includes(lvl)) { try { lvl = localStorage.getItem("advent-day3-level"); } catch {} }
+  if (!LEVELS.includes(lvl)) lvl = "c1";
+  try { localStorage.setItem("advent-day3-level", lvl); } catch {}
+  document.body.classList.add("lvl-" + lvl);
+  document.getElementById("lvlName").textContent = lvl.toUpperCase();
+  document.querySelectorAll(".levels a").forEach(a => a.classList.toggle("on", a.dataset.l === lvl));
+  const pick = o => o[lvl];
+
+  // each level keeps its own answers (C1 keeps the key the page used before levels existed)
+  const KEY = lvl === "c1" ? "advent-day3-v1" : "advent-day3-" + lvl;
   let st = {};
   try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { st = {}; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
@@ -401,9 +465,11 @@ details.key dd { margin: 2px 0 0 0; }
 
   // ---------- teacher mode ----------
   const tm = $("teacherMode");
-  tm.checked = !!st.teacher;
+  let teacherOn = !!st.teacher;
+  try { const t = localStorage.getItem("advent-day3-teacher"); if (t != null) teacherOn = t === "1"; } catch {}
+  tm.checked = teacherOn;
   document.body.classList.toggle("teacher", tm.checked);
-  tm.addEventListener("change", () => { st.teacher = tm.checked; document.body.classList.toggle("teacher", tm.checked); save(); });
+  tm.addEventListener("change", () => { document.body.classList.toggle("teacher", tm.checked); try { localStorage.setItem("advent-day3-teacher", tm.checked ? "1" : "0"); } catch {} });
 
   // ---------- stage nav ----------
   const nav = $("stagesNav");
@@ -416,18 +482,33 @@ details.key dd { margin: 2px 0 0 0; }
   const paintNav = () => document.querySelectorAll(".stages-nav a").forEach(a => a.classList.toggle("done", !!(st.stages || {})[a.id.slice(4)]));
 
   // ---------- Revision (Days 1-2 chunks) ----------
-  const R1 = {
-    starts: ["use the heating", "worth", "come to", "make the most", "drop", "have your heart", "have your eye", "a far", "an impulse", "wishful"],
-    ends: { a: "cry from", b: "hints", c: "sparingly", d: "thinking", e: "set on", f: "every penny", g: "buy", h: "a halt", i: "on", j: "of it" },
-    key: ["c", "f", "h", "j", "b", "e", "i", "a", "g", "d"],
-  };
+  const R1 = pick({
+    b1: {
+      starts: ["use the heating", "worth", "make the most", "drop", "an impulse", "wishful"],
+      ends: { a: "thinking", b: "every penny", c: "buy", d: "sparingly", e: "of it", f: "hints" },
+      key: ["d", "b", "e", "f", "c", "a"],
+    },
+    b2: {
+      starts: ["use the heating", "worth", "come to", "make the most", "drop", "have your heart", "an impulse", "wishful"],
+      ends: { a: "set on", b: "thinking", c: "a halt", d: "sparingly", e: "buy", f: "every penny", g: "hints", h: "of it" },
+      key: ["d", "f", "c", "h", "g", "a", "e", "b"],
+    },
+    c1: {
+      starts: ["use the heating", "worth", "come to", "make the most", "drop", "have your heart", "have your eye", "a far", "an impulse", "wishful"],
+      ends: { a: "cry from", b: "hints", c: "sparingly", d: "thinking", e: "set on", f: "every penny", g: "buy", h: "a halt", i: "on", j: "of it" },
+      key: ["c", "f", "h", "j", "b", "e", "i", "a", "g", "d"],
+    },
+  });
+  const r1Letters = Object.keys(R1.ends);
+  $("r1range").textContent = `1–${R1.starts.length}`;
+  $("r1letters").textContent = `${r1Letters[0]}–${r1Letters[r1Letters.length - 1]}`;
   $("r1").innerHTML = R1.starts.map((w, i) => `
     <div class="match-row rv"><label for="r1-${i}"><b>${i + 1}.</b> ${esc(w)} …</label>
       <select id="r1-${i}" data-save="r1-${i}"><option value="">choose…</option>${Object.entries(R1.ends).map(([k, v]) => `<option value="${k}">${k}. … ${esc(v)}</option>`).join("")}</select>
     </div>`).join("");
   $("keyR1").textContent = R1.key.map((k, i) => `${i + 1}${k}`).join(" · ");
 
-  const R2 = [
+  const R2_C1 = [
     ["I’ve got my heart set on", "(spend) Christmas in Vienna this year.", ["spending"]],
     ["I’m dying", "(see) the Christmas markets there.", ["to see"]],
     ["I wouldn’t say no to", "(go) ice skating this weekend.", ["going"]],
@@ -439,10 +520,26 @@ details.key dd { margin: 2px 0 0 0; }
     ["I can’t wait", "(make) the most of the snow!", ["to make"]],
     ["This year I’ll try", "(avoid) impulse buys at the Christmas market.", ["to avoid", "avoiding"]],
   ];
-  $("r2").innerHTML = R2.map(([pre, post, ans], i) => `<li>${esc(pre)} <input type="text" id="r2-${i}" data-save="r2-${i}" autocomplete="off" autocapitalize="off" spellcheck="false"> ${esc(post)}</li>`).join("");
+  // B1: choose between two forms (first answer = correct; opts shown in this order)
+  const R2 = pick({
+    b1: [
+      ["I’m thinking of", "a cheaper Christmas this year.", ["having"], ["to have", "having"]],
+      ["Good winter boots are worth", "extra for.", ["paying"], ["paying", "to pay"]],
+      ["This year I want", "less on presents.", ["to spend"], ["spending", "to spend"]],
+      ["Instead of", "a lot of gifts, I’ll make some myself.", ["buying"], ["buying", "to buy"]],
+      ["My sister keeps", "hints about a new perfume.", ["dropping"], ["to drop", "dropping"]],
+      ["We’ve decided", "the heating sparingly.", ["to use"], ["to use", "using"]],
+      ["I’m looking forward to", "the Christmas markets.", ["seeing"], ["see", "seeing"]],
+    ],
+    b2: R2_C1.filter((_, i) => i !== 4 && i !== 9),
+    c1: R2_C1,
+  });
+  $("r2").innerHTML = R2.map(([pre, post, ans, opts], i) => opts
+    ? `<li>${esc(pre)} <select id="r2-${i}" data-save="r2-${i}"><option value="">choose…</option>${opts.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select> ${esc(post)}</li>`
+    : `<li>${esc(pre)} <input type="text" id="r2-${i}" data-save="r2-${i}" autocomplete="off" autocapitalize="off" spellcheck="false"> ${esc(post)}</li>`).join("");
   $("keyR2").textContent = R2.map((q, i) => `${i + 1} ${q[2].join(" / ")}`).join(" · ");
 
-  const R3 = [
+  const R3_C1 = [
     ["I didn’t need another mug. It was an impulsive buy.", ["an impulse buy", "impulse buy"]],
     ["He’s been dropping hits about a new phone for weeks.", ["dropping hints", "drop hints", "hints"]],
     ["My son has his heart set in a puppy.", ["heart set on", "set on", "his heart set on"]],
@@ -452,6 +549,17 @@ details.key dd { margin: 2px 0 0 0; }
     ["When it snows here, life doesn’t come to halt.", ["come to a halt", "to a halt"]],
     ["Gas is expensive, so we use the heating sparing.", ["sparingly", "use the heating sparingly"]],
   ];
+  const R3 = pick({
+    b1: [
+      ["I didn’t need another mug. It was an impulsive buy.", ["an impulse buy", "impulse buy"]],
+      ["These boots were expensive, but they were worth every pence.", ["worth every penny", "every penny"]],
+      ["Let’s make the most from the sunny weather.", ["make the most of", "the most of", "most of"]],
+      ["Gas is expensive, so we use the heating sparing.", ["sparingly", "use the heating sparingly"]],
+      ["A Christmas without spending any money? That’s wishing thinking.", ["wishful thinking"]],
+    ],
+    b2: R3_C1.slice(0, 6),
+    c1: R3_C1,
+  });
   $("r3").innerHTML = R3.map(([q], i) => `<li><span class="wrongchunk">${esc(q)}</span><input type="text" id="r3-${i}" data-save="r3-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="correct chunk"></li>`).join("");
   $("keyR3").textContent = R3.map((q, i) => `${i + 1} ${q[1][0]}`).join(" · ");
 
@@ -461,7 +569,13 @@ details.key dd { margin: 2px 0 0 0; }
     <div class="order-row"><select id="t1-${i}" data-save="t1-${i}"><option value="">#</option>${[1, 2, 3].map(n => `<option value="${n}">${n}</option>`).join("")}</select><label for="t1-${i}">${esc(s)}</label></div>`).join("");
 
   // ---------- Task 2: detail questions ----------
-  const T2 = [
+  const T2 = lvl === "b1" ? [
+    "Tip 1: What number should you find out first?",
+    "Where does she say you can keep your Christmas money?",
+    "Tip 2: What question should you ask yourself before you buy something?",
+    "Tip 3: Gifts are not the only cost. What other things cost money at Christmas?",
+    "Do you agree with her tips? Which one is the most useful for you?",
+  ] : [
     "Why does she recommend calculating last year’s spend? What should you do with that number?",
     "Where does she suggest keeping your Christmas money?",
     "What should you ask yourself before you buy something?",
@@ -472,7 +586,20 @@ details.key dd { margin: 2px 0 0 0; }
   $("t2").innerHTML = T2.map((q, i) => `<li>${esc(q)}<textarea data-save="t2-${i}" placeholder="Your answer…" style="min-height:48px"></textarea></li>`).join("");
 
   // ---------- Task 3: matching ----------
-  const T3 = {
+  const T3 = pick({
+    b1: {
+      words: ["roughly spend on", "savings pot", "savings account", "overconsumption", "get out of hand", "my hot take"],
+      defs: {
+        a: "buying more things than you need",
+        b: "my strong, honest opinion",
+        c: "spend about this much on",
+        d: "become too big to control",
+        e: "money you keep for one plan or goal",
+        f: "a bank account where you keep money and it grows",
+      },
+      key: ["c", "e", "f", "a", "d", "b"],
+    },
+  }) || {
     words: ["roughly spend on", "savings pot", "high-yield savings account", "rolls around", "overconsumption", "get out of hand", "my hot take", "be your best financial self"],
     defs: {
       a: "become impossible to control",
@@ -504,15 +631,22 @@ details.key dd { margin: 2px 0 0 0; }
     ["get out of hand", "My spending got out of hand.", "linking: get_out_of_hand", "вийти з-під контролю"],
     ["my hot take", "My hot take: you don’t need to buy gifts for everyone.", "informal", "моя смілива думка"],
   ];
-  $("mfp").innerHTML = MFP.map(([w, ex, p, ua]) => `<tr><td>${w}</td><td><i>${esc(ex)}</i></td><td>${p}</td><td class="ua teach-ua">${ua}</td></tr>`).join("");
+  const MFP_ROWS = lvl === "b1" ? [
+    MFP[1], MFP[2],
+    ["savings account", "I put €20 a month into my savings account.", "a<b>CC</b>ount: double <i>c</i>; stress a<b>CCOUNT</b>", "ощадний рахунок"],
+    MFP[5], MFP[6], MFP[7],
+  ] : MFP;
+  $("mfp").innerHTML = MFP_ROWS.map(([w, ex, p, ua]) => `<tr><td>${w}</td><td><i>${esc(ex)}</i></td><td>${p}</td><td class="ua teach-ua">${ua}</td></tr>`).join("");
 
   // ---------- Task 4: spelling ----------
-  const T4 = [["overconsumtion", "overconsumption"], ["high-yeild", "high-yield"], ["acount", "account"], ["finansial", "financial"], ["giltly", "guilty"], ["savins pot", "savings pot"]];
+  const T4 = lvl === "b1"
+    ? [["overconsumtion", "overconsumption"], ["acount", "account"], ["finansial", "financial"], ["savins pot", "savings pot"], ["rufly", "roughly"]]
+    : [["overconsumtion", "overconsumption"], ["high-yeild", "high-yield"], ["acount", "account"], ["finansial", "financial"], ["giltly", "guilty"], ["savins pot", "savings pot"]];
   $("t4").innerHTML = T4.map(([w], i) => `<li><span class="wrong">${w}</span> <input type="text" id="t4-${i}" data-save="t4-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="correct spelling"></li>`).join("");
   $("keyT4").textContent = T4.map((x, i) => `${i + 1} ${x[1]}`).join(" · ");
 
   // ---------- Task 5: gap-fill ----------
-  const T5 = [
+  const T5_C1 = [
     ["Every year, when December", "", "I start panicking about gifts.", ["rolls around"]],
     ["I", "", "about €200 on presents for my family.", ["roughly spend", "spend roughly"]],
     ["Last year my spending completely", "", "and I was broke by January.", ["got out of hand"]],
@@ -520,21 +654,34 @@ details.key dd { margin: 2px 0 0 0; }
     ["If you open a", "", ", your money grows faster.", ["high-yield savings account", "high yield savings account"]],
     ["Black Friday is a perfect example of", "", ".", ["overconsumption"]],
   ];
+  const T5 = lvl === "b1" ? [
+    ["I", "", "about €200 on presents for my family.", ["roughly spend", "spend roughly"]],
+    ["Last year my spending completely", "", "and I had no money in January.", ["got out of hand"]],
+    ["She puts €20 a month into a Christmas", "", ".", ["savings pot"]],
+    ["I keep my money in a", "", "at the bank.", ["savings account"]],
+    ["Black Friday is a good example of", "", ": people buy things they don’t need.", ["overconsumption"]],
+  ] : T5_C1;
+  const T5_BANK = { b1: "savings account · overconsumption · roughly spend · savings pot · got out of hand", b2: "overconsumption · savings pot · rolls around · high-yield savings account · got out of hand · roughly spend" }[lvl];
+  if (T5_BANK) { $("t5bank").innerHTML = `Word bank: <b>${T5_BANK}</b>`; $("t5bank").hidden = false; }
   $("t5").innerHTML = T5.map(([pre, , post, ans], i) => `<li>${esc(pre)} <input type="text" id="t5-${i}" data-save="t5-${i}" data-ans="${esc(ans.join("|"))}" autocomplete="off" autocapitalize="off"> ${esc(post)}</li>`).join("");
   $("keyT5").textContent = T5.map((q, i) => `${i + 1} ${q[3][0]}`).join(" · ");
 
   // ---------- Task 6: vocab chips ----------
-  const LESSON_VOCAB = ["roughly spend", "savings pot", "high-yield", "rolls around", "overconsumption", "out of hand", "hot take", "best financial self"];
+  const LESSON_VOCAB = lvl === "b1"
+    ? ["roughly spend", "savings pot", "savings account", "overconsumption", "out of hand", "hot take"]
+    : ["roughly spend", "savings pot", "high-yield", "rolls around", "overconsumption", "out of hand", "hot take", "best financial self"];
   $("chips").innerHTML = LESSON_VOCAB.map(w => `<span class="chip" data-w="${w}">${w}</span>`).join("");
   const countVocab = () => {
     const txt = norm(Array.from(document.querySelectorAll(".budget textarea, [data-save=hot]")).map(x => x.value).join(" "));
     let n = 0;
     document.querySelectorAll("#chips .chip").forEach(c => { const used = txt.includes(norm(c.dataset.w)); c.classList.toggle("used", used); n += used; });
-    $("vocabCount").textContent = `${n} of today’s words used${n >= 4 ? " ✓" : " (aim for 4+)"}`;
+    const aim = lvl === "b1" ? 3 : 4;
+    $("vocabCount").textContent = `${n} of today’s words used${n >= aim ? " ✓" : ` (aim for ${aim}+)`}`;
   };
   const countHw = () => {
     const words = ($("hw").value.match(/\S+/g) || []).length;
-    $("hwCount").textContent = `${words} words${words >= 120 && words <= 150 ? " ✓" : " (120–150)"}`;
+    const [lo, hi] = pick({ b1: [80, 100], b2: [100, 130], c1: [120, 150] });
+    $("hwCount").textContent = `${words} words${words >= lo && words <= hi ? " ✓" : ` (${lo}–${hi})`}`;
   };
 
   // ---------- save / restore all inputs ----------
