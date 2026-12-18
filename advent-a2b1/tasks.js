@@ -1578,6 +1578,9 @@ window.ADVENT = {
       items: [
         { type: "heading", deco: "img/deco/gingerbread.png", text: "Task 1. Let's talk about cookies", sub: "Look at the cookies. Talk with a partner." },
         { type: "picture", src: "img/gingerbread/cookies.svg", alt: "A gingerbread man, a star and a heart cookie", caption: "Gingerbread cookies" },
+        { type: "picture", src: "img/gingerbread/photo1.jpg", alt: "Decorated gingerbread cookies", caption: "Decorated gingerbread cookies" },
+        { type: "picture", src: "img/gingerbread/photo2.jpg", alt: "Gingerbread men with pink scarves", caption: "Christmas baking" },
+        { type: "write", q: "Look at the photos. Describe the cookies: What shapes can you see? What colours are the decorations? Which cookie would you like to eat?" },
         { type: "write", q: "Have you ever made cookies? Who cooks in your family?" },
         { type: "write", q: "What is your favourite winter sweet?" },
 
