@@ -1163,7 +1163,7 @@ window.LESSONS = [
     tasks: [
       {
         type: "order", min: 8, title: "Revision: unjumble the sentences", ua: "Повторення: склади речення у правильному порядку",
-        intro: '<p class="speech">Oh no! My sentences are all mixed up! Can you fix them? 🐼🔀</p>',
+        intro: '<p class="speech">Oh no! My sentences are all mixed up! Can you fix them? 🐼🔀</p><p><a class="vlink" href="https://wordwall.net/uk/resource/769689/english/present-continuous-unjumbe" target="_blank" rel="noopener">▶ Play the Wordwall unjumble ↗</a></p><p class="ua">Спочатку пограй у Wordwall, потім склади речення нижче.</p>',
         items: [{ s: "I am reading a book.", img: "img/act/read.webp" }, { s: "She is cooking.", img: "img/act/cook.webp" }, { s: "He is swimming.", img: "img/act/swim.webp" },
                 { s: "They are playing.", img: "img/act/play.webp" }, { s: "He is driving a car.", img: "img/act/drive.webp" }, { s: "She is riding a bike.", img: "img/act/ride.webp" },
                 { s: "They are hiking.", img: "img/act/hike.webp" }, { s: "What are you doing?", img: "img/act/write-boy.webp" }]
