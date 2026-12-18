@@ -251,11 +251,14 @@ window.AUDIO = {
 "board game": "49d86538d834.mp3",
 "magazine": "aeb34aa3ef75.mp3",
 "homework": "3c3a3c8f5bea.mp3",
-"pup": "27f778b2a72f.mp3",
-"eating": "655d8a89b2c5.mp3",
-"drinking": "5c4be75af757.mp3",
-"sleeping": "0eb48de19185.mp3",
-"playing tennis": "0c9670655c9c.mp3",
-"playing golf": "6ddf040e9c76.mp3",
-"playing the flute": "95e0b5d51296.mp3"
+"train": "8c5d3f5d439e.mp3",
+"truck": "4fd9b0d6046d.mp3",
+"subway": "af3c9a4d02f7.mp3",
+"helicopter": "5ebcf8dc53c1.mp3",
+"plane": "31a88209c308.mp3",
+"skateboard": "0bdae79f8ce0.mp3",
+"roller skates": "b6040f46db23.mp3",
+"bike": "abdcd68156ad.mp3",
+"taxi": "011383c775db.mp3",
+"drone": "a2d6986471cc.mp3"
 };

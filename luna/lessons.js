@@ -1143,10 +1143,12 @@ window.LESSONS = [
   },
   {
     id: "pcont",
-    title: "What's Nico doing? Present Continuous",
-    ua: "Що зараз відбувається? Повторюємо і вчимо Present Continuous 🎾",
+    title: "What's Nico doing? This, that, these, those",
+    ua: "Що зараз відбувається? Повторюємо і вчимо Present Continuous · транспорт · урок на 60 хвилин 🚌",
     words: [["eat", "їсти"], ["drink", "пити"], ["sleep", "спати"], ["play tennis", "грати в теніс"], ["play golf", "грати в гольф"], ["play the flute", "грати на флейті"],
-            ["board game", "настільна гра"], ["hot chocolate", "гарячий шоколад"], ["magazine", "журнал"], ["homework", "домашнє завдання"]],
+            ["board game", "настільна гра"], ["hot chocolate", "гарячий шоколад"], ["magazine", "журнал"], ["homework", "домашнє завдання"],
+            ["bus", "автобус"], ["train", "потяг"], ["truck", "вантажівка"], ["subway", "метро"], ["helicopter", "гелікоптер"], ["plane", "літак"],
+            ["skateboard", "скейтборд"], ["roller skates", "ролики"], ["bike", "велосипед"], ["car", "машина"], ["taxi", "таксі"], ["drone", "дрон"]],
     ruleTitle: "Present Continuous: what is happening now?",
     rule: [
       ["I am eating. · I'm eating.", "я"],
@@ -1154,7 +1156,9 @@ window.LESSONS = [
       ["You are / They are / Pieter and Valentina are playing.", "ти / вони / два імені → are"],
       ["What is Nico doing? · What's Nico doing?", "Що робить Ніко?"],
       ["What are they doing?", "Що вони роблять?"],
-      ["eat → eating, sleep → sleeping, swim → swimming", "+ ing"]
+      ["eat → eating, sleep → sleeping, swim → swimming", "+ ing"],
+      ["👇 This is a bus. · 👉 That is a plane.", "this — близько, that — далеко (одне)"],
+      ["👇 These are bikes. · 👉 Those are drones.", "these — близько, those — далеко (багато)"]
     ],
     tasks: [
       {
@@ -1189,6 +1193,84 @@ window.LESSONS = [
           { img: "img/pc/flute.webp", q: "She is playing the ___.", answer: "flute" },
           { img: "img/pc/golf.webp", q: "Jakob is ___ golf.", answer: "playing" },
           { img: "img/pc/golf.webp", q: "He is playing ___.", answer: "golf" }
+        ]
+      },
+      {
+        type: "match", min: 5, title: "Transport: match the words", ua: "Транспорт: з'єднай картинку зі словом",
+        pairs: [["img/tr/bus.webp", "bus"], ["img/tr/train.webp", "train"], ["img/tr/truck.webp", "truck"], ["img/tr/subway.webp", "subway"], ["img/tr/helicopter.webp", "helicopter"], ["img/tr/plane.webp", "plane"],
+                ["img/tr/skateboards.webp", "skateboard"], ["img/tr/rollerskates.webp", "roller skates"], ["img/tr/bikes.webp", "bike"], ["img/tr/cars.webp", "car"], ["img/tr/taxis.webp", "taxi"], ["img/tr/drones.webp", "drone"]]
+      },
+      {
+        type: "choose", min: 5, title: "This, that, these or those?", ua: "👇 близько або 👉 далеко? Одне чи багато? Обери правильну відповідь",
+        intro: '<p class="speech">👇 <b>this</b> = one, close · 👉 <b>that</b> = one, far<br>👇 <b>these</b> = many, close · 👉 <b>those</b> = many, far</p>',
+        items: [
+          { img: "img/tr/truck.webp", q: "👇 What is this?", options: ["These are trucks.", "This is a truck.", "That is a truck."], answer: "This is a truck." },
+          { img: "img/tr/helicopter.webp", q: "👉 What is that?", options: ["That is a helicopter.", "This is a helicopter.", "Those are helicopters."], answer: "That is a helicopter." },
+          { img: "img/tr/skateboards.webp", q: "👇👇 What are these?", options: ["Those are skateboards.", "That is a skateboard.", "These are skateboards."], answer: "These are skateboards." },
+          { img: "img/tr/drones.webp", q: "👉👉 What are those?", options: ["This is a drone.", "Those are drones.", "These are drones."], answer: "Those are drones." },
+          { img: "img/tr/taxis.webp", q: "👉👉 The taxis are far away.", options: ["Those are taxis.", "These are taxis."], answer: "Those are taxis." },
+          { img: "img/tr/train.webp", q: "👇 The train is close.", options: ["That is a train.", "This is a train."], answer: "This is a train." },
+          { img: "img/tr/bikes.webp", q: "👇👇 The bikes are close.", options: ["These are bikes.", "Those are bikes."], answer: "These are bikes." },
+          { img: "img/tr/plane.webp", q: "👉 The plane is far away.", options: ["This is a plane.", "That is a plane."], answer: "That is a plane." }
+        ]
+      },
+      {
+        type: "fill", min: 4, title: "Find the mistake and correct it", ua: "Знайди помилку і напиши правильно",
+        items: [
+          { img: "img/tr/cars.webp", q: "Those are car. → Those are ___.", answer: "cars" },
+          { img: "img/tr/plane.webp", q: "That is a planes. → That is a ___.", answer: "plane" },
+          { img: "img/tr/truck.webp", q: "These are truck. → These are ___.", answer: "trucks" },
+          { img: "img/tr/drones.webp", q: "This is a drones. → This is a ___.", answer: "drone" }
+        ]
+      },
+      {
+        type: "order", min: 3, title: "Put the sentences in order", ua: "Склади речення",
+        items: [{ s: "These are roller skates.", img: "img/tr/rollerskates.webp" }, { s: "That is the subway.", img: "img/tr/subway.webp" }, { s: "Those are taxis.", img: "img/tr/taxis.webp" }, { s: "This is a train.", img: "img/tr/train.webp" }]
+      },
+      {
+        type: "speak", min: 6, title: "Speaking: make a sentence", ua: "Говоріння: скажи речення. Починай так, як написано",
+        intro: '<p class="speech">Start your sentence like this: This is a… / That is a… / These are… / Those are… 🎤</p>',
+        items: [
+          { img: "img/tr/bus.webp", q: "👇 What is this?", need: ["this is", "bus"], hint: "This is a bus." },
+          { img: "img/tr/helicopter.webp", q: "👉 What is that?", need: ["that is|that's", "helicopter"], hint: "That is a helicopter." },
+          { img: "img/tr/rollerskates.webp", q: "👇👇 What are these?", need: ["these are", "roller skates|skates"], hint: "These are roller skates." },
+          { img: "img/tr/taxis.webp", q: "👉👉 What are those?", need: ["those are", "taxis"], hint: "Those are taxis." },
+          { img: "img/tr/subway.webp", q: "👉 What is that?", need: ["that is|that's", "subway"], hint: "That is the subway." },
+          { img: "img/tr/cars.webp", q: "👇👇 What are these?", need: ["these are", "cars"], hint: "These are cars." }
+        ]
+      },
+      {
+        type: "speak", min: 6, title: "Dialogue: ask and answer", ua: "Діалог: Луна питає, вчителька відповідає, потім навпаки. Покажи на речі в кімнаті!",
+        intro: '<p class="speech">Look around your room! Point and ask your teacher: “What is this?” Then answer her questions! 👀</p>',
+        items: [
+          { q: "Point at something close and ask", need: ["what is this|what's this"], hint: "What is this?" },
+          { q: "Point at something far and ask", need: ["what is that|what's that"], hint: "What is that?" },
+          { q: "Point at many things close and ask", need: ["what are these"], hint: "What are these?" },
+          { q: "Point at many things far and ask", need: ["what are those"], hint: "What are those?" },
+          { q: "Your teacher points: answer about one thing", need: ["this is|that is|that's|it is|it's"], hint: "This is a pen. / That is a window." },
+          { q: "Your teacher points: answer about many things", need: ["these are|those are|they are"], hint: "These are books. / Those are toys." }
+        ]
+      },
+      {
+        type: "speak", min: 5, title: "Let's talk about transport!", ua: "Поговоримо про транспорт: відповідай повним реченням",
+        intro: '<p class="speech">Beep beep! 🚗 Tell me about YOU!</p>',
+        items: [
+          { q: "Can you ride a bike?", need: ["yes|no|i can"], hint: "Yes, I can. / No, I can't." },
+          { q: "Do you like planes? Why?", need: ["yes|no|i like|i don't"], hint: "Yes, I do. They are fast!" },
+          { q: "How do you go to school?", need: ["bus|car|bike|walk|foot|train|taxi|subway|scooter"], hint: "I go by car. / I walk." },
+          { img: "img/tr/helicopter.webp", q: "What colour is the helicopter?", need: ["red"], hint: "It is red." },
+          { q: "Which is faster: a bike or a plane?", need: ["plane"], hint: "A plane is faster." }
+        ]
+      },
+      {
+        type: "cards", title: "Homework: transport flashcards 🏠", ua: "Домашнє завдання: подивись на картку, скажи слово вголос і переверни, щоб перевірити",
+        intro: '<p class="speech">Homework time! Look, say the word, then flip the card. Collect all the stars! ⭐🐼</p>',
+        items: [
+          { w: "bus", ua: "автобус", img: "img/tr/bus.webp" }, { w: "train", ua: "потяг", img: "img/tr/train.webp" }, { w: "truck", ua: "вантажівка", img: "img/tr/truck.webp" },
+          { w: "subway", ua: "метро", img: "img/tr/subway.webp" }, { w: "helicopter", ua: "гелікоптер", img: "img/tr/helicopter.webp" }, { w: "plane", ua: "літак", img: "img/tr/plane.webp", ok: ["airplane", "aeroplane"] },
+          { w: "skateboard", ua: "скейтборд", img: "img/tr/skateboards.webp" }, { w: "roller skates", ua: "ролики", img: "img/tr/rollerskates.webp", ok: ["roller skate", "skates"] },
+          { w: "bike", ua: "велосипед", img: "img/tr/bikes.webp", ok: ["bicycle"] }, { w: "car", ua: "машина", img: "img/tr/cars.webp" },
+          { w: "taxi", ua: "таксі", img: "img/tr/taxis.webp" }, { w: "drone", ua: "дрон", img: "img/tr/drones.webp" }
         ]
       }
     ]
