@@ -76,10 +76,11 @@
     },
     {
       "day": 10,
-      "title": "",
-      "text": "",
-      "link": "",
-      "image": ""
+      "title": "Chunk Revision",
+      "text": "A 25-minute revision of the chunks from every lesson so far: Days 1–4, 8 and 9, including the festive canapés catering brief. Which day was it?, missing words, the grammar after each chunk, fix-the-chunk, tricky stress, and a festive reception mingle where you use five chunks or more.",
+      "link": "day10/",
+      "image": "",
+      "linkLabel": "Start the revision"
     },
     {
       "day": 11,
