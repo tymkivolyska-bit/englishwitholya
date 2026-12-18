@@ -1542,7 +1542,27 @@ window.ADVENT = {
         { type: "choice", q: "It's fun to go to the Christmas market.", options: ["Correct", "Wrong"], answer: 0 },
         { type: "choice", q: "I don't like the cold.", options: ["Wrong: I don't like cold weather / I don't like being cold.", "Correct"], answer: 0 },
         { type: "choice", q: "What about skating in the afternoon?", options: ["Correct", "Wrong"], answer: 0 },
-        { type: "write", q: "Tell a new partner about your group's plan. Write one sentence you said." }
+        { type: "write", q: "Tell a new partner about your group's plan. Write one sentence you said." },
+
+        { type: "heading", text: "Task 8. Words in Ukrainian", sub: "Match the English words with the Ukrainian translation." },
+        { type: "match", q: "English → українською", pairs: [["bright", "яскравий, радісний"], ["sleigh", "сани"], ["all the way", "всю дорогу"], ["jingle", "дзеленчати, дзвеніти"], ["laughing", "сміючись"], ["dashing", "мчачи"], ["snow", "сніг"], ["bell", "дзвіночок"]] },
+        { type: "heading", text: "Translate into English", sub: "Write the missing English words.", bank: ["fun to", "sleigh", "bells", "laughing", "snow", "bright"] },
+        { type: "gap", q: "Весело кататися на санях. → It's ___ ride a sleigh.", answer: ["fun to"] },
+        { type: "gap", q: "Сани мчать крізь сніг. → The ___ is dashing through the snow.", answer: ["sleigh"] },
+        { type: "gap", q: "Дзвіночки дзеленчать. → The ___ are jingling.", answer: ["bells"] },
+        { type: "gap", q: "Ми сміялися всю дорогу. → We were ___ all the way.", answer: ["laughing"] },
+        { type: "gap", q: "Я люблю гратися в снігу. → I love playing in the ___.", answer: ["snow"] },
+        { type: "gap", q: "Ялинка така яскрава! → The Christmas tree is so ___!", answer: ["bright"] },
+        { type: "write", q: "Translate: Весело кататися на ковзанах з друзями." },
+        { type: "write", q: "Translate: Не весело чекати автобус на морозі." },
+
+        { type: "heading", text: "Task 9. More speaking", sub: "Work with a partner. Speak for 1 minute about each question, then swap. Write key words only." },
+        { type: "write", q: "Do you know any winter songs in Ukrainian? Sing or say one line and explain it in English." },
+        { type: "write", q: "Describe your perfect winter day: First, … Then, … Finally, … Use It's fun to…" },
+        { type: "write", q: "Would you like to ride a sleigh, go skating or stay at home? Why? Ask your partner: What about you?" },
+        { type: "write", q: "Role play: you call a friend and invite them to a winter day out. Use Let's… / What about…? / Would you like to…? Your friend says yes or gives a reason why not." },
+        { type: "write", q: "Spell three winter words out loud to your partner (J-I-N-G-L-E). Your partner guesses the word and says it in Ukrainian." },
+        { type: "checklist", title: "Speaking check:", items: ["I spoke for 1 minute without stopping", "I asked my partner a question", "I used It's fun to… / Let's… / What about…?", "I spelled words with the right letter names"] }
       ] },
 
     { day: 18, title: "Gingerbread cookies", skill: "Recipe · Pronunciation · Speaking",
@@ -1631,7 +1651,28 @@ window.ADVENT = {
         { type: "choice", q: "Our cookie is beautifuller than yours.", options: ["Wrong: more beautiful", "Correct"], answer: 0 },
         { type: "choice", q: "What about apple sauce instead of an egg?", options: ["Correct", "Wrong"], answer: 0 },
         { type: "choice", q: "Firstly, mix the flour. Secondly, cream the butter.", options: ["OK, but First, … Then, … is more natural for a recipe.", "Wrong grammar"], answer: 0 },
-        { type: "write", q: "Tell a new partner how to make your group's cookie in four steps. Use one corrected sentence. Write what you said." }
+        { type: "write", q: "Tell a new partner how to make your group's cookie in four steps. Use one corrected sentence. Write what you said." },
+
+        { type: "heading", text: "Task 8. Words in Ukrainian", sub: "Match the English words with the Ukrainian translation." },
+        { type: "match", q: "English → українською", pairs: [["oven", "духовка"], ["cinnamon", "кориця"], ["ingredients", "інгредієнти"], ["chill", "охолодити (у холодильнику)"], ["dough", "тісто"], ["flour", "борошно"], ["cream butter and sugar", "збити масло з цукром"], ["Finally", "Нарешті"], ["preheat", "розігріти"], ["First", "Спочатку"]] },
+        { type: "heading", text: "Translate into English", sub: "Write the missing English words.", bank: ["dough", "oven", "ingredients", "cinnamon", "First", "Finally", "chill"] },
+        { type: "gap", q: "Спочатку змішай борошно і корицю. → ___, mix the flour and cinnamon.", answer: ["First"] },
+        { type: "gap", q: "Постав тісто в холодильник. → Put the ___ in the fridge.", answer: ["dough"] },
+        { type: "gap", q: "Охолоди тісто одну годину. → ___ the dough for one hour.", answer: ["chill", "Chill"] },
+        { type: "gap", q: "Розігрій духовку. → Preheat the ___.", answer: ["oven"] },
+        { type: "gap", q: "Мені потрібні всі інгредієнти. → I need all the ___.", answer: ["ingredients"] },
+        { type: "gap", q: "Я люблю запах кориці. → I love the smell of ___.", answer: ["cinnamon"] },
+        { type: "gap", q: "Нарешті, прикрась печиво. → ___, decorate the cookies.", answer: ["Finally"] },
+        { type: "write", q: "Translate: Потім збий масло з цукром." },
+        { type: "write", q: "Translate: Пряники пахнуть імбиром і корицею." },
+
+        { type: "heading", text: "Task 9. More speaking", sub: "Work with a partner. Speak for 1 minute about each question, then swap. Write key words only." },
+        { type: "write", q: "What do people in your family bake for Christmas? Who bakes it? Explain one recipe in four steps: First, … Then, … After that, … Finally, …" },
+        { type: "write", q: "Explain how to make your favourite food or drink (a sandwich, hot chocolate, varenyky…). Your partner listens and guesses what it is." },
+        { type: "write", q: "Cooking show! Be a TV chef for 1 minute: show the ingredients and explain how to make gingerbread cookies. Your partner is the audience and asks one question." },
+        { type: "write", q: "Role play at the bake sale: one of you sells cookies, the other buys. Ask about the price, the ingredients (Does it have eggs?) and the decoration." },
+        { type: "write", q: "Gingerbread or пряник? Tell your partner the word story in your own words. Which name do you like more? Why?" },
+        { type: "checklist", title: "Speaking check:", items: ["I spoke for 1 minute without stopping", "I used First, … Then, … After that, … Finally, …", "I said dough, oven, ingredients and cinnamon correctly", "I asked my partner a question"] }
       ] },
 
     { day: 19, title: "At the Christmas café", skill: "Speaking · Polite requests",
