@@ -1345,14 +1345,15 @@ window.ADVENT = {
         { title: "Only to understand", rows: [["o'er", "over – над, через (an old poetic word)"], ["bobtail", "кінь із коротким хвостом; a horse with a short tail"], ["What fun it is to ride!", "= It's really fun to ride!"]] }
       ],
       items: [
-        { type: "heading", deco: "img/xmas/reindeer.png", text: "Task 1. Spell it!", sub: "The song starts with someone spelling a word: J-I-N-G-L-E. What word is it? Then spell your name and a winter word to a partner. Your partner writes it down." },
+        { type: "heading", deco: "img/xmas/reindeer.png", text: "Task 1. Spell it!", sub: "Watch the start of the video. If your version spells a word at the beginning (J-I-N-G-L-E), what word is it? Then spell your name and a winter word to a partner. Your partner writes it down." },
+        { type: "video", youtube: "3CWJNqyub3o", title: "Jingle Bells" },
         { type: "gap", q: "J – I – N – G – L – E spells ___.", answer: ["jingle"] },
         { type: "reading", text: "**Careful with these letters!**\nJ /dʒeɪ/ (like day) – G /dʒiː/ (like see)\nE /iː/ (like see) – I /aɪ/ (like my)\nDouble L: say “double L” (like in bell)." },
         { type: "choice", q: "Which letter sounds like “day” with a dʒ at the start?", options: ["J", "G"], answer: 0 },
         { type: "choice", q: "Which letter sounds like “my”?", options: ["I", "E"], answer: 0 },
         { type: "choice", q: "How do you spell bell out loud?", options: ["B – E – double L", "B – I – double L", "B – E – L"], answer: 0 },
 
-        { type: "heading", text: "Task 2. Listen to the song", sub: "Look at the picture. What happens in the song? Who is in the sleigh? Then listen to the first verse and chorus with your teacher." },
+        { type: "heading", text: "Task 2. Listen to the song", sub: "Look at the picture. What happens in the song? Who is in the sleigh? Then watch the video above again: listen to the first verse and chorus." },
         { type: "picture", src: "img/grinch/pic2.jpg", alt: "A sleigh", caption: "A sleigh. Does it have wheels? Does it go on snow?" },
         { type: "choice", q: "Are the people in the song happy or sad?", options: ["happy", "sad"], answer: 0 },
         { type: "choice", q: "Is the sleigh fast or slow?", options: ["fast", "slow"], answer: 0 },
