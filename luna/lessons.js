@@ -1140,5 +1140,57 @@ window.LESSONS = [
         ]
       }
     ]
+  },
+  {
+    id: "pcont",
+    title: "What's Nico doing? Present Continuous",
+    ua: "Що зараз відбувається? Повторюємо і вчимо Present Continuous 🎾",
+    words: [["eat", "їсти"], ["drink", "пити"], ["sleep", "спати"], ["play tennis", "грати в теніс"], ["play golf", "грати в гольф"], ["play the flute", "грати на флейті"],
+            ["board game", "настільна гра"], ["hot chocolate", "гарячий шоколад"], ["magazine", "журнал"], ["homework", "домашнє завдання"]],
+    ruleTitle: "Present Continuous: what is happening now?",
+    rule: [
+      ["I am eating. · I'm eating.", "я"],
+      ["He is / She is / Nico is sleeping. · He's sleeping.", "він / вона / одне ім'я → is"],
+      ["You are / They are / Pieter and Valentina are playing.", "ти / вони / два імені → are"],
+      ["What is Nico doing? · What's Nico doing?", "Що робить Ніко?"],
+      ["What are they doing?", "Що вони роблять?"],
+      ["eat → eating, sleep → sleeping, swim → swimming", "+ ing"]
+    ],
+    tasks: [
+      {
+        type: "order", min: 8, title: "Revision: unjumble the sentences", ua: "Повторення: склади речення у правильному порядку",
+        intro: '<p class="speech">Oh no! My sentences are all mixed up! Can you fix them? 🐼🔀</p>',
+        items: [{ s: "I am reading a book.", img: "img/act/read.webp" }, { s: "She is cooking.", img: "img/act/cook.webp" }, { s: "He is swimming.", img: "img/act/swim.webp" },
+                { s: "They are playing.", img: "img/act/play.webp" }, { s: "He is driving a car.", img: "img/act/drive.webp" }, { s: "She is riding a bike.", img: "img/act/ride.webp" },
+                { s: "They are hiking.", img: "img/act/hike.webp" }, { s: "What are you doing?", img: "img/act/write-boy.webp" }]
+      },
+      {
+        type: "choose", min: 6, title: "Look at the pictures and answer the questions", ua: "Подивись на картинку і обери правильну відповідь",
+        items: [
+          { img: "img/pc/bike.webp", q: "What's James doing?", options: ["He's flying a plane.", "He's driving a car.", "He's riding a skateboard.", "He's riding a bike."], answer: "He's riding a bike." },
+          { img: "img/pc/eat.webp", q: "What's Nina doing?", options: ["She's eating food.", "She's sleeping.", "She's drinking water.", "She's riding a bike."], answer: "She's eating food." },
+          { img: "img/pc/tennis.webp", q: "What's Ernesto doing?", options: ["He's playing tennis.", "He's playing basketball.", "He's playing football.", "He's playing hockey."], answer: "He's playing tennis." },
+          { img: "img/pc/swim.webp", q: "What's Yasmina doing?", options: ["She's baking a cake.", "She's jumping.", "She's swimming.", "She's talking."], answer: "She's swimming." },
+          { img: "img/pc/read.webp", q: "What's Helena doing?", options: ["She's reading a magazine.", "She's writing.", "She's reading a book.", "She's doing her homework."], answer: "She's reading a book." }
+        ]
+      },
+      {
+        type: "order", min: 6, title: "Write the sentences in the correct order", ua: "Склади питання і відповіді",
+        items: [{ s: "What is Nico doing?", img: "img/pc/sleep.webp" }, { s: "Nico is sleeping.", img: "img/pc/sleep.webp" }, { s: "What is Emily drinking?", img: "img/pc/drink.webp" },
+                { s: "She is drinking hot chocolate.", img: "img/pc/drink.webp" }, { s: "What are Pieter and Valentina doing?", img: "img/pc/boardgame.webp" }, { s: "They are playing a board game.", img: "img/pc/boardgame.webp" }]
+      },
+      {
+        type: "fill", min: 6, title: "Write about the pictures", ua: "Напиши, що роблять люди на картинках",
+        bank: ["eating", "playing", "golf", "flute", "are", "is"],
+        items: [
+          { img: "img/pc/lunch.webp", q: "Brett and Simon ___ eating lunch.", answer: "are" },
+          { img: "img/pc/lunch.webp", q: "They are ___ lunch.", answer: "eating" },
+          { img: "img/pc/flute.webp", q: "Veronica ___ playing the flute.", answer: "is" },
+          { img: "img/pc/flute.webp", q: "She is playing the ___.", answer: "flute" },
+          { img: "img/pc/golf.webp", q: "Jakob is ___ golf.", answer: "playing" },
+          { img: "img/pc/golf.webp", q: "He is playing ___.", answer: "golf" }
+        ]
+      }
+    ]
   }
 ];

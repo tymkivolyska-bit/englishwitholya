@@ -241,5 +241,21 @@ window.AUDIO = {
 "basket": "3ac7e2c8f221.mp3",
 "duck": "30f446e2984a.mp3",
 "palm tree": "7d7ebcc2a36c.mp3",
-"cap": "111ac3621626.mp3"
+"cap": "111ac3621626.mp3",
+"eat": "89aee48104a4.mp3",
+"drink": "0e204c16f4e3.mp3",
+"sleep": "de64e7881f91.mp3",
+"play tennis": "4116104364e7.mp3",
+"play golf": "84953d00edf7.mp3",
+"play the flute": "b555b969496a.mp3",
+"board game": "49d86538d834.mp3",
+"magazine": "aeb34aa3ef75.mp3",
+"homework": "3c3a3c8f5bea.mp3",
+"pup": "27f778b2a72f.mp3",
+"eating": "655d8a89b2c5.mp3",
+"drinking": "5c4be75af757.mp3",
+"sleeping": "0eb48de19185.mp3",
+"playing tennis": "0c9670655c9c.mp3",
+"playing golf": "6ddf040e9c76.mp3",
+"playing the flute": "95e0b5d51296.mp3"
 };
