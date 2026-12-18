@@ -864,5 +864,415 @@ window.LESSONS = [
         ]
       }
     ]
+  },
+  {
+    id: "doing2",
+    title: "Busy day! What is she doing?",
+    ua: "Повторюємо: am / is / are + ing · урок на 60 хвилин 🤸‍♀️",
+    words: [["cook", "готувати їжу"], ["read", "читати"], ["write", "писати"], ["swim", "плавати"], ["drive", "керувати машиною"], ["hike", "ходити в похід"],
+            ["sit", "сидіти"], ["hop", "стрибати на одній нозі"], ["dig", "копати"], ["hug", "обіймати"], ["nap", "дрімати"], ["cut", "різати"]],
+    ruleTitle: "I am · he / she is · you / they are",
+    rule: [
+      ["I am cooking.", "Я готую."],
+      ["He is hiking. · She is riding.", "він / вона → is"],
+      ["You are swimming. · They are running.", "ти / ви / вони → are"],
+      ["run → running, sit → sitting, hop → hopping", "короткі слова: подвоюємо останню літеру"],
+      ["write → writing, ride → riding", "-e зникає"],
+      ["What is she doing? — She is reading.", "Що вона робить?"]
+    ],
+    tasks: [
+      {
+        type: "tot", min: 6, title: "Warm-up: This or That?", ua: "Розминка: що тобі більше подобається? Обери і скажи чому",
+        intro: '<p class="speech">Swimming or running? Hmm… I like swimming because it is fun! What about YOU? 🐼</p>',
+        whyWords: "fun, cool, fast, easy, yummy, exciting",
+        items: [
+          { q: "Swimming or running?", why: "it is fun / fast", o: [{ w: "swimming", img: "img/act/swim.webp", key: "swim" }, { w: "running", img: "img/act/run.webp", key: "run" }] },
+          { q: "Cooking or reading?", why: "it is fun / yummy", o: [{ w: "cooking", img: "img/act/cook.webp", key: "cook" }, { w: "reading", img: "img/act/read.webp", key: "read" }] },
+          { q: "Riding a bike or driving a car?", why: "it is fast / cool", o: [{ w: "riding a bike", img: "img/act/ride.webp", key: "rid" }, { w: "driving a car", img: "img/act/drive.webp", key: "driv" }] },
+          { q: "Hiking or playing?", why: "it is fun / exciting", o: [{ w: "hiking", img: "img/act/hike.webp", key: "hik" }, { w: "playing", img: "img/act/play.webp", key: "play" }] }
+        ]
+      },
+      {
+        type: "match", min: 5, title: "Match the words with the pictures", ua: "З'єднай слово з картинкою",
+        pairs: [["img/act/cook.webp", "cook"], ["img/act/read.webp", "read"], ["img/act/write.webp", "write"], ["img/act/swim.webp", "swim"], ["img/act/drive.webp", "drive"], ["img/act/hike.webp", "hike"]]
+      },
+      {
+        type: "cvc", min: 6, title: "Let's read! Short action words", ua: "Читаємо короткі слова-дії: звук за звуком",
+        intro: '<p class="speech">These words are short: three sounds! Read them and find the picture. 🐸</p>',
+        items: [
+          { w: "run", pic: "🏃‍♀️", options: ["🏃‍♀️", "🪑", "✂️"] },
+          { w: "sit", pic: "🪑", options: ["🐸", "🪑", "🤗"] },
+          { w: "hop", pic: "🐸", options: ["😴", "⛏️", "🐸"] },
+          { w: "dig", pic: "⛏️", options: ["⛏️", "🏃‍♀️", "😴"] },
+          { w: "hug", pic: "🤗", options: ["✂️", "🤗", "🪑"] },
+          { w: "nap", pic: "😴", options: ["😴", "🐸", "⛏️"] },
+          { w: "cut", pic: "✂️", options: ["🤗", "🏃‍♀️", "✂️"] }
+        ]
+      },
+      {
+        type: "fill", min: 7, title: "Write the sentences in the correct form", ua: "Напиши правильно: додай -ing",
+        intro: '<p class="speech">Example: I am cook → I am <b>cooking</b>. 🍳</p>',
+        items: [
+          { img: "img/act/run.webp", q: "I am run → I am ___", answer: "running" },
+          { img: "img/act/write.webp", q: "I am write → I am ___", answer: "writing" },
+          { img: "img/act/swim.webp", q: "I am swim → I am ___", answer: "swimming" },
+          { img: "img/act/play.webp", q: "I am play → I am ___", answer: "playing" },
+          { img: "img/act/ride.webp", q: "I am ride → I am ___", answer: "riding" },
+          { img: "img/act/hiker.webp", q: "I am hike → I am ___", answer: "hiking" },
+          { img: "img/act/drive.webp", q: "I am drive → I am ___", answer: "driving" }
+        ]
+      },
+      {
+        type: "fill", min: 4, title: "Double the letter!", ua: "Короткі слова: подвоюємо останню літеру і додаємо -ing",
+        intro: '<p class="speech">r-u-n → ru<b>nn</b>ing. Now you try! ✏️</p>',
+        items: [
+          { q: "🪑 sit → ___", answer: "sitting" },
+          { q: "🐸 hop → ___", answer: "hopping" },
+          { q: "⛏️ dig → ___", answer: "digging" },
+          { q: "🤗 hug → ___", answer: "hugging" }
+        ]
+      },
+      {
+        type: "choose", min: 6, title: "Choose am, is or are", ua: "Обери правильне слово",
+        items: [
+          { img: "img/act/cook.webp", q: "I ___ cooking.", options: ["am", "is", "are"], answer: "am" },
+          { img: "img/act/ride.webp", q: "She ___ riding.", options: ["am", "is", "are"], answer: "is" },
+          { img: "img/act/swim.webp", q: "You ___ swimming.", options: ["am", "is", "are"], answer: "are" },
+          { img: "img/act/run-kids.webp", q: "They ___ running.", options: ["am", "is", "are"], answer: "are" },
+          { img: "img/act/hiker.webp", q: "He ___ hiking.", options: ["am", "is", "are"], answer: "is" },
+          { img: "img/act/drive.webp", q: "You ___ driving.", options: ["am", "is", "are"], answer: "are" },
+          { img: "img/act/write.webp", q: "I ___ writing.", options: ["am", "is", "are"], answer: "am" },
+          { img: "img/act/write-boy.webp", q: "He ___ reading.", options: ["am", "is", "are"], answer: "is" }
+        ]
+      },
+      {
+        type: "order", min: 6, title: "Rearrange the sentences", ua: "Склади речення",
+        items: [{ s: "You are cooking.", img: "img/act/cook.webp" }, { s: "I am riding.", img: "img/act/ride.webp" }, { s: "She is swimming.", img: "img/act/swim.webp" },
+                { s: "He is driving.", img: "img/act/drive.webp" }, { s: "They are cooking.", img: "img/act/cook.webp" }, { s: "They are hiking.", img: "img/act/hike.webp" }]
+      },
+      {
+        type: "fill", min: 5, title: "Fill in the missing words", ua: "Встав пропущене слово",
+        bank: ["is", "are", "he", "she", "they"],
+        items: [
+          { img: "img/act/write.webp", q: "What is ___ doing?", answer: "she" },
+          { img: "img/act/play.webp", q: "What ___ they doing?", answer: "are" },
+          { q: "👦 ___ is running.", answer: ["he", "He"] },
+          { img: "img/act/read.webp", q: "___ are reading.", answer: ["they", "They"] },
+          { img: "img/act/ride.webp", q: "She ___ riding.", answer: "is" }
+        ]
+      },
+      {
+        type: "choose", min: 7, title: "Read the story: A busy day", ua: "Прочитай історію і дай відповідь на питання",
+        intro: '<div class="storybox"><h4>A busy day</h4><p>Tom is a cat. Tom is running to the bus. 🐱</p><p>Ben is a dog. Ben is digging in the mud. 🐶</p><p>Pam is a hen. Pam is sitting on a box. 🐔</p><p>Now Tom, Ben and Pam are hot. They are having a nap! 😴</p></div>',
+        items: [
+          { q: "What is Tom doing?", options: ["He is running.", "He is digging.", "He is cooking."], answer: "He is running." },
+          { q: "Who is digging in the mud?", options: ["Tom", "Ben", "Pam"], answer: "Ben" },
+          { q: "What is Pam?", options: ["a cat", "a dog", "a hen"], answer: "a hen" },
+          { q: "Where is Pam sitting?", options: ["on a box", "on a bus", "in the mud"], answer: "on a box" },
+          { q: "What are they doing now?", options: ["They are running.", "They are having a nap.", "They are swimming."], answer: "They are having a nap." }
+        ]
+      },
+      {
+        type: "speak", min: 8, title: "Speaking: answer in full sentences", ua: "Говоріння: подивись на картинку і скажи повним реченням",
+        intro: '<p class="speech">Say a full sentence: He is… / She is… / They are… 🎤</p>',
+        items: [
+          { img: "img/act/swim.webp", q: "What is he doing?", need: ["he", "swimming"], hint: "He is swimming." },
+          { img: "img/act/run.webp", q: "What is she doing?", need: ["she", "running"], hint: "She is running." },
+          { img: "img/act/play.webp", q: "What are they doing?", need: ["they", "playing"], hint: "They are playing." },
+          { img: "img/act/cook.webp", q: "What is she doing?", need: ["she", "cooking"], hint: "She is cooking." },
+          { q: "What are you doing now?", need: ["i am|i'm"], hint: "I am …ing." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "revise1",
+    title: "Let's revise! Beach, park and me",
+    ua: "Повторення всього, що ми вивчили · опиши картинки · інтерв'ю · урок на 60 хвилин 🌟",
+    words: [["beach", "пляж"], ["park", "парк"], ["sandcastle", "замок з піску"], ["boat", "човен"], ["umbrella", "парасолька"], ["slide", "гірка"], ["swing", "гойдалка"],
+            ["bench", "лавка"], ["butterfly", "метелик"], ["ball", "м'яч"], ["tree", "дерево"], ["flowers", "квіти"]],
+    ruleTitle: "Describe a picture",
+    rule: [
+      ["This is a beach. · This is a park.", "Це пляж. Це парк."],
+      ["There is a dog. · There are two boats.", "Є (один) · Є (багато)"],
+      ["There isn't a cat. · There aren't any snowmen.", "Немає"],
+      ["The boy is running. · They are swimming.", "is / are + ing"],
+      ["The slide is red. · The dog is on the grass.", "колір · де?"],
+      ["My name is Luna. I am … years old. I like …", "Розкажи про себе"]
+    ],
+    tasks: [
+      {
+        type: "name3", min: 5, seconds: 30, title: "Warm-up: Name 3! What do you remember?", ua: "Розминка: назви 3 слова, які ми вчили",
+        intro: '<p class="speech">Big revision day! Let\'s see what you remember. Ready, steady… GO! ⏱🐼</p>',
+        items: [
+          { e: "🍽️", cat: "things in the kitchen", ua: "3 речі на кухні", ok: ["plate", "plates", "cup", "cups", "mug", "bowl", "fork", "knife", "spoon", "oven", "fridge", "table", "chair", "pan", "pot", "glass", "kettle", "sink", "cooker", "microwave", "can", "jar"] },
+          { e: "🧣", cat: "winter clothes", ua: "3 речі зимового одягу", ok: ["hat", "hats", "scarf", "scarves", "gloves", "glove", "mittens", "mitten", "coat", "boots", "boot", "earmuffs", "jumper", "sweater", "socks", "sock", "jacket"] },
+          { e: "🏃‍♀️", cat: "action words", ua: "3 дії (що ти робиш?)", ok: ["run", "running", "swim", "swimming", "cook", "cooking", "read", "reading", "write", "writing", "play", "playing", "ride", "riding", "drive", "driving", "hike", "hiking", "sit", "sitting", "hop", "hopping", "dig", "digging", "jump", "jumping", "sing", "dance", "eat", "sleep", "draw"] }
+        ]
+      },
+      {
+        type: "match", min: 5, title: "Do you remember?", ua: "Пам'ятаєш ці слова? З'єднай картинку зі словом",
+        pairs: [["img/panda.webp", "panda"], ["img/bus.webp", "bus"], ["img/plate.webp", "plate"], ["img/fork.webp", "fork"], ["img/wv/scarf.webp", "scarf"],
+                ["img/wv/snowman.webp", "snowman"], ["img/w/hat.webp", "hat"], ["img/act/swim.webp", "swim"]]
+      },
+      {
+        type: "spy", min: 5, tall: true, title: "At the beach: I spy!", ua: "На пляжі: прочитай слово і знайди це на картинці",
+        intro: '<p class="speech">Wow, it\'s hot and sunny! I spy with my little eye… 🏖️🔎</p>',
+        img: "img/rev/beach.webp", alt: "A sunny beach with children building a sandcastle, people swimming, boats, palm trees and umbrellas.",
+        items: [
+          { w: "sun", box: [62, 5, 82, 15] },
+          { w: "sandcastle", box: [24, 67, 63, 89] },
+          { w: "boat", box: [[69, 41, 78, 48], [88, 41, 97, 49]] },
+          { w: "ball", box: [[88, 61, 100, 69], [0, 82, 7, 91]] },
+          { w: "bird", box: [23, 57, 35, 65] },
+          { w: "umbrella", box: [[0, 43, 19, 53], [16, 43, 30, 49]] },
+          { w: "basket", box: [0, 85, 20, 100] },
+          { w: "duck", box: [72, 68, 94, 77] },
+          { w: "palm tree", box: [[0, 9, 31, 43], [78, 20, 100, 41]] }
+        ]
+      },
+      {
+        type: "choose", min: 6, title: "At the beach: read and choose", ua: "Подивись на пляж і обери правильну відповідь",
+        items: [
+          { img: "img/rev/beach-castle.webp", q: "What are they doing?", options: ["They are building a sandcastle.", "They are swimming.", "They are cooking."], answer: "They are building a sandcastle." },
+          { img: "img/rev/beach-swim.webp", q: "What are they doing?", options: ["They are running.", "They are swimming.", "They are reading."], answer: "They are swimming." },
+          { img: "img/rev/beach-boats.webp", q: "There ___ two boats.", options: ["is", "are"], answer: "are" },
+          { img: "img/rev/beach.webp", q: "There ___ a sandcastle.", options: ["is", "are"], answer: "is" },
+          { img: "img/rev/beach.webp", q: "Is there a snowman on the beach?", options: ["Yes, there is.", "No, there isn't."], answer: "No, there isn't." },
+          { img: "img/rev/beach.webp", q: "What is the weather like?", options: ["It is sunny and hot.", "It is snowy and cold."], answer: "It is sunny and hot." }
+        ]
+      },
+      {
+        type: "spy", min: 5, tall: true, title: "In the park: I spy!", ua: "У парку: прочитай слово і знайди це на картинці",
+        intro: '<p class="speech">Now we are in the park! Can you find everything? 🌳🔎</p>',
+        img: "img/rev/park.webp", alt: "A sunny park with children on a slide and swings, boys playing football, a dog, a bench, ducks and flowers.",
+        items: [
+          { w: "slide", box: [10, 28, 50, 56] },
+          { w: "swing", box: [42, 20, 80, 48] },
+          { w: "dog", box: [0, 68, 37, 92] },
+          { w: "ball", box: [58, 74, 76, 86] },
+          { w: "sun", box: [19, 0, 36, 9] },
+          { w: "butterfly", box: [73, 84, 89, 95] },
+          { w: "bench", box: [86, 32, 100, 43] },
+          { w: "duck", box: [[65, 26, 75, 33], [87, 27, 96, 34]] },
+          { w: "cap", box: [73, 49, 99, 62] }
+        ]
+      },
+      {
+        type: "choose", min: 6, title: "In the park: What? Who? What colour? Where?", ua: "Подивись на парк і дай відповідь на питання",
+        items: [
+          { img: "img/rev/park-slide.webp", q: "Who is on the slide?", options: ["a boy", "a girl", "a dog"], answer: "a boy" },
+          { img: "img/rev/park-slide.webp", q: "What colour is the slide?", options: ["It's red.", "It's blue.", "It's green."], answer: "It's red." },
+          { img: "img/rev/park-dog.webp", q: "Where is the dog?", options: ["on the grass", "on the bench", "in the water"], answer: "on the grass" },
+          { img: "img/rev/park-football.webp", q: "What are the boys doing?", options: ["They are playing football.", "They are swimming.", "They are reading."], answer: "They are playing football." },
+          { img: "img/rev/park-football.webp", q: "What colour is the cap?", options: ["It's yellow.", "It's blue.", "It's pink."], answer: "It's blue." },
+          { img: "img/rev/park-swings.webp", q: "What is it?", options: ["It's a swing.", "It's a bus.", "It's a bench."], answer: "It's a swing." }
+        ]
+      },
+      {
+        type: "cvc", min: 5, title: "Let's read! Words from the pictures", ua: "Читаємо слова з картинок: звук за звуком",
+        intro: '<p class="speech">All these words are in the beach and park pictures! 🐶☀️</p>',
+        items: [
+          { w: "sun", pic: "☀️", options: ["☀️", "🐶", "🧢"] },
+          { w: "dog", pic: "🐶", options: ["⛵", "🐶", "🦆"] },
+          { w: "cap", pic: "🧢", options: ["🧢", "☀️", "🧺"] },
+          { w: "run", pic: "🏃‍♀️", options: ["🐶", "🏃‍♀️", "🧢"] },
+          { w: "dig", pic: "⛏️", options: ["☀️", "🦆", "⛏️"] },
+          { w: "hot", pic: "🔥", options: ["🔥", "🧢", "🐶"] }
+        ]
+      },
+      {
+        type: "fill", min: 5, title: "Write the words", ua: "Напиши слово, яке бачиш на картинці",
+        bank: ["dog", "sun", "ball", "boat", "slide", "swing"],
+        items: [
+          { img: "img/rev/park-dog.webp", q: "It is a ___.", answer: "dog" },
+          { img: "img/rev/park-slide.webp", q: "It is a red ___.", answer: "slide" },
+          { img: "img/rev/beach-boats.webp", q: "It is a ___.", answer: "boat" },
+          { img: "img/rev/park-football.webp", q: "The boys are playing with a ___.", answer: "ball" },
+          { img: "img/rev/park-swings.webp", q: "The girl is on the ___.", answer: "swing" },
+          { q: "☀️ The ___ is hot.", answer: "sun" }
+        ]
+      },
+      {
+        type: "speak", min: 8, title: "Speaking: describe the pictures", ua: "Говоріння: опиши картинки повними реченнями",
+        intro: '<p class="speech">Look at the beach and the park. Tell me what you can see! There is… There are… He is… They are… 🎤</p>',
+        items: [
+          { img: "img/rev/beach.webp", q: "What is this place? What is the weather like?", need: ["beach", "sunny|hot|warm"], hint: "This is a beach. It is sunny and hot." },
+          { img: "img/rev/beach.webp", q: "What can you see at the beach?", need: ["there is|there are|i can see|i see"], hint: "There is a sandcastle. There are two boats." },
+          { img: "img/rev/beach-castle.webp", q: "What are the children doing?", need: ["they|children", "building|playing"], hint: "They are building a sandcastle." },
+          { img: "img/rev/park.webp", q: "What is this place? What can you see?", need: ["park", "there is|there are|i can see|i see"], hint: "This is a park. There is a slide." },
+          { img: "img/rev/park-swings.webp", q: "What colour are their T-shirts?", need: ["purple|pink|blue"], hint: "Her T-shirt is purple. His T-shirt is blue." },
+          { img: "img/rev/park-dog.webp", q: "What is the dog doing?", need: ["running|playing|jumping"], hint: "The dog is running." },
+          { q: "Which place do you like: the beach or the park? Why?", need: ["i like", "because"], hint: "I like the beach because it is fun." }
+        ]
+      },
+      {
+        type: "speak", min: 10, title: "Interview: tell me about you!", ua: "Інтерв'ю: вчителька питає, Луна відповідає повним реченням",
+        intro: '<p class="speech">I am a reporter! 🎤 Can I ask you some questions, Luna?</p>',
+        items: [
+          { q: "What is your name?", need: ["my name is|i am|i'm"], hint: "My name is Luna." },
+          { q: "How old are you?", need: ["i am|i'm"], hint: "I am … years old." },
+          { q: "Where are you from?", need: ["i am from|i'm from"], hint: "I am from Ukraine." },
+          { q: "What is your favourite colour?", need: ["my favourite colour is|my favorite color is|my favourite color is|i like"], hint: "My favourite colour is pink." },
+          { q: "What is your favourite food?", need: ["my favourite food is|my favorite food is|i like"], hint: "My favourite food is pizza." },
+          { q: "Have you got a pet?", need: ["i have|i've got|i have got|i don't|no|yes"], hint: "Yes, I have got a cat. / No, I haven't." },
+          { q: "What do you like doing?", need: ["i like"], hint: "I like swimming and reading." },
+          { q: "Do you like winter? Why?", need: ["yes|no|i like|i don't"], hint: "Yes, I do. I like snowmen!" },
+          { q: "What are you doing now?", need: ["i am|i'm"], hint: "I am speaking English!" }
+        ]
+      },
+      {
+        type: "cards", title: "Homework: flashcards 🏠", ua: "Домашнє завдання: подивись на картку, скажи слово вголос і переверни, щоб перевірити",
+        intro: '<p class="speech">Homework time! Look, say the word, then flip the card. Can you get 12 stars? ⭐🐼</p>',
+        items: [
+          { w: "beach", ua: "пляж", img: "img/rev/beach.webp" },
+          { w: "park", ua: "парк", img: "img/rev/park.webp" },
+          { w: "sandcastle", ua: "замок з піску", img: "img/rev/beach-castle.webp", ok: ["sand castle"] },
+          { w: "boat", ua: "човен", img: "img/rev/beach-boats.webp" },
+          { w: "umbrella", ua: "парасолька", e: "⛱️" },
+          { w: "slide", ua: "гірка", img: "img/rev/park-slide.webp" },
+          { w: "swing", ua: "гойдалка", img: "img/rev/park-swings.webp" },
+          { w: "bench", ua: "лавка", img: "img/rev/park-bench.webp" },
+          { w: "butterfly", ua: "метелик", img: "img/rev/park-butterfly.webp" },
+          { w: "ball", ua: "м'яч", img: "img/rev/park-football.webp" },
+          { w: "tree", ua: "дерево", img: "img/rev/park-tree.webp" },
+          { w: "flowers", ua: "квіти", img: "img/rev/park-flowers.webp", ok: ["flower"] }
+        ]
+      }
+    ]
+  },
+  {
+    id: "pcont",
+    title: "What's Nico doing? This, that, these, those",
+    ua: "Що зараз відбувається? Повторюємо і вчимо Present Continuous · транспорт · урок на 60 хвилин 🚌",
+    words: [["eat", "їсти"], ["drink", "пити"], ["sleep", "спати"], ["play tennis", "грати в теніс"], ["play golf", "грати в гольф"], ["play the flute", "грати на флейті"],
+            ["board game", "настільна гра"], ["hot chocolate", "гарячий шоколад"], ["magazine", "журнал"], ["homework", "домашнє завдання"],
+            ["bus", "автобус"], ["train", "потяг"], ["truck", "вантажівка"], ["subway", "метро"], ["helicopter", "гелікоптер"], ["plane", "літак"],
+            ["skateboard", "скейтборд"], ["roller skates", "ролики"], ["bike", "велосипед"], ["car", "машина"], ["taxi", "таксі"], ["drone", "дрон"]],
+    ruleTitle: "Present Continuous: what is happening now?",
+    rule: [
+      ["I am eating. · I'm eating.", "я"],
+      ["He is / She is / Nico is sleeping. · He's sleeping.", "він / вона / одне ім'я → is"],
+      ["You are / They are / Pieter and Valentina are playing.", "ти / вони / два імені → are"],
+      ["What is Nico doing? · What's Nico doing?", "Що робить Ніко?"],
+      ["What are they doing?", "Що вони роблять?"],
+      ["eat → eating, sleep → sleeping, swim → swimming", "+ ing"],
+      ["👇 This is a bus. · 👉 That is a plane.", "this — близько, that — далеко (одне)"],
+      ["👇 These are bikes. · 👉 Those are drones.", "these — близько, those — далеко (багато)"]
+    ],
+    tasks: [
+      {
+        type: "order", min: 8, title: "Revision: unjumble the sentences", ua: "Повторення: склади речення у правильному порядку",
+        intro: '<p class="speech">Oh no! My sentences are all mixed up! Can you fix them? 🐼🔀</p><p><a class="vlink" href="https://wordwall.net/uk/resource/769689/english/present-continuous-unjumbe" target="_blank" rel="noopener">▶ Play the Wordwall unjumble ↗</a></p><p class="ua">Спочатку пограй у Wordwall, потім склади речення нижче.</p>',
+        items: [{ s: "I am reading a book.", img: "img/act/read.webp" }, { s: "She is cooking.", img: "img/act/cook.webp" }, { s: "He is swimming.", img: "img/act/swim.webp" },
+                { s: "They are playing.", img: "img/act/play.webp" }, { s: "He is driving a car.", img: "img/act/drive.webp" }, { s: "She is riding a bike.", img: "img/act/ride.webp" },
+                { s: "They are hiking.", img: "img/act/hike.webp" }, { s: "What are you doing?", img: "img/act/write-boy.webp" }]
+      },
+      {
+        type: "choose", min: 6, title: "Look at the pictures and answer the questions", ua: "Подивись на картинку і обери правильну відповідь",
+        items: [
+          { img: "img/pc/bike.webp", q: "What's James doing?", options: ["He's flying a plane.", "He's driving a car.", "He's riding a skateboard.", "He's riding a bike."], answer: "He's riding a bike." },
+          { img: "img/pc/eat.webp", q: "What's Nina doing?", options: ["She's eating food.", "She's sleeping.", "She's drinking water.", "She's riding a bike."], answer: "She's eating food." },
+          { img: "img/pc/tennis.webp", q: "What's Ernesto doing?", options: ["He's playing tennis.", "He's playing basketball.", "He's playing football.", "He's playing hockey."], answer: "He's playing tennis." },
+          { img: "img/pc/swim.webp", q: "What's Yasmina doing?", options: ["She's baking a cake.", "She's jumping.", "She's swimming.", "She's talking."], answer: "She's swimming." },
+          { img: "img/pc/read.webp", q: "What's Helena doing?", options: ["She's reading a magazine.", "She's writing.", "She's reading a book.", "She's doing her homework."], answer: "She's reading a book." }
+        ]
+      },
+      {
+        type: "order", min: 6, title: "Write the sentences in the correct order", ua: "Склади питання і відповіді",
+        items: [{ s: "What is Nico doing?", img: "img/pc/sleep.webp" }, { s: "Nico is sleeping.", img: "img/pc/sleep.webp" }, { s: "What is Emily drinking?", img: "img/pc/drink.webp" },
+                { s: "She is drinking hot chocolate.", img: "img/pc/drink.webp" }, { s: "What are Pieter and Valentina doing?", img: "img/pc/boardgame.webp" }, { s: "They are playing a board game.", img: "img/pc/boardgame.webp" }]
+      },
+      {
+        type: "fill", min: 6, title: "Write about the pictures", ua: "Напиши, що роблять люди на картинках",
+        bank: ["eating", "playing", "golf", "flute", "are", "is"],
+        items: [
+          { img: "img/pc/lunch.webp", q: "Brett and Simon ___ eating lunch.", answer: "are" },
+          { img: "img/pc/lunch.webp", q: "They are ___ lunch.", answer: "eating" },
+          { img: "img/pc/flute.webp", q: "Veronica ___ playing the flute.", answer: "is" },
+          { img: "img/pc/flute.webp", q: "She is playing the ___.", answer: "flute" },
+          { img: "img/pc/golf.webp", q: "Jakob is ___ golf.", answer: "playing" },
+          { img: "img/pc/golf.webp", q: "He is playing ___.", answer: "golf" }
+        ]
+      },
+      {
+        type: "match", min: 5, title: "Transport: match the words", ua: "Транспорт: з'єднай картинку зі словом",
+        pairs: [["img/tr/bus.webp", "bus"], ["img/tr/train.webp", "train"], ["img/tr/truck.webp", "truck"], ["img/tr/subway.webp", "subway"], ["img/tr/helicopter.webp", "helicopter"], ["img/tr/plane.webp", "plane"],
+                ["img/tr/skateboards.webp", "skateboard"], ["img/tr/rollerskates.webp", "roller skates"], ["img/tr/bikes.webp", "bike"], ["img/tr/cars.webp", "car"], ["img/tr/taxis.webp", "taxi"], ["img/tr/drones.webp", "drone"]]
+      },
+      {
+        type: "choose", min: 5, title: "This, that, these or those?", ua: "👇 близько або 👉 далеко? Одне чи багато? Обери правильну відповідь",
+        intro: '<p class="speech">👇 <b>this</b> = one, close · 👉 <b>that</b> = one, far<br>👇 <b>these</b> = many, close · 👉 <b>those</b> = many, far</p>',
+        items: [
+          { img: "img/tr/truck.webp", q: "👇 What is this?", options: ["These are trucks.", "This is a truck.", "That is a truck."], answer: "This is a truck." },
+          { img: "img/tr/helicopter.webp", q: "👉 What is that?", options: ["That is a helicopter.", "This is a helicopter.", "Those are helicopters."], answer: "That is a helicopter." },
+          { img: "img/tr/skateboards.webp", q: "👇👇 What are these?", options: ["Those are skateboards.", "That is a skateboard.", "These are skateboards."], answer: "These are skateboards." },
+          { img: "img/tr/drones.webp", q: "👉👉 What are those?", options: ["This is a drone.", "Those are drones.", "These are drones."], answer: "Those are drones." },
+          { img: "img/tr/taxis.webp", q: "👉👉 The taxis are far away.", options: ["Those are taxis.", "These are taxis."], answer: "Those are taxis." },
+          { img: "img/tr/train.webp", q: "👇 The train is close.", options: ["That is a train.", "This is a train."], answer: "This is a train." },
+          { img: "img/tr/bikes.webp", q: "👇👇 The bikes are close.", options: ["These are bikes.", "Those are bikes."], answer: "These are bikes." },
+          { img: "img/tr/plane.webp", q: "👉 The plane is far away.", options: ["This is a plane.", "That is a plane."], answer: "That is a plane." }
+        ]
+      },
+      {
+        type: "fill", min: 4, title: "Find the mistake and correct it", ua: "Знайди помилку і напиши правильно",
+        items: [
+          { img: "img/tr/cars.webp", q: "Those are car. → Those are ___.", answer: "cars" },
+          { img: "img/tr/plane.webp", q: "That is a planes. → That is a ___.", answer: "plane" },
+          { img: "img/tr/truck.webp", q: "These are truck. → These are ___.", answer: "trucks" },
+          { img: "img/tr/drones.webp", q: "This is a drones. → This is a ___.", answer: "drone" }
+        ]
+      },
+      {
+        type: "order", min: 3, title: "Put the sentences in order", ua: "Склади речення",
+        items: [{ s: "These are roller skates.", img: "img/tr/rollerskates.webp" }, { s: "That is the subway.", img: "img/tr/subway.webp" }, { s: "Those are taxis.", img: "img/tr/taxis.webp" }, { s: "This is a train.", img: "img/tr/train.webp" }]
+      },
+      {
+        type: "speak", min: 6, title: "Speaking: make a sentence", ua: "Говоріння: скажи речення. Починай так, як написано",
+        intro: '<p class="speech">Start your sentence like this: This is a… / That is a… / These are… / Those are… 🎤</p>',
+        items: [
+          { img: "img/tr/bus.webp", q: "👇 What is this?", need: ["this is", "bus"], hint: "This is a bus." },
+          { img: "img/tr/helicopter.webp", q: "👉 What is that?", need: ["that is|that's", "helicopter"], hint: "That is a helicopter." },
+          { img: "img/tr/rollerskates.webp", q: "👇👇 What are these?", need: ["these are", "roller skates|skates"], hint: "These are roller skates." },
+          { img: "img/tr/taxis.webp", q: "👉👉 What are those?", need: ["those are", "taxis"], hint: "Those are taxis." },
+          { img: "img/tr/subway.webp", q: "👉 What is that?", need: ["that is|that's", "subway"], hint: "That is the subway." },
+          { img: "img/tr/cars.webp", q: "👇👇 What are these?", need: ["these are", "cars"], hint: "These are cars." }
+        ]
+      },
+      {
+        type: "speak", min: 6, title: "Dialogue: ask and answer", ua: "Діалог: Луна питає, вчителька відповідає, потім навпаки. Покажи на речі в кімнаті!",
+        intro: '<p class="speech">Look around your room! Point and ask your teacher: “What is this?” Then answer her questions! 👀</p>',
+        items: [
+          { q: "Point at something close and ask", need: ["what is this|what's this"], hint: "What is this?" },
+          { q: "Point at something far and ask", need: ["what is that|what's that"], hint: "What is that?" },
+          { q: "Point at many things close and ask", need: ["what are these"], hint: "What are these?" },
+          { q: "Point at many things far and ask", need: ["what are those"], hint: "What are those?" },
+          { q: "Your teacher points: answer about one thing", need: ["this is|that is|that's|it is|it's"], hint: "This is a pen. / That is a window." },
+          { q: "Your teacher points: answer about many things", need: ["these are|those are|they are"], hint: "These are books. / Those are toys." }
+        ]
+      },
+      {
+        type: "speak", min: 5, title: "Let's talk about transport!", ua: "Поговоримо про транспорт: відповідай повним реченням",
+        intro: '<p class="speech">Beep beep! 🚗 Tell me about YOU!</p>',
+        items: [
+          { q: "Can you ride a bike?", need: ["yes|no|i can"], hint: "Yes, I can. / No, I can't." },
+          { q: "Do you like planes? Why?", need: ["yes|no|i like|i don't"], hint: "Yes, I do. They are fast!" },
+          { q: "How do you go to school?", need: ["bus|car|bike|walk|foot|train|taxi|subway|scooter"], hint: "I go by car. / I walk." },
+          { img: "img/tr/helicopter.webp", q: "What colour is the helicopter?", need: ["red"], hint: "It is red." },
+          { q: "Which is faster: a bike or a plane?", need: ["plane"], hint: "A plane is faster." }
+        ]
+      },
+      {
+        type: "cards", title: "Homework: transport flashcards 🏠", ua: "Домашнє завдання: подивись на картку, скажи слово вголос і переверни, щоб перевірити",
+        intro: '<p class="speech">Homework time! Look, say the word, then flip the card. Collect all the stars! ⭐🐼</p>',
+        items: [
+          { w: "bus", ua: "автобус", img: "img/tr/bus.webp" }, { w: "train", ua: "потяг", img: "img/tr/train.webp" }, { w: "truck", ua: "вантажівка", img: "img/tr/truck.webp" },
+          { w: "subway", ua: "метро", img: "img/tr/subway.webp" }, { w: "helicopter", ua: "гелікоптер", img: "img/tr/helicopter.webp" }, { w: "plane", ua: "літак", img: "img/tr/plane.webp", ok: ["airplane", "aeroplane"] },
+          { w: "skateboard", ua: "скейтборд", img: "img/tr/skateboards.webp" }, { w: "roller skates", ua: "ролики", img: "img/tr/rollerskates.webp", ok: ["roller skate", "skates"] },
+          { w: "bike", ua: "велосипед", img: "img/tr/bikes.webp", ok: ["bicycle"] }, { w: "car", ua: "машина", img: "img/tr/cars.webp" },
+          { w: "taxi", ua: "таксі", img: "img/tr/taxis.webp" }, { w: "drone", ua: "дрон", img: "img/tr/drones.webp" }
+        ]
+      }
+    ]
   }
 ];

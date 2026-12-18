@@ -15,7 +15,7 @@ for (const les of L) {
     add(t.say);
     (t.items || []).forEach(it => {
       if (it.example) add(it.example);
-      if (t.type === "spy") add(it.w);
+      if (t.type === "spy" || t.type === "cards") add(it.w);
       if (t.type === "tree") { add(it.w); it.options.forEach(add); }
       if (t.type === "tot") it.o.forEach(o => add(o.w));
       if (t.type === "order" && t.sayWord) add(typeof it === "string" ? it : it.s);

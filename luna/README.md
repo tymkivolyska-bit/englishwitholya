@@ -23,6 +23,9 @@ Lessons:
 6. "This or That? Winter talk" (60 minutes, speaking) from the This or That Winter Edition slides: `type:"tot"` (pick one of two pictures, then say why; mic or "I said it"), `type:"name3"` (Name 3 game with a 30-second timer; `ok` lists the accepted words), and review of What / Who / What colour / Where is it? Pictures in `img/tot/`.
 
 7. "What are you doing?" (60 minutes) from ESL Level 2 Lesson 8: action verbs (cook, read, write, play, run, swim, hike, ride, drive), -ing spelling, he / she / they + is / are + -ing, Name 3 warm-up and speaking. Pictures in `img/act/`.
+8. "Busy day! What is she doing?" (60 minutes) from the ESL Level 2 Lesson 8 worksheet: This or That warm-up, word match, CVC action words (run, sit, hop, dig, hug, nap, cut) with double-letter -ing, am / is / are, unjumble, fill-in, a short CVC story with questions, speaking. Reuses `img/act/`.
+9. "Let's revise! Beach, park and me" (60 minutes): revision of lessons 1 to 8 (Name 3, picture match), I spy in a beach and a park picture, there is / are, -ing, What / Who / What colour / Where, CVC reading, writing, describing the pictures and a short interview about herself. Pictures in `img/rev/`. Ends with homework flashcards (task type `cards`: picture, flip to see the word, Listen, 🎤 Say it).
+10. "What's Nico doing? This, that, these, those" (60 minutes): present continuous revision (unjumble like the Wordwall one) and the ESL Present Continuous worksheet, then ESL Level 2 Lesson 9: transport words, this / that / these / those, extra speaking (sentences, a pointing dialogue, talk about transport) and homework transport flashcards. Pictures in `img/pc/` and `img/tr/`.
 
 A lesson can show a YouTube cartoon before its tasks: `video: { id: "RbKPdwBOPF8", title, ua }` (id or full link).
 

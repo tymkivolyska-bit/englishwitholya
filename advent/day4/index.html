@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festive Canapés · Day 4</title>
+<meta name="theme-color" content="#f1eeea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f1eeea; --card: #fbf9f6; --ink: #3d3a38; --soft: #6d6764;
+  --red: #8e1b2c; --line: #9b3446; --green: #2f6b3f; --ok: #2f6b3f; --bad: #b3261e;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--red); }
+.wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 60px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.back { color: var(--red); text-decoration: none; letter-spacing: .04em; }
+.back:hover { text-decoration: underline; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--soft); cursor: pointer; user-select: none; }
+.toggle input { accent-color: var(--red); width: 18px; height: 18px; }
+
+header.hero { text-align: center; margin: 28px 0 20px; }
+.daynum { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 88px; line-height: 1;
+  background: linear-gradient(170deg, #e47784 0%, #b42238 28%, #7c0f22 55%, #a8213a 78%, #d45263 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px #6a0c1c;
+  filter: drop-shadow(0 4px 4px rgba(80,10,20,.28)); }
+.hero h1 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--red); font-size: clamp(40px, 9vw, 60px); line-height: 1.05; margin: 8px 0 8px; letter-spacing: -.01em; }
+.hero .meta { color: var(--soft); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+.stages-nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 18px 0 30px; }
+.stages-nav a { font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--red); background: var(--card); }
+.stages-nav a.done { background: var(--red); color: #fff; }
+
+section.stage { background: var(--card); border: 1.5px solid var(--line); padding: 22px 22px 26px; margin-bottom: 22px; scroll-margin-top: 12px; }
+.stage-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #e3d5d3; padding-bottom: 10px; margin-bottom: 14px; }
+.stage-head h2 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--red); font-size: 32px; margin: 0; line-height: 1.1; }
+.stage-head .kicker { display: block; font-style: normal; font-family: "Inter", sans-serif; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); font-weight: 700; margin-bottom: 2px; }
+.tmeta { font-size: 14px; color: var(--soft); white-space: nowrap; }
+h3 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; margin: 22px 0 8px; color: var(--ink); }
+h3:first-of-type { margin-top: 4px; }
+.instr { color: var(--soft); margin: 0 0 12px; }
+
+.tnote { background: #f6ece9; border-left: 3px solid var(--red); padding: 10px 14px; margin: 12px 0; font-size: 16px; }
+.tnote b { color: var(--red); font-weight: 700; }
+body:not(.teacher) .tnote, body:not(.teacher) .tmeta { display: none; }
+
+ol.q { padding-left: 24px; margin: 0; }
+ol.q > li { margin: 0 0 14px; padding-left: 4px; }
+
+/* lead-in pictures */
+.pics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 6px 0 16px; }
+.pics figure { margin: 0; }
+.pics img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 60%; display: block; border-radius: 4px; }
+.pics figcaption { font-size: 13px; color: var(--soft); text-align: center; margin-top: 4px; }
+
+/* inputs */
+select, input[type=text], textarea {
+  font: inherit; font-size: 17px; color: var(--ink); background: #fff;
+  border: 1px solid #cdbfbd; border-radius: 6px; padding: 8px 10px; max-width: 100%;
+}
+textarea { width: 100%; min-height: 70px; resize: vertical; line-height: 1.45; }
+input[type=text] { width: 100%; }
+select:focus, input:focus, textarea:focus { outline: 2px solid rgba(142,27,44,.35); border-color: var(--red); }
+.ok { border-color: var(--ok) !important; background: #eef6ef !important; }
+.bad { border-color: var(--bad) !important; background: #fbeeed !important; }
+
+.match { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.match-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; }
+.match-row select { width: 100%; }
+.defs { list-style: none; padding: 0; margin: 0 0 14px; font-size: 16px; }
+.defs li { padding: 3px 0; }
+.defs b { color: var(--red); }
+
+.choices { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.choice { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #ddd0ce; border-radius: 6px; padding: 9px 12px; cursor: pointer; background: #fff; }
+.choice input { margin-top: 5px; accent-color: var(--red); }
+.choice.ok { border-color: var(--ok); background: #eef6ef; }
+.choice.bad { border-color: var(--bad); background: #fbeeed; }
+
+.tfng { display: inline-flex; gap: 6px; margin: 6px 0; }
+.tfng button { font: inherit; font-size: 15px; min-width: 52px; padding: 4px 10px; border: 1px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; cursor: pointer; }
+.tfng button.sel { background: var(--red); color: #fff; }
+.tfng button.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.tfng button.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+.fix { margin-top: 4px; }
+
+.btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.btn { font: inherit; font-size: 16px; letter-spacing: .04em; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--red); background: var(--red); color: #fff; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--red); }
+.btn:hover { filter: brightness(1.08); }
+.score { align-self: center; font-size: 16px; color: var(--soft); }
+.answer { margin-top: 6px; font-size: 16px; color: var(--green); background: #eef6ef; border-radius: 6px; padding: 6px 10px; }
+
+.article-card { border: 1.5px solid var(--line); background: #fff; padding: 18px 20px; text-align: center; margin: 4px 0 18px; }
+.article-card .pub { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.article-card .atitle { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; font-weight: 400; color: var(--ink); line-height: 1.2; margin: 6px 0 4px; }
+.article-card .asub { font-style: italic; color: var(--soft); margin-bottom: 4px; }
+.article-card .by { font-size: 15px; color: var(--soft); margin-bottom: 14px; }
+.article-card .btn { text-decoration: none; display: inline-block; }
+
+.preds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.preds label { display: flex; gap: 8px; align-items: center; font-size: 15px; color: var(--soft); }
+.headings { padding-left: 22px; margin: 8px 0 0; }
+.headings li { margin: 4px 0; }
+
+.timer { display: inline-flex; gap: 8px; align-items: center; font-family: "Fredoka", sans-serif; font-size: 20px; color: var(--red); margin-left: 6px; }
+.timer button { font: inherit; font-family: "Inter", sans-serif; font-size: 14px; border: 1px solid var(--line); background: #fff; color: var(--red); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+
+.sayings { margin: 0 0 10px; padding-left: 0; list-style: none; }
+.sayings li { font-family: "Instrument Serif", Georgia, serif; font-size: 24px; font-style: italic; color: var(--red); margin: 4px 0; }
+
+.guide-tip { border: 1px dashed #cdbfbd; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; background: #fffdfb; }
+.guide-tip input { margin-bottom: 6px; font-weight: 700; }
+.vocab-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.chip { font-size: 14px; border: 1px solid #ddd0ce; border-radius: 999px; padding: 2px 10px; background: #fff; color: var(--soft); }
+.chip.used { background: var(--green); border-color: var(--green); color: #fff; }
+.count { font-size: 15px; color: var(--soft); margin-top: 6px; }
+
+details.key { background: var(--card); border: 1.5px solid var(--line); padding: 14px 22px; margin-bottom: 22px; }
+details.key summary { cursor: pointer; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; font-weight: 400; color: var(--red); }
+details.key dl { margin: 12px 0 0; font-size: 16px; }
+details.key dt { font-weight: 700; margin-top: 10px; }
+details.key dd { margin: 2px 0 0 0; }
+
+.finish { text-align: center; margin-top: 30px; }
+.embed-wrap { display: flex; justify-content: center; margin: 0 0 18px; }
+.embed-wrap .substack-post-embed { display: none; }
+.embed-wrap iframe { max-width: 100% !important; }
+.small { font-size: 14px; color: var(--soft); }
+.linkbtn { background: none; border: 0; font: inherit; font-size: 14px; color: var(--soft); text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  section.stage { padding: 18px 14px 22px; }
+  .match-row { grid-template-columns: 1fr; gap: 4px; }
+  .pics { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .preds { grid-template-columns: 1fr; }
+}
+/* day 3 extras */
+.video-card { border: 1.5px solid var(--line); background: #fff; padding: 18px 20px; text-align: center; margin: 4px 0 18px; }
+.video-card .pub { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.video-card .atitle { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 30px; color: var(--ink); line-height: 1.2; margin: 6px 0 12px; }
+.video-card .btn { text-decoration: none; display: inline-block; }
+.video-card .soon { font-size: 15px; color: var(--soft); font-style: italic; }
+.order-row { display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center; margin-bottom: 8px; }
+.mfp { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 4px; }
+.mfp th, .mfp td { border-bottom: 1px solid #e3d5d3; padding: 7px 6px; text-align: left; vertical-align: top; }
+.mfp th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.mfp td:first-child { font-weight: 700; color: var(--red); }
+.mfp .ua { color: var(--soft); font-style: italic; }
+.table-scroll { overflow-x: auto; }
+.spell input { width: 220px; display: inline-block; padding: 4px 8px; margin-left: 6px; }
+.spell .wrong { text-decoration: line-through; text-decoration-color: var(--bad); color: var(--soft); }
+.gap input { width: 210px; display: inline-block; padding: 4px 8px; }
+.budget { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .budget { grid-template-columns: 1fr; } .order-row { grid-template-columns: 80px 1fr; } .mfp thead { display: none; } .mfp tr { display: block; border-bottom: 1px solid #e3d5d3; padding: 8px 0; } .mfp td { display: block; border: 0; padding: 1px 0; } }
+.rule { border-left: 4px solid var(--red); background: #fffdfb; padding: 10px 14px; margin: 0 0 14px; border-radius: 0 6px 6px 0; font-size: 16px; line-height: 1.6; }
+.rule b.h { display: block; color: var(--red); margin-bottom: 2px; }
+.fix .wrongchunk { color: var(--soft); }
+.match-row.rv { grid-template-columns: 190px 1fr; }
+@media (max-width: 560px) { .match-row.rv { grid-template-columns: 1fr; } }
+.fix .wrongchunk { display: block; }
+.fix input { margin-top: 4px; max-width: 320px; display: block; }
+/* day 4 extras */
+.story { background: #fff; border: 1px solid #e3d5d3; border-radius: 6px; padding: 16px 18px; line-height: 2.1; font-size: 17px; }
+.story p { margin: 0 0 12px; }
+.story p:last-child { margin-bottom: 0; }
+.story input { display: inline-block; width: 190px; padding: 2px 8px; font-size: 16px; }
+.story .n { font-size: 12px; font-weight: 800; color: var(--red); vertical-align: super; margin-right: 2px; }
+.bank { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.bank span { font-size: 14px; border: 1px dashed var(--line); border-radius: 999px; padding: 2px 10px; background: #fffdfb; color: var(--red); }
+.cliff { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 22px; color: var(--red); margin: 14px 0 6px; }
+.tr { margin-bottom: 16px; }
+.tr .kw { display: inline-block; font-weight: 800; letter-spacing: .06em; color: #fff; background: var(--red); border-radius: 4px; padding: 0 8px; font-size: 14px; margin: 4px 0; }
+.tr input { display: inline-block; width: 200px; padding: 4px 8px; }
+.short input { width: 120px; display: inline-block; padding: 4px 8px; }
+@media (max-width: 560px) { .story input { width: 150px; } }
+.match-row.wide { grid-template-columns: 1fr 210px; }
+.match-row.half { grid-template-columns: 1fr 1fr; }
+.match-row.stack { grid-template-columns: 1fr; gap: 4px; }
+.match .match-row.wide, .match .match-row.half { border-bottom: 1px solid #efe5e3; padding-bottom: 8px; }
+@media (max-width: 560px) { .match-row.wide, .match-row.half { grid-template-columns: 1fr; } }
+.party { font-size: 40px; text-align: center; letter-spacing: 6px; margin: 4px 0 10px; }
+.pics4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 6px 0 16px; }
+.pics4 figure { margin: 0; background: #fff; border: 1px solid #e3d5d3; border-radius: 6px; text-align: center; padding: 12px 4px 8px; }
+.pics4 span { font-size: 46px; line-height: 1.2; display: block; }
+.pics4 figcaption { font-size: 14px; color: var(--soft); }
+details.reveal { border: 1.5px dashed var(--line); border-radius: 6px; padding: 8px 14px; margin: 12px 0; background: #fffdfb; }
+details.reveal summary, details.card summary { cursor: pointer; color: var(--red); font-weight: 700; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair div { background: #fff; border: 1.5px solid var(--line); border-radius: 6px; text-align: center; padding: 12px; }
+.pair b { display: block; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 36px; color: var(--red); line-height: 1.1; }
+.pair span { font-size: 14px; color: var(--soft); }
+.recipe-pick { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.recipe-pick label { display: flex; gap: 8px; align-items: center; background: #fff; border: 1px solid #ddd0ce; border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+.recipe-pick input { accent-color: var(--red); }
+details.peek summary { cursor: pointer; color: var(--red); font-size: 14px; }
+body:not(.teacher) .teach-col { display: none; }
+.handout { background: #fff; border: 1.5px solid var(--line); padding: 14px 18px; border-radius: 6px; margin-bottom: 8px; }
+.handout ol { margin: 6px 0; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+details.card { background: #fff; border: 1.5px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+details.card summary { font-family: "Fredoka", sans-serif; font-size: 20px; }
+details.card ul { margin: 6px 0 0; padding-left: 18px; font-size: 15px; }
+table.menu { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.menu th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); text-align: left; padding: 4px; }
+table.menu td { padding: 4px; vertical-align: middle; }
+table.menu td:first-child { font-weight: 700; color: var(--red); white-space: nowrap; }
+table.menu input { padding: 5px 7px; font-size: 15px; min-width: 110px; }
+.serve { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.serve input { width: auto; flex: 1 1 180px; }
+.lesson-divider { text-align: center; margin: 34px 0 18px; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 34px; color: var(--red); }
+.lesson-divider small { display: block; font-family: "Inter", sans-serif; font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+@media (max-width: 560px) { .pics4 { grid-template-columns: repeat(2, 1fr); } .cards { grid-template-columns: 1fr; } }
+.levels { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.levels .lbl { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.levels a { font-family: "Fredoka", sans-serif; font-size: 18px; text-decoration: none; min-width: 54px; text-align: center; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 14px; color: var(--red); background: var(--card); }
+.levels a.on { background: var(--red); color: #fff; }
+body.lvl-b [data-lv]:not([data-lv~="b"]),
+body.lvl-c1 [data-lv]:not([data-lv~="c1"]) { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../">&larr; Advent calendar</a>
+    <label class="toggle"><input type="checkbox" id="teacherMode"> Teacher notes</label>
+  </div>
+
+  <header class="hero">
+    <div class="daynum">4</div>
+    <h1>Festive Canapés</h1>
+    <div class="meta">10-min revision of Days 2–3 + speaking lesson · <span data-lv="b">B1/B2</span><span data-lv="c1">C1</span> · about 70 minutes</div>
+    <nav class="levels" aria-label="Choose your level"><span class="lbl">Choose your level</span><a href="?level=b2" data-l="b">B1/B2</a><a href="?level=c1" data-l="c1">C1</a></nav>
+  </header>
+
+  <div class="tnote">
+    <b>Revision (10 min). Aim:</b> a quick warm-up that recycles the chunks from Day 2 (The Art of the Wishlist) and Day 3 (How Not to Overspend for Christmas): recall the form, use the right grammar after each chunk, and use them freely in a short story ending.<br>
+    <b>Procedure:</b> R1 alone, no looking back, then check (2 min). R2: point at the rule box, Ss choose, check (2 min). R3: Ss fill the story gaps (3 min), then write 2–3 sentences to finish it with 2+ more chunks and read them out (3 min).<br>
+    <b>Watch for:</b> <i>could do with <s>to buy</s></i>, <i>dying <s>to seeing</s></i>, <i>heart set <s>in</s></i>, <i>got out of <s>the</s> hand</i>, <i>an <s>impulsive</s> buy</i>.<br>
+    <b>Short on time:</b> do R3’s ending orally.
+  </div>
+
+  <nav class="stages-nav" id="stagesNav"></nav>
+
+  <section class="stage" id="rev" data-title="Revision">
+    <div class="stage-head"><h2><span class="kicker">Revision</span>Chunks from Days 2–3</h2><span class="tmeta">10 min · S, S–S, T–S</span></div>
+
+    <h3>R1 · One word is missing</h3>
+    <p class="instr">Write the missing word. Don’t look back at Days 2 and 3!</p>
+    <ol class="q short" id="t1"></ol>
+    <div class="btns"><button class="btn" data-check="t1">Check</button><span class="score" id="t1score"></span></div>
+
+    <h3>R2 · Chunk + the right form</h3>
+    <div class="rule">
+      <b class="h">What comes after the chunk?</b>
+      heart set <b>on</b> / eye <b>on</b> / say no <b>to</b> / a far cry <b>from</b> → <b>noun or -ing</b> · could do with → <b>noun</b> (not <s>to have</s>) · be dying → <b>to + verb</b> · keep → <b>-ing</b> · rolls around / gets out of hand → <b>no object</b>
+    </div>
+    <div class="match" id="t3"></div>
+    <div class="btns"><button class="btn" data-check="t3">Check</button><span class="score" id="t3score"></span></div>
+
+    <h3>R3 · Finish Mia’s story <span class="timer" data-secs="360"><span>6:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">Fill the gaps with chunks from the box (change the form if you need to). Then finish the story in 2–3 sentences with at least <b>two more</b> chunks.</p>
+    <div class="bank" id="bank"></div>
+    <div class="story" id="story"></div>
+    <div class="btns"><button class="btn" data-check="r3">Check</button><span class="score" id="r3score"></span></div>
+    <p class="cliff">Her phone buzzed. It was a message from her brother…</p>
+    <textarea data-save="end" id="end" placeholder="“Hey sis, I need to tell you something…”" style="min-height:110px"></textarea>
+    <div class="vocab-chips" id="chips"></div>
+    <div class="count" id="vocabCount"></div>
+  </section>
+
+  <div data-lv="b">
+  <div class="lesson-divider"><small>Main lesson · B1/B2 · 60 min</small>Festive canapés</div>
+
+  <!-- ===== Main lesson: Festive canapés ===== -->
+  <div class="tnote">
+    <b>Main lesson: Festive canapés (B1/B2 speaking, 60 min).</b> In 60 minutes, adult learners agree a three-canapé party menu and learn to say the words that usually trip people up, starting with <i>canapé</i> itself.<br><br>
+    <b>Skills aim (main):</b> by the end, learners will have practised speaking for fluency by negotiating a party menu in small groups and reaching one shared decision in 12 minutes.<br>
+    <b>Language aim (supporting):</b> by the end, learners will be better able to say six food words from the article with correct stress and sounds, and to suggest a swap with <i>How about … instead of …?</i><br>
+    <b>How you will know:</b> each group has a final menu and a reason for it (skills). Most learners say canapé, prosciutto and courgette clearly without a prompt during the task (language).<br>
+    <b>Materials:</b> the Happiful article, the secret cards in Stage 5, and pictures of a mosquito, a net, a sofa and a canapé (Stage 2).<br><br>
+    <b>Miro board:</b> the revision and the whole lesson as an interactive board for online classes: <a href="https://miro.com/app/board/uXjVEBtN114=/" target="_blank" rel="noopener">open the board</a>.<br><br>
+    <b>Teaching one-to-one:</b> Stage 3: the learner reads two recipes and you read one. Stage 6: the learner is the host and takes cards A and C; you take card B. Keep your turns short and let the learner lead the decision. Stage 7: the learner presents the menu as a 1-minute voice message to a guest.
+  </div>
+
+  <!-- Stage 1 -->
+  <section class="stage" id="s1" data-title="Lead-in">
+    <div class="stage-head"><h2><span class="kicker">Stage 1</span>Lead-in</h2><span class="tmeta">5 min · pairs, then class</span></div>
+    <div class="tnote"><b>Aim:</b> raise interest and get everyone talking. Show the two pictures. Pairs discuss, then take two or three answers. Respond to the ideas, not the grammar.</div>
+    <div class="pics">
+      <figure><a href="img/pear-prosciutto.jpg" target="_blank"><img src="img/pear-prosciutto.jpg" alt="A canapé of pear slices wrapped in prosciutto on a cocktail stick, with salad leaves on a dark wooden table." loading="lazy" style="object-position:60% 60%"></a><figcaption>pear and prosciutto</figcaption></figure>
+      <figure><a href="img/red-caviar-sandwich.jpg" target="_blank"><img src="img/red-caviar-sandwich.jpg" alt="Collage on a red background: a 1950s film star holds two slices of bread with butter and red caviar above her head. Text: Red caviar sandwich." loading="lazy" style="object-position:center 35%"></a><figcaption>red caviar sandwich</figcaption></figure>
+    </div>
+    <h3>Talk about it</h3>
+    <ol class="q">
+      <li>Look at the pictures. Which would you eat first? Which one is more “festive” where you’re from?</li>
+      <li>What food disappears first at a party?</li>
+      <li>What do you always avoid, and why?</li>
+    </ol>
+  </section>
+
+  <!-- Stage 2 -->
+  <section class="stage" id="s2" data-title="Canapé story">
+    <div class="stage-head"><h2><span class="kicker">Stage 2</span>The story of <i>canapé</i></h2><span class="tmeta">6 min · pairs, then class</span></div>
+    <div class="tnote"><b>Aim:</b> fix the sound and meaning of the key word. Show the four pictures and say that one word connects them all. Pairs invent the connection (2 min). Hear two theories, then open “The real story” and tell it in under a minute. Then write <i>canapé</i> and <i>canopy</i>: say one, learners point to the word they hear; then they test each other in pairs.<br>
+      <b>Pronunciation link:</b> canopy /ˈkænəpi/ and canapé /ˈkænəpeɪ/ are cousins: only the last vowel changes. Some dictionaries also list canapé ending in /i/; teach /eɪ/.<br>
+      <b>For Ukrainian speakers:</b> канапа (sofa) and канапе (snack) belong to the same family. The stress falls at the end in канапе́ but at the start in English.</div>
+    <div class="pics4">
+      <figure><span>🦟</span><figcaption>a mosquito</figcaption></figure>
+      <figure><span>🥅</span><figcaption>a net</figcaption></figure>
+      <figure><span>🛋️</span><figcaption>a sofa</figcaption></figure>
+      <figure><span>🥪</span><figcaption>a canapé</figcaption></figure>
+    </div>
+    <h3>Task 1 · One word connects them all. How? <span class="timer" data-secs="120"><span>2:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">With a partner, invent the connection between the four pictures.</p>
+    <textarea data-save="theory" placeholder="Our theory: …" style="min-height:58px"></textarea>
+    <details class="reveal">
+      <summary>The real story</summary>
+      <p>A canapé is, word for word, a <b>sofa</b>: the topping sits on the bread as a guest sits on a couch.</p>
+      <ol class="q">
+        <li><b>Mosquito.</b> Ancient Greek <i>kōnōps</i> meant “mosquito”.</li>
+        <li><b>Net.</b> A <i>kōnōpeion</i> was a couch with a mosquito net. Latin borrowed it as <i>conopeum</i>.</li>
+        <li><b>Sofa.</b> French kept the furniture: <i>canapé</i> still means “sofa”. English kept the cover: <i>canopy</i>.</li>
+        <li><b>Snack.</b> French cooks gave the sofa’s name to a small piece of bread with a topping, and English borrowed it.</li>
+      </ol>
+    </details>
+    <h3>Task 2 · canapé or canopy?</h3>
+    <p class="instr">Your teacher says one word. Point to the word you hear. Then test your partner.</p>
+    <div class="pair">
+      <div><b>canapé</b><span>/ˈkænəpeɪ/ · ends like <i>day</i></span></div>
+      <div><b>canopy</b><span>/ˈkænəpi/ · ends like <i>tea</i></span></div>
+    </div>
+  </section>
+
+  <!-- Stage 3 -->
+  <section class="stage" id="s3" data-title="Recipe jigsaw">
+    <div class="stage-head"><h2><span class="kicker">Stage 3</span>Recipe jigsaw</h2><span class="tmeta">7 min · solo, then threes</span></div>
+    <div class="tnote"><b>Aim:</b> give learners ideas for the task. In threes, each learner reads one recipe (2 min) and notes the main ingredients, the cooking time and one possible swap. Then they close the article and tell their group about their recipe from memory. Ask the class: which is quickest? Which needs no oven?<br>
+      Keep other article words, such as <i>puff pastry</i> and <i>fig</i>, for recognition only: point to a picture and move on.</div>
+    <div class="article-card">
+      <div class="pub">Happiful · Food &amp; drink</div>
+      <div class="atitle">Christmas canapés: three festive recipes</div>
+      <a class="btn" href="https://happiful.com/christmas-canapes-three-festive-recipes" target="_blank" rel="noopener">Open the article &rarr;</a>
+    </div>
+    <h3>Task 3 · Read your recipe <span class="timer" data-secs="120"><span>2:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">Choose your recipe. Find the main ingredients, the cooking time and one possible swap. Then close the article and tell your group.</p>
+    <div class="recipe-pick">
+      <label><input type="radio" name="recipe" value="0" data-save-radio="recipe"> A · Pear, camembert and prosciutto wraps</label>
+      <label><input type="radio" name="recipe" value="1" data-save-radio="recipe"> B · Fig and goat’s cheese puffs</label>
+      <label><input type="radio" name="recipe" value="2" data-save-radio="recipe"> C · Salmon and cream cheese lettuce cups</label>
+    </div>
+    <div class="budget">
+      <div class="guide-tip"><b style="color:var(--red)">Main ingredients</b><input type="text" data-save="j1" style="margin-top:6px"></div>
+      <div class="guide-tip"><b style="color:var(--red)">Cooking time</b><input type="text" data-save="j2" style="margin-top:6px"></div>
+      <div class="guide-tip"><b style="color:var(--red)">Makes how many?</b><input type="text" data-save="j3" style="margin-top:6px"></div>
+      <div class="guide-tip"><b style="color:var(--red)">One possible swap</b><input type="text" data-save="j4" style="margin-top:6px"></div>
+    </div>
+    <h3>Task 4 · Ask the group</h3>
+    <div class="match" id="t4"></div>
+    <div class="btns"><button class="btn" data-check="t4">Check</button><span class="score" id="t4score"></span></div>
+  </section>
+
+  <!-- Stage 4 -->
+  <section class="stage" id="s4" data-title="Useful language">
+    <div class="stage-head"><h2><span class="kicker">Stage 4</span>Useful language</h2><span class="tmeta">12 min · class, pairs</span></div>
+    <div class="tnote"><b>Aim:</b> clarify and drill seven items, pronunciation first.<br>
+      <b>Find the stress (3 min).</b> Say the six words. Pairs sort them by stressed syllable (four on the first, two on the second).<br>
+      <b>Find the trap (2 min).</b> Pairs circle the letters that do not sound the way they look, such as the t in camembert.<br>
+      <b>Drill (4 min).</b> Choral, then individual. Back-chain the hard ones: <i>tto, sciutto, prosciutto</i>. Move from the word to a short phrase.<br>
+      <b>Model the phrase (3 min).</b> Briefly suggest one swap of your own for a recipe, speaking naturally. Elicit the phrase, check meaning and form, then let pairs suggest quick swaps using the words.<br><br>
+      <b>CCQs:</b> savoury: Is chocolate cake savoury? (No.) Is cheese? (Yes.) · courgette: Is it a fruit or a vegetable in the kitchen? (A vegetable.) What colour is it? (Usually green.) · horseradish: Is it mild or strong? (Strong.) Do you eat a lot or a little? (A little.) · prosciutto: Can a vegetarian eat it? (No, it is ham.) · How about …?: Is the decision final? (No, it is a suggestion.)</div>
+    <h3>Task 5 · Find the stress</h3>
+    <p class="instr">Listen to your teacher. Which syllable is stressed?</p>
+    <div class="match" id="t5"></div>
+    <div class="btns"><button class="btn" data-check="t5">Check</button><span class="score" id="t5score"></span></div>
+
+    <h3>Task 6 · Find the trap</h3>
+    <p class="instr">Which letters don’t sound the way they look? Discuss with a partner, then click to see.</p>
+    <div class="table-scroll">
+      <table class="mfp">
+        <thead><tr><th>Word</th><th>Stress</th><th>Say it</th><th class="teach-col">Likely slip</th><th>The trick</th></tr></thead>
+        <tbody id="mfp"></tbody>
+      </table>
+    </div>
+
+    <h3>Task 7 · How about … instead of …?</h3>
+    <div class="rule">
+      <b class="h">Suggesting a swap</b>
+      How about <b>courgette</b> instead of <b>prosciutto</b>? (noun) · How about <b>using</b> vegan cheese instead of <b>buying</b> camembert? (-ing)<br>
+      Not <s>How about to use …?</s> · Not <s>instead prosciutto</s>: always <b>instead of</b>.<br>
+      Say it: How a<b>BOUT</b> … in<b>STEAD</b> of … /haʊ əˈbaʊt … ɪnˈsted əv/
+    </div>
+    <p class="instr">Choose the correct option.</p>
+    <div class="match" id="t7"></div>
+    <div class="btns"><button class="btn" data-check="t7">Check</button><span class="score" id="t7score"></span></div>
+    <p class="instr" style="margin-top:14px">Now suggest a quick swap to your partner for one of the recipes.</p>
+    <input type="text" data-save="swap" placeholder="How about … instead of …?">
+  </section>
+
+  <!-- Stage 5 -->
+  <section class="stage" id="s5" data-title="Preparation">
+    <div class="stage-head"><h2><span class="kicker">Stage 5</span>Preparation</h2><span class="tmeta">4 min · solo</span></div>
+    <div class="tnote"><b>Aim:</b> give thinking time before speaking. Set up the task and give each learner one secret card (each opens their own letter on their device, or cut the cards out). ICQs: <i>How many canapés? How many minutes? Can you show your card?</i> Learners think alone and note key words only: no full sentences, so nobody reads aloud later.</div>
+    <div class="handout">
+      <b>The menu meeting.</b> Your group is hosting a festive party for <b>12 guests</b>. You have <b>12 minutes</b> to agree one menu. Decide together:
+      <ol>
+        <li><b>Three canapés:</b> two from the article (you can change them) and one you invent.</li>
+        <li>Which one you <b>serve first</b>, and why.</li>
+      </ol>
+      Each of you has a secret card. Tell the group about your problem, but <b>do not show the card</b>. The final menu must work for all three cards.
+    </div>
+    <h3>Your secret card</h3>
+    <p class="instr">Open only <b>your</b> letter.</p>
+    <div class="cards">
+      <details class="card"><summary>Card A</summary><b>The guest list</b><ul><li>One vegan guest</li><li>One vegetarian guest</li><li>Both need something to eat</li></ul></details>
+      <details class="card"><summary>Card B</summary><b>The kitchen</b><ul><li>Oven free for 20 minutes only</li><li>One oven, one temperature at a time</li><li>No cooking after guests arrive</li></ul></details>
+      <details class="card"><summary>Card C</summary><b>The budget</b><ul><li>Money for one luxury ingredient</li><li>Luxuries: prosciutto, camembert, smoked salmon</li><li>Everything else is fine</li></ul></details>
+    </div>
+    <h3>My notes (key words only)</h3>
+    <textarea data-save="prep" placeholder="vegan? · oven 20 min · …" style="min-height:70px"></textarea>
+  </section>
+
+  <!-- Stage 6 -->
+  <section class="stage" id="s6" data-title="Menu meeting">
+    <div class="stage-head"><h2><span class="kicker">Stage 6</span>Freer speaking: the menu meeting</h2><span class="tmeta">12 min · threes</span></div>
+    <div class="tnote"><b>Aim:</b> speak for fluency and reach a decision. Groups of three agree the final menu. Show the timer and call out at 6 minutes and at 2 minutes. Stay out of the conversation: note good language and errors for Stage 8, and step in only if communication breaks down.<br>
+      <b>If a group finishes early:</b> the oven breaks. They have 2 minutes to change the menu.<br><br>
+      <b>What to listen for.</b> Pronunciation: stress on the wrong syllable; a spoken final t in camembert; /sk/ in prosciutto. Language: <i>How about to …</i>; <i>instead</i> without <i>of</i> before a noun; <i>more tasty / tastier</i> mix-ups. Good use worth praising: polite disagreement; asking others for their view; explaining a compromise.</div>
+    <h3>Task 8 · Agree the menu <span class="timer" data-secs="720"><span>12:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">Talk, don’t write sentences: key words only in the table.</p>
+    <div class="table-scroll">
+      <table class="menu">
+        <thead><tr><th></th><th>Canapé</th><th>Main ingredients</th><th>Our change</th><th>Who can eat it?</th></tr></thead>
+        <tbody id="menu"></tbody>
+      </table>
+    </div>
+    <div class="serve">We serve first: <input type="text" data-save="first"> because: <input type="text" data-save="because"></div>
+  </section>
+
+  <!-- Stage 7 -->
+  <section class="stage" id="s7" data-title="Report & vote">
+    <div class="stage-head"><h2><span class="kicker">Stage 7</span>Report and vote</h2><span class="tmeta">5 min · class</span></div>
+    <div class="tnote"><b>Aim:</b> respond to what learners said. One person per group presents the menu and the hardest compromise, in under a minute. Everyone votes for the party they would go to, but not their own. Give feedback on ideas first.</div>
+    <h3>Present your menu <span class="timer" data-secs="60"><span>1:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">Our menu is … · The hardest compromise was … · We decided to … instead of …</p>
+    <input type="text" data-save="vote" placeholder="I’d go to … ’s party because …">
+  </section>
+
+  <!-- Stage 8 -->
+  <section class="stage" id="s8" data-title="Error correction">
+    <div class="stage-head"><h2><span class="kicker">Stage 8</span>Delayed error correction</h2><span class="tmeta">9 min · pairs, class</span></div>
+    <div class="tnote"><b>Aim:</b> improve accuracy after the task.<br>
+      <b>Board it (1 min).</b> Write up six anonymous items: two good phrases, two pronunciation slips and two grammar or word-choice errors.<br>
+      <b>Fix it (3 min).</b> Pairs decide which are correct and repair the rest.<br>
+      <b>Check and drill (3 min).</b> Elicit corrections, mark the stress and drill the pronunciation items.<br>
+      <b>Say it again (2 min).</b> New pairs recommend one canapé from their menu, using at least one corrected item.</div>
+    <h3>Correct or not? Fix it</h3>
+    <textarea data-save="fb" placeholder="Write the six sentences from the board here and fix the wrong ones…" style="min-height:110px"></textarea>
+    <h3>Say it again <span class="timer" data-secs="120"><span>2:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">With a new partner, recommend one canapé from your menu. Use at least one corrected item.</p>
+  </section>
+
+  </div>
+
+  <!-- ===== C1 lesson: Festive canapés ===== -->
+  <div data-lv="c1">
+  <div class="lesson-divider"><small>Main lesson · C1 · 60 min</small>Festive canapés</div>
+  <div class="tnote">
+    <b>Main lesson: Festive canapés (C1 speaking, 60 min).</b> Adult learners negotiate a catering brief with clashing interests, and learn to say borrowed food words naturally in fast speech.<br><br>
+    <b>Skills aim (main):</b> by the end, learners will have practised negotiating in a small group: defending a priority, giving ground and reaching one shared decision in 14 minutes.<br>
+    <b>Language aim (supporting):</b> by the end, learners will be better able to say five borrowed food words smoothly in connected speech, and to soften disagreement with two phrases and the right intonation.<br>
+    <b>How you will know:</b> each group agrees a menu and can justify what it gave up (skills). Borrowed words come out without a pause or a change of accent, and disagreement sounds polite (language).<br>
+    <b>Materials:</b> the Happiful article, the secret cards in Stage 5, and the three word origins (Stage 2).<br><br>
+    <b>Miro board:</b> <a href="https://miro.com/app/board/uXjVEBtN114=/" target="_blank" rel="noopener">open the board</a> (C1 frames are in the bottom rows).<br><br>
+    <b>Teaching one-to-one:</b> Stage 3: the learner reads two recipes and you read one. Stage 6: the learner takes cards A and C and chairs the meeting; you take card B. Resist a little, then give ground when the argument is good. Stage 7: the learner pitches for a minute and you ask two difficult questions.
+  </div>
+
+  <!-- C1 Stage 1 -->
+  <section class="stage" id="c1s1" data-title="Lead-in">
+    <div class="stage-head"><h2><span class="kicker">Stage 1</span>Lead-in</h2><span class="tmeta">5 min · pairs, then class</span></div>
+    <div class="tnote"><b>Aim:</b> get opinions flowing. Pairs discuss, then take two opposing views and let the class react. Respond to the ideas, not the grammar.</div>
+    <div class="pics">
+      <figure><a href="img/pear-prosciutto.jpg" target="_blank"><img src="img/pear-prosciutto.jpg" alt="A canapé of pear slices wrapped in prosciutto on a cocktail stick, with salad leaves on a dark wooden table." loading="lazy" style="object-position:60% 60%"></a><figcaption>pear and prosciutto</figcaption></figure>
+      <figure><a href="img/red-caviar-sandwich.jpg" target="_blank"><img src="img/red-caviar-sandwich.jpg" alt="Collage on a red background: a 1950s film star holds two slices of bread with butter and red caviar above her head. Text: Red caviar sandwich." loading="lazy" style="object-position:center 35%"></a><figcaption>red caviar sandwich</figcaption></figure>
+    </div>
+    <h3>Talk about it</h3>
+    <ol class="q">
+      <li>What does the food at a work party say about the company?</li>
+      <li>Is it pretentious to pronounce foreign food words the original way?</li>
+      <li>Which of the two pictures would impress your clients more? Why?</li>
+    </ol>
+  </section>
+
+  <!-- C1 Stage 2 -->
+  <section class="stage" id="c1s2" data-title="Word stories">
+    <div class="stage-head"><h2><span class="kicker">Stage 2</span>Word stories</h2><span class="tmeta">7 min · threes, then class</span></div>
+    <div class="tnote"><b>Aim:</b> explore the origin and sound of borrowed words. Threes match the words to the meanings and explain how each meaning became a food (3 min). Tell the real stories briefly (open “The real stories”). Then say <i>canopy</i> or <i>canapé</i>; learners show which one they heard.<br>
+      <b>Pronunciation link:</b> canopy /ˈkænəpi/ and canapé /ˈkænəpeɪ/ differ only in the last vowel. Some dictionaries also list canapé ending in /i/, which makes the two identical.<br>
+      <b>For Ukrainian speakers:</b> канапа (sofa) and канапе (snack) belong to the same family, but English moves the stress to the first syllable.</div>
+    <h3>Task 1 · Each word hides a picture <span class="timer" data-secs="180"><span>3:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">Match each word to its original meaning. Then explain how that meaning became a food.</p>
+    <div class="match" id="c1t1"></div>
+    <div class="btns"><button class="btn" data-check="c1t1">Check</button><span class="score" id="c1t1score"></span></div>
+    <textarea data-save="c1theory" placeholder="We think a canapé is called that because…" style="min-height:58px;margin-top:12px"></textarea>
+    <details class="reveal">
+      <summary>The real stories</summary>
+      <p><b>Canapé: the sofa.</b> Greek <i>kōnōps</i> (“mosquito”) gave <i>kōnōpeion</i>, a couch with a mosquito net. French kept the couch, so <i>canapé</i> still means “sofa”. English kept the net as <i>canopy</i>, then later borrowed <i>canapé</i> for the snack: the topping sits on its bread like a guest on a sofa.</p>
+      <p><b>Hors d’oeuvre: outside the work.</b> In French it is literally “outside the work”, meaning apart from the main meal. <i>Oeuvre</i> is the same word English uses for an artist’s body of work.</p>
+      <p><b>Prosciutto: dried out.</b> Dictionaries agree on the idea of drying but not on the route. One traces it to a Latin word meaning “all dried up”; another reads it as “dried beforehand”.</p>
+    </details>
+    <h3>canapé or canopy?</h3>
+    <div class="pair">
+      <div><b>canapé</b><span>/ˈkænəpeɪ/</span></div>
+      <div><b>canopy</b><span>/ˈkænəpi/</span></div>
+    </div>
+  </section>
+
+  <!-- C1 Stage 3 -->
+  <section class="stage" id="c1s3" data-title="Recipe jigsaw">
+    <div class="stage-head"><h2><span class="kicker">Stage 3</span>Recipe jigsaw</h2><span class="tmeta">6 min · solo, then threes</span></div>
+    <div class="tnote"><b>Aim:</b> gather ideas and judge them critically. Each learner reads one recipe and its nutrition tip (2 min). They close the article and tell their group what the tip changes and what the dish loses as a result. Ask the class: after the swaps, is it still the same dish?</div>
+    <div class="article-card">
+      <div class="pub">Happiful · Food &amp; drink</div>
+      <div class="atitle">Christmas canapés: three festive recipes</div>
+      <a class="btn" href="https://happiful.com/christmas-canapes-three-festive-recipes" target="_blank" rel="noopener">Open the article &rarr;</a>
+    </div>
+    <h3>Task 2 · Read your recipe and its tip <span class="timer" data-secs="120"><span>2:00</span><button type="button">Start</button></span></h3>
+    <div class="recipe-pick">
+      <label><input type="radio" name="c1recipe" value="0" data-save-radio="c1recipe"> A · Pear, camembert and prosciutto wraps</label>
+      <label><input type="radio" name="c1recipe" value="1" data-save-radio="c1recipe"> B · Fig and goat’s cheese puffs</label>
+      <label><input type="radio" name="c1recipe" value="2" data-save-radio="c1recipe"> C · Salmon and cream cheese lettuce cups</label>
+    </div>
+    <div class="budget">
+      <div class="guide-tip"><b style="color:var(--red)">What the tip changes</b><input type="text" data-save="c1j1" style="margin-top:6px"></div>
+      <div class="guide-tip"><b style="color:var(--red)">What the dish loses</b><input type="text" data-save="c1j2" style="margin-top:6px"></div>
+    </div>
+    <p class="instr" style="margin-top:12px"><b>Discuss:</b> after the swaps, is it still the same dish?</p>
+    <h3>Task 3 · Facts you’ll need later</h3>
+    <div class="match" id="c1t3"></div>
+    <div class="btns"><button class="btn" data-check="c1t3">Check</button><span class="score" id="c1t3score"></span></div>
+  </section>
+
+  <!-- C1 Stage 4 -->
+  <section class="stage" id="c1s4" data-title="Useful language">
+    <div class="stage-head"><h2><span class="kicker">Stage 4</span>Useful language</h2><span class="tmeta">11 min · class, pairs</span></div>
+    <div class="tnote"><b>Aim:</b> clarify and drill seven items, pronunciation first.<br>
+      <b>Predict (2 min).</b> Pairs mark the stress and cross out silent letters in the five food items before they hear them (Task 4).<br>
+      <b>Listen and adjust (2 min).</b> Say each item twice, in a short phrase. Pairs correct their marks.<br>
+      <b>Drill in speech (4 min).</b> Build from the word to a phrase to a full thought at natural speed. Listen for pauses before the borrowed word.<br>
+      <b>Phrases and tone (3 min).</b> Disagree with a learner’s idea twice, once flat and once with a fall-rise. Ask which one keeps the friendship. Elicit both phrases, check form, then let pairs politely reject each other’s party ideas.<br><br>
+      <b>CCQs:</b> canapé and hors d’oeuvre: Which is the wider category? (Hors d’oeuvre.) Which usually has a small base and is eaten in one or two bites? (Canapé.) · a dollop of: Is it measured exactly? (No.) Is the food soft or solid? (Soft, such as cream.) · I’d be inclined to …: Is this stronger or softer than <i>I want to</i>? (Softer.) · I can see the appeal, but …: Does the speaker agree? (No, but they respect the idea.)<br>
+      <i>Hors d’oeuvre</i> is not in the article: it is here because it is the natural partner of <i>canapé</i> at this level.</div>
+    <h3>Task 4 · Predict the stress</h3>
+    <p class="instr">Choose the stress pattern you expect. Then listen to your teacher and adjust.</p>
+    <div class="match" id="c1t4"></div>
+    <div class="btns"><button class="btn" data-check="c1t4">Check</button><span class="score" id="c1t4score"></span></div>
+    <h3>Task 5 · Say it smoothly</h3>
+    <p class="instr">Look at the sounds. Click to see the trick.</p>
+    <div class="table-scroll">
+      <table class="mfp">
+        <thead><tr><th>Item</th><th>Stress</th><th>Say it</th><th class="teach-col">Likely slip</th><th>The trick</th></tr></thead>
+        <tbody id="c1mfp"></tbody>
+      </table>
+    </div>
+    <h3>Task 6 · Disagree, but keep the friendship</h3>
+    <div class="rule">
+      <b class="h">Softening disagreement</b>
+      <b>I can see the appeal, but</b> we’d go over budget. · <b>I’d be inclined to</b> keep the salmon. (+ base verb)<br>
+      Not <s>I’m inclined for salmon</s> · Not <i>No, it’s impossible.</i> (blunt)<br>
+      <b>Tone:</b> fall then rise on ap<b>PEAL</b>, then pause. A flat or falling tone sounds dismissive.
+    </div>
+    <p class="instr">Choose the more natural, diplomatic option.</p>
+    <div class="match" id="c1t6"></div>
+    <div class="btns"><button class="btn" data-check="c1t6">Check</button><span class="score" id="c1t6score"></span></div>
+    <p class="instr" style="margin-top:14px">Now politely reject your partner’s party idea.</p>
+    <input type="text" data-save="c1reject" placeholder="I can see the appeal, but…">
+  </section>
+
+  <!-- C1 Stage 5 -->
+  <section class="stage" id="c1s5" data-title="Preparation">
+    <div class="stage-head"><h2><span class="kicker">Stage 5</span>Preparation</h2><span class="tmeta">4 min · solo</span></div>
+    <div class="tnote"><b>Aim:</b> plan priorities and concessions. Set up the brief and give each learner one secret card. ICQs: <i>How many canapés? How many are your own invention? What must you decide besides the menu?</i> Learners plan alone: what will they defend, and what can they trade? Key words only, no full sentences.</div>
+    <div class="handout">
+      <b>The catering brief.</b> Your company is hosting a festive reception for <b>60 clients and staff</b>. You have <b>14 minutes</b> to agree the food. Decide together:
+      <ol>
+        <li><b>Three canapés:</b> two adapted from the article and one you invent.</li>
+        <li>The <b>order</b> you serve them in, and why.</li>
+        <li><b>Whose wish you are giving up</b>, and how you will explain it to that person.</li>
+      </ol>
+      Each of you has a secret card. Share your concerns in your own words, but <b>do not show the card</b>. Every <b>must</b> has to be met; the <b>wishes</b> are open to negotiation.
+    </div>
+    <h3>Your secret card</h3>
+    <p class="instr">Open only <b>your</b> letter.</p>
+    <div class="cards">
+      <details class="card"><summary>Card A</summary><b>Head chef</b><ul><li><b>Must:</b> one oven temperature all evening</li><li><b>Wish:</b> the pear wraps exactly as in the recipe</li><li><b>Can trade:</b> the serving order</li></ul></details>
+      <details class="card"><summary>Card B</summary><b>Finance manager</b><ul><li><b>Must:</b> one luxury ingredient at most: prosciutto, camembert or smoked salmon</li><li><b>Wish:</b> smoked salmon, because the directors loved it last year</li><li><b>Can trade:</b> the invented canapé</li></ul></details>
+      <details class="card"><summary>Card C</summary><b>Events manager</b><ul><li><b>Must:</b> two vegan canapés and one with meat or fish</li><li><b>Wish:</b> every canapé looks indulgent, never “healthy”</li><li><b>Can trade:</b> the name of each dish</li></ul></details>
+    </div>
+    <div class="budget" style="margin-top:12px">
+      <div class="guide-tip"><b style="color:var(--red)">I will defend</b><input type="text" data-save="c1def" style="margin-top:6px"></div>
+      <div class="guide-tip"><b style="color:var(--red)">I can trade</b><input type="text" data-save="c1trade" style="margin-top:6px"></div>
+    </div>
+  </section>
+
+  <!-- C1 Stage 6 -->
+  <section class="stage" id="c1s6" data-title="Catering brief">
+    <div class="stage-head"><h2><span class="kicker">Stage 6</span>Freer speaking: the catering brief</h2><span class="tmeta">14 min · threes</span></div>
+    <div class="tnote"><b>Aim:</b> negotiate fluently and reach a decision. Show the timer and stay out of the conversation. <b>At 7 minutes</b>, announce the news (open “Breaking news”). Call out at 2 minutes left. Note good language, errors and places where a stronger word was available.<br><br>
+      <b>What to listen for.</b> Pronunciation: a pause or change of accent before borrowed words; French stress on canapé; flat tone on <i>I can see the appeal</i>. Language: <i>I’m inclined for …</i>; blunt refusals (<i>No, it’s impossible</i>); repeated <i>good, nice, very important</i>. Good use worth praising: conceding a point, then returning to it; summarising the group’s position; linking an offer to a condition.</div>
+    <h3>Task 7 · Negotiate the menu <span class="timer" data-secs="840"><span>14:00</span><button type="button">Start</button></span></h3>
+    <details class="reveal"><summary>Breaking news (7 minutes in)</summary><p><b>The smoked salmon supplier has cancelled.</b> Change your plan, or confirm it still works.</p></details>
+    <div class="table-scroll">
+      <table class="menu">
+        <thead><tr><th>Order</th><th>Canapé</th><th>What we changed</th><th>What we gained and lost</th></tr></thead>
+        <tbody id="c1menu"></tbody>
+      </table>
+    </div>
+    <div class="serve">The wish we gave up: <input type="text" data-save="c1wish"> Our reason: <input type="text" data-save="c1reason"></div>
+  </section>
+
+  <!-- C1 Stage 7 -->
+  <section class="stage" id="c1s7" data-title="Pitch">
+    <div class="stage-head"><h2><span class="kicker">Stage 7</span>Pitch and challenge</h2><span class="tmeta">5 min · class</span></div>
+    <div class="tnote"><b>Aim:</b> justify the decision and respond to questions. One person per group pitches the menu in under a minute, including who was disappointed and why. Another group asks one difficult question; the whole team may answer. The class votes for the most convincing decision, not the tastiest food.</div>
+    <h3>Pitch your menu <span class="timer" data-secs="60"><span>1:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">We’ve gone for … · We were inclined to …, but … · We know … will be disappointed, so …</p>
+    <input type="text" data-save="c1q" placeholder="Our difficult question for the other group: …">
+    <input type="text" data-save="c1vote" placeholder="The most convincing decision was … because …" style="margin-top:8px">
+  </section>
+
+  <!-- C1 Stage 8 -->
+  <section class="stage" id="c1s8" data-title="Error correction">
+    <div class="stage-head"><h2><span class="kicker">Stage 8</span>Delayed error correction</h2><span class="tmeta">8 min · pairs, class</span></div>
+    <div class="tnote"><b>Aim:</b> correct and upgrade language after the task.<br>
+      <b>Board it (1 min).</b> Write up six anonymous items: two errors, two pronunciation slips and two correct but plain sentences.<br>
+      <b>Repair and upgrade (3 min).</b> Pairs fix the errors and make the plain sentences more precise or more diplomatic.<br>
+      <b>Check and drill (2 min).</b> Compare versions, discuss differences in tone, and drill the pronunciation items.<br>
+      <b>Say it again (2 min).</b> In new pairs, learners explain their group’s hardest compromise using one upgraded item.</div>
+    <h3>Repair and upgrade</h3>
+    <textarea data-save="c1fb" placeholder="Write the six sentences from the board. Fix the errors and upgrade the plain ones…" style="min-height:110px"></textarea>
+    <h3>Say it again <span class="timer" data-secs="120"><span>2:00</span><button type="button">Start</button></span></h3>
+    <p class="instr">With a new partner, explain your group’s hardest compromise. Use one upgraded item.</p>
+  </section>
+  </div>
+
+  <details class="key" id="key">
+    <summary>Answer key</summary>
+    <dl>
+      <dt>R1</dt><dd id="keyT1"></dd>
+      <dt>R2</dt><dd id="keyT3"></dd>
+      <dt>R3</dt><dd id="keyR3"></dd>
+      <div data-lv="b">
+      <dt>Task 4 (recipe jigsaw)</dt><dd id="keyT4"></dd>
+      <dd><div class="table-scroll"><table class="mfp"><thead><tr><th>Recipe</th><th>Makes</th><th>Oven</th><th>Swap suggested in the article</th></tr></thead><tbody>
+        <tr><td>Pear, camembert and prosciutto wraps</td><td>12</td><td>10–15 min at 180°C</td><td>Courgette ribbons for prosciutto; vegan cream cheese</td></tr>
+        <tr><td>Fig and goat’s cheese puffs</td><td>16</td><td>15–20 min at 200°C</td><td>Vegan cheese or walnuts; plant-based milk</td></tr>
+        <tr><td>Salmon and cream cheese lettuce cups</td><td>12</td><td>None; chill</td><td>Avocado, with horseradish mixed into hummus</td></tr>
+      </tbody></table></div><span class="small">Temperatures are for a standard oven, not fan.</span></dd>
+      <dt>Task 5 (stress)</dt><dd id="keyT5"></dd>
+      <dt>Task 7</dt><dd id="keyT7"></dd>
+      <dt>Task 8 · why the task needs a real compromise</dt><dd>The two baked recipes need different temperatures and at least 25 minutes in total, so only one fits. The wraps use two luxury ingredients, so they need a swap to fit the budget. None of the three recipes is vegan as written.<br><b>One menu that works:</b> pear wraps with courgette and vegan cream cheese (vegan), salmon lettuce cups (the one luxury), and an invented cold canapé that a vegetarian can eat. Accept any menu that meets all three cards.</dd>
+      <dt>Sources</dt><dd>Recipes: <a href="https://happiful.com/christmas-canapes-three-festive-recipes" target="_blank" rel="noopener">Christmas canapés: three festive recipes</a>, Happiful · Etymology: <i>The Words We Use</i>, The Irish Times</dd>
+      </div>
+      <div data-lv="c1">
+      <dt>Task 1 (word stories)</dt><dd id="keyC1T1"></dd>
+      <dt>Task 3</dt><dd id="keyC1T3"></dd>
+      <dd><div class="table-scroll"><table class="mfp"><thead><tr><th>Recipe</th><th>Oven</th><th>Swap suggested in the article</th></tr></thead><tbody>
+        <tr><td>Pear, camembert and prosciutto wraps</td><td>10–15 min at 180°C</td><td>Courgette ribbons for prosciutto; vegan cream cheese</td></tr>
+        <tr><td>Fig and goat’s cheese puffs</td><td>15–20 min at 200°C</td><td>Vegan cheese or walnuts; plant-based milk</td></tr>
+        <tr><td>Salmon and cream cheese lettuce cups</td><td>None; chill</td><td>Avocado, with horseradish mixed into hummus</td></tr>
+      </tbody></table></div><span class="small">Temperatures are for a standard oven, not fan.</span></dd>
+      <dt>Task 4 (stress)</dt><dd id="keyC1T4"></dd>
+      <dt>Task 6</dt><dd id="keyC1T6"></dd>
+      <dt>Task 7 · why the task needs a real compromise</dt><dd>The wraps and the puffs bake at different temperatures, so a menu can include only one of them. The wraps as written use two luxury ingredients, so the chef’s wish always breaks the budget. None of the three recipes is vegan as written, so at least one needs a full adaptation.</dd>
+      <dt>Menus that work</dt><dd><div class="table-scroll"><table class="mfp"><thead><tr><th>Moment</th><th>Meat or fish</th><th>Vegan 1</th><th>Vegan 2</th></tr></thead><tbody>
+        <tr><td>Before the salmon news</td><td>Salmon lettuce cups</td><td>Fig puffs with vegan cheese, brushed with plant-based milk</td><td>Invented canapé</td></tr>
+        <tr><td>After the salmon news</td><td>Pear wraps with prosciutto and vegan cream cheese</td><td>Lettuce cups with avocado and horseradish hummus</td><td>Invented canapé</td></tr>
+      </tbody></table></div><span class="small">Accept any menu that meets all three musts.</span></dd>
+      <dt>Sources</dt><dd>Recipes: <a href="https://happiful.com/christmas-canapes-three-festive-recipes" target="_blank" rel="noopener">Christmas canapés: three festive recipes</a>, Happiful · Canapé: <i>The Words We Use</i>, The Irish Times · Hors d’oeuvre: Oxford Learner’s Dictionaries · Prosciutto: WordReference (Random House and Collins entries)</dd>
+      </div>
+    </dl>
+  </details>
+
+  <div class="finish">
+    <a class="btn" href="../#day-4">Finish and mark day 4 as done</a>
+    <p class="small">Your answers are saved on this device. <button class="linkbtn" id="clearAll" type="button">Clear my answers</button></p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const KEY = "advent-day4-v3";
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { st = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const norm = s => (s || "").toLowerCase().replace(/[’']/g, "'").replace(/[‐‑–—]/g, "-").replace(/[^a-z'\- ]/g, " ").replace(/\s+/g, " ").trim();
+  const inp = (id, extra = "") => `<input type="text" id="${id}" data-save="${id}" autocomplete="off" autocapitalize="off" spellcheck="false"${extra}>`;
+
+  // ---------- teacher mode ----------
+  const tm = $("teacherMode");
+  tm.checked = !!st.teacher;
+  document.body.classList.toggle("teacher", tm.checked);
+  tm.addEventListener("change", () => { st.teacher = tm.checked; document.body.classList.toggle("teacher", tm.checked); save(); });
+
+  // ---------- level ----------
+  let lvl = (new URLSearchParams(location.search).get("level") || "").toLowerCase();
+  if (["b1", "b2", "b"].includes(lvl)) lvl = "b";
+  if (!["b", "c1"].includes(lvl)) { try { lvl = localStorage.getItem("advent-day4-level"); } catch {} }
+  if (!["b", "c1"].includes(lvl)) lvl = "b";
+  try { localStorage.setItem("advent-day4-level", lvl); } catch {}
+  document.body.classList.add("lvl-" + lvl);
+  document.querySelectorAll(".levels a").forEach(a => a.classList.toggle("on", a.dataset.l === lvl));
+  const shown = el => { const w = el.closest("[data-lv]"); return !w || w.dataset.lv.split(" ").includes(lvl); };
+
+  // ---------- stage nav ----------
+  const nav = $("stagesNav");
+  Array.from(document.querySelectorAll("section.stage")).filter(shown).forEach((s, i) => {
+    const a = document.createElement("a");
+    a.href = "#" + s.id; a.textContent = s.id === "rev" ? s.dataset.title : `${i} · ${s.dataset.title}`; a.id = "nav-" + s.id;
+    nav.appendChild(a);
+  });
+  const markStage = (sid) => { st.stages = st.stages || {}; st.stages[sid] = true; save(); paintNav(); };
+  const paintNav = () => document.querySelectorAll(".stages-nav a").forEach(a => a.classList.toggle("done", !!(st.stages || {})[a.id.slice(4)]));
+
+  // ---------- R1: missing word ----------
+  const T1 = [
+    ["have your heart", "on", "set"],
+    ["I could do", "a new scarf.", "with"],
+    ["I’m", "to see the Christmas lights!", "dying"],
+    ["I wouldn’t say", "to a hot chocolate.", "no"],
+    ["", "thinking", "wishful"],
+    ["when December rolls", "", "around"],
+    ["a high-", "savings account", "yield"],
+    ["be your best", "self", "financial"],
+  ];
+  $("t1").innerHTML = T1.map(([a, b], i) => `<li>${esc(a)} ${inp("t1-" + i)} ${esc(b)}</li>`).join("");
+  $("keyT1").textContent = T1.map((x, i) => `${i + 1} ${x[2]}`).join(" · ");
+
+  // ---------- R2: choose the form ----------
+  const T3 = [
+    ["I could do with", ["a long holiday", "to have a long holiday"], 0],
+    ["My niece has her heart set on", ["to get a puppy", "getting a puppy"], 1],
+    ["I’m dying", ["to try the mulled wine", "trying the mulled wine"], 0],
+    ["I wouldn’t say no to", ["spend Christmas in the mountains", "spending Christmas in the mountains"], 1],
+    ["Last year our spending", ["got out of hand", "got out of the hand"], 0],
+    ["He keeps", ["to drop hints about a watch", "dropping hints about a watch"], 1],
+  ];
+  $("t3").innerHTML = T3.map(([q, opts], i) => `
+    <div class="match-row half"><label for="t3-${i}"><b>${i + 1}.</b> ${esc(q)} …</label>
+      <select id="t3-${i}" data-save="t3-${i}"><option value="">choose…</option>${opts.map((o, j) => `<option value="${j}">… ${esc(o)}</option>`).join("")}</select>
+    </div>`).join("");
+  $("keyT3").textContent = T3.map((x, i) => `${i + 1} ${x[1][x[2]]}`).join(" · ");
+
+  // ---------- R3: story gap-fill ----------
+  const BANK = ["roughly spend", "impulse buy", "clutter", "savings pot", "have your heart set on", "drop hints", "a far cry from", "get out of hand"];
+  const STORY = [
+    "Last Christmas Mia [[roughly spent|spent roughly]] £600 on presents. Most of them were [[impulse buys]] that quickly turned into [[clutter]]. So this year she started a Christmas [[savings pot]] in January.",
+    "Then came November. Her brother had his [[heart set on]] a new games console, and her best friend kept [[dropping hints]] about a designer bag. On Black Friday, her basket was soon [[a far cry from]] her plan. Things were starting to [[get out of hand]]…",
+  ];
+  const T5 = [];
+  $("bank").innerHTML = BANK.map(w => `<span>${esc(w)}</span>`).join("");
+  $("story").innerHTML = STORY.map(p => "<p>" + esc(p).replace(/\[\[(.+?)\]\]/g, (_, a) => {
+    const i = T5.length; T5.push(a.split("|"));
+    return `<span class="n">${i + 1}</span>${inp("r3-" + i, ` aria-label="gap ${i + 1}"`)}`;
+  }) + "</p>").join("");
+  $("keyR3").textContent = T5.map((a, i) => `${i + 1} ${a[0]}`).join(" · ");
+
+  // ---------- chips for the ending ----------
+  const CHUNKS = [
+    ["could do with"], ["dying to"], ["say no to"], ["wishful thinking"], ["eye on"], ["heart set on"],
+    ["long-lasting", "long lasting"], ["overconsumption"], ["hot take"], ["financial self"],
+    ["rolls around", "rolled around", "roll around"], ["high-yield", "high yield"], ["impulse buy"], ["out of hand"],
+  ];
+  $("chips").innerHTML = CHUNKS.map((v, i) => `<span class="chip" data-i="${i}">${esc(v[0])}</span>`).join("");
+  const countVocab = () => {
+    const txt = norm($("end").value);
+    let n = 0;
+    document.querySelectorAll("#chips .chip").forEach(c => { const used = CHUNKS[c.dataset.i].some(w => txt.includes(norm(w))); c.classList.toggle("used", used); n += used; });
+    $("vocabCount").textContent = `${n} chunks used${n >= 2 ? " ✓" : " (aim for 2+)"}`;
+    if (n >= 2) markStage("rev");
+  };
+
+  // ========== Main lesson: Festive canapés ==========
+  const sel = (id, opts) => `<select id="${id}" data-save="${id}"><option value="">choose…</option>${opts.map((o, j) => `<option value="${j}">${esc(o)}</option>`).join("")}</select>`;
+  const RECIPES = ["A · Pear wraps", "B · Fig puffs", "C · Salmon lettuce cups"];
+  const T4 = [["Which recipe needs no oven?", 2], ["Which recipe makes the most canapés (16)?", 1], ["Which recipe uses two luxury ingredients?", 0], ["Which recipe has the hottest oven (200°C)?", 1]];
+  $("t4").innerHTML = T4.map(([q], i) => `<div class="match-row wide"><label for="t4-${i}"><b>${i + 1}.</b> ${esc(q)}</label>${sel("t4-" + i, RECIPES)}</div>`).join("");
+
+  const WORDS = [
+    ["canapé", "CA-na-pé", "/ˈkænəpeɪ/", "Stress on the last syllable; “ca-NAPE”", "The final é rhymes with <i>day</i>; the middle a is a tiny /ə/", 0],
+    ["camembert", "CA-mem-bert", "/ˈkæməmbeə/", "Saying the final t", "It ends like <i>bear</i>", 0],
+    ["prosciutto", "pro-SCIU-tto", "/prəˈʃuːtəʊ/", "/sk/ or /stʃ/ in the middle", "Hide a <i>shoe</i> in the word", 1],
+    ["courgette", "cour-GETTE", "/kɔːˈʒet/", "/g/ or /dʒ/ in the middle", "Use the sound in the middle of <i>vision</i>", 1],
+    ["horseradish", "HORSE-ra-dish", "/ˈhɔːsrædɪʃ/", "Two equal stresses", "Say <i>horse</i> louder and longer, then join", 0],
+    ["savoury", "SA-vou-ry", "/ˈseɪvəri/", "“SAV-oury”, like <i>have</i>", "It starts like <i>save</i>", 0],
+  ];
+  $("t5").innerHTML = WORDS.map((w, i) => `<div class="match-row wide"><label for="t5-${i}"><b>${i + 1}.</b> ${w[0]}</label>${sel("t5-" + i, ["1st syllable", "2nd syllable", "3rd syllable"])}</div>`).join("");
+  $("mfp").innerHTML = WORDS.map(w => `<tr><td>${w[0]}</td><td>${w[1]}</td><td>${w[2]}</td><td class="teach-col">${w[3]}</td><td><details class="peek"><summary>show</summary>${w[4]}</details></td></tr>`).join("")
+    + `<tr><td>How about … instead of …?</td><td>How a<b>BOUT</b> … in<b>STEAD</b> of</td><td>/haʊ əˈbaʊt … ɪnˈsted əv/</td><td class="teach-col">How about <s>to use</s> …?</td><td><details class="peek"><summary>show</summary>Add a noun or an -ing form</details></td></tr>`;
+
+  const T7 = [
+    ["How about …", ["using vegan cheese?", "to use vegan cheese?"], 0],
+    ["How about courgette …", ["instead prosciutto?", "instead of prosciutto?"], 1],
+    ["How about …", ["making the cups instead of baking the puffs?", "make the cups instead of bake the puffs?"], 0],
+    ["The lettuce cups are …", ["more tasty than the puffs.", "tastier than the puffs."], 1],
+  ];
+  $("t7").innerHTML = T7.map(([q, o], i) => `<div class="match-row half"><label for="t7-${i}"><b>${i + 1}.</b> ${esc(q)}</label>${sel("t7-" + i, o.map(x => "… " + x))}</div>`).join("");
+
+  $("menu").innerHTML = ["1.", "2.", "3. (our invention)"].map((r, i) => `<tr><td>${r}</td>${[0, 1, 2, 3].map(c => `<td><input type="text" data-save="m${i}-${c}" aria-label="row ${i + 1} column ${c + 1}"></td>`).join("")}</tr>`).join("");
+
+
+  // ========== C1 lesson ==========
+  const C1T1 = { words: ["canapé", "hors d’oeuvre", "prosciutto"], opts: ["“sofa”", "“outside the work”", "“dried out”"], key: [0, 1, 2] };
+  $("c1t1").innerHTML = C1T1.words.map((w, i) => `<div class="match-row wide"><label for="c1t1-${i}"><b>${i + 1}.</b> ${w}</label>${sel("c1t1-" + i, C1T1.opts)}</div>`).join("");
+  const C1T3 = [["Which two recipes bake at different temperatures?", ["A wraps and B puffs", "A wraps and C cups", "B puffs and C cups"], 0], ["Which recipe uses two luxury ingredients?", RECIPES, 0], ["Which recipe needs no oven?", RECIPES, 2], ["How many recipes are vegan as written?", ["none", "one", "two"], 0]];
+  $("c1t3").innerHTML = C1T3.map(([q, o], i) => `<div class="match-row wide"><label for="c1t3-${i}"><b>${i + 1}.</b> ${esc(q)}</label>${sel("c1t3-" + i, o)}</div>`).join("");
+  const C1T4 = [["canapé", ["CA-na-pé", "ca-NA-pé", "ca-na-PÉ"], 0], ["hors d’oeuvre", ["HORS d’oeuvre", "hors D’OEUVRE"], 1], ["prosciutto", ["PRO-sciutto", "pro-SCIU-tto", "prosciut-TO"], 1], ["camembert", ["CA-mem-bert", "ca-MEM-bert", "ca-mem-BERT"], 0], ["a dollop of", ["a DOLL-op of", "a doll-OP of"], 0]];
+  $("c1t4").innerHTML = C1T4.map(([w, o], i) => `<div class="match-row wide"><label for="c1t4-${i}"><b>${i + 1}.</b> ${esc(w)}</label>${sel("c1t4-" + i, o)}</div>`).join("");
+  const C1MFP = [
+    ["canapé", "CA-na-pé", "/ˈkænəpeɪ/", "French stress on the last syllable", "Stress the start; the middle a is /ə/"],
+    ["hors d’oeuvre", "hors D’OEUVRE", "/ˌɔːˈdɜːv/", "Saying the h, or three syllables", "Two beats: <i>or</i> + <i>DERV</i>, with no final r"],
+    ["prosciutto", "pro-SCIU-tto", "/prəˈʃuːtəʊ/", "/sk/ in the middle, or a full <i>pro</i>", "Hide a <i>shoe</i> in the word"],
+    ["camembert", "CA-mem-bert", "/ˈkæməmbeə/", "Saying the final t", "It ends like <i>bear</i>"],
+    ["a dollop of", "a DOLL-op of", "/ə ˈdɒləp əv/", "A full o in the second syllable", "Reduce it to /ə/ and link: <i>dolla-pof</i>"],
+    ["I’d be inclined to …", "I’d be in<b>CLINED</b> to", "/aɪd bi ɪnˈklaɪnd tə/", "Dropping ’d; <i>inclined for</i>", "Add the base verb; keep <i>to</i> weak"],
+    ["I can see the appeal, but …", "see the ap<b>PEAL</b>, but", "/ði əˈpiːl bət/", "Flat or falling tone, which sounds dismissive", "Fall then rise on <i>appeal</i>, then pause"],
+  ];
+  $("c1mfp").innerHTML = C1MFP.map(w => `<tr><td>${w[0]}</td><td>${w[1]}</td><td>${w[2]}</td><td class="teach-col">${w[3]}</td><td><details class="peek"><summary>show</summary>${w[4]}</details></td></tr>`).join("");
+  const C1T6 = [
+    ["Rejecting the salmon idea", ["No, it’s impossible.", "I can see the appeal, but it’s our one luxury."], 1],
+    ["Making a suggestion", ["I’d be inclined to drop the puffs.", "I’m inclined for dropping the puffs."], 0],
+    ["Describing the topping", ["a dollop of hummus", "a dollop hummus"], 0],
+    ["Conceding, then returning", ["Fair point. That said, we still need two vegan options.", "Good. Very important. Nice."], 0],
+  ];
+  $("c1t6").innerHTML = C1T6.map(([q, o], i) => `<div class="match-row stack"><label for="c1t6-${i}"><b>${i + 1}.</b> ${esc(q)}</label>${sel("c1t6-" + i, o)}</div>`).join("");
+  $("c1menu").innerHTML = [1, 2, 3].map(r => `<tr><td>${r}</td>${[0, 1, 2].map(c => `<td><input type="text" data-save="c1m${r}-${c}" aria-label="row ${r} column ${c + 2}"></td>`).join("")}<td><input type="text" data-save="c1m${r}-3" aria-label="row ${r} column 5"></td></tr>`).join("");
+  $("keyC1T1").textContent = "1 canapé = “sofa” · 2 hors d’oeuvre = “outside the work” · 3 prosciutto = “dried out”";
+  $("keyC1T3").textContent = C1T3.map((x, i) => `${i + 1} ${x[1][x[2]]}`).join(" · ");
+  $("keyC1T4").textContent = C1T4.map((x, i) => `${i + 1} ${x[1][x[2]]}`).join(" · ");
+  $("keyC1T6").textContent = C1T6.map((x, i) => `${i + 1} ${x[1][x[2]]}`).join(" · ");
+
+  // ---------- save / restore all inputs ----------
+  st.f = st.f || {};
+  document.querySelectorAll("[data-save]").forEach(el => {
+    const k = el.dataset.save, v = st.f[k];
+    if (v != null) el.value = v;
+    el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+      st.f[k] = el.value; save();
+      el.classList.remove("ok", "bad");
+      if (el.id === "end") countVocab();
+    });
+  });
+  paintNav(); countVocab();
+
+  // ---------- checking ----------
+  const setScore = (id, n, of) => { $(id + "score").textContent = `${n} / ${of} correct`; };
+  const checkSelects = (prefix, keys) => {
+    let n = 0;
+    keys.forEach((k, i) => { const s = $(prefix + "-" + i); const ok = s.value === String(k); n += ok; s.classList.toggle("ok", ok); s.classList.toggle("bad", !ok && s.value !== ""); });
+    return n;
+  };
+  const checkInputs = (prefix, answers) => {
+    let n = 0;
+    answers.forEach((ans, i) => {
+      const el = $(prefix + "-" + i), v = norm(el.value);
+      const ok = ans.some(a => norm(a) === v);
+      n += ok; el.classList.toggle("ok", ok); el.classList.toggle("bad", !ok && el.value.trim() !== "");
+      el.title = ok ? "" : "Answer: " + ans[0];
+    });
+    return n;
+  };
+  const checks = {
+    t1() { setScore("t1", checkInputs("t1", T1.map(x => [x[2]])), T1.length); },
+    t3() { setScore("t3", checkSelects("t3", T3.map(x => x[2])), T3.length); },
+    r3() { setScore("r3", checkInputs("r3", T5), T5.length); },
+  };
+
+  checks.t4 = () => { setScore("t4", checkSelects("t4", T4.map(x => x[1])), T4.length); markStage("s3"); };
+  checks.t5 = () => { setScore("t5", checkSelects("t5", WORDS.map(x => x[5])), WORDS.length); };
+  checks.c1t1 = () => { setScore("c1t1", checkSelects("c1t1", C1T1.key), 3); markStage("c1s2"); };
+  checks.c1t3 = () => { setScore("c1t3", checkSelects("c1t3", C1T3.map(x => x[2])), C1T3.length); markStage("c1s3"); };
+  checks.c1t4 = () => { setScore("c1t4", checkSelects("c1t4", C1T4.map(x => x[2])), C1T4.length); };
+  checks.c1t6 = () => { setScore("c1t6", checkSelects("c1t6", C1T6.map(x => x[2])), C1T6.length); markStage("c1s4"); };
+  checks.t7 = () => { setScore("t7", checkSelects("t7", T7.map(x => x[2])), T7.length); markStage("s4"); };
+  $("keyT4").textContent = T4.map((x, i) => `${i + 1} ${RECIPES[x[1]]}`).join(" · ");
+  $("keyT5").textContent = "1st syllable: canapé, camembert, horseradish, savoury · 2nd syllable: prosciutto, courgette";
+  $("keyT7").textContent = T7.map((x, i) => `${i + 1} ${x[1][x[2]]}`).join(" · ");
+
+  // radio save
+  document.querySelectorAll("[data-save-radio]").forEach(r => {
+    if (st.f[r.dataset.saveRadio] === r.value) r.checked = true;
+    r.addEventListener("change", () => { st.f[r.dataset.saveRadio] = r.value; save(); });
+  });
+
+  // stages without a checker count as done once you scroll past them
+  const auto = ["s1", "s2", "s5", "s6", "s7", "s8", "c1s1", "c1s5", "c1s6", "c1s7", "c1s8"];
+  const io = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) markStage(e.target.closest("section.stage").id); }), { threshold: 1 });
+  if (io) auto.forEach(id => io.observe($(id).querySelector(".stage-head")));
+
+  document.querySelectorAll("[data-check]").forEach(b => b.addEventListener("click", () => checks[b.dataset.check]()));
+
+  // ---------- timers ----------
+  document.querySelectorAll(".timer").forEach(t => {
+    const total = +t.dataset.secs, out = t.querySelector("span"), btn = t.querySelector("button");
+    let left = total, h = null;
+    const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    btn.addEventListener("click", () => {
+      if (h) { clearInterval(h); h = null; left = total; out.textContent = fmt(left); btn.textContent = "Start"; return; }
+      btn.textContent = "Reset";
+      h = setInterval(() => { left--; out.textContent = fmt(Math.max(left, 0)); if (left <= 0) { clearInterval(h); h = null; out.textContent = "Time!"; btn.textContent = "Again"; left = total; } }, 1000);
+    });
+  });
+
+  // ---------- clear ----------
+  $("clearAll").addEventListener("click", () => {
+    if (!confirm("Clear all your answers for this lesson on this device?")) return;
+    const teacher = st.teacher; st = { teacher }; save(); location.reload();
+  });
+})();
+</script>
+</body>
+</html>
