@@ -1491,7 +1491,7 @@ window.ADVENT = {
         { type: "choice", q: "Which letter sounds like “my”?", options: ["I", "E"], answer: 0 },
         { type: "choice", q: "How do you spell bell out loud?", options: ["B – E – double L", "B – I – double L", "B – E – L"], answer: 0 },
 
-        { type: "heading", text: "Task 2. Listen to the song", sub: "Look at the picture. What happens in the song? Who is in the sleigh? Then watch the video above again: listen to the first verse and chorus." },
+        { type: "heading", deco: "img/deco/bow.png", text: "Task 2. Listen to the song", sub: "Look at the picture. What happens in the song? Who is in the sleigh? Then watch the video above again: listen to the first verse and chorus." },
         { type: "picture", src: "img/grinch/pic2.jpg", alt: "A sleigh", caption: "A sleigh. Does it have wheels? Does it go on snow?" },
         { type: "choice", q: "Are the people in the song happy or sad?", options: ["happy", "sad"], answer: 0 },
         { type: "choice", q: "Is the sleigh fast or slow?", options: ["fast", "slow"], answer: 0 },
@@ -1506,13 +1506,13 @@ window.ADVENT = {
         { type: "reading", text: "A sleighing song tonight!" },
         { type: "write", q: "Would you like a sleigh ride? Why or why not?" },
 
-        { type: "heading", text: "Task 3. Word and song stories", sub: "Guess first, then read the stories." },
+        { type: "heading", deco: "img/deco/sparkles.png", text: "Task 3. Word and song stories", sub: "Guess first, then read the stories." },
         { type: "choice", q: "What was the song's first name?", options: ["The One Horse Open Sleigh", "Christmas Bells in Boston"], answer: 0 },
         { type: "reading", text: "**The song.** James Lord Pierpont wrote it, and it was first published in Boston in 1857 as **The One Horse Open Sleigh**. Two years later it got the title **Jingle Bells**. In December 1965, two astronauts on Gemini 6 played it on a harmonica and small bells they had taken on board, so it was one of the first songs played in space!\n\n**Sleigh.** English took this word from Dutch **slee** about 300 years ago. It is a cousin of **sled** and **slide**: a sleigh slides on snow. Its gh was never pronounced.\n\n**Jingle.** The word copies its own sound, like ding-dong or buzz. What's the word for this sound in Ukrainian?" },
         { type: "choice", q: "Where was Jingle Bells played in 1965?", options: ["in space", "on the Moon", "at the White House"], answer: 0 },
         { type: "choice", q: "Which words are “cousins” of sleigh?", options: ["sled and slide", "sleep and sleeve", "slow and slim"], answer: 0 },
 
-        { type: "heading", text: "Task 4. Useful language: three faces of gh", sub: "In sleigh and bright, gh is silent. In laughing, gh sounds like f." },
+        { type: "heading", deco: "img/deco/tree.png", text: "Task 4. Useful language: three faces of gh", sub: "In sleigh and bright, gh is silent. In laughing, gh sounds like f." },
         { type: "match", q: "Is the gh silent or /f/?", pairs: [["laughing", "/f/"], ["sleigh", "silent"], ["night", "silent"], ["enough", "/f/"], ["bright", "silent"], ["eight", "silent"]] },
         { type: "choice", q: "sleigh rhymes with…", options: ["day", "eye", "egg"], answer: 0 },
         { type: "choice", q: "bright rhymes with…", options: ["night", "big", "rug"], answer: 0 },
@@ -1525,7 +1525,7 @@ window.ADVENT = {
         { type: "gap", q: "It's fun ___ make snowmen with my friends.", answer: ["to"] },
         { type: "write", q: "Write three sentences about your winter: It's fun to… / It isn't fun to…" },
 
-        { type: "heading", text: "Task 5. Our winter day out", sub: "Your group has one free Saturday together. You have 10 minutes to agree a plan. Choose one or two activities, decide what time you start, and say why it's a good plan." },
+        { type: "heading", deco: "img/deco/snowflake.png", text: "Task 5. Our winter day out", sub: "Your group has one free Saturday together. You have 10 minutes to agree a plan. Choose one or two activities, decide what time you start, and say why it's a good plan." },
         { type: "reading", text: "**Sleigh ride in the forest** · outside · 1.5 hours · expensive\n**Ice-skating** · outside · 2 hours · cheap (skates to rent)\n**Christmas market** · outside · 1 hour · free to enter\n**Baking and a film at home** · inside · 3 hours · free\n\nEach person has a **secret card**. Tell the group about it, but don't show it. Your plan must work for all three cards.\n**Card A:** You can pay for one activity that costs money.\n**Card B:** You get cold very fast. Maximum 2 hours outside in total.\n**Card C:** You want to do something you have never done before. You have never been on a sleigh.\n\n**Useful phrases:** Let's… · What about…? · What do you think? · It's fun to… · I'm not sure, because…" },
         { type: "write", q: "Prepare: write key words only (no full sentences) for your ideas." },
         { type: "choice", q: "Card C wants a sleigh ride. The sleigh ride is expensive. What does that mean for Card A?", options: ["They can't pay for any other activity that costs money.", "They can pay for skating too.", "Nothing changes."], answer: 0 },
@@ -1534,17 +1534,17 @@ window.ADVENT = {
         { type: "write", q: "Our plan: activity, time, and why (It's fun to…)." },
         { type: "write", q: "Extra: it starts snowing heavily! Do you change your plan?" },
 
-        { type: "heading", text: "Task 6. Report and vote", sub: "One person from each group presents the plan and one reason with It's fun to… Then everyone votes for the day they would like to join (not their own!)." },
+        { type: "heading", deco: "img/deco/disco-ball.png", text: "Task 6. Report and vote", sub: "One person from each group presents the plan and one reason with It's fun to… Then everyone votes for the day they would like to join (not their own!)." },
         { type: "checklist", title: "When you speak, check:", items: ["I said sleigh, bright and laughing correctly", "I said jingle with a g sound (jin-gle, not jin-gel)", "I used It's fun to + verb", "I made suggestions: Let's… / What about…?", "I asked others: What do you think?"] },
 
-        { type: "heading", text: "Task 7. Find and fix the mistakes", sub: "Are these sentences correct? Your teacher will also write some sentences from your group work." },
+        { type: "heading", deco: "img/deco/gold-star.png", text: "Task 7. Find and fix the mistakes", sub: "Are these sentences correct? Your teacher will also write some sentences from your group work." },
         { type: "choice", q: "It's fun ride a sleigh.", options: ["Wrong: It's fun to ride a sleigh.", "Correct"], answer: 0 },
         { type: "choice", q: "It's fun to go to the Christmas market.", options: ["Correct", "Wrong"], answer: 0 },
         { type: "choice", q: "I don't like the cold.", options: ["Wrong: I don't like cold weather / I don't like being cold.", "Correct"], answer: 0 },
         { type: "choice", q: "What about skating in the afternoon?", options: ["Correct", "Wrong"], answer: 0 },
         { type: "write", q: "Tell a new partner about your group's plan. Write one sentence you said." },
 
-        { type: "heading", text: "Task 8. Words in Ukrainian", sub: "Match the English words with the Ukrainian translation." },
+        { type: "heading", deco: "img/deco/bow-small.png", text: "Task 8. Words in Ukrainian", sub: "Match the English words with the Ukrainian translation." },
         { type: "match", q: "English → українською", pairs: [["bright", "яскравий, радісний"], ["sleigh", "сани"], ["all the way", "всю дорогу"], ["jingle", "дзеленчати, дзвеніти"], ["laughing", "сміючись"], ["dashing", "мчачи"], ["snow", "сніг"], ["bell", "дзвіночок"]] },
         { type: "heading", text: "Translate into English", sub: "Write the missing English words.", bank: ["fun to", "sleigh", "bells", "laughing", "snow", "bright"] },
         { type: "gap", q: "Весело кататися на санях. → It's ___ ride a sleigh.", answer: ["fun to"] },
@@ -1556,7 +1556,7 @@ window.ADVENT = {
         { type: "write", q: "Translate: Весело кататися на ковзанах з друзями." },
         { type: "write", q: "Translate: Не весело чекати автобус на морозі." },
 
-        { type: "heading", text: "Task 9. More speaking", sub: "Work with a partner. Speak for 1 minute about each question, then swap. Write key words only." },
+        { type: "heading", deco: "img/deco/stars.png", text: "Task 9. More speaking", sub: "Work with a partner. Speak for 1 minute about each question, then swap. Write key words only." },
         { type: "write", q: "Do you know any winter songs in Ukrainian? Sing or say one line and explain it in English." },
         { type: "write", q: "Describe your perfect winter day: First, … Then, … Finally, … Use It's fun to…" },
         { type: "write", q: "Would you like to ride a sleigh, go skating or stay at home? Why? Ask your partner: What about you?" },
@@ -1576,12 +1576,12 @@ window.ADVENT = {
         { title: "Only to understand", rows: [["flour", "борошно"], ["molasses", "патока, меляса"], ["nutmeg", "мускатний горіх"], ["cloves", "гвоздика"], ["baking soda", "харчова сода"], ["preheat", "розігріти"]] }
       ],
       items: [
-        { type: "heading", text: "Task 1. Let's talk about cookies", sub: "Look at the cookies. Talk with a partner." },
+        { type: "heading", deco: "img/deco/gingerbread.png", text: "Task 1. Let's talk about cookies", sub: "Look at the cookies. Talk with a partner." },
         { type: "picture", src: "img/gingerbread/cookies.svg", alt: "A gingerbread man, a star and a heart cookie", caption: "Gingerbread cookies" },
         { type: "write", q: "Have you ever made cookies? Who cooks in your family?" },
         { type: "write", q: "What is your favourite winter sweet?" },
 
-        { type: "heading", text: "Task 2. Read the recipe", sub: "Read the recipe card carefully." },
+        { type: "heading", deco: "img/deco/bow.png", text: "Task 2. Read the recipe", sub: "Read the recipe card carefully." },
         { type: "picture", src: "img/gingerbread/recipe.svg", alt: "Gingerbread cookies recipe card", caption: "The recipe card" },
         { type: "heading", text: "Put the steps in order", sub: "Match each step number with the right step. Try first without looking at the card!" },
         { type: "match", q: "Which step comes when?", pairs: [["Step 1", "mix the dry ingredients"], ["Step 2", "cream the butter and sugar"], ["Step 3", "add the molasses, egg and vanilla"], ["Step 4", "add the dry ingredients to the wet ones"], ["Step 5", "chill the dough"], ["Step 6", "preheat the oven"], ["Step 7", "shape the dough and roll it in sugar"], ["Step 8", "bake for 8–10 minutes"], ["Step 9", "cool the cookies"]] },
@@ -1595,13 +1595,13 @@ window.ADVENT = {
         { type: "choice", q: "How long are the cookies in the oven?", options: ["8–10 minutes", "1 hour", "20–25 minutes"], answer: 0 },
         { type: "choice", q: "What do you do with the dough before you shape it?", options: ["chill it", "bake it", "decorate it"], answer: 0 },
 
-        { type: "heading", text: "Task 3. Word story: there is no bread in gingerbread!", sub: "Does gingerbread look like bread? Guess first, then read." },
+        { type: "heading", deco: "img/deco/gold-star.png", text: "Task 3. Word story: there is no bread in gingerbread!", sub: "Does gingerbread look like bread? Guess first, then read." },
         { type: "reading", text: "**1. Ginger paste.** About 700 years ago, the Old French word **gingembrat** meant ginger kept in honey: a sweet paste, not bread.\n**2. A wrong guess.** English speakers did not know the French ending, so they changed it to a word they knew: **bread**.\n**3. A new meaning.** Later the word moved from the paste to the cakes and cookies made with ginger.\n\nThe Ukrainian word **пряник** comes from **пряний** (spicy). So both names really talk about spice!\nSay it: **GIN-ger-bread** /ˈdʒɪndʒəbred/ – the stress is on the first syllable." },
         { type: "choice", q: "What was the first gingerbread?", options: ["a sweet paste with ginger and honey", "a loaf of bread with ginger", "a ginger drink"], answer: 0 },
         { type: "choice", q: "Why did English speakers say “bread”?", options: ["They changed the French ending to a word they knew.", "The first gingerbread was bread.", "Bakers wanted a shorter name."], answer: 0 },
         { type: "choice", q: "What does the Ukrainian name пряник tell us?", options: ["It is spicy.", "It is made of bread.", "It is round."], answer: 0 },
 
-        { type: "heading", text: "Task 4. Useful language", sub: "Pronunciation first! Then concept checks and the sequence words." },
+        { type: "heading", deco: "img/deco/stars.png", text: "Task 4. Useful language", sub: "Pronunciation first! Then concept checks and the sequence words." },
         { type: "choice", q: "Where is the stress? ingredients", options: ["in-GRE-dients", "IN-gredients", "ingre-DIENTS"], answer: 0 },
         { type: "choice", q: "Where is the stress? cinnamon", options: ["CIN-na-mon", "cin-NA-mon", "cinna-MON"], answer: 0 },
         { type: "choice", q: "Where is the stress? oven", options: ["O-ven", "o-VEN"], answer: 0 },
@@ -1626,7 +1626,7 @@ window.ADVENT = {
         { type: "choice", q: "Which is more natural for a recipe?", options: ["First, … Then, … After that, … Finally, …", "Firstly then after finally"], answer: 0 },
         { type: "write", q: "Explain the cookie recipe to a partner without looking at the card. Write it in four steps: First, … Then, … After that, … Finally, …" },
 
-        { type: "heading", text: "Task 5. The bake sale", sub: "Your class is selling gingerbread cookies at the school winter fair. In groups of three, you have 10 minutes to agree on ONE cookie." },
+        { type: "heading", deco: "img/deco/tree.png", text: "Task 5. The bake sale", sub: "Your class is selling gingerbread cookies at the school winter fair. In groups of three, you have 10 minutes to agree on ONE cookie." },
         { type: "reading", text: "**Decide together:**\n1. The shape and one decoration.\n2. One change to the recipe, if you need it.\n3. A name for your cookie.\n\n**Shapes:** gingerbread man · star · heart · your idea\n**Decorations:** white icing · chocolate · sprinkles · sugar (already in the recipe, free)\n**Swaps:** egg → 3 tablespoons of apple sauce · butter → vegan butter · molasses → honey\n\nEach of you has a **secret card**. Tell the group about it, but don't show it. Your cookie must work for all three cards.\n**Card A:** Your best friend wants to buy a cookie, but she can't eat eggs.\n**Card B:** You will post the cookies online, so they must look amazing.\n**Card C:** You have money for one decoration that you buy.\n\n**Useful phrases:** Let's… · What about…? · What do you think? · I agree. · I'm not sure, because…" },
         { type: "choice", q: "How many decorations can you buy?", options: ["one", "two", "three"], answer: 0 },
         { type: "choice", q: "How many minutes do you have?", options: ["10", "5", "30"], answer: 0 },
@@ -1641,11 +1641,11 @@ window.ADVENT = {
         { type: "write", q: "How we make it: First, … Then, … After that, … Finally, …" },
         { type: "write", q: "Extra: the shop has no brown sugar! What do you do?" },
 
-        { type: "heading", text: "Task 6. Present and vote", sub: "Each group presents its cookie: name, shape, decoration, and how to make it with First, … Finally, … Then everyone votes for the cookie they would buy (not their own!)." },
+        { type: "heading", deco: "img/deco/disco-ball.png", text: "Task 6. Present and vote", sub: "Each group presents its cookie: name, shape, decoration, and how to make it with First, … Finally, … Then everyone votes for the cookie they would buy (not their own!)." },
         { type: "checklist", title: "When you speak, check:", items: ["I said dough, oven and ingredients correctly", "I used First, … Then, … After that, … Finally, … with small pauses", "I made suggestions: Let's… / What about…?", "I asked others: What do you think?", "Our cookie works for all three cards"] },
         { type: "write", q: "Which cookie did you vote for? Why?" },
 
-        { type: "heading", text: "Task 7. Find and fix the mistakes", sub: "Are these sentences correct? Your teacher will also write some sentences from your group work." },
+        { type: "heading", deco: "img/deco/sparkles.png", text: "Task 7. Find and fix the mistakes", sub: "Are these sentences correct? Your teacher will also write some sentences from your group work." },
         { type: "choice", q: "Put the dough in oven.", options: ["Wrong: Put the dough in the oven.", "Correct"], answer: 0 },
         { type: "choice", q: "Let's make star cookies with white icing.", options: ["Correct", "Wrong"], answer: 0 },
         { type: "choice", q: "Our cookie is beautifuller than yours.", options: ["Wrong: more beautiful", "Correct"], answer: 0 },
@@ -1653,7 +1653,7 @@ window.ADVENT = {
         { type: "choice", q: "Firstly, mix the flour. Secondly, cream the butter.", options: ["OK, but First, … Then, … is more natural for a recipe.", "Wrong grammar"], answer: 0 },
         { type: "write", q: "Tell a new partner how to make your group's cookie in four steps. Use one corrected sentence. Write what you said." },
 
-        { type: "heading", text: "Task 8. Words in Ukrainian", sub: "Match the English words with the Ukrainian translation." },
+        { type: "heading", deco: "img/deco/bow-small.png", text: "Task 8. Words in Ukrainian", sub: "Match the English words with the Ukrainian translation." },
         { type: "match", q: "English → українською", pairs: [["oven", "духовка"], ["cinnamon", "кориця"], ["ingredients", "інгредієнти"], ["chill", "охолодити (у холодильнику)"], ["dough", "тісто"], ["flour", "борошно"], ["cream butter and sugar", "збити масло з цукром"], ["Finally", "Нарешті"], ["preheat", "розігріти"], ["First", "Спочатку"]] },
         { type: "heading", text: "Translate into English", sub: "Write the missing English words.", bank: ["dough", "oven", "ingredients", "cinnamon", "First", "Finally", "chill"] },
         { type: "gap", q: "Спочатку змішай борошно і корицю. → ___, mix the flour and cinnamon.", answer: ["First"] },
@@ -1666,7 +1666,7 @@ window.ADVENT = {
         { type: "write", q: "Translate: Потім збий масло з цукром." },
         { type: "write", q: "Translate: Пряники пахнуть імбиром і корицею." },
 
-        { type: "heading", text: "Task 9. More speaking", sub: "Work with a partner. Speak for 1 minute about each question, then swap. Write key words only." },
+        { type: "heading", deco: "img/deco/snowflake.png", text: "Task 9. More speaking", sub: "Work with a partner. Speak for 1 minute about each question, then swap. Write key words only." },
         { type: "write", q: "What do people in your family bake for Christmas? Who bakes it? Explain one recipe in four steps: First, … Then, … After that, … Finally, …" },
         { type: "write", q: "Explain how to make your favourite food or drink (a sandwich, hot chocolate, varenyky…). Your partner listens and guesses what it is." },
         { type: "write", q: "Cooking show! Be a TV chef for 1 minute: show the ingredients and explain how to make gingerbread cookies. Your partner is the audience and asks one question." },
