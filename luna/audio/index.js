@@ -260,5 +260,6 @@ window.AUDIO = {
 "roller skates": "b6040f46db23.mp3",
 "bike": "abdcd68156ad.mp3",
 "taxi": "011383c775db.mp3",
-"drone": "a2d6986471cc.mp3"
+"drone": "a2d6986471cc.mp3",
+"cab": "78d2d9b861c7.mp3"
 };

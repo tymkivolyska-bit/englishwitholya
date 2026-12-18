@@ -1143,12 +1143,10 @@ window.LESSONS = [
   },
   {
     id: "pcont",
-    title: "What's Nico doing? This, that, these, those",
-    ua: "Що зараз відбувається? Повторюємо і вчимо Present Continuous · транспорт · урок на 60 хвилин 🚌",
+    title: "What's Nico doing? Present Continuous",
+    ua: "Що зараз відбувається? Повторюємо і вчимо Present Continuous 🎾",
     words: [["eat", "їсти"], ["drink", "пити"], ["sleep", "спати"], ["play tennis", "грати в теніс"], ["play golf", "грати в гольф"], ["play the flute", "грати на флейті"],
-            ["board game", "настільна гра"], ["hot chocolate", "гарячий шоколад"], ["magazine", "журнал"], ["homework", "домашнє завдання"],
-            ["bus", "автобус"], ["train", "потяг"], ["truck", "вантажівка"], ["subway", "метро"], ["helicopter", "гелікоптер"], ["plane", "літак"],
-            ["skateboard", "скейтборд"], ["roller skates", "ролики"], ["bike", "велосипед"], ["car", "машина"], ["taxi", "таксі"], ["drone", "дрон"]],
+            ["board game", "настільна гра"], ["hot chocolate", "гарячий шоколад"], ["magazine", "журнал"], ["homework", "домашнє завдання"]],
     ruleTitle: "Present Continuous: what is happening now?",
     rule: [
       ["I am eating. · I'm eating.", "я"],
@@ -1156,9 +1154,7 @@ window.LESSONS = [
       ["You are / They are / Pieter and Valentina are playing.", "ти / вони / два імені → are"],
       ["What is Nico doing? · What's Nico doing?", "Що робить Ніко?"],
       ["What are they doing?", "Що вони роблять?"],
-      ["eat → eating, sleep → sleeping, swim → swimming", "+ ing"],
-      ["👇 This is a bus. · 👉 That is a plane.", "this — близько, that — далеко (одне)"],
-      ["👇 These are bikes. · 👉 Those are drones.", "these — близько, those — далеко (багато)"]
+      ["eat → eating, sleep → sleeping, swim → swimming", "+ ing"]
     ],
     tasks: [
       {
@@ -1194,11 +1190,61 @@ window.LESSONS = [
           { img: "img/pc/golf.webp", q: "Jakob is ___ golf.", answer: "playing" },
           { img: "img/pc/golf.webp", q: "He is playing ___.", answer: "golf" }
         ]
+      }
+    ]
+  },
+  {
+    id: "transport",
+    title: "What is that? Transport",
+    ua: "Транспорт · this, that, these, those · урок на 60 хвилин 🚌",
+    words: [["bus", "автобус"], ["train", "потяг"], ["truck", "вантажівка"], ["subway", "метро"], ["helicopter", "гелікоптер"], ["plane", "літак"],
+            ["skateboard", "скейтборд"], ["roller skates", "ролики"], ["bike", "велосипед"], ["car", "машина"], ["taxi", "таксі"], ["drone", "дрон"]],
+    ruleTitle: "this · that · these · those",
+    rule: [
+      ["👇 This is a bus.", "this — одне, близько"],
+      ["👉 That is a plane.", "that — одне, далеко"],
+      ["👇 These are bikes.", "these — багато, близько"],
+      ["👉 Those are drones.", "those — багато, далеко"],
+      ["What is this? · What is that?", "Що це?"],
+      ["What are these? · What are those?", "Що це (багато)?"]
+    ],
+    tasks: [
+      {
+        type: "name3", min: 5, seconds: 30, title: "Warm-up: Name 3!", ua: "Розминка: назви 3 слова",
+        intro: '<p class="speech">Beep beep! 🚗 Ready, steady… GO! ⏱</p>',
+        items: [
+          { e: "🚦", cat: "things that go on the road", ua: "3 види транспорту на дорозі", ok: ["bus", "car", "truck", "taxi", "bike", "bicycle", "motorbike", "van", "tram", "scooter", "lorry", "tractor", "ambulance", "police car", "fire engine", "jeep"] },
+          { e: "☁️", cat: "things that fly", ua: "3 речі, які літають", ok: ["plane", "airplane", "aeroplane", "helicopter", "drone", "bird", "birds", "rocket", "kite", "balloon", "butterfly", "bee", "jet", "bat"] },
+          { e: "🏃‍♀️", cat: "action words with -ing", ua: "3 дії з -ing", ok: ["running", "swimming", "riding", "driving", "flying", "eating", "drinking", "sleeping", "playing", "reading", "writing", "cooking", "hiking", "jumping", "walking", "dancing", "singing", "skating"] }
+        ]
+      },
+      {
+        type: "tot", min: 6, title: "This or That? Transport", ua: "Що тобі більше подобається? Обери і скажи вголос чому",
+        intro: '<p class="speech">Bus or train? Hmm… I like trains because they are fast! What about YOU? 🐼</p>',
+        whyWords: "fast, slow, fun, cool, big, small, quiet, loud",
+        items: [
+          { q: "Bus or train?", why: "it is fast / big", o: [{ w: "bus", img: "img/tr/bus.webp" }, { w: "train", img: "img/tr/train.webp" }] },
+          { q: "Plane or helicopter?", why: "it is fast / loud", o: [{ w: "plane", img: "img/tr/plane.webp" }, { w: "helicopter", img: "img/tr/helicopter.webp" }] },
+          { q: "Skateboard or roller skates?", why: "it is fun / cool", o: [{ w: "skateboard", img: "img/tr/skateboards.webp" }, { w: "roller skates", img: "img/tr/rollerskates.webp", key: "skates" }] },
+          { q: "Car or bike?", why: "it is fast / fun", o: [{ w: "car", img: "img/tr/cars.webp" }, { w: "bike", img: "img/tr/bikes.webp" }] }
+        ]
       },
       {
         type: "match", min: 5, title: "Transport: match the words", ua: "Транспорт: з'єднай картинку зі словом",
         pairs: [["img/tr/bus.webp", "bus"], ["img/tr/train.webp", "train"], ["img/tr/truck.webp", "truck"], ["img/tr/subway.webp", "subway"], ["img/tr/helicopter.webp", "helicopter"], ["img/tr/plane.webp", "plane"],
                 ["img/tr/skateboards.webp", "skateboard"], ["img/tr/rollerskates.webp", "roller skates"], ["img/tr/bikes.webp", "bike"], ["img/tr/cars.webp", "car"], ["img/tr/taxis.webp", "taxi"], ["img/tr/drones.webp", "drone"]]
+      },
+      {
+        type: "cvc", min: 5, title: "Let's read! Things that go", ua: "Читаємо! Звук за звуком",
+        intro: '<p class="speech">Short words about transport and travel. Sound them out! 🚌</p>',
+        items: [
+          { w: "bus", pic: "🚌", options: ["🚌", "🚐", "🗺️"] },
+          { w: "van", pic: "🚐", options: ["🚕", "🚐", "🏃‍♀️"] },
+          { w: "cab", pic: "🚕", options: ["🗺️", "🚌", "🚕"] },
+          { w: "jet", pic: "✈️", options: ["✈️", "🚐", "🚕"] },
+          { w: "map", pic: "🗺️", options: ["🏃‍♀️", "🗺️", "✈️"] },
+          { w: "run", pic: "🏃‍♀️", options: ["🚌", "✈️", "🏃‍♀️"] }
+        ]
       },
       {
         type: "choose", min: 5, title: "This, that, these or those?", ua: "👇 близько або 👉 далеко? Одне чи багато? Обери правильну відповідь",
@@ -1260,6 +1306,26 @@ window.LESSONS = [
           { q: "How do you go to school?", need: ["bus|car|bike|walk|foot|train|taxi|subway|scooter"], hint: "I go by car. / I walk." },
           { img: "img/tr/helicopter.webp", q: "What colour is the helicopter?", need: ["red"], hint: "It is red." },
           { q: "Which is faster: a bike or a plane?", need: ["plane"], hint: "A plane is faster." }
+        ]
+      },
+      {
+        type: "speak", min: 5, title: "Speaking: what are they doing?", ua: "Говоріння: подивись на картинку і скажи, що робить людина",
+        intro: '<p class="speech">Remember -ing? He is riding… She is driving… 🎤</p>',
+        items: [
+          { img: "img/act/ride.webp", q: "What is she doing?", need: ["she", "riding"], hint: "She is riding a bike." },
+          { img: "img/act/drive.webp", q: "What is he doing?", need: ["he", "driving"], hint: "He is driving a car." },
+          { img: "img/pc/bike.webp", q: "What's James doing?", need: ["he|james", "riding"], hint: "He is riding a bike." },
+          { q: "Pretend you are flying a plane! What are you doing?", need: ["i am|i'm", "flying"], hint: "I am flying a plane." }
+        ]
+      },
+      {
+        type: "speak", min: 5, title: "Game: Guess the transport!", ua: "Гра: вчителька видає звук або показує рухами, а Луна вгадує: Is it a …?",
+        intro: '<p class="speech">Listen to your teacher: “Choo-choo!” 🚂 “Beep beep!” 🚗 Guess! Then swap and you make the sound!</p>',
+        items: [
+          { q: "Guess 1", need: ["is it|it is|it's"], hint: "Is it a train?" },
+          { q: "Guess 2", need: ["is it|it is|it's"], hint: "Is it a helicopter?" },
+          { q: "Guess 3", need: ["is it|it is|it's"], hint: "Is it a bus?" },
+          { q: "Your turn! Make a sound, then say what it is", need: ["it is|it's|this is"], hint: "It is a plane!" }
         ]
       },
       {
