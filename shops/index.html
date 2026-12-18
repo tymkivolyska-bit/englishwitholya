@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My shop list</title>
+<meta name="claude:search" content="A personal shopping website guiding you through twenty Ukrainian fashion, jewelry, beauty and home brands found on Instagram. Browse category tiles, filter the brand directory by item or city, heart favourites, and see showrooms grouped by city. Styled like a boutique fashion site or editorial shopping guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141113);--ink:light-dark(#171416,#f4eff0);--soft:light-dark(#6b5f63,#b9adb1);--card:light-dark(#faf6f6,#1f1a1c);--line:light-dark(#eadfe1,#342c2f);--cherry:#7a1424;--deep:#4e0b17;--blush:light-dark(#f6d3da,#5a2a33);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
+section h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:8px}
+.lead{color:var(--soft);margin:0 0 24px;max-width:60ch}
+a{color:inherit}button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--cherry);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(48px,8vw,88px) 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.logo{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;text-decoration:none}
+.logo i{color:#f6b8c4}
+.nav ul{display:flex;gap:clamp(12px,3vw,28px);list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.9;min-height:44px;display:inline-flex;align-items:center}
+.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:520px){.nav .hide{display:none}}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Shop <i>list</i></a>
+    <ul>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li class="hide"><a href="#cities">By city</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--cherry);color:var(--on);padding:clamp(40px,7vw,80px) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,72px);line-height:1}
+.hero h1 em{color:#f6b8c4}
+.hero p{font-size:18px;max-width:46ch;opacity:.92;margin:18px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#fff;color:var(--cherry);font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #fff}
+.stats{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap}
+.stats b{display:block;font-family:"Playfair Display",serif;font-size:34px;line-height:1}
+.stats span{font-size:14px;opacity:.85}
+.hero svg{width:100%;height:auto;max-height:440px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:260px}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Where to buy <em>everything</em> I love</h1>
+      <p>My guide to 20 Ukrainian brands — dresses, knitwear, pyjamas, diamonds, skincare and clay vases — and exactly what to get at each.</p>
+      <div class="cta"><a class="btn" href="#brands">Browse brands</a><a class="btn ghost" href="#categories">Shop by category</a></div>
+      <div class="stats"><div><b>20</b><span>brands</span></div><div><b>12</b><span>categories</span></div><div><b>5</b><span>cities + online</span></div></div>
+    </div>
+    <svg viewBox="0 0 420 380" role="img" aria-label="Illustration of shopping bags, a dress on a hanger and a ring box">
+      <ellipse cx="210" cy="360" rx="190" ry="14" fill="#4e0b17" opacity=".5"/>
+      <!-- hanger + dress -->
+      <path d="M300 30 q0-14 14-14 q14 0 14 14 q0 10-14 16 v8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M314 54 L250 90 h128 z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M288 92 h52 l-6 40 l40 170 h-120 l40-170 z" fill="#171416"/>
+      <path d="M288 92 h52 l-6 40 h-40 z" fill="#2a2427"/>
+      <path d="M254 302 q22-14 44 0 q22 14 44 0 q22-14 32 0 l4 10 h-128 z" fill="#f6b8c4"/>
+      <!-- big bag -->
+      <path d="M80 120 q0-50 45-50 q45 0 45 50" fill="none" stroke="#f6d3da" stroke-width="8"/>
+      <rect x="40" y="120" width="170" height="230" rx="6" fill="#f6d3da"/>
+      <rect x="40" y="120" width="170" height="26" fill="#ecbcc6"/>
+      <text x="125" y="250" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="30" fill="#7a1424">shop list</text>
+      <!-- small bag -->
+      <path d="M180 220 q0-34 32-34 q32 0 32 34" fill="none" stroke="#fff" stroke-width="6"/>
+      <rect x="160" y="220" width="104" height="130" rx="5" fill="#fff"/>
+      <rect x="160" y="220" width="104" height="16" fill="#f1e6e8"/>
+      <text x="212" y="296" text-anchor="middle" font-family="Jost,sans-serif" font-size="13" letter-spacing="2" fill="#171416">UA MADE</text>
+      <!-- ring box -->
+      <rect x="10" y="300" width="64" height="50" rx="6" fill="#171416"/>
+      <rect x="10" y="286" width="64" height="20" rx="5" fill="#2a2427"/>
+      <circle cx="42" cy="318" r="11" fill="none" stroke="#e8c770" stroke-width="4"/>
+      <path d="M42 300 l7 8 l-7 6 l-7-6z" fill="#fff"/>
+      <g fill="#fff"><circle cx="92" cy="40" r="3"/><circle cx="384" cy="120" r="2.5"/><circle cx="26" cy="190" r="2"/><circle cx="398" cy="250" r="3"/></g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:120px;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-align:start;transition:transform .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--cherry)}
+.tile b{font-family:"Playfair Display",serif;font-size:21px;line-height:1.1}
+.tile span{color:var(--soft);font-size:14px}
+.tile.hot{background:var(--blush);border-color:transparent}
+</style>
+<section id="categories">
+  <div class="wrap">
+    <h2>Shop by category</h2>
+    <p class="lead">Know what you need? Pick it here and the directory below shows only the brands that sell it.</p>
+    <div class="cats" id="tiles"></div>
+  </div>
+</section>
+
+<style>
+#brands{background:var(--card);border-block:1px solid var(--line)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1 1 260px;font:inherit;font-size:16px;padding:12px 18px;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.favbtn{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--cherry);background:transparent;color:var(--ink);font-weight:500}
+.favbtn[aria-pressed=true]{background:var(--cherry);color:#fff}
+.row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.city[aria-pressed=true]{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.count{color:var(--soft);font-size:14px;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.card h3{font-size:24px}
+.handle{color:var(--soft);font-size:14px}
+.heart{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--soft);font-size:20px;line-height:1}
+.heart[aria-pressed=true]{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.what{margin:0}
+.buy{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.buy li{background:var(--blush);border-radius:8px;padding:3px 10px;font-size:14px}
+.meta{font-size:14px;color:var(--soft);margin:0}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-weight:500;font-size:15px}
+.links a{text-decoration-color:var(--cherry);text-underline-offset:4px;min-height:32px;display:inline-flex;align-items:center}
+.empty{padding:40px 0;color:var(--soft)}
+</style>
+<section id="brands">
+  <div class="wrap">
+    <h2>All brands</h2>
+    <p class="lead">Search for a thing — “pyjamas”, “tweed”, “diamonds” — or filter by category and city. Tap ♥ to save a brand.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search brands or items…" aria-label="Search brands or items">
+      <button class="favbtn" id="favs" aria-pressed="false">♥ Favourites only</button>
+    </div>
+    <div class="row" id="catchips"></div>
+    <div class="row" id="citychips"></div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="list"></div>
+    <p class="empty" id="empty" hidden>Nothing matches — try another filter.</p>
+  </div>
+</section>
+
+<style>
+.cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.city{border-top:4px solid var(--cherry);padding-top:16px}
+.city h3{font-size:28px;display:flex;justify-content:space-between;align-items:baseline}
+.city h3 small{font-family:Jost,sans-serif;font-size:14px;color:var(--soft);font-weight:400}
+.city ul{list-style:none;padding:0;margin:12px 0 0}
+.city li{padding:10px 0;border-bottom:1px solid var(--line)}
+.city li b{display:block;font-weight:600}
+.city li span{color:var(--soft);font-size:14px}
+</style>
+<section id="cities">
+  <div class="wrap">
+    <h2>Shop in person</h2>
+    <p class="lead">Showrooms and boutiques by city — handy when you’re travelling.</p>
+    <div class="cities" id="citylist"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#f4e6e9;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer .logo{color:#fff}
+footer p{margin:6px 0 0;font-size:14px;opacity:.8;max-width:52ch}
+footer nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+footer nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#top">Shop <i>list</i></a><p>Info taken from each brand’s Instagram profile (December 2026). Opening hours and addresses can change, so check before you go.</p></div>
+    <nav aria-label="Footer"><a href="#categories">Categories</a><a href="#brands">Brands</a><a href="#cities">By city</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const S=[
+ {n:"Janett Jewelry",h:"janett.jewelry",c:["Jewelry","Gifts"],city:"Online",what:"Natural and lab-grown diamonds in 18K gold and platinum, made in Hong Kong, with individual selection and a guarantee. Worldwide delivery.",buy:["Diamond rings","Tennis necklaces","Tennis bracelets","Diamond earrings","Ruby jewellery"],where:"Online · orders via Telegram",web:"https://t.me/janettjewellery",webL:"Telegram"},
+ {n:"Moveton",h:"moo.veton",c:["Evening & party","Everyday & basics"],city:"Odesa",what:"Sleek, mostly black womenswear — the name comes from French “mauvais ton”.",buy:["Trousers","Skirts","Dresses","Satin tops","Outerwear"],where:"Sabansky Lane 3, Odesa · showroom by appointment"},
+ {n:"Múglai",h:"muglai.official",c:["Evening & party"],city:"Online",what:"“Where elegance meets passion” — lace and sequin evening dresses, many with feather hems.",buy:["Lace midi dresses","Feather-hem dresses","Sequin gowns","New Year collection"],where:"Online shop",web:"https://muglai.com.ua",webL:"muglai.com.ua"},
+ {n:"Begélie",h:"begelie",c:["Everyday & basics","Sleep & lounge","Gifts"],city:"Online",what:"Comfortable, timeless basics, plus cosy pyjamas and gift boxes.",buy:["Plaid pyjamas","Knit polos & tops","Basics","Secret Box gift set"],where:"Online · answers daily 9:00–22:00",web:"https://begelie.com",webL:"begelie.com"},
+ {n:"Iva Clothé",h:"iva.clothe",c:["Evening & party","Tailoring & suits"],city:"Kyiv",what:"Polished pieces from exclusive fabrics, with a dedicated evening capsule.",buy:["Velvet evening dresses","Evening capsule","Shirts & suiting","Knitwear"],where:"Vasyl Tyutyunnyk 53, Kyiv · Mon–Sun 10–19",web:"https://ivaclothe.com",webL:"ivaclothe.com"},
+ {n:"Seemó",h:"seemo.studio",c:["Knitwear","Everyday & basics"],city:"Kyiv",what:"Soft knitwear in clean colours, with a size guide in highlights.",buy:["Half-zip jumpers","Knitted halter tops","Turtlenecks","Knit cardigans"],where:"Kyiv · online shop",web:"https://seemo.studio",webL:"seemo.studio"},
+ {n:"Dear Sienne",h:"dearsienne",c:["Sleep & lounge","Everyday & basics","Gifts"],city:"Kyiv",what:"Formerly Pyjamazzz — satin sleepwear and playful everyday pieces.",buy:["Satin pyjamas","Striped robes","Leopard pyjamas with feathers","Shirts & jackets"],where:"Bohdana Khmelnytskoho 36b, apt 38, Kyiv · Tue, Wed, Fri, Sat 11–19",web:"https://dearsienne.com",webL:"dearsienne.com"},
+ {n:"Lé Charmie",h:"le.charmie",c:["Tailoring & suits","Outerwear & fur","Evening & party"],city:"Kyiv",what:"“Très chic” — Parisian-style tweed and tailoring, plus a sport line (Lé Sport).",buy:["Tweed jackets","Tweed suits","Coats","Dresses","Lé Sport"],where:"Antonovycha 16, Kyiv · Mon–Fri 12–20",web:"https://lecharmie.com",webL:"lecharmie.com"},
+ {n:"Twen2’s",h:"twen20s",c:["Outerwear & fur","Everyday & basics"],city:"Kyiv",what:"Faux-fur coats, leather jackets and denim — and matching fur coats for dogs.",buy:["Faux-fur coats","Leather jackets","Jeans","Dog fur coats"],where:"Several locations (see highlights)",web:"https://twen2s.com",webL:"twen2s.com"},
+ {n:"Clay",h:"clay.kyiv",c:["Home & decor","Gifts"],city:"Kyiv",what:"Hand-made clay vases and decor — not mass-produced.",buy:["Vases","Mugs","“Kudlyk” candleholders","Christmas ornaments","Linen napkins (with Oury Home)"],where:"Instytutska 24/7, Kyiv · showroom",web:"https://claykyiv.com",webL:"claykyiv.com"},
+ {n:"044Garden",h:"044garden",c:["Streetwear & sport","Knitwear"],city:"Kyiv",what:"Streetwear since 2018 for women and men, with a sport line (@044sport.avenue).",buy:["Velour tracksuits","Track jackets","Graphic sweatshirts","Knitwear","Menswear"],where:"Antonovycha 4 & TSUM, Kyiv · Grzybowska 2/3, Warsaw",web:"https://044garden.com",webL:"044garden.com"},
+ {n:"YV Tailoring Studio",h:"yv.tailoring.studio",c:["Evening & party","Outerwear & fur","Tailoring & suits"],city:"Lviv",what:"Yuliianna Volianyk’s studio — made-to-measure dresses and puffers, worldwide delivery. Casual line: @code11_ua.",buy:["Sequin dresses","Feather-trim dresses","Puffer jackets","Custom tailoring"],where:"Vyacheslava Chornovola Ave 67, Lviv"},
+ {n:"Lilcorner",h:"lilcornerr",c:["Outerwear & fur","Tailoring & suits","Gifts"],city:"Kyiv",what:"“Elegance like second skin” — sharp outerwear and tailoring.",buy:["Fur-collar coats","Blazers with fur cuffs","Leather trousers","Gift certificates"],where:"In TSUM Kyiv · online",web:"https://lilcorner.ua",webL:"lilcorner.ua"},
+ {n:"Amarice",h:"amarice.official",c:["Knitwear","Tailoring & suits","Gifts"],city:"Kyiv",what:"Quiet-luxury classics — new collection “The Collectors”. Ships across Ukraine and worldwide.",buy:["Cashmere","Capes","Leather gloves","Pleated shirts","Coats"],where:"In TSUM Kyiv · online",web:"https://amariceofficial.com",webL:"amariceofficial.com"},
+ {n:"Soffée Buyer",h:"soffee.buyer",c:["Personal shopper","Jewelry"],city:"Ivano-Frankivsk",what:"Personal shopper — mass, middle and luxury brands, originals only.",buy:["APM Monaco jewellery","On × Loewe sneakers","Designer bags","Watches"],where:"Ivano-Frankivsk · orders via Telegram",web:"https://t.me/soffeebuyer",webL:"Telegram"},
+ {n:"Friends of Fashion",h:"friendsoffashion.ua",c:["Outerwear & fur","Everyday & basics","Gifts"],city:"Kyiv",what:"Trend-led womenswear; new festive collection and Gifts Edition now on the site.",buy:["Shearling jackets","Coats","Feather skirts","Gift edition"],where:"Pavla Skoropadskoho 13, Kyiv",web:"https://friendsoffashion.com.ua",webL:"friendsoffashion.com.ua"},
+ {n:"Odeja",h:"odeja_brand",c:["Evening & party","Outerwear & fur"],city:"Odesa",what:"Glamorous womenswear with an evening collection — lots of feathers and fur.",buy:["Feather dresses","Fur coats","Evening collection","Suits"],where:"Derybasivska 5, Odesa",web:"https://t.me/odeja_brand",webL:"Telegram"},
+ {n:"A’s Laboratory",h:"aslaboratory",c:["Beauty & skincare"],city:"Kyiv",what:"Skin & hair lab with an evidence-based approach — consultations, cosmetology, trichology.",buy:["DCL skincare","Lixirskin","Bravura","Skin consultations","Hair care"],where:"Olesia Honchara 24, Kyiv · Khmelnytskyi · online",web:"https://linktr.ee/as.laboratory",webL:"Links"},
+ {n:"Bedclozzzes",h:"bedclozzzes",c:["Home & decor","Sleep & lounge","Gifts"],city:"Ivano-Frankivsk",what:"Own-production bedding and home textiles in natural fabrics, custom sewing, worldwide delivery.",buy:["Bed linen (satin, flannel)","Ruffle bedding","Pyjamas","Tablecloths"],where:"Mazepy 164, Ivano-Frankivsk",web:"https://bedclozzzes.com.ua",webL:"bedclozzzes.com.ua"},
+ {n:"Mócko",h:"mocko.est.2018",c:["Evening & party","Tailoring & suits","Outerwear & fur"],city:"Lviv",what:"“Timeless elegance. Same, but different.” — black-heavy, sculpted pieces.",buy:["Black evening dresses","Tuxedo blazers","Puffers","Slogan tees"],where:"Boikivska 1, Lviv · 11–19 · also Emily boutique",web:"https://mocko-est2018.com",webL:"mocko-est2018.com"}
+];
+const CATS=["All","Evening & party","Everyday & basics","Knitwear","Outerwear & fur","Tailoring & suits","Sleep & lounge","Streetwear & sport","Jewelry","Beauty & skincare","Home & decor","Gifts","Personal shopper"];
+const CITIES=["All cities","Kyiv","Lviv","Odesa","Ivano-Frankivsk","Online"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={cat:"All",city:"All cities",q:"",favOnly:false},fav=new Set();
+try{fav=new Set(JSON.parse(localStorage.getItem("shopfav")||"[]"))}catch(e){}
+try{Object.assign(st,JSON.parse(localStorage.getItem("shopfilter")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("shopfav",JSON.stringify([...fav]));localStorage.setItem("shopfilter",JSON.stringify({cat:st.cat,city:st.city}))}catch(e){}};
+const chips=(el,arr,key,cls)=>{el.innerHTML=arr.map(x=>`<button class="chip ${cls}" data-v="${esc(x)}" aria-pressed="${st[key]===x}">${esc(x)}</button>`).join('')};
+const match=s=>{
+ if(st.cat!=="All"&&!s.c.includes(st.cat))return false;
+ if(st.city!=="All cities"&&s.city!==st.city)return false;
+ if(st.favOnly&&!fav.has(s.h))return false;
+ if(st.q){const t=(s.n+" "+s.h+" "+s.what+" "+s.buy.join(" ")+" "+s.where+" "+s.c.join(" ")).toLowerCase();if(!st.q.toLowerCase().split(/\s+/).every(w=>t.includes(w)))return false}
+ return true};
+$("tiles").innerHTML=CATS.slice(1).map((c,i)=>{const n=S.filter(s=>s.c.includes(c)).length;return `<button class="tile${i%4===0?' hot':''}" data-v="${esc(c)}"><b>${esc(c)}</b><span>${n} brand${n>1?'s':''}</span></button>`}).join('');
+const byCity={};S.forEach(s=>{const k=s.city==="Online"?"Online only":s.city;(byCity[k]=byCity[k]||[]).push(s)});
+$("citylist").innerHTML=["Kyiv","Lviv","Odesa","Ivano-Frankivsk","Online only"].map(c=>`<div class="city"><h3>${esc(c)} <small>${byCity[c].length}</small></h3><ul>${byCity[c].map(s=>`<li><b>${esc(s.n)}</b><span>${esc(s.where)}</span></li>`).join('')}</ul></div>`).join('');
+const render=()=>{
+ chips($("catchips"),CATS,"cat","");chips($("citychips"),CITIES,"city","city");
+ $("favs").setAttribute("aria-pressed",st.favOnly);
+ const r=S.filter(match);
+ $("count").textContent=`${r.length} of ${S.length} brands`;
+ $("empty").hidden=r.length>0;
+ $("list").innerHTML=r.map(s=>`<article class="card">
+  <div class="top"><div><h3>${esc(s.n)}</h3><div class="handle">@${esc(s.h)} · ${esc(s.city)}</div></div>
+  <button class="heart" data-h="${esc(s.h)}" aria-pressed="${fav.has(s.h)}" aria-label="Favourite ${esc(s.n)}">♥</button></div>
+  <p class="what">${esc(s.what)}</p>
+  <ul class="buy">${s.buy.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+  <p class="meta">📍 ${esc(s.where)}</p>
+  <div class="links"><a href="https://instagram.com/${esc(s.h)}" target="_blank" rel="noopener">Instagram ↗</a>${s.web?`<a href="${esc(s.web)}" target="_blank" rel="noopener">${esc(s.webL)} ↗</a>`:""}</div>
+ </article>`).join('')};
+$("tiles").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;st.cat=b.dataset.v;st.city="All cities";st.q="";$("q").value="";save();render();$("brands").scrollIntoView()});
+$("catchips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){st.cat=b.dataset.v;save();render()}});
+$("citychips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){st.city=b.dataset.v;save();render()}});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".heart");if(!b)return;const h=b.dataset.h;fav.has(h)?fav.delete(h):fav.add(h);save();render()});
+$("favs").addEventListener("click",()=>{st.favOnly=!st.favOnly;render()});
+$("q").addEventListener("input",e=>{st.q=e.target.value;render()});
+addEventListener("claude:export",e=>e.detail.setRows("#list",S.map(s=>({Brand:s.n,Instagram:"@"+s.h,City:s.city,Categories:s.c.join(", "),"What to buy":s.buy.join(", "),About:s.what,Where:s.where,Website:s.web||"",Favourite:fav.has(s.h)?"Yes":""}))));
+render();
+}
+</script>
+</body>
+</html>
