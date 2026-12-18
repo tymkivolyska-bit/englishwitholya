@@ -1335,15 +1335,75 @@ window.ADVENT = {
         { type: "choice", q: "It's very cold, so the snowman ___ melt today.", options: ["won't", "will not to", "isn't"], answer: 0 }
       ] },
 
-    { day: 17, title: "Stay healthy", skill: "Grammar · should, shouldn't",
-      intro: "Give good advice.",
+    { day: 17, title: "Jingle Bells", skill: "Song · Pronunciation · Speaking",
+      intro: "Use a famous winter song to practise tricky English sounds and letter names. Then plan a winter day out with your group and agree on one plan!",
+      glossary: [
+        { title: "Words from the song", rows: [
+          ["sleigh /sleɪ/", "сани"], ["laughing /ˈlɑːfɪŋ/", "сміючись, сміятися"], ["bright /braɪt/", "яскравий; тут: радісний"], ["jingle /ˈdʒɪŋɡl/", "дзеленчати, дзвеніти"],
+          ["dashing /ˈdæʃɪŋ/", "мчати, мчачи"], ["all the way", "всю дорогу"], ["It's fun to + verb", "Весело + дієслово (It's fun to ride. — Весело кататися.)"]
+        ] },
+        { title: "Only to understand", rows: [["o'er", "over – над, через (an old poetic word)"], ["bobtail", "кінь із коротким хвостом; a horse with a short tail"], ["What fun it is to ride!", "= It's really fun to ride!"]] }
+      ],
       items: [
-        { type: "choice", q: "You have a cold. You ___ drink warm tea.", options: ["should", "shouldn't"], answer: 0 },
-        { type: "choice", q: "You ___ eat ten cookies before dinner!", options: ["shouldn't", "should"], answer: 0 },
-        { type: "gap", q: "It's late. You ___ go to bed.", answer: ["should"] },
-        { type: "choice", q: "What ___ I buy for my sister?", options: ["should", "do", "am"], answer: 0 },
-        { type: "choice", q: "Oranges have a lot of vitamin ___.", options: ["C", "Z", "X"], answer: 0 },
-        { type: "order", q: "Put the words in order.", answer: "You should wear a scarf" }
+        { type: "heading", deco: "img/xmas/reindeer.png", text: "Task 1. Spell it!", sub: "The song starts with someone spelling a word: J-I-N-G-L-E. What word is it? Then spell your name and a winter word to a partner. Your partner writes it down." },
+        { type: "gap", q: "J – I – N – G – L – E spells ___.", answer: ["jingle"] },
+        { type: "reading", text: "**Careful with these letters!**\nJ /dʒeɪ/ (like day) – G /dʒiː/ (like see)\nE /iː/ (like see) – I /aɪ/ (like my)\nDouble L: say “double L” (like in bell)." },
+        { type: "choice", q: "Which letter sounds like “day” with a dʒ at the start?", options: ["J", "G"], answer: 0 },
+        { type: "choice", q: "Which letter sounds like “my”?", options: ["I", "E"], answer: 0 },
+        { type: "choice", q: "How do you spell bell out loud?", options: ["B – E – double L", "B – I – double L", "B – E – L"], answer: 0 },
+
+        { type: "heading", text: "Task 2. Listen to the song", sub: "Look at the picture. What happens in the song? Who is in the sleigh? Then listen to the first verse and chorus with your teacher." },
+        { type: "picture", src: "img/grinch/pic2.jpg", alt: "A sleigh", caption: "A sleigh. Does it have wheels? Does it go on snow?" },
+        { type: "choice", q: "Are the people in the song happy or sad?", options: ["happy", "sad"], answer: 0 },
+        { type: "choice", q: "Is the sleigh fast or slow?", options: ["fast", "slow"], answer: 0 },
+        { type: "heading", text: "Listen again and complete", sub: "Write one word in each gap.", bank: ["snow", "sleigh", "Laughing", "bright", "fun"] },
+        { type: "gap", q: "Dashing through the ___", answer: ["snow"] },
+        { type: "gap", q: "In a one-horse open ___", answer: ["sleigh"] },
+        { type: "reading", text: "O'er the fields we go" },
+        { type: "gap", q: "___ all the way", answer: ["Laughing"] },
+        { type: "reading", text: "Bells on bobtail ring" },
+        { type: "gap", q: "Making spirits ___", answer: ["bright"] },
+        { type: "gap", q: "What ___ it is to ride and sing", answer: ["fun"] },
+        { type: "reading", text: "A sleighing song tonight!" },
+        { type: "write", q: "Would you like a sleigh ride? Why or why not?" },
+
+        { type: "heading", text: "Task 3. Word and song stories", sub: "Guess first, then read the stories." },
+        { type: "choice", q: "What was the song's first name?", options: ["The One Horse Open Sleigh", "Christmas Bells in Boston"], answer: 0 },
+        { type: "reading", text: "**The song.** James Lord Pierpont wrote it, and it was first published in Boston in 1857 as **The One Horse Open Sleigh**. Two years later it got the title **Jingle Bells**. In December 1965, two astronauts on Gemini 6 played it on a harmonica and small bells they had taken on board, so it was one of the first songs played in space!\n\n**Sleigh.** English took this word from Dutch **slee** about 300 years ago. It is a cousin of **sled** and **slide**: a sleigh slides on snow. Its gh was never pronounced.\n\n**Jingle.** The word copies its own sound, like ding-dong or buzz. What's the word for this sound in Ukrainian?" },
+        { type: "choice", q: "Where was Jingle Bells played in 1965?", options: ["in space", "on the Moon", "at the White House"], answer: 0 },
+        { type: "choice", q: "Which words are “cousins” of sleigh?", options: ["sled and slide", "sleep and sleeve", "slow and slim"], answer: 0 },
+
+        { type: "heading", text: "Task 4. Useful language: three faces of gh", sub: "In sleigh and bright, gh is silent. In laughing, gh sounds like f." },
+        { type: "match", q: "Is the gh silent or /f/?", pairs: [["laughing", "/f/"], ["sleigh", "silent"], ["night", "silent"], ["enough", "/f/"], ["bright", "silent"], ["eight", "silent"]] },
+        { type: "choice", q: "sleigh rhymes with…", options: ["day", "eye", "egg"], answer: 0 },
+        { type: "choice", q: "bright rhymes with…", options: ["night", "big", "rug"], answer: 0 },
+        { type: "choice", q: "dashing: open your mouth wide, as in…", options: ["cat", "bed", "car"], answer: 0 },
+        { type: "choice", q: "Which word is stressed in “all the way”?", options: ["all the WAY", "ALL THE WAY (all equal)", "all THE way"], answer: 0 },
+        { type: "reading", text: "**Say it!** Back-chain jingle: gle… jingle… jingle bells. Then sing the chorus slowly once, then at normal speed.\n\n**dashing** = moving very fast. **all the way** = for the whole trip.\n\n**It's fun to + verb:** It's fun to skate. It isn't fun to wait for the bus in the snow!" },
+        { type: "choice", q: "dashing means moving…", options: ["fast", "slowly"], answer: 0 },
+        { type: "choice", q: "“Laughing all the way” – do they laugh for one minute or for the whole trip?", options: ["for the whole trip", "for one minute"], answer: 0 },
+        { type: "choice", q: "Which is correct?", options: ["It's fun to ride.", "It's fun ride.", "It's fun riding to."], answer: 0 },
+        { type: "gap", q: "It's fun ___ make snowmen with my friends.", answer: ["to"] },
+        { type: "write", q: "Write three sentences about your winter: It's fun to… / It isn't fun to…" },
+
+        { type: "heading", text: "Task 5. Our winter day out", sub: "Your group has one free Saturday together. You have 10 minutes to agree a plan. Choose one or two activities, decide what time you start, and say why it's a good plan." },
+        { type: "reading", text: "**Sleigh ride in the forest** · outside · 1.5 hours · expensive\n**Ice-skating** · outside · 2 hours · cheap (skates to rent)\n**Christmas market** · outside · 1 hour · free to enter\n**Baking and a film at home** · inside · 3 hours · free\n\nEach person has a **secret card**. Tell the group about it, but don't show it. Your plan must work for all three cards.\n**Card A:** You can pay for one activity that costs money.\n**Card B:** You get cold very fast. Maximum 2 hours outside in total.\n**Card C:** You want to do something you have never done before. You have never been on a sleigh.\n\n**Useful phrases:** Let's… · What about…? · What do you think? · It's fun to… · I'm not sure, because…" },
+        { type: "write", q: "Prepare: write key words only (no full sentences) for your ideas." },
+        { type: "choice", q: "Card C wants a sleigh ride. The sleigh ride is expensive. What does that mean for Card A?", options: ["They can't pay for any other activity that costs money.", "They can pay for skating too.", "Nothing changes."], answer: 0 },
+        { type: "choice", q: "Card B can be outside for 2 hours. Can the group do skating AND the market?", options: ["No, that's 3 hours outside.", "Yes, that's fine."], answer: 0 },
+        { type: "choice", q: "Which plan works for all three cards?", options: ["A sleigh ride in the morning, then baking and a film at home", "Ice-skating and then the Christmas market", "A sleigh ride and then ice-skating"], answer: 0 },
+        { type: "write", q: "Our plan: activity, time, and why (It's fun to…)." },
+        { type: "write", q: "Extra: it starts snowing heavily! Do you change your plan?" },
+
+        { type: "heading", text: "Task 6. Report and vote", sub: "One person from each group presents the plan and one reason with It's fun to… Then everyone votes for the day they would like to join (not their own!)." },
+        { type: "checklist", title: "When you speak, check:", items: ["I said sleigh, bright and laughing correctly", "I said jingle with a g sound (jin-gle, not jin-gel)", "I used It's fun to + verb", "I made suggestions: Let's… / What about…?", "I asked others: What do you think?"] },
+
+        { type: "heading", text: "Task 7. Find and fix the mistakes", sub: "Are these sentences correct? Your teacher will also write some sentences from your group work." },
+        { type: "choice", q: "It's fun ride a sleigh.", options: ["Wrong: It's fun to ride a sleigh.", "Correct"], answer: 0 },
+        { type: "choice", q: "It's fun to go to the Christmas market.", options: ["Correct", "Wrong"], answer: 0 },
+        { type: "choice", q: "I don't like the cold.", options: ["Wrong: I don't like cold weather / I don't like being cold.", "Correct"], answer: 0 },
+        { type: "choice", q: "What about skating in the afternoon?", options: ["Correct", "Wrong"], answer: 0 },
+        { type: "write", q: "Tell a new partner about your group's plan. Write one sentence you said." }
       ] },
 
     { day: 18, title: "When the ornament fell", skill: "Grammar · Past continuous",
