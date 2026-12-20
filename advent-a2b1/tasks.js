@@ -1434,7 +1434,25 @@ window.ADVENT = {
         { type: "write", q: "Would you like to ride a sleigh, go skating or stay at home? Why? Ask your partner: What about you?" },
         { type: "write", q: "Role play: you call a friend and invite them to a winter day out. Use Let's… / What about…? / Would you like to…? Your friend says yes or gives a reason why not." },
         { type: "write", q: "Spell three winter words out loud to your partner (J-I-N-G-L-E). Your partner guesses the word and says it in Ukrainian." },
-        { type: "checklist", title: "Speaking check:", items: ["I spoke for 1 minute without stopping", "I asked my partner a question", "I used It's fun to… / Let's… / What about…?", "I spelled words with the right letter names"] }
+        { type: "checklist", title: "Speaking check:", items: ["I spoke for 1 minute without stopping", "I asked my partner a question", "I used It's fun to… / Let's… / What about…?", "I spelled words with the right letter names"] },
+
+        { type: "heading", deco: "img/deco/snowflake.png", text: "Task 10. Listen and fill in the blanks", sub: "Watch the video in Task 1 again. Listen and write the missing word. Use each word from the box once.", bank: ["bells", "way", "tonight", "ring", "sing", "jingle", "go", "fun", "bright", "ride", "sleigh"] },
+        { type: "reading", text: "Dashing through the **snow**, in a one-horse open sleigh. (example)" },
+        { type: "gap", q: "O'er the fields we ___, laughing all the way.", answer: ["go"] },
+        { type: "gap", q: "Bells on bobtails ___, making spirits bright.", answer: ["ring"] },
+        { type: "gap", q: "What fun it is to ride and ___ a sleighing song tonight.", answer: ["sing"] },
+        { type: "reading", text: "**Verse again:** Dashing through the snow, in a one-horse open sleigh. O'er the fields we go," },
+        { type: "gap", q: "laughing all the ___.", answer: ["way"] },
+        { type: "gap", q: "Bells on bobtails ring, making spirits ___.", answer: ["bright"] },
+        { type: "gap", q: "What fun it is to ride and sing a sleighing song ___.", answer: ["tonight"] },
+        { type: "reading", text: "**Chorus:** Oh! Jingle bells, jingle bells," },
+        { type: "gap", q: "___ all the way.", answer: ["jingle"] },
+        { type: "gap", q: "Oh what fun it is to ride in a one-horse open ___.", answer: ["sleigh"] },
+        { type: "reading", text: "Oh! Jingle bells, jingle bells, jingle all the way." },
+        { type: "gap", q: "Oh what fun it is to ___ in a one-horse open sleigh.", answer: ["ride"] },
+        { type: "gap", q: "Hey! Jingle bells, jingle ___, jingle all the way.", answer: ["bells"] },
+        { type: "gap", q: "Oh what ___ it is to ride in a one-horse open sleigh.", answer: ["fun"] },
+        { type: "write", q: "Write your name and sing the song with the video! Which word was the hardest to hear?" }
       ] },
 
     { day: 18, title: "Gingerbread cookies", skill: "Recipe · Present simple · Speaking",
