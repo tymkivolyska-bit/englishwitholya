@@ -1322,7 +1322,17 @@ window.ADVENT = {
 
         { type: "heading", text: "Task 9. Wrap-up", sub: "Your teacher writes some sentences from Task 8 on the board. Find and fix the mistakes with a partner. Then sing the chorus together with the video!" },
         { type: "write", q: "Who is someone you can rely on?" },
-        { type: "write", q: "What catches your eye in the shops at Christmas?" }
+        { type: "write", q: "What catches your eye in the shops at Christmas?" },
+
+        { type: "heading", deco: "img/deco/bow.png", text: "Task 10. Listen for the verbs", sub: "Watch the video again from the start, with the lyrics in front of you (your teacher has them). Listen for the 12 missing verbs in the first chorus and verse. Tap the verbs in the order you hear them. Some verbs come twice!", bank: ["know", "do", "wrapped", "love", "bitten", "gave", "catch", "surprise", "gave", "give", "know", "save"] },
+        { type: "video", youtube: "KhqNTjbQ71A", title: "Last Christmas" },
+        { type: "order", q: "Put the verbs in the order you hear them.", answer: "gave gave save give bitten catch do surprise wrapped love know know" },
+        { type: "heading", text: "Check the verb forms", sub: "Match the verb with its past form." },
+        { type: "match", q: "Verb → past", pairs: [["wrap", "wrapped"], ["give", "gave"], ["catch", "caught"], ["know", "knew"], ["save", "saved"], ["love", "loved"]] },
+        { type: "choice", q: "“bitten” is the third form of which verb?", options: ["bite", "bit", "beat"], answer: 0 },
+        { type: "gap", q: "Last year I ___ (give) my friend a big present.", answer: ["gave"] },
+        { type: "gap", q: "I ___ (wrap) all the presents last night.", answer: ["wrapped"] },
+        { type: "write", q: "Sing the chorus with the video. Which line is your favourite? Why?" }
       ] },
 
     { day: 16, title: "Snowman weather", skill: "Grammar · will · Weather",
