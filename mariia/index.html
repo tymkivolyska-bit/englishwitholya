@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A2(+). Unit 1: Work-life balance · CELTA plans · Mariia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf1f2;--navy:#1d3a5c;--rose:#c4877a;--dash:#c89c90;--grey:#dfe6e9;--blue:#e8f1fc;--badge:#dbe8f7;--cream:#fffff0;--pink:#f9dde1;--lock:#e8e8e8;--ink:#3d3d3d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;line-height:1.5;padding:30px 18px 60px}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-family:'Fraunces',serif;font-weight:800;color:var(--navy);font-size:40px;line-height:1.15}
+.sub{color:var(--rose);font-family:'Fraunces',serif;font-weight:600;font-size:18px;margin-top:6px}
+.aims{background:var(--grey);border-radius:8px;padding:18px 22px;text-align:center;margin:22px 0;color:var(--navy)}
+.aims b{display:block;margin-bottom:4px}
+.aims i{font-size:15px}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:42px;padding:0 9px;border-radius:9px;background:var(--badge);font-family:'Bowlby One',sans-serif;color:var(--navy);font-size:18px;flex-shrink:0}
+.badge.dark{background:#bcd3ea}
+.task{display:flex;align-items:center;gap:16px;margin:30px 0 12px}
+.task h3{font-family:'Fraunces',serif;font-weight:700;color:var(--navy);font-size:22px;line-height:1.2}
+.task h3.r{color:var(--rose)}
+.dash{border:2px dashed var(--dash);border-radius:10px;background:#fff;padding:16px 18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.box{border-radius:8px;padding:14px 18px;font-size:15px}
+.box h4{font-weight:700;color:var(--ink);margin-bottom:4px;font-size:16px}
+.box ul{padding-left:18px}
+.g{background:var(--grey)}.b{background:var(--blue)}.c{background:var(--cream)}.p{background:var(--pink)}
+.bubble{background:var(--pink);border-radius:14px;padding:14px 20px;font-size:17px;position:relative;margin-bottom:22px}
+.bubble:after{content:"";position:absolute;left:24%;bottom:-16px;border-width:16px 0 0 26px;border-style:solid;border-color:var(--pink) transparent transparent transparent}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.nav button{font-family:'Source Serif 4',serif;font-size:15px;border:none;background:var(--pink);color:var(--ink);padding:10px 16px;border-radius:10px;cursor:pointer}
+.nav button.on{background:var(--navy);color:#fff}
+.nav button.bt{background:#f4cfd6}
+.nav button.bt.on{background:var(--rose);color:#fff}
+.lesson{display:none;margin-top:16px}
+.lesson.show{display:block}
+.lhead{font-family:'Fraunces',serif;font-weight:800;color:var(--navy);font-size:32px;line-height:1.2;margin-top:18px}
+.ltype{color:var(--rose);font-family:'Fraunces',serif;font-weight:600;font-size:17px;margin-top:4px}
+.beautytag{display:inline-block;background:var(--pink);color:var(--rose);font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;margin-left:8px;vertical-align:middle;font-family:'Source Serif 4',serif}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;color:var(--navy);padding:8px;border-bottom:2px dashed var(--dash)}
+td{padding:10px 8px;border-bottom:1px solid #f0e2e0;vertical-align:top}
+.stage td:first-child{font-weight:700;color:var(--navy)}
+td.t{font-family:'Bowlby One',sans-serif;color:var(--navy);white-space:nowrap;text-align:center}
+td.i{font-size:13px;color:#777;white-space:nowrap}
+.q{display:block;font-size:14px;margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--cream);border:1px solid #efe8c8}
+.q b{color:var(--rose)}
+.total{text-align:right;font-size:14px;color:var(--rose);margin-top:8px;font-weight:600}
+.lock{margin-top:12px;background:var(--lock);border:2px dashed #fff;border-radius:6px;text-align:center;padding:16px;cursor:pointer;font-size:16px;user-select:none}
+.lock.open{background:#fff;border-color:var(--dash);text-align:left;cursor:default}
+.lock .ans{display:none}
+.lock.open .ans{display:block}
+.lock.open .hint{display:none}
+.ans li{margin:4px 0}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pp .box{font-size:15px}
+.mat a{color:#2f6fd6}
+.print{text-align:center;margin-top:30px}
+.print button{font-family:'Source Serif 4',serif;border:2px dashed var(--dash);background:#fff;color:var(--navy);padding:9px 20px;border-radius:10px;cursor:pointer;font-size:15px}
+footer{text-align:center;margin-top:30px;font-size:14px;color:var(--rose)}
+@media(max-width:640px){
+ h1{font-size:28px}.lhead{font-size:25px}
+ .stage thead{display:none}.stage tr{display:block;padding:8px 0;border-bottom:2px dashed #ecd4cf}
+ .stage td{display:block;border:none;padding:3px 4px}.stage td.t{text-align:left}
+ .pp{grid-template-columns:1fr}
+}
+@media print{body{background:#fff}.nav,.print{display:none}.lesson{display:block!important;page-break-after:always}.lock .ans{display:block}.lock .hint{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>A2(+). Unit 1: Work-life balance</h1>
+  <div class="sub">CELTA lesson plans for Mariia · 7 lessons × 60 min · one-to-one online</div>
+
+  <div class="aims"><b>Unit aims:</b><i>Talk about your job, where you work and your daily routine. Use the present simple, adverbs of frequency and prepositions of time. Book a beauty appointment and keep a conversation going.</i></div>
+
+  <div class="task"><span class="badge">0</span><h3>Unit overview</h3></div>
+  <div class="dash">
+    <table><thead><tr><th>#</th><th>Lesson</th><th>Type</th><th>Main aim</th></tr></thead><tbody id="ovbody"></tbody></table>
+  </div>
+
+  <div class="task"><span class="badge dark">✦</span><h3 class="r">Choose a lesson.</h3></div>
+  <div class="nav" id="nav"></div>
+  <div id="lessons"></div>
+
+  <div class="print"><button onclick="window.print()">🖨 Print all plans</button></div>
+  <footer>Timings are a guide: adapt to Mariia's pace.</footer>
+</div>
+<script>
+const L = [
+/* ---------- LESSON 1 ---------- */
+{num:"1",title:"What's Your Job?",type:"Grammar + lexis · PPP via a dialogue context",
+ aimsText:"Learn words and phrases to talk about your job and where you work, and to ask others about their job. Talk about regular actions with the present simple.",
+ main:"By the end of the lesson Mariia will be able to ask and answer questions about jobs and workplaces and use the present simple (+ / − / ?) for regular actions.",
+ sub:["Job and workplace vocabulary (incl. beauty jobs)","Reading a short dialogue for specific information","Pronunciation of 3rd person -s: /s/ /z/ /ɪz/"],
+ materials:["Miro board: 1A Rate my job → 4A sort the sentences","<a href='#'>Sway presentation</a> / <a href='#'>Google Document</a>","Guess-the-job cards"],
+ mfp:{m:"Present simple for facts, habits and regular actions (always true, not only now).<br><i>Anne works in a dental office. Tom doesn't work from home.</i><br>Job questions: <i>What do you do? / What do you do for a living? / Where do you work?</i>",
+      f:"I / you / we / they + <b>work</b><br>he / she / it + <b>works</b><br>− don't / doesn't + base verb<br>? Do / Does + subject + base verb?<br>Short answers: Yes, I do. / No, I don't.<br>I'm <b>a</b> dentist / I'm <b>an</b> IT specialist · work <b>in</b> an office / <b>from</b> home",
+      p:"-s endings: works /s/, lives /z/, finishes /ɪz/<br>Weak forms: <i>What do you do?</i> /wɒt də jə duː/<br>Falling intonation on Wh- questions ↘"},
+ ccq:["'What do you do?' — is it about now or about your job? (Your job)","'Anne works in a dental office' — is this her normal job? (Yes) Only today? (No)","'Tom doesn't work from home' — where does he work? (In an office)","'What do you do for a living?' — same meaning as 'What do you do?' (Yes)"],
+ stages:[
+  ["1A Warm-up: Rate my job","Engage, personalise, activate adjectives","Mariia rates her job 1–5 (creative, stressful, tiring, well-paid, social, fun, early mornings), then chooses two words and explains with the useful language.","S–T",5,"ICQ: Do you rate all the words? (Yes) Do you explain all of them? (No, two)"],
+  ["1B Brainstorm jobs","Activate job vocabulary","Mariia writes as many jobs as she knows in 1 minute; Olia adds beauty jobs (make-up artist, nail technician, brow artist).","S",4],
+  ["2 Match jobs & places","Lexis: workplaces","Match 7 jobs to places (a–g). Check by moving the answer box.","S",6,"ICQ: How many jobs? (7) Can one place be used twice? (No)"],
+  ["3 Read the dialogue","Reading for specific info","Read Tom & Anne's dialogue: What are their jobs? Where do they work?","S",5],
+  ["4A Sort the sentences","Notice the target language","Put the sentences from the dialogue into 3 groups: asking about a job / talking about your job / talking about where you work.","S",6,"ICQ: How many groups? (3)"],
+  ["Language clarification","Clarify MFP of present simple","From the dialogue: I work → Anne works. Mariia completes the +/−/? table; CCQs; drill -s sounds in 3 columns.","T–S",10,"CCQ: see the box below"],
+  ["Controlled practice","Accuracy with form","Gap-fill: 8 sentences about a hairstylist (works / doesn't work / Does … ?).","S",8,"ICQ: Do you change the verb? (Yes, if needed)"],
+  ["Freer practice","Fluency, personalisation","Guess the job (Yes/No questions: 'Does she use brushes?'), then Mariia talks about her job and a friend's job; Olia asks follow-up questions and notes errors.","S–T",12],
+  ["Feedback","Delayed correction, praise","4 good sentences (+), 4 with errors for Mariia to correct. Set HW.","T–S",4]],
+ problems:[["Drops 3rd person -s (She work…)","Colour-code -s on Miro; 'He / she / it → -s' reminder card"],
+           ["'Is she work?' for questions","Contrast table: am/is/are vs do/does"],
+           ["Forgets a / an with jobs (I'm dentist)","Highlight a/an in 4A; quick drill"]],
+ hw:["Write 6 sentences: 3 about your job, 3 about a friend's job (+ / − / ?)","Record 3 sentences with -s, -z, -iz verbs"]},
+
+/* ---------- LESSON 2 ---------- */
+{num:"2",title:"My Daily Routine",type:"Lexis · vocabulary + adverbs of frequency",
+ main:"By the end of the lesson Mariia will be able to use daily routine collocations and adverbs of frequency to describe her typical day.",
+ sub:["Word order with adverbs of frequency","Speaking for fluency about routines","Beauty twist: skincare routine verbs"],
+ materials:["Picture cards of routine actions","Frequency scale 0%–100%","'Find someone who' cards (adapted for 1:1: 'Find out if Olia…')"],
+ mfp:{m:"Adverbs show how often: always 100% · usually 90% · often 70% · sometimes 50% · rarely 10% · never 0%",
+      f:"Before main verb: <i>I <b>usually</b> get up at 7.</i><br>After be: <i>I'm <b>always</b> tired on Mondays.</i><br>Q: <i>How often do you…?</i><br>Collocations: get up, have breakfast, go to work, take a break, finish work, cleanse/moisturise my skin, remove make-up",
+      p:"Stress: <b>al</b>ways, <b>us</b>ually, <b>of</b>ten (/ˈɒfən/, t silent), <b>some</b>times<br>Linking: get‿up, have‿a break"},
+ ccq:["Usually — is it every day? (Almost every day) Is it 100%? (No)","Never — do I do it sometimes? (No) 0% or 50%? (0%)","'Take a break' — do you work or rest? (Rest, for a short time)"],
+ stages:[
+  ["Lead-in","Engage, personalise","'What time do you get up? What's the first thing you do?' Show a photo of a busy morning.","T–S",5],
+  ["Vocabulary presentation","Meaning of routine collocations","Match 12 pictures to phrases (incl. 3 skincare: cleanse, moisturise, remove make-up). Check with CCQs.","S, T–S",10,"ICQ: Do you match pictures with words or sentences? (Words/phrases)"],
+  ["Vocabulary MFP","Pronunciation and form","Drill phrases chorally/individually; mark stress on Miro.","T–S",5],
+  ["Controlled practice 1","Practise collocations","Put Anna's day in order (10 strips), then retell it.","S",7],
+  ["Clarification: adverbs","Clarify MFP of frequency adverbs","Mariia places adverbs on the % scale; guided discovery of position (before verb / after be). CCQs.","T–S",10],
+  ["Controlled practice 2","Accuracy with word order","Put the adverb in the right place: 8 sentences.","S",6,"ICQ: Do you write a new sentence? (No, just put the adverb in)"],
+  ["Freer practice","Fluency","'How often do you…?' cards (work, sport, beauty, social media). Mariia asks Olia too. Then: describe a perfect day vs a busy day.","S–T",12],
+  ["Feedback","Delayed correction","Good language + 4 errors to correct. HW.","T–S",5]],
+ problems:[["Puts adverb at the end: 'I get up early always'","Visual 'sandwich' on Miro: subject + ADVERB + verb"],
+           ["Mispronounces 'often' with /t/","Model both accepted forms, prioritise /ˈɒfən/"],
+           ["Uses 'make breakfast' / 'have breakfast' interchangeably","Short contrast with pictures"]],
+ hw:["Record a 1-minute audio: My weekday routine (use 4 adverbs)","Write your skincare routine in 5 sentences"]},
+
+/* ---------- LESSON 3 ---------- */
+{num:"3",title:"Do You Like Your Job?",type:"Functions + listening (TBL-flavour)",
+ main:"By the end of the lesson Mariia will be able to talk about what she likes and dislikes about her job using like / love / enjoy / don't mind / hate + -ing and job phrases.",
+ sub:["Listening for gist and detail (two people talk about their jobs)","Giving reasons with because"],
+ materials:["Teacher-made audio/video or read-aloud dialogue (2 speakers: a nail technician and an office worker)","Like-o-meter scale","Pros & cons cards"],
+ mfp:{m:"Express feelings about activities: love ❤️❤️ · like ❤️ · enjoy ❤️ · don't mind 😐 · don't like 👎 · hate 👎👎<br>Job phrases: I work as… / I work for… / I'm responsible for… / I work long hours / I'm self-employed",
+      f:"love / like / enjoy / don't mind / hate + <b>verb-ing</b><br><i>I enjoy meeting new people.</i><br><i>I don't mind working at weekends.</i><br>work <b>as</b> + job · work <b>for</b> + company · work <b>in</b> + place",
+      p:"-ing /ɪŋ/ — no /g/ sound at end<br>Sentence stress: I <b>love</b> <b>meet</b>ing <b>peo</b>ple"},
+ ccq:["'I don't mind working at weekends' — is it a problem for me? (No) Do I love it? (No, it's OK)","'I work as a stylist' — is 'stylist' a job or a company? (Job)","'Self-employed' — do you have a boss? (No)"],
+ stages:[
+  ["Lead-in","Engage","'Is your job a dream job? Why/why not?' Score 1–10.","T–S",5],
+  ["Pre-teach vocabulary","Remove blocking words","Teach: long hours, salary, colleagues, self-employed, on your feet — pictures + CCQs.","T–S",6],
+  ["Listening for gist","Listen for main idea","Who likes their job more? Why?","S",5,"ICQ: Do you need every word? (No) How many people? (Two)"],
+  ["Listening for detail","Specific info","Table: likes / dislikes for each speaker. Listen again if needed.","S",8],
+  ["Language focus","Clarify MFP of like/love + -ing, job phrases","Highlight phrases in transcript; Mariia places verbs on the like-o-meter; elicit rule (+ -ing). CCQs, drill.","T–S",10],
+  ["Controlled practice","Accuracy","Complete 8 sentences with the right verb + -ing (e.g. I hate ___ (wait) for late clients).","S",6],
+  ["Freer practice","Fluency, personalisation","Mini-presentation (2 min): 'My job — what I love and what I don't mind', then teacher interview with follow-up questions. Beauty twist: pros & cons of beauty jobs.","S–T",15],
+  ["Feedback","Correction, praise","Delayed error correction, best phrases. HW.","T–S",5]],
+ problems:[["'I like work' / 'I enjoy to work'","Error-spot exercise; rule card '+ -ing'"],
+           ["Confuses work as / for / in","Three-colour table with examples from her life"],
+           ["Listening too fast","Pause after each speaker; allow transcript for 3rd listening"]],
+ hw:["Write a paragraph (60–80 words): My job — good and bad points","5 sentences with love / enjoy / don't mind / hate"]},
+
+/* ---------- LESSON 4 ---------- */
+{num:"4",title:"A Day in the Life of a Beauty Artist",type:"Use of English · TTT (test–teach–test)",
+ aimsText:"Read about a busy day of a beauty artist and talk about schedules. Use in / on / at with times, days, dates, months and parts of the day.",
+ main:"By the end of the lesson Mariia will be able to use in / on / at correctly with times, days, dates, months and parts of the day to describe a work schedule.",
+ sub:["Reading for specific information (a make-up artist's day before a fashion show)","Beauty work vocabulary: client, booking, fitting, backstage, day off","Speaking: describing her own work schedule"],
+ materials:["Diagnostic gap-fill (Test 1)","Text: 'A Day in the Life of Kate, a Make-up Artist'","Prepositions triangle chart","Second gap-fill (Test 2)","Kate's weekly planner"],
+ mfp:{m:"in / on / at show time — from big to small:<br><b>IN</b> months, years, seasons, parts of the day (in May, in the morning)<br><b>ON</b> days, dates (on Monday, on 5th March, on Friday evening)<br><b>AT</b> clock times, short periods (at 7 o'clock, at night, at the weekend)",
+      f:"Preposition + time expression<br><i>Kate starts work <b>at</b> 6 am <b>on</b> show days.</i><br><i>She's very busy <b>in</b> the wedding season.</i><br>No preposition with: every, next, last, this, today, tomorrow (<i>She works every Saturday</i>)",
+      p:"Weak forms: at /ət/, in /ɪn/, on /ɒn/ — unstressed<br>Linking: at‿eight, on‿a Monday, in‿April"},
+ ccq:["'On Monday' — is Monday a time, a day or a month? (A day → on)","'In the morning' vs 'on Monday morning' — why on? (A specific day)","Do we say 'on next Friday'? (No — no preposition with next)","'Day off' — does Kate work? (No)"],
+ stages:[
+  ["Lead-in","Engage, set context","Show photos of a make-up artist backstage. 'What time do you think she starts? Is it a dream job?' Mariia compares with her own day.","T–S",5],
+  ["Test 1","Diagnose","Quick gap-fill: 10 sentences about a beauty salon schedule with in / on / at. No help.","S",7,"ICQ: Can you check notes? (No) Is it for marks? (No, to see what you know)"],
+  ["Reading — gist","Read for general idea","Read Kate's day before a fashion show: Is her day easy or difficult? Does she like it?","S",5],
+  ["Reading — detail","Specific information","Answer 6 'When…?' questions using the text (When does she meet the first model? When is her day off?).","S",6,"ICQ: Do you answer with a full sentence or a time phrase? (A time phrase is OK)"],
+  ["Teach","Clarify MFP based on Test 1 errors","Prepositions triangle (IN big → AT small); Mariia sorts 15 time expressions from the text; CCQs; highlight the 'no preposition' words.","T–S",10,"CCQ: see the box below"],
+  ["Test 2","Check learning","New gap-fill about a nail technician's week, then compare with Test 1 to see progress.","S",7],
+  ["Freer practice","Fluency, personalisation","Mariia fills Kate's planner with appointments by asking Olia questions ('When does she have the bridal make-up?'), then describes her own working week and her busiest season.","S–T",15],
+  ["Feedback","Correction, praise","Errors + good use of in / on / at. Set HW.","T–S",5]],
+ problems:[["'In Monday' / 'at the morning'","Keep the triangle chart on Miro for the whole unit; quick-fire drill"],
+           ["'At the weekend' vs 'on the weekend'","Teach BrE 'at', mention AmE 'on' as also correct"],
+           ["Adds a preposition to 'next week'","Separate 'no preposition' box on the chart"],
+           ["New words in the text (backstage, fitting)","Pre-teach with photos in the lead-in"]],
+ hw:["Gap-fill: prepositions of time (15 items)","Write about a day in your working life (8 sentences, use in / on / at)"]},
+
+/* ---------- BEAUTY ★1 ---------- */
+{num:"★1",beauty:true,title:"At the Salon: Booking an Appointment",type:"Beauty English · functional language + listening",
+ main:"By the end of the lesson Mariia will be able to book, reschedule and cancel a beauty appointment by phone and by message using functional phrases and prepositions of time.",
+ sub:["Beauty services vocabulary","Listening for specific information (times, days, services)","Writing short booking messages (DM style)"],
+ materials:["Salon price list (services menu) on Miro","Teacher-made phone dialogue","Role-play cards (client / receptionist)","Instagram DM templates"],
+ mfp:{m:"Polite booking language:<br>Client: I'd like to book… / Have you got anything on…? / Can I move my appointment to…? / I need to cancel…<br>Receptionist: When would you like to come? / How about…? / Is … OK for you? / See you on…!",
+      f:"I'd like to + verb (I'd = I would)<br>Have you got anything + on/at + time?<br>Can I move it to + day/time?<br>Services: manicure, pedicure, gel polish, brow shaping, lash lift, lash extensions, blow-dry, haircut, facial",
+      p:"I'd /aɪd/ — contraction<br>Polite rising intonation: Is Friday at three OK? ↗<br>Stress: <b>man</b>icure, <b>fa</b>cial, ex<b>ten</b>sions"},
+ ccq:["'Reschedule' — do I go or not? (Yes, but at a different time)","'Cancel' — do I go? (No)","'I'd like' — is it polite or rude? (Polite) Same as 'I want'? (Similar, but more polite)"],
+ stages:[
+  ["Lead-in","Engage, personalise","'How do you usually book beauty services — call, Instagram, app?' Look at salon menu.","T–S",5],
+  ["Vocabulary","Services meaning & pron","Match services to photos, drill stress, Mariia chooses 3 she uses most.","S, T–S",8],
+  ["Listening — gist","Main idea","Listen to the phone call: What service? Book, reschedule or cancel?","S",4],
+  ["Listening — detail","Specific info","Complete the booking form: name, service, day, time, price.","S",7,"ICQ: How many gaps? (5) Do you write sentences? (No, short answers)"],
+  ["Functional language","Clarify MFP of booking phrases","Sort phrases into client / receptionist; book / reschedule / cancel. CCQs, drill intonation.","T–S",10],
+  ["Controlled practice","Accuracy","Put a jumbled dialogue in order; read it aloud with Olia.","S, S–T",6],
+  ["Freer practice","Fluency, real-life task","Role-play 1: phone booking (Mariia = client). Role-play 2: swap — Mariia = receptionist with a 'difficult' client. Then reply to 3 DM requests in writing.","S–T",15],
+  ["Feedback","Correction","Error correction, best phrases into her phrasebook. HW.","T–S",5]],
+ problems:[["'I want make appointment'","Model 'I'd like to book…'; phrase card on Miro"],
+           ["Time/date mistakes (at Monday)","Recycle the prepositions triangle from Lesson 4"],
+           ["Freezes on the phone","Allow phrase sheet in round 1, remove it in round 2"]],
+ hw:["Write 3 DM messages: book, reschedule, cancel","Translate your real salon's price list into English (5 services)"]},
+
+/* ---------- LESSON 5 ---------- */
+{num:"5",title:"Let's Talk!",type:"Speaking skills · responding and initiating",
+ main:"By the end of the lesson Mariia will be able to keep a conversation going by responding with interest and asking follow-up questions.",
+ sub:["Intonation for showing interest","Recycling Unit 1 language (job, routine, time)","Beauty twist: small talk with a client"],
+ materials:["Two short dialogues (a 'dead' one and a good one)","Response strategies chart","Small-talk topic cards"],
+ mfp:{m:"Strategies to keep talking:<br>Show interest: Really? / That's interesting! / Oh, nice!<br>Agree: Me too! / Me neither.<br>Echo question: 'I work at weekends.' — 'Do you?'<br>Follow-up: What about you? / Why? / How often…? / Do you like it?<br>Initiate: So, how's your week going? / Any plans for the weekend?",
+      f:"Echo questions: auxiliary + subject? (Do you? / Is she? / Don't you?)<br>Me too (agree with +) · Me neither (agree with −)",
+      p:"Wide, rising intonation = interest: Re↗ally?<br>Flat intonation = boredom — contrast!"},
+ ccq:["'I don't like Mondays.' — 'Me too' or 'Me neither'? (Me neither)","Does 'Really?' with a flat voice sound interested? (No)","Why do we ask 'What about you?' (To give the other person a turn)"],
+ stages:[
+  ["Lead-in","Engage","'Is it easy for you to make small talk in English? With clients?'","T–S",5],
+  ["Listen & compare","Notice good vs bad conversation","Two dialogues on the same topic: which is better and why?","S",8,"ICQ: Do you need to understand every word? (No — compare the conversations)"],
+  ["Analyse strategies","Clarify strategies (MFP)","Mariia highlights the strategies in the good dialogue and sorts them in the chart. CCQs.","T–S",10],
+  ["Controlled practice","Accuracy","Match statements to responses; make echo questions (I'm tired → Are you?).","S",7],
+  ["Pronunciation drill","Intonation of interest","Olia says a statement; Mariia reacts with 'Really? / Do you?' — exaggerated intonation first, then natural.","T–S",5],
+  ["Freer practice","Fluency","3 rounds of 3-min conversations from topic cards (work, weekend, routine). Rule: use 3 strategies per round. Round 3: client-in-the-chair small talk.","S–T",18],
+  ["Feedback","Reflection + correction","Mariia self-assesses: which strategy was easy/hard? Errors + good language. HW.","T–S",7]],
+ problems:[["Answers in one word only","'Answer + 1 extra sentence + question back' rule card"],
+           ["Mixes 'me too' / 'me neither'","Smiley +/− cards"],
+           ["Flat intonation","Record and play back her responses"]],
+ hw:["Write 5 follow-up questions for each topic: work, weekend, travel","Use 2 strategies in a real conversation this week and report back"]},
+
+/* ---------- LESSON 6 ---------- */
+{num:"6",title:"Revision · Unit 1",type:"Revision + progress check",
+ main:"By the end of the lesson Mariia will have consolidated the grammar, vocabulary and functions of Unit 1 and shown her progress in a short speaking task.",
+ sub:["Self-assessment and goal setting","Error correction from her mistakes docs"],
+ materials:["Grammar auction sentences (from her real mistakes)","Vocab race slides","Prepositions quiz","Role-play cards","Can-do checklist"],
+ mfp:{m:"Review of: present simple · daily routines & adverbs of frequency · like/love/enjoy + -ing · job phrases · in/on/at · booking phrases · conversation strategies",
+      f:"Focus on Mariia's most frequent errors collected in Lessons 1–5 (from her mistakes docs)",
+      p:"-s endings, often, I'd, echo-question intonation"},
+ ccq:["Use CCQs from earlier lessons when an error appears — re-check meaning rather than just giving the answer"],
+ stages:[
+  ["Warmer","Engage, recycle","'Tell me 3 things about your week' — Olia uses echo questions.","S–T",5],
+  ["Grammar auction","Accuracy, error awareness","12 sentences (6 correct, 6 wrong, from her real mistakes). Mariia 'bets' on correct ones, corrects wrong ones.","S",12,"ICQ: Do you bet on correct or wrong sentences? (Correct) Do you fix the wrong ones? (Yes)"],
+  ["Vocab race","Recycle lexis","60-second rounds: describe a word (job, routine, beauty service) without saying it; Olia guesses.","S–T",8],
+  ["Prepositions quiz","Accuracy","10 quick items; explain one rule aloud.","S",7],
+  ["Role-play","Functional fluency","Salon booking + small talk with client — swap roles.","S–T",10],
+  ["Speaking check","Assess progress","2-minute talk: 'My job and my typical day' + 3 follow-up questions. Olia notes range, accuracy, fluency.","S",13],
+  ["Feedback & goals","Reflection","Can-do checklist; Mariia chooses 2 goals for Unit 2. Mini test as HW.","T–S",5]],
+ problems:[["Rushes and makes careless errors","Thinking time before speaking task; self-correction prompt 'Check your verb!'"],
+           ["Feels it's a 'test' and gets nervous","Frame as a game; points, no grades"]],
+ hw:["Mini test Unit 1 (grammar, vocab, prepositions)","Write a short review: 'My work-life balance' (80 words)"]}
+];
+
+/* ---------- RENDER ---------- */
+const ov=document.getElementById('ovbody'),nav=document.getElementById('nav'),box=document.getElementById('lessons');
+const list=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
+const splitQ=q=>{const m=q.match(/^(.*?)(\s*\(.*)$/);return m?[m[1],q]:[q,q]};
+L.forEach((l,i)=>{
+  const short=l.main.replace(/By the end of the lesson Mariia will (be able to|have) /,'');
+  ov.innerHTML+=`<tr><td><span class="badge" style="height:32px;min-width:38px;font-size:14px">${l.num}</span></td><td><b>${l.title}</b></td><td>${l.type}</td><td>${short}</td></tr>`;
+  nav.innerHTML+=`<button class="${l.beauty?'bt':''}" onclick="show(${i})">${l.num}. ${l.title}</button>`;
+  let total=0;
+  const rows=l.stages.map(s=>{total+=s[4];return `<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}${s[5]?`<span class="q">${s[5].replace(/^(ICQ|CCQ):/,'<b>$1:</b>')}</span>`:''}</td><td class="i">${s[3]}</td><td class="t">${s[4]}′</td></tr>`}).join("");
+  const qs=l.ccq.map(splitQ);
+  const pp=l.problems.map(p=>`<div class="box g">${p[0]}</div><div class="box b">${p[1]}</div>`).join("");
+  box.innerHTML+=`
+  <article class="lesson" id="les${i}">
+    <div class="lhead">Lesson ${l.num}: ${l.title}${l.beauty?'<span class="beautytag">Beauty English</span>':''}</div>
+    <div class="ltype">${l.type} · 60 min</div>
+    <div class="aims"><b>Lesson aims:</b><i>${l.aimsText||l.main}</i></div>
+
+    <div class="task"><span class="badge">A</span><h3>Aims &amp; materials</h3></div>
+    <div class="cols">
+      <div class="box g"><h4>Main aim</h4>${l.main}</div>
+      <div class="box b"><h4>Subsidiary aims</h4>${list(l.sub)}</div>
+      <div class="box c mat"><h4>Lesson materials</h4>${list(l.materials)}</div>
+    </div>
+
+    <div class="task"><span class="badge">B</span><h3>Language analysis</h3></div>
+    <div class="cols">
+      <div class="box g"><h4>Meaning</h4>${l.mfp.m}</div>
+      <div class="box b"><h4>Form</h4>${l.mfp.f}</div>
+      <div class="box c"><h4>Pronunciation</h4>${l.mfp.p}</div>
+    </div>
+
+    <div class="task"><span class="badge dark">C</span><h3 class="r">Concept check questions</h3></div>
+    <div class="bubble">${qs.map(q=>q[0]).join('<br>')}</div>
+    <div class="lock" onclick="this.classList.add('open')"><span class="hint">🔐 Tap the box to see the answers</span><div class="ans">${list(qs.map(q=>q[1]))}</div></div>
+
+    <div class="task"><span class="badge">D</span><h3>Procedure</h3></div>
+    <div class="dash">
+      <table class="stage"><thead><tr><th>Stage</th><th>Aim</th><th>Procedure</th><th>Interaction</th><th>Time</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="total">Total: ${total} min</div>
+    </div>
+
+    <div class="task"><span class="badge">E</span><h3>Anticipated problems &amp; solutions</h3></div>
+    <div class="pp"><div class="box g"><h4>Problem</h4></div><div class="box b"><h4>Solution</h4></div>${pp}</div>
+
+    <div class="task"><span class="badge dark">F</span><h3 class="r">Homework</h3></div>
+    <div class="dash">${list(l.hw)}</div>
+  </article>`;
+});
+function show(i){
+  document.querySelectorAll('.lesson').forEach((e,j)=>e.classList.toggle('show',i===j));
+  document.querySelectorAll('.nav button').forEach((b,j)=>b.classList.toggle('on',i===j));
+  document.getElementById('nav').scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('.lesson')[0].classList.add('show');
+document.querySelectorAll('.nav button')[0].classList.add('on');
+</script>
+</body>
+</html>
