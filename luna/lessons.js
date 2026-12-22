@@ -1274,5 +1274,131 @@ window.LESSONS = [
         ]
       }
     ]
+  },
+  {
+    id: "transport2",
+    title: "What is this? Transport review",
+    ua: "Інтерв'ю · повторюємо транспорт · читаємо · this, that, these, those · урок на 60 хвилин 🚕",
+    words: [["bus", "автобус"], ["train", "потяг"], ["truck", "вантажівка"], ["subway", "метро"], ["helicopter", "гелікоптер"], ["plane", "літак"],
+            ["skateboard", "скейтборд"], ["roller skates", "ролики"], ["bike", "велосипед"], ["car", "машина"], ["taxi", "таксі"], ["drone", "дрон"],
+            ["van", "фургон"], ["jet", "реактивний літак"], ["cab", "таксі"], ["near", "близько"], ["far", "далеко"]],
+    ruleTitle: "this · that · these · those",
+    rule: [
+      ["👇 This is a bus.", "this — одне, близько (near)"],
+      ["👉 That is a plane.", "that — одне, далеко (far)"],
+      ["👇👇 These are bikes.", "these — багато, близько"],
+      ["👉👉 Those are drones.", "those — багато, далеко"],
+      ["What is this? · What are those?", "Що це?"]
+    ],
+    tasks: [
+      {
+        type: "speak", min: 7, title: "Warm-up: a short interview", ua: "Розминка: вчителька питає, Луна відповідає повним реченням",
+        intro: '<p class="speech">Hello, Luna! I am a reporter again! 🎤 Can I ask you some questions?</p>',
+        items: [
+          { q: "How are you today?", need: ["i am|i'm"], hint: "I am fine, thank you!" },
+          { q: "How old are you?", need: ["i am|i'm"], hint: "I am … years old." },
+          { q: "What is your favourite transport?", need: ["my favourite|my favorite|i like"], hint: "My favourite transport is a plane." },
+          { q: "How do you go to school?", need: ["bus|car|bike|walk|foot|train|taxi|subway|scooter"], hint: "I go by car. / I walk." },
+          { q: "Can you ride a bike?", need: ["yes|no|i can"], hint: "Yes, I can. / No, I can't." },
+          { q: "What are you doing now?", need: ["i am|i'm"], hint: "I am speaking English!" }
+        ]
+      },
+      {
+        type: "name3", min: 4, seconds: 30, title: "Revision: Name 3!", ua: "Повторення: назви 3 види транспорту",
+        intro: '<p class="speech">Do you remember our transport words? Ready, steady… GO! ⏱</p>',
+        items: [
+          { e: "🚦", cat: "things on the road", ua: "3 види транспорту на дорозі", ok: ["bus", "car", "cars", "truck", "taxi", "bike", "bicycle", "motorbike", "van", "tram", "scooter", "lorry", "tractor", "skateboard", "roller skates", "cab"] },
+          { e: "☁️", cat: "things that fly", ua: "3 речі, які літають", ok: ["plane", "airplane", "aeroplane", "helicopter", "drone", "jet", "bird", "rocket", "kite", "balloon", "butterfly", "bee"] }
+        ]
+      },
+      {
+        type: "choose", min: 5, title: "Revision: What is this?", ua: "Повторення: подивись на картинку і обери слово",
+        items: [
+          { img: "img/tr/helicopter.webp", q: "What is this?", options: ["a plane", "a helicopter", "a drone"], answer: "a helicopter" },
+          { img: "img/tr/subway.webp", q: "What is this?", options: ["the subway", "a bus", "a truck"], answer: "the subway" },
+          { img: "img/tr/rollerskates.webp", q: "What are these?", options: ["skateboards", "bikes", "roller skates"], answer: "roller skates" },
+          { img: "img/tr/truck.webp", q: "What is this?", options: ["a taxi", "a truck", "a train"], answer: "a truck" },
+          { img: "img/tr/drones.webp", q: "What is this?", options: ["a drone", "a helicopter", "a car"], answer: "a drone" },
+          { img: "img/tr/taxis.webp", q: "What is this?", options: ["a bus", "a car", "a taxi"], answer: "a taxi" }
+        ]
+      },
+      {
+        type: "cvc", min: 5, title: "Let's read! Transport words", ua: "Читаємо! Звук за звуком",
+        intro: '<p class="speech">Short words, three sounds. Sound them out! 🚐</p>',
+        items: [
+          { w: "bus", pic: "🚌", options: ["🚌", "🚐", "🚕"] },
+          { w: "van", pic: "🚐", options: ["✈️", "🚐", "🚌"] },
+          { w: "cab", pic: "🚕", options: ["🚕", "✈️", "🚐"] },
+          { w: "jet", pic: "✈️", options: ["🚌", "🚕", "✈️"] },
+          { w: "sun", pic: "☀️", options: ["☀️", "🚐", "🔟"] },
+          { w: "ten", pic: "🔟", options: ["🚕", "🔟", "☀️"] }
+        ]
+      },
+      {
+        type: "choose", min: 8, title: "Read the story: Sam, Pam and Max", ua: "Прочитай історію і дай відповідь на питання",
+        intro: '<div class="storybox"><h4>Sam, Pam and Max</h4><p>Sam has a red van. 🚐 The van can go fast!</p><p>Pam has a big bus. 🚌 Ten kids sit on the bus.</p><p>Max has a jet. ✈️ The jet is up in the sun.</p><p>Sam, Pam and Max get in a cab. 🚕 It is fun!</p></div>',
+        items: [
+          { q: "What has Sam got?", options: ["a red van", "a big bus", "a jet"], answer: "a red van" },
+          { q: "What colour is the van?", options: ["red", "blue", "green"], answer: "red" },
+          { q: "How many kids sit on the bus?", options: ["two", "six", "ten"], answer: "ten" },
+          { q: "Who has a jet?", options: ["Sam", "Pam", "Max"], answer: "Max" },
+          { q: "Where is the jet?", options: ["on the bus", "up in the sun", "in the cab"], answer: "up in the sun" },
+          { q: "What do they get in at the end?", options: ["a cab", "a van", "a bus"], answer: "a cab" }
+        ]
+      },
+      {
+        type: "match", min: 5, title: "Match the transport to the pictures", ua: "З'єднай транспорт з картинкою",
+        pairs: [["img/tr/bus.webp", "bus"], ["img/tr/train.webp", "train"], ["img/tr/truck.webp", "truck"], ["img/tr/subway.webp", "subway"], ["img/tr/helicopter.webp", "helicopter"], ["img/tr/plane.webp", "plane"],
+                ["img/tr/skateboards.webp", "skateboard"], ["img/tr/rollerskates.webp", "roller skates"], ["img/tr/bikes.webp", "bike"], ["img/tr/cars.webp", "car"], ["img/tr/taxis.webp", "taxi"], ["img/tr/drones.webp", "drone"]]
+      },
+      {
+        type: "choose", min: 5, title: "Near or far?", ua: "Близько чи далеко? this / these = 👇 near, that / those = 👉 far",
+        items: [
+          { img: "img/tr/bus.webp", q: "This is a bus.", options: ["👇 near", "👉 far"], answer: "👇 near" },
+          { img: "img/tr/subway.webp", q: "That is the subway.", options: ["👇 near", "👉 far"], answer: "👉 far" },
+          { img: "img/tr/skateboards.webp", q: "These are skateboards.", options: ["👇 near", "👉 far"], answer: "👇 near" },
+          { img: "img/tr/plane.webp", q: "That is a plane.", options: ["👇 near", "👉 far"], answer: "👉 far" },
+          { img: "img/tr/cars.webp", q: "Those are cars.", options: ["👇 near", "👉 far"], answer: "👉 far" },
+          { img: "img/tr/train.webp", q: "This is a train.", options: ["👇 near", "👉 far"], answer: "👇 near" },
+          { img: "img/tr/bikes.webp", q: "These are bikes.", options: ["👇 near", "👉 far"], answer: "👇 near" },
+          { img: "img/tr/drones.webp", q: "Those are drones.", options: ["👇 near", "👉 far"], answer: "👉 far" },
+          { img: "img/tr/helicopter.webp", q: "That is a helicopter.", options: ["👇 near", "👉 far"], answer: "👉 far" },
+          { img: "img/tr/rollerskates.webp", q: "These are roller skates.", options: ["👇 near", "👉 far"], answer: "👇 near" }
+        ]
+      },
+      {
+        type: "fill", min: 6, title: "Fill in: this, that, these or those", ua: "Встав this, that, these або those. 👇 = близько, 👉 = далеко",
+        bank: ["This", "That", "These", "Those"],
+        items: [
+          { img: "img/tr/truck.webp", q: "👇 ___ is a truck.", answer: ["This", "this"] },
+          { img: "img/tr/train.webp", q: "👇 ___ is a train.", answer: ["This", "this"] },
+          { img: "img/tr/rollerskates.webp", q: "👇👇 ___ are roller skates.", answer: ["These", "these"] },
+          { img: "img/tr/taxis.webp", q: "👉 ___ is a taxi.", answer: ["That", "that"] },
+          { img: "img/tr/bikes.webp", q: "👇 ___ is a bike.", answer: ["This", "this"] },
+          { img: "img/tr/cars.webp", q: "👉👉 ___ are cars.", answer: ["Those", "those"] },
+          { img: "img/tr/drones.webp", q: "👇👇 ___ are drones.", answer: ["These", "these"] },
+          { img: "img/tr/skateboards.webp", q: "👉👉 ___ are skateboards.", answer: ["Those", "those"] }
+        ]
+      },
+      {
+        type: "order", min: 7, title: "Rearrange the sentences", ua: "Склади речення у правильному порядку",
+        items: [{ s: "This is a car.", img: "img/tr/cars.webp" }, { s: "Those are drones.", img: "img/tr/drones.webp" }, { s: "These are roller skates.", img: "img/tr/rollerskates.webp" },
+                { s: "That is the subway.", img: "img/tr/subway.webp" }, { s: "That is a helicopter.", img: "img/tr/helicopter.webp" }, { s: "Those are taxis.", img: "img/tr/taxis.webp" },
+                { s: "These are bikes.", img: "img/tr/bikes.webp" }, { s: "This is a bus.", img: "img/tr/bus.webp" }]
+      },
+      {
+        type: "speak", min: 8, title: "Build your own sentences", ua: "Склади свої речення і скажи вголос (потім можна записати в зошит)",
+        intro: '<p class="speech">Use the words: train, bus, cars, subway, roller skates, drones, helicopter, taxis, skateboards, plane, truck, bikes. Start with This is… / That is… / These are… / Those are… 🎤</p>',
+        items: [
+          { img: "img/tr/train.webp", q: "👇 one, near", need: ["this is"], hint: "This is a train." },
+          { img: "img/tr/plane.webp", q: "👉 one, far", need: ["that is|that's"], hint: "That is a plane." },
+          { img: "img/tr/skateboards.webp", q: "👇👇 many, near", need: ["these are"], hint: "These are skateboards." },
+          { img: "img/tr/taxis.webp", q: "👉👉 many, far", need: ["those are"], hint: "Those are taxis." },
+          { q: "Your choice: one thing", need: ["this is|that is|that's"], hint: "This is a bus." },
+          { q: "Your choice: many things", need: ["these are|those are"], hint: "Those are trucks." },
+          { q: "Look out of the window. What can you see?", need: ["that is|that's|those are|i can see|i see"], hint: "That is a car. Those are trees." }
+        ]
+      }
+    ]
   }
 ];

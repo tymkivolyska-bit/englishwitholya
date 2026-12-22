@@ -26,6 +26,7 @@ Lessons:
 8. "Busy day! What is she doing?" (60 minutes) from the ESL Level 2 Lesson 8 worksheet: This or That warm-up, word match, CVC action words (run, sit, hop, dig, hug, nap, cut) with double-letter -ing, am / is / are, unjumble, fill-in, a short CVC story with questions, speaking. Reuses `img/act/`.
 9. "Let's revise! Beach, park and me" (60 minutes): revision of lessons 1 to 8 (Name 3, picture match), I spy in a beach and a park picture, there is / are, -ing, What / Who / What colour / Where, CVC reading, writing, describing the pictures and a short interview about herself. Pictures in `img/rev/`. Ends with homework flashcards (task type `cards`: picture, flip to see the word, Listen, 🎤 Say it).
 10. "What's Nico doing? This, that, these, those" (60 minutes): present continuous revision (unjumble like the Wordwall one) and the ESL Present Continuous worksheet, then ESL Level 2 Lesson 9: transport words, this / that / these / those, extra speaking (sentences, a pointing dialogue, talk about transport) and homework transport flashcards. Pictures in `img/pc/` and `img/tr/`.
+11. "What is this? Transport review" (60 minutes): short interview, transport revision (Name 3, What is this?), CVC transport words and the story "Sam, Pam and Max", then the ESL Level 2 Lesson 9 worksheet (match, near or far, this / that / these / those, unjumble, build your own sentences out loud).
 
 A lesson can show a YouTube cartoon before its tasks: `video: { id: "RbKPdwBOPF8", title, ua }` (id or full link).
 
