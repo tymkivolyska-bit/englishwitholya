@@ -271,7 +271,8 @@ const P=[
  Task types: choice, gap, order, match, hunt (find phrases in a text), read (text block, no check), talk (speaking questions, no check),
  wheel, flash, feedback, penalty (gap items as a penalty shoot-out, "win" = goals needed), pairs (listen and pick: [["west","vest"],…]),
  bingo (words to tick while watching, no check), mycard (pupil makes his own player card, no check).
- wheel with mode:"interview": items {p: prompt words, q: full question ("" = pupil's own), s: how the answer starts}; pupils speak, then tick.
+ wheel with mode:"interview": items {p: prompt words, q: full question ("" = pupil's own), s: how the answer starts}; pupils speak, then tick; roles: ["asker label","answerer label"].
+ Optional on any task: free:true (does not count towards the card).
  Optional on a talk task: teacher (HTML shown only in Teacher mode).
  Optional on any task: cls (extra CSS class, e.g. "timeline" for an order task with sentence cards), tag (label instead of Task / Speak).
  gap item: "sentence with ___|answer|other accepted answer"; two gaps: "___ x ___|ans1||ans2".
@@ -636,6 +637,19 @@ const L={
      {p:"What / your best season?",q:"What was your best season?",s:"My best season started in… I scored…"},
      {p:"Who / help you / when you were a boy?",q:"Who helped you when you were a boy?",s:"My… helped me. (Use your own idea!)"},
      {p:"Your own question!",q:"",s:"Listen carefully and use your own idea!"}]},
+   {type:"wheel",mode:"interview",free:true,roles:["🎤 Reporter, ask:","⭐ You, answer:"],title:"⭐ Now it's YOUR interview!",note:"You are the star now! Spin the wheel. Your partner or teacher is the <b>reporter</b> and makes the question. Answer about <b>yourself</b> in full sentences. Then <b>change roles</b>!",items:[
+     {p:"Where / born?",q:"Where were you born?",s:"I was born in…"},
+     {p:"When / start playing football or another sport?",q:"When did you start playing football or another sport?",s:"I started when I was…"},
+     {p:"Who / your favourite player? Why?",q:"Who is your favourite player? Why?",s:"My favourite player is… because…"},
+     {p:"Which team / support?",q:"Which team do you support?",s:"I support…"},
+     {p:"What / your best day this year?",q:"What was your best day this year?",s:"My best day was when I…"},
+     {p:"What / win or do well?",q:"What did you win or do well this year?",s:"I won… / I did well in…"},
+     {p:"What / difficult for you this year?",q:"What was difficult for you this year?",s:"It was difficult to… because…"},
+     {p:"Who / help you?",q:"Who helped you this year?",s:"My… helped me. He / She…"},
+     {p:"Why / learn English?",q:"Why do you learn English?",s:"I learn English because…"},
+     {p:"What / do last weekend?",q:"What did you do last weekend?",s:"Last weekend I…"},
+     {p:"What / want to do next year?",q:"What do you want to do next year?",s:"Next year I want to…"},
+     {p:"Reporter's own question!",q:"",s:"Listen carefully and tell the truth!"}]},
    {type:"talk",tag:"Watch",title:"Video: Raphinha and English",html:`<a class="vid" href="https://www.tiktok.com/@wetalkfootballuk/video/7569586251901340930" target="_blank" rel="noopener">▶ Open the video</a><ul class="talk"><li>What level of English do you think he has? Why?</li><li>Should football players learn English? Why or why not?</li><li>What does English give them?</li></ul><p><b>Useful words:</b> beginner, intermediate, advanced, fluent, accent, team-mates, coach, interview, travel, fans.</p><p><b>Start like this:</b> I think his level is… because… · I think players should learn English because… · English helps them to…</p>`},
    {type:"talk",title:"After the interview",items:["What was the best question?","What was the most difficult time in his career?","Tell the class one interesting answer."],html:`<p><b>Finished early?</b> Write three sentences about Raphinha: two true and one false. Your partner finds the false one!</p>`},
    {type:"feedback",title:"My feedback",can:["find the main idea when I read and listen","hear dates and numbers in a sports story","tell a career story: was born, moved, signed for, scored, won","ask and answer questions in an interview"],ask:"What question do you want to ask the real Raphinha?"}
@@ -655,7 +669,7 @@ const save=()=>{try{localStorage.setItem("fac-state",JSON.stringify(S))}catch(e)
 const today=new Date();
 const isOpen=d=>S.teacher||today>=new Date(YEAR,11,d);
 const isToday=d=>today.getFullYear()===YEAR&&today.getMonth()===11&&today.getDate()===d;
-const free=t=>["read","talk","flash","feedback","bingo","mycard"].includes(t.type);
+const free=t=>t.free||["read","talk","flash","feedback","bingo","mycard"].includes(t.type);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const KIT={red:{bg:"#b8262b",acc:"#ffffff",shirt:"#b8262b",shorts:"#ffffff",ink:"#b8262b"},blue:{bg:"#1f4fb4",acc:"#ffffff",shirt:"#1f4fb4",shorts:"#ffffff",ink:"#1f4fb4"},white:{bg:"#f2f2f2",acc:"#1d2a5c",shirt:"#ffffff",shorts:"#1d2a5c",ink:"#1d2a5c"},yellow:{bg:"#ffd700",acc:"#0057b7",shirt:"#ffd700",shorts:"#0057b7",ink:"#0057b7"},green:{bg:"#1f5a32",acc:"#f6d77a",shirt:"#2f7a45",shorts:"#ffffff",ink:"#1f5a32"},black:{bg:"#1a1a1a",acc:"#ffce00",shirt:"#1a1a1a",shorts:"#1a1a1a",ink:"#1a1a1a"},orange:{bg:"#f36c21",acc:"#ffffff",shirt:"#f36c21",shorts:"#1c2c5b",ink:"#1c2c5b"}};
 const say=w=>{if(!("speechSynthesis" in window))return false;speechSynthesis.cancel();const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^en[-_]GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));(w.match(/[^.!?]+[.!?]*\s*/g)||[w]).forEach(x=>{const u=new SpeechSynthesisUtterance(x.trim());u.lang="en-GB";u.rate=.85;if(v)u.voice=v;speechSynthesis.speak(u)});return true};
@@ -817,7 +831,7 @@ function wire(d,t,i){
   const cnt=()=>{const c=t.items.filter((q,k)=>S.done[key(k)]).length;wc.textContent=c;return c};cnt();
   const mark=k=>{if(S.done[key(k)])return;S.done[key(k)]=true;save();box.querySelector(`.seg[data-k="${k}"]`).classList.add("got");if(cnt()===n){good(t.mode==="interview"?"What a great interview! 🎤🏆":"You have answered every question! 🏆");taskDone(d,i)}};
   const interview=k=>{const q=t.items[k];card.hidden=false;
-   card.innerHTML=`<h5>Question ${k+1}</h5><p class="role">🎤 Journalist, ask:</p><p class="wtxt">${q.p}</p>${q.q?`<button class="b wshow" type="button">Show the full question</button><div class="follow" hidden><b>${q.q}</b></div>`:""}<p class="role">⚽ Raphinha, answer:</p><p class="wtxt">${q.s}</p><button class="b main wok" type="button">${S.done[key(k)]?"Answered ✓":"We did it! ✓"}</button>`;
+   card.innerHTML=`<h5>Question ${k+1}</h5><p class="role">${(t.roles||["🎤 Journalist, ask:"])[0]}</p><p class="wtxt">${q.p}</p>${q.q?`<button class="b wshow" type="button">Show the full question</button><div class="follow" hidden><b>${q.q}</b></div>`:""}<p class="role">${(t.roles||[,"⚽ Raphinha, answer:"])[1]}</p><p class="wtxt">${q.s}</p><button class="b main wok" type="button">${S.done[key(k)]?"Answered ✓":"We did it! ✓"}</button>`;
    const sw=card.querySelector(".wshow"),ok=card.querySelector(".wok");if(sw)sw.onclick=()=>{card.querySelector(".follow").hidden=false;sw.hidden=true};
    ok.onclick=()=>{mark(k);ok.textContent="Answered ✓";ok.disabled=true}};
   const ask=k=>{if(t.mode==="interview")return interview(k);const q=t.items[k],[x,y]=q.q.split("___"),got=S.done[key(k)];
