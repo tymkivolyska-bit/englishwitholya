@@ -137,6 +137,9 @@ input.gap.wrong{border-color:var(--red);background:#fdeceb}
 .wcard h5{margin:0 0 4px;font:400 20px Lobster,cursive;color:var(--red)}
 .wtxt{font-size:19px;font-weight:700;margin:0 0 10px}
 .follow{background:#eaf3e3;border-radius:6px;padding:10px 12px;margin-top:8px}
+.tnote{background:#fffaf0;border:2px dashed var(--gold);border-radius:8px;padding:8px 12px}
+.tnote summary{cursor:pointer;font-weight:800}
+.role{margin:10px 0 4px;font-weight:800;color:var(--green)}
 @media(max-width:600px){.wheel{grid-template-columns:1fr}}
 .sboard{position:sticky;top:-2px;z-index:3;background:#173f25;color:#fff6df;border-radius:8px;padding:8px 10px;margin:0 0 12px;box-shadow:0 4px 10px #0003}
 .sboard>b{font:400 16px Lobster,cursive;color:#f1c75a}
@@ -257,7 +260,7 @@ const P=[
  {first:"Virgil",last:"van Dijk",n:4,team:"Netherlands",pos:"Defender",bg:"#f36c21",acc:"#ffffff",shirt:"#f36c21",shorts:"#ffffff",ink:"#1c2c5b",fact:"He is the captain of the Netherlands."},
  {first:"Heung-min",last:"Son",n:7,team:"South Korea",pos:"Forward",bg:"#c60c30",acc:"#ffffff",shirt:"#c60c30",shorts:"#1a1a1a",ink:"#003478",fact:"He is the captain of South Korea."},
  {first:"Khvicha",last:"Kvaratskhelia",n:7,team:"Georgia",pos:"Winger",bg:"#ffffff",acc:"#e2231a",shirt:"#ffffff",shorts:"#e2231a",ink:"#e2231a",fact:"Fans call him “Kvaradona”."},
- {first:"Antoine",last:"Griezmann",n:7,team:"France",pos:"Forward",bg:"#1a2a6c",acc:"#ffffff",shirt:"#1a2a6c",shorts:"#ffffff",ink:"#1a2a6c",fact:"He won the World Cup with France in 2018."},
+ {first:"Raphinha",last:"Raphinha",n:11,team:"Brazil",pos:"Winger",bg:"#fedd00",acc:"#009c3b",shirt:"#fedd00",shorts:"#1f4fb4",ink:"#006b29",fact:"He scored 34 goals for Barcelona in the 2024–25 season."},
  {first:"Thibaut",last:"Courtois",n:1,team:"Belgium",pos:"Goalkeeper",bg:"#fae042",acc:"#1a1a1a",shirt:"#2bb24c",shorts:"#1a1a1a",ink:"#1a1a1a",fact:"He is about two metres tall."},
  {first:"Andriy",last:"Shevchenko",n:7,team:"Ukraine",pos:"Striker · Legend",bg:"#0057b7",acc:"#ffd700",shirt:"#ffd700",shorts:"#0057b7",ink:"#0057b7",fact:"He won the Ballon d'Or in 2004."},
  {first:"Artem",last:"Dovbyk",n:11,team:"Ukraine",pos:"Striker",bg:"#ffd700",acc:"#0057b7",shirt:"#ffd700",shorts:"#0057b7",ink:"#0057b7",fact:"He was the top scorer in Spain's La Liga in 2023–24."},
@@ -268,6 +271,8 @@ const P=[
  Task types: choice, gap, order, match, hunt (find phrases in a text), read (text block, no check), talk (speaking questions, no check),
  wheel, flash, feedback, penalty (gap items as a penalty shoot-out, "win" = goals needed), pairs (listen and pick: [["west","vest"],…]),
  bingo (words to tick while watching, no check), mycard (pupil makes his own player card, no check).
+ wheel with mode:"interview": items {p: prompt words, q: full question ("" = pupil's own), s: how the answer starts}; pupils speak, then tick.
+ Optional on a talk task: teacher (HTML shown only in Teacher mode).
  Optional on any task: cls (extra CSS class, e.g. "timeline" for an order task with sentence cards), tag (label instead of Task / Speak).
  gap item: "sentence with ___|answer|other accepted answer"; two gaps: "___ x ___|ans1||ans2".
  "card": card number (1–24) won when that task is completed.
@@ -278,6 +283,13 @@ const HAALAND_TEXT=`<p>Erling Haaland is a 26-year-old striker from Norway. At t
 <p>Haaland is very tall, and he says he sometimes looks a bit clumsy. Often it looks like he [[is losing]] the ball, but then he keeps it! His main job is simple: he stays near the last defender and tries to put the ball in the net. He watches the defender carefully. When the defender looks away for just one second, Haaland runs.</p>
 <p>He hates being offside, because then nothing happens. He also thinks that football [[is becoming]] more and more physical, and he enjoys a strong battle with a big defender.</p>
 <p>Haaland doesn't like missing chances, and he hates losing. But he knows life is still good after a miss, because he has his family. And his advice for young players? “Try to do things that make you smile.” When you are happy, you can go very far.</p>`;
+const RAPHINHA_AUDIO=[
+ "Hello, and welcome to Football Stories! Today we're talking about Raphinha.",
+ "Raphinha came to Barcelona in July 2022. His first season was good. He scored 10 goals, and Barcelona won the Spanish league.",
+ "But his best season started in 2024. The team had a new coach, Hansi Flick. Raphinha played 57 games that season. He scored 34 goals and made 22 assists. Fantastic! Barcelona won three trophies. And in the vote for the Ballon d'Or, the prize for the best player in the world, Raphinha came fifth.",
+ "The next season was more difficult because he had some injuries. But he still scored 21 goals, and he scored two goals in a final against Real Madrid!",
+ "And what about Brazil? He played his first game for his country in October 2021. In 2022, he went to the World Cup in Qatar. In 2026, he went to the World Cup again. He played in the first two games, but then he had an injury and stopped playing. Brazil lost to Norway and went home.",
+ "So, there were good times and difficult times. What do you think? Is Raphinha one of the best wingers in the world? Tell us! Goodbye!"];
 const L={
  1:{title:"Haaland – the goal machine",grammar:"Present Continuous",card:4,
   intro:`<p>Today you will read about <b>Erling Haaland</b>, practise football words and use the <b>present continuous</b>: things that are happening <b>now</b>.</p><p><b>He's running. They're celebrating. What's he doing?</b></p><p>Finish all the tasks to win the <b>Haaland card</b>!</p>`,
@@ -551,6 +563,81 @@ const L={
      ["academy","a football school for young players","He joined the academy at 8."],
      ["transfer","when a player moves to a new club","His transfer cost £88 million."]]},
    {type:"feedback",title:"My feedback",can:["use in, on, at for time: in 2003, on Saturday, at 17","say where things are: behind, next to, between, in front of","talk about teams: play for, move from… to…","say Bellingham, Madrid and England the right way","tell a footballer's story in order"],ask:"What was the most interesting fact about Jude Bellingham? Did you win the penalty shoot-out?"}
+  ]},
+ 23:{title:"Raphinha: from Porto Alegre to Barcelona",grammar:"Reading, listening and Past Simple",card:20,
+  intro:`<p>Today you will read about <b>Raphinha's</b> early career, listen to the story of his years at Barcelona, and then <b>interview him</b>!</p><p><b>He was born in Brazil. He moved to Europe. He scored. They won.</b></p><p>Finish all the tasks to win the <b>Raphinha card</b>!</p>`,
+  tasks:[
+   {type:"talk",title:"Look at the photos and talk",pics:["img/raphinha-barcelona.jpg","img/raphinha-brazil.jpg","img/raphinha-pitch.jpg"],items:["Who is he? What is his job?","Which country is he from? Which picture helps you?","Do you like watching football?","Is a footballer's life easy or difficult? Why?"]},
+   {type:"match",title:"Five football words: match the word and the meaning",note:["winger","sign for a club","assist","trophy","injury"].map(w=>`<button class="say b" type="button" data-say="${w}">🔊 ${w}</button>`).join(" ")+"<br>Listen and repeat first. Then match.",pairs:[
+     ["winger","a player who plays at the side of the pitch"],
+     ["sign for (a club)","write your name on a contract and join a team"],
+     ["assist","a pass to the player who scores"],
+     ["trophy","a cup you get when you win"],
+     ["injury","when a part of your body is hurt"]]},
+   {type:"choice",title:"Check the words",items:[
+     {q:"Where does a winger play?",options:["in the middle","at the side","in goal"],answer:"at the side"},
+     {q:"Player A passes the ball. Player B scores. Who gets the assist?",options:["Player A","Player B"],answer:"Player A"},
+     {q:"When do you get a trophy?",options:["when you win","when you lose"],answer:"when you win"},
+     {q:"A player signs for a new club. Is he a player at the club now?",options:["Yes","No"],answer:"Yes",explain:"Yes, he has a contract with the club."},
+     {q:"A player has an injury. Can he always play?",options:["Yes","No"],answer:"No",explain:"No, his body is not OK."}]},
+   {type:"read",title:"Part 1. Read quickly: you have 2 minutes!",html:`<p><small>Don't read every word. The club names are only names!</small></p><p>Raphinha is a football player from Brazil. His full name is Raphael Dias Belloli. He was born on 14 December 1996 in Porto Alegre. He is a winger. He is very good with the ball, and people love to watch him.</p><p>When he was young, he played for a Brazilian club called Avaí. Then he moved to Portugal and signed for Vitória Guimarães. In his first season, he sometimes played for the youth team and sometimes for the first team. Later, he became an important player there.</p><p>In 2018, he signed for Sporting, a big club in Lisbon. The team won two trophies that season.</p><p>In 2019, he moved to France and joined Rennes. The club paid a lot of money for him, and he played very well.</p><p>In 2020, he moved again, this time to England. He signed for Leeds United and stayed for two seasons. He scored 17 goals and made 10 assists. His second season was difficult for the team, but Raphinha helped Leeds to stay in the Premier League. Then a very famous club wanted him…</p>`},
+   {type:"choice",title:"Choose the best title for Part 1",items:[
+     {q:"The best title is…",options:["Raphinha's family in Brazil","From Brazil to big clubs in Europe","Why Raphinha stopped playing football"],answer:"From Brazil to big clubs in Europe",explain:"Which words in the text helped you?"}]},
+   {type:"gap",title:"Read again: which country?",note:"Write the country for each club.",items:[
+     "Avaí: ___|brazil",
+     "Vitória Guimarães: ___|portugal",
+     "Sporting: ___|portugal",
+     "Rennes: ___|france",
+     "Leeds United: ___|england"]},
+   {type:"match",title:"Read again: match the club and the fact",pairs:[
+     ["Avaí","He played there when he was young."],
+     ["Vitória Guimarães","He played for the youth team and the first team."],
+     ["Sporting","The team won two trophies."],
+     ["Rennes","The club paid a lot of money for him."],
+     ["Leeds United","He scored 17 goals and made 10 assists."]]},
+   {type:"choice",title:"True or False? Correct the false sentences aloud",items:[
+     {q:"Raphinha was born in Porto Alegre.",options:TF,answer:"True"},
+     {q:"In his first season at Vitória Guimarães, he always played for the first team.",options:TF,answer:"False",explain:"He sometimes played for the youth team."},
+     {q:"Sporting won two trophies in his season there.",options:TF,answer:"True"},
+     {q:"He scored 10 goals for Leeds United.",options:TF,answer:"False",explain:"He scored 17 goals and made 10 assists."},
+     {q:"He stayed at Leeds United for two seasons.",options:TF,answer:"True"}]},
+   {type:"talk",tag:"Listen",title:"Part 2. Football Stories: the Barcelona years",html:`<p>Your teacher reads the story, or you press the button. <b>First time:</b> just listen for the main idea.</p><p><button class="say b" type="button" data-say="${RAPHINHA_AUDIO.join(" ")}">▶ Play the story</button> <button class="b hush" type="button">■ Stop</button></p>`,teacher:RAPHINHA_AUDIO.map(p=>`<p>${p}</p>`).join("")},
+   {type:"choice",title:"Listen once: choose the best title for Part 2",items:[
+     {q:"The best title is…",options:["Good times and difficult times","A day with the Barcelona team","Raphinha's new job as a coach"],answer:"Good times and difficult times"}]},
+   {type:"choice",title:"Listen again and choose",note:`Read the questions and the numbers aloud first. Then listen again. <button class="say b" type="button" data-say="${RAPHINHA_AUDIO.join(" ")}">▶ Play again</button> <button class="b hush" type="button">■ Stop</button>`,items:[
+     {q:"Raphinha came to Barcelona in ___ 2022.",options:["June","July","August"],answer:"July"},
+     {q:"In his best season, he scored ___ goals.",options:["24","34","44"],answer:"34"},
+     {q:"That season, Barcelona won ___ trophies.",options:["two","three","five"],answer:"three"},
+     {q:"In the Ballon d'Or vote, he came ___.",options:["first","fifth","fifteenth"],answer:"fifth"},
+     {q:"He scored two goals in a final against ___.",options:["Real Madrid","Leeds","Norway"],answer:"Real Madrid"},
+     {q:"He stopped playing at the 2026 World Cup because he ___.",options:["was tired","had an injury","changed teams"],answer:"had an injury"}]},
+   {type:"flash",title:"Flashcards: words from today",cards:[
+     ["winger","a player at the side of the pitch","Raphinha is a winger."],
+     ["sign for","write your name on a contract and join a club","He signed for Leeds in 2020."],
+     ["assist","a pass to the player who scores","He made 22 assists."],
+     ["trophy","a cup you get when you win","They won three trophies."],
+     ["injury","when a part of your body is hurt","He had an injury."],
+     ["season","the months when teams play matches","He stayed for two seasons."],
+     ["be born → was born","start your life","He was born in Porto Alegre."],
+     ["move → moved","go to live in a new place","He moved to France."],
+     ["win → won","be the best, come first","Barcelona won the league."],
+     ["score → scored","put the ball in the net","He scored 34 goals."]]},
+   {type:"talk",title:"Get ready for the interview",html:`<table class="rule"><tr><th>🎤 Student A: the journalist</th><th>⚽ Student B: Raphinha</th></tr><tr><td>Ask questions in the past: <b>Where were you…? When did you…? How many goals did you…?</b> Add <b>one question of your own</b>.</td><td>Use the text and your ideas: <b>I was born in… I moved to… in… I scored… We won… It was difficult because…</b></td></tr></table><p>You have 3 minutes to prepare. Then spin the wheel!</p>`},
+   {type:"wheel",mode:"interview",title:"🎤 Interview Raphinha: spin the wheel!",note:"Spin the wheel. The <b>journalist</b> makes a full question from the words. <b>Raphinha</b> answers in a full sentence. Then <b>change roles</b> and spin again!",items:[
+     {p:"Where / born?",q:"Where were you born?",s:"I was born in…"},
+     {p:"When / move to England?",q:"When did you move to England?",s:"I moved to England in…"},
+     {p:"How many goals / score for Leeds?",q:"How many goals did you score for Leeds?",s:"I scored…"},
+     {p:"What / win with Barcelona?",q:"What did you win with Barcelona?",s:"We won…"},
+     {p:"What / difficult for you?",q:"What was difficult for you?",s:"It was difficult because…"},
+     {p:"Which club / play for / when you were young?",q:"Which club did you play for when you were young?",s:"I played for…"},
+     {p:"When / come to Barcelona?",q:"When did you come to Barcelona?",s:"I came to Barcelona in…"},
+     {p:"How / feel / after the final against Real Madrid?",q:"How did you feel after the final against Real Madrid?",s:"I felt… because I scored…"},
+     {p:"What / happen / at the 2026 World Cup?",q:"What happened at the 2026 World Cup?",s:"I played in the first two games, but then…"},
+     {p:"What / your best season?",q:"What was your best season?",s:"My best season started in… I scored…"},
+     {p:"Who / help you / when you were a boy?",q:"Who helped you when you were a boy?",s:"My… helped me. (Use your own idea!)"},
+     {p:"Your own question!",q:"",s:"Listen carefully and use your own idea!"}]},
+   {type:"talk",title:"After the interview",items:["What was the best question?","What was the most difficult time in his career?","Tell the class one interesting answer."],html:`<p><b>Finished early?</b> Write three sentences about Raphinha: two true and one false. Your partner finds the false one!</p>`},
+   {type:"feedback",title:"My feedback",can:["find the main idea when I read and listen","hear dates and numbers in a sports story","tell a career story: was born, moved, signed for, scored, won","ask and answer questions in an interview"],ask:"What question do you want to ask the real Raphinha?"}
   ]}
 
 };
@@ -570,7 +657,7 @@ const isToday=d=>today.getFullYear()===YEAR&&today.getMonth()===11&&today.getDat
 const free=t=>["read","talk","flash","feedback","bingo","mycard"].includes(t.type);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const KIT={red:{bg:"#b8262b",acc:"#ffffff",shirt:"#b8262b",shorts:"#ffffff",ink:"#b8262b"},blue:{bg:"#1f4fb4",acc:"#ffffff",shirt:"#1f4fb4",shorts:"#ffffff",ink:"#1f4fb4"},white:{bg:"#f2f2f2",acc:"#1d2a5c",shirt:"#ffffff",shorts:"#1d2a5c",ink:"#1d2a5c"},yellow:{bg:"#ffd700",acc:"#0057b7",shirt:"#ffd700",shorts:"#0057b7",ink:"#0057b7"},green:{bg:"#1f5a32",acc:"#f6d77a",shirt:"#2f7a45",shorts:"#ffffff",ink:"#1f5a32"},black:{bg:"#1a1a1a",acc:"#ffce00",shirt:"#1a1a1a",shorts:"#1a1a1a",ink:"#1a1a1a"},orange:{bg:"#f36c21",acc:"#ffffff",shirt:"#f36c21",shorts:"#1c2c5b",ink:"#1c2c5b"}};
-const say=w=>{if(!("speechSynthesis" in window))return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w),vs=speechSynthesis.getVoices(),v=vs.find(x=>/^en[-_]GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));u.lang="en-GB";u.rate=.85;if(v)u.voice=v;speechSynthesis.speak(u);return true};
+const say=w=>{if(!("speechSynthesis" in window))return false;speechSynthesis.cancel();const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^en[-_]GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));(w.match(/[^.!?]+[.!?]*\s*/g)||[w]).forEach(x=>{const u=new SpeechSynthesisUtterance(x.trim());u.lang="en-GB";u.rate=.85;if(v)u.voice=v;speechSynthesis.speak(u)});return true};
 
 const lessonDone=d=>L[d]&&L[d].tasks.every((t,i)=>free(t)||S.done[d+"-"+i]);
 
@@ -612,11 +699,12 @@ function render(){renderGrid();renderAlbum()}
 
 const ov=$("#ov");
 function show(html){ov.innerHTML=html;ov.hidden=false;document.body.style.overflow="hidden";const x=ov.querySelector(".x");if(x)x.focus()}
-function close(){ov.hidden=true;ov.innerHTML="";document.body.style.overflow="";render()}
+function close(){ov.hidden=true;ov.innerHTML="";document.body.style.overflow="";if("speechSynthesis" in window)speechSynthesis.cancel();render()}
 ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest(".x"))close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)close()});
 ov.addEventListener("click",e=>{
  const s=e.target.closest(".say");if(s){if(!say(s.dataset.say))s.title="Sound is not available in this browser";return}
+ if(e.target.closest(".hush")){if("speechSynthesis" in window)speechSynthesis.cancel();return}
  const tm=e.target.closest(".tmr");if(!tm)return;const v=tm.parentNode.querySelector(".tmv"),bb=tm.parentNode.querySelector(".tmb");
  if(tm._t){clearInterval(tm._t);tm._t=0;const sec=(performance.now()-tm._s)/1000;v.textContent=sec.toFixed(1)+" s";tm.textContent="Start again";if(!S.twb||sec<S.twb){S.twb=+sec.toFixed(1);save()}bb.textContent=`Best time: ${S.twb} s`}
  else{tm._s=performance.now();tm.textContent="Stop";tm._t=setInterval(()=>{if(!tm.isConnected){clearInterval(tm._t);return}v.textContent=((performance.now()-tm._s)/1000).toFixed(1)+" s"},100)}
@@ -691,7 +779,7 @@ function taskBody(t,i){
 <label>Special skill: <input class="gap" data-f="skill" value="${v("skill")}" placeholder="fast dribbling" autocomplete="off"></label>
 <label>Shirt colour: ${sel("col",Object.keys(KIT))}</label>
 </div><div><div class="mcp"></div><div class="mcs"></div><p class="q"><small>Draw your face or your goal celebration on paper next to your card!</small></p></div></div>`}
- if(t.type==="talk")return (t.pics?`<div class="pics">${t.pics.map((u,k)=>`<figure><img src="${u}" alt="Picture ${k+1}" loading="lazy"><figcaption>Picture ${k+1}</figcaption></figure>`).join("")}</div>`:"")+(t.items?`<ul class="talk">${t.items.map(x=>`<li>${x}</li>`).join("")}</ul>`:"")+(t.html||"");
+ if(t.type==="talk")return (t.pics?`<div class="pics">${t.pics.map((u,k)=>`<figure><img src="${u}" alt="Picture ${k+1}" loading="lazy"><figcaption>Picture ${k+1}</figcaption></figure>`).join("")}</div>`:"")+(t.items?`<ul class="talk">${t.items.map(x=>`<li>${x}</li>`).join("")}</ul>`:"")+(t.html||"")+(t.teacher&&S.teacher?`<details class="tnote"><summary>Teacher: show the script</summary>${t.teacher}</details>`:"");
  if(t.type==="hunt")return `<div class="intro hunt">${t.text.replace(/\[\[(.+?)\]\]|([^\s<>]+)(?![^<]*>)/g,(m,tg,w)=>tg?`<span class="hw" data-hit="1">${tg}</span>`:`<span class="hw">${w}</span>`)}</div><p class="q">Found: <b class="hc">0</b> / ${(t.text.match(/\[\[/g)||[]).length}</p>`;
  if(t.type==="gap")return t.items.map((s,k)=>{const[txt]=s.split("|");return `<p class="q">${k+1}. ${txt.split("___").map((x,j,a)=>x+(j<a.length-1?`<input class="gap" id="g${i}-${k}-${j}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${k+1}">`:"")).join("")}</p>`}).join("")+`<button class="b main chk" type="button">Check</button>`;
  if(t.type==="order")return t.items.map((q,k)=>`<div class="q" data-k="${k}">${t.items.length>1?(k+1)+". ":""}<div class="line"></div><div class="opts">${sh(q.words).map(w=>`<button class="b w" type="button">${w}</button>`).join("")}</div><button class="b main chk" type="button">Check</button> <span class="fb"></span></div>`).join("");
@@ -726,10 +814,15 @@ function wire(d,t,i){
  if(t.type==="wheel"){
   const n=t.items.length,a=360/n,svg=box.querySelector(".wsvg"),wc=box.querySelector(".wc"),card=box.querySelector(".wcard"),key=k=>d+"-"+i+"-w"+k;let rot=0,busy=false;
   const cnt=()=>{const c=t.items.filter((q,k)=>S.done[key(k)]).length;wc.textContent=c;return c};cnt();
-  const ask=k=>{const q=t.items[k],[x,y]=q.q.split("___"),got=S.done[key(k)];
+  const mark=k=>{if(S.done[key(k)])return;S.done[key(k)]=true;save();box.querySelector(`.seg[data-k="${k}"]`).classList.add("got");if(cnt()===n){good(t.mode==="interview"?"What a great interview! 🎤🏆":"You have answered every question! 🏆");taskDone(d,i)}};
+  const interview=k=>{const q=t.items[k];card.hidden=false;
+   card.innerHTML=`<h5>Question ${k+1}</h5><p class="role">🎤 Journalist, ask:</p><p class="wtxt">${q.p}</p>${q.q?`<button class="b wshow" type="button">Show the full question</button><div class="follow" hidden><b>${q.q}</b></div>`:""}<p class="role">⚽ Raphinha, answer:</p><p class="wtxt">${q.s}</p><button class="b main wok" type="button">${S.done[key(k)]?"Answered ✓":"We did it! ✓"}</button>`;
+   const sw=card.querySelector(".wshow"),ok=card.querySelector(".wok");if(sw)sw.onclick=()=>{card.querySelector(".follow").hidden=false;sw.hidden=true};
+   ok.onclick=()=>{mark(k);ok.textContent="Answered ✓";ok.disabled=true}};
+  const ask=k=>{if(t.mode==="interview")return interview(k);const q=t.items[k],[x,y]=q.q.split("___"),got=S.done[key(k)];
    card.hidden=false;card.innerHTML=`<h5>Question ${k+1}</h5><p class="wtxt">${x}<input class="gap" id="wg${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="past participle"${got?` value="${q.a.split("|")[0]}"`:""}>${y}</p><button class="b main wchk" type="button">Check</button><div class="fb"></div><div class="follow"${got?"":" hidden"}><b>Answer: Yes, I have. / No, I haven't.</b><br>Follow-up: <i>${q.f}</i></div>`;
    const inp=card.querySelector("input"),f=card.querySelector(".fb");if(!got)inp.focus();
-   const chk=()=>{const v=inp.value.trim().toLowerCase();if(q.a.split("|").includes(v)){inp.className="gap right";f.className="fb good";f.textContent="Correct!";card.querySelector(".follow").hidden=false;if(!S.done[key(k)]){S.done[key(k)]=true;save();box.querySelector(`.seg[data-k="${k}"]`).classList.add("got");if(cnt()===n){good("You have answered every question! 🏆");taskDone(d,i)}}}else{inp.className="gap wrong";f.className="fb bad";f.textContent="Not quite. Look at the Remember box!"}};
+   const chk=()=>{const v=inp.value.trim().toLowerCase();if(q.a.split("|").includes(v)){inp.className="gap right";f.className="fb good";f.textContent="Correct!";card.querySelector(".follow").hidden=false;mark(k)}else{inp.className="gap wrong";f.className="fb bad";f.textContent="Not quite. Look at the Remember box!"}};
    card.querySelector(".wchk").onclick=chk;inp.onkeydown=e=>{if(e.key==="Enter")chk()}};
   const spinTo=k=>{busy=true;const target=((-k*a)%360+360)%360,cur=((rot%360)+360)%360;rot+=1440+((target-cur+360)%360);const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;svg.style.transition=rm?"none":"transform 2.6s cubic-bezier(.17,.67,.2,1)";svg.style.transform=`rotate(${rot}deg)`;setTimeout(()=>{busy=false;ask(k)},rm?0:2700)};
   box.querySelector(".spin").onclick=()=>{if(busy)return;const left=t.items.map((q,k)=>k).filter(k=>!S.done[key(k)]),pool=left.length?left:t.items.map((q,k)=>k);card.hidden=true;spinTo(pool[Math.floor(Math.random()*pool.length)])};
